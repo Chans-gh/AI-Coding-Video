@@ -77,10 +77,10 @@
 | 相机反求与 AR 叠加 | 重 | [T-021](styles/footage.md#T-021) | 是（1） |
 | **AI 生成素材** | | | |
 | 生图加代码动画 | 轻 | [G-001](styles/generated.md#G-001) · [G-007](styles/generated.md#G-007) · [G-009](styles/generated.md#G-009) · [G-012](styles/generated.md#G-012) · [G-017](styles/generated.md#G-017) · [G-018](styles/generated.md#G-018) · [G-019](styles/generated.md#G-019) · [G-021](styles/generated.md#G-021) · [G-029](styles/generated.md#G-029) · [G-030](styles/generated.md#G-030) · [G-031](styles/generated.md#G-031) | 是（11） |
-| 图生视频与首尾帧 | 轻 | [G-002](styles/generated.md#G-002) · [G-003](styles/generated.md#G-003) · [G-004](styles/generated.md#G-004) · [G-005](styles/generated.md#G-005) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-011](styles/generated.md#G-011) · [G-016](styles/generated.md#G-016) · [G-020](styles/generated.md#G-020) · [G-021](styles/generated.md#G-021) · [G-022](styles/generated.md#G-022) · [G-024](styles/generated.md#G-024) · [G-025](styles/generated.md#G-025) · [G-026](styles/generated.md#G-026) · [G-027](styles/generated.md#G-027) · [G-028](styles/generated.md#G-028) | 是（16） |
-| 角色一致性 | 中 | [G-005](styles/generated.md#G-005) · [G-012](styles/generated.md#G-012) · [G-023](styles/generated.md#G-023) · [G-024](styles/generated.md#G-024) · [G-026](styles/generated.md#G-026) · [G-031](styles/generated.md#G-031) | 是（6） |
-| 语音合成驱动 | 轻 | [G-001](styles/generated.md#G-001) · [G-002](styles/generated.md#G-002) · [G-005](styles/generated.md#G-005) · [G-007](styles/generated.md#G-007) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-012](styles/generated.md#G-012) · [G-013](styles/generated.md#G-013) · [G-017](styles/generated.md#G-017) · [G-018](styles/generated.md#G-018) · [G-020](styles/generated.md#G-020) · [G-023](styles/generated.md#G-023) · [G-031](styles/generated.md#G-031) · [G-032](styles/generated.md#G-032) | 是（14） |
-| 数字人口播 | 中 | [G-002](styles/generated.md#G-002) | 是（1） |
+| 图生视频与首尾帧 | 轻 | [G-002](styles/generated.md#G-002) · [G-003](styles/generated.md#G-003) · [G-004](styles/generated.md#G-004) · [G-005](styles/generated.md#G-005) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-011](styles/generated.md#G-011) · [G-016](styles/generated.md#G-016) · [G-020](styles/generated.md#G-020) · [G-021](styles/generated.md#G-021) · [G-022](styles/generated.md#G-022) · [G-024](styles/generated.md#G-024) · [G-025](styles/generated.md#G-025) · [G-026](styles/generated.md#G-026) · [G-027](styles/generated.md#G-027) · [G-028](styles/generated.md#G-028) · [G-033](styles/generated.md#G-033) · [G-034](styles/generated.md#G-034) · [G-035](styles/generated.md#G-035) | 是（19） |
+| 角色一致性 | 中 | [G-005](styles/generated.md#G-005) · [G-012](styles/generated.md#G-012) · [G-023](styles/generated.md#G-023) · [G-024](styles/generated.md#G-024) · [G-026](styles/generated.md#G-026) · [G-031](styles/generated.md#G-031) · [G-033](styles/generated.md#G-033) · [G-034](styles/generated.md#G-034) | 是（8） |
+| 语音合成驱动 | 轻 | [G-001](styles/generated.md#G-001) · [G-002](styles/generated.md#G-002) · [G-005](styles/generated.md#G-005) · [G-007](styles/generated.md#G-007) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-012](styles/generated.md#G-012) · [G-013](styles/generated.md#G-013) · [G-017](styles/generated.md#G-017) · [G-018](styles/generated.md#G-018) · [G-020](styles/generated.md#G-020) · [G-023](styles/generated.md#G-023) · [G-031](styles/generated.md#G-031) · [G-032](styles/generated.md#G-032) · [G-033](styles/generated.md#G-033) · [G-035](styles/generated.md#G-035) | 是（16） |
+| 数字人口播 | 中 | [G-002](styles/generated.md#G-002) · [G-035](styles/generated.md#G-035) | 是（2） |
 | 对口型与译制 | 中 | — | 否 |
 | 视频转视频与风格重绘 | 中 | [G-028](styles/generated.md#G-028) | 是（1） |
 | 动作迁移与角色替换 | 中 | — | 否 |
@@ -90,7 +90,7 @@
 | 生成矢量与动效素材 | 轻 | [G-013](styles/generated.md#G-013) · [G-032](styles/generated.md#G-032) | 是（2） |
 | 生成音乐与音效 | 轻 | [G-014](styles/generated.md#G-014) | 是（1） |
 | 音画同生视频 | 轻 | [G-014](styles/generated.md#G-014) · [G-022](styles/generated.md#G-022) | 是（2） |
-| 分镜到成片编排 | 中 | [G-016](styles/generated.md#G-016) · [G-023](styles/generated.md#G-023) | 是（2） |
+| 分镜到成片编排 | 中 | [G-016](styles/generated.md#G-016) · [G-023](styles/generated.md#G-023) · [G-034](styles/generated.md#G-034) | 是（3） |
 | 模板化批量生成 | 轻 | [G-019](styles/generated.md#G-019) · [T-015](styles/footage.md#T-015) | 是（2） |
 
 33 个类型中，3 个还没有条目。

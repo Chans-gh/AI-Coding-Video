@@ -1,0 +1,5 @@
+{
+  "en_name": "Two-person realistic short drama",
+  "en_how": "Two-character realistic short drama anchored by original character reference sheets: shot-reverse-shot reference-to-video clips in a rainy late-night glass meeting room crossfade into a consistent sunrise two-shot continuity frame, paired with dual public TTS voices, rain ambience, 2.39:1 cinema letterbox framing, and permanent AI-fiction disclosure.",
+  "tech": ["HTML/CSS", "Canvas 2D", "Playwright", "ffmpeg"]
+}

@@ -1,0 +1,85 @@
+{
+ "items": [
+  {
+   "file": "assets/avatar_ref.jpg",
+   "kind": "生图",
+   "model": "character-asset",
+   "prompt": "Original realistic digital instructor reference portrait: woman with long blonde hair in a tailored white blazer suit on clean studio backdrop, cropped from multi-view character sheet as consistency anchor.",
+   "license": "原创数字人角色资产，随本仓库按 MIT 发布",
+   "credit": "数字人形象 原创写实角色资产",
+   "edit": "从原创多视角定妆表裁出正面半身参考图并去掉元数据"
+  },
+  {
+   "file": "assets/avatar_talk.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（金发、纯白西装套装），现代明亮极简科技演播室虚化浅灰蓝背景，她面向正前方镜头半身出镜，面带亲切自信微笑自然开口讲解知识课程，伴随克制优雅的手势与柔和眼神交流，干净专业影棚主光，固定中近景机位，无文字无字幕无水印",
+   "params": {
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "grok_mode": "reference-to-video"
+   },
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "数字人口播 AI 生成（参考图生视频）"
+  },
+  {
+   "file": "assets/vo.mp3",
+   "kind": "语音合成",
+   "model": "speech-2.8-turbo",
+   "voice": "female-chengshu-jingpin",
+   "text": "大模型如何抓准句子重点？自注意力为每个词算出查询、键和值，点积加权将高分连线锁定街道，瞬间完成语义消歧。本讲师由人工智能数字人合成。",
+   "params": {
+    "speed": 1.22
+   },
+   "at": 0.35,
+   "show": {
+    "查询、键和值": "Q / K / V",
+    "人工智能": "AI"
+   },
+   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
+   "credit": "配音 AI 合成（公开音色）",
+   "dur": 13.788,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.446,
+     "text": "大模型如何抓准句子重点？"
+    },
+    {
+     "t0": 2.446,
+     "t1": 6.004,
+     "text": "自注意力为每个词算出 Q / K / V"
+    },
+    {
+     "t0": 6.004,
+     "t1": 9.34,
+     "text": "点积加权将高分连线锁定街道"
+    },
+    {
+     "t0": 9.34,
+     "t1": 11.119,
+     "text": "瞬间完成语义消歧"
+    },
+    {
+     "t0": 11.119,
+     "t1": 13.788,
+     "text": "本讲师由 AI 数字人合成"
+    }
+   ]
+  },
+  {
+   "file": "assets/music.mp3",
+   "kind": "配乐",
+   "title": "Menu Music",
+   "source": "https://opengameart.org/content/menu-music",
+   "download": "https://opengameart.org/sites/default/files/awesomeness.wav",
+   "license": "CC0 1.0",
+   "author": "mrpoly",
+   "credit": "配乐 mrpoly（CC0）",
+   "prep": {
+    "t": 15
+   },
+   "at": 0
+  }
+ ]
+}

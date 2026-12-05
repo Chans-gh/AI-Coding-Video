@@ -1,0 +1,162 @@
+{
+ "items": [
+  {
+   "file": "assets/ref_a.jpg",
+   "kind": "生图",
+   "model": "character-asset",
+   "prompt": "Original realistic character reference portrait for Role A (Lin Qian): young East Asian woman with long dark wavy hair wearing an ivory collared blouse, cropped cleanly from multi-view character sheet as consistency anchor.",
+   "license": "原创数字人角色资产，随本仓库按 MIT 发布",
+   "credit": "角色定妆 原创写实角色资产",
+   "edit": "从原创多视角定妆表裁出正面半身参考图并去掉元数据"
+  },
+  {
+   "file": "assets/ref_b.jpg",
+   "kind": "生图",
+   "model": "character-asset",
+   "prompt": "Original realistic character reference portrait for Role B (Su Lan): woman with long blonde hair wearing a tailored white blazer suit, cropped cleanly from multi-view character sheet as consistency anchor.",
+   "license": "原创数字人角色资产，随本仓库按 MIT 发布",
+   "credit": "角色定妆 原创写实角色资产",
+   "edit": "从原创多视角定妆表裁出正面半身参考图并去掉元数据"
+  },
+  {
+   "file": "assets/scene1_a.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（黑长微卷发、米白衬衫），深夜现代玻璃会议室，窗外细雨霓虹模糊，她坐在会议桌前朝画面右侧微微蹙眉焦急说话，电脑微蓝冷光映在脸侧，电影级35mm写实摄影，浅景深，无文字无字幕无水印",
+   "params": {
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "grok_mode": "reference-to-video"
+   },
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "视频 AI 生成（参考图生视频）"
+  },
+  {
+   "file": "assets/scene1_b.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（金色长发、纯白西装套装），同一间深夜现代玻璃会议室，窗外细雨夜景，她朝画面左侧神情沉着冷静地说话并轻抬手势稳住局面，冷暖电影光影与前镜一致，35mm写实镜头，浅景深，无文字无字幕无水印",
+   "params": {
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "grok_mode": "reference-to-video"
+   },
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "视频 AI 生成（参考图生视频）"
+  },
+  {
+   "file": "assets/scene2_both.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "prompt": "电影35mm写实剧照：画面左侧是第一张参考图中的黑发米白衬衫女性，右侧是第二张参考图中的金发纯白西装女性，两人保持发色服装与五官完全一致；清晨温暖金色阳光透过高层落地窗洒入现代办公室，两人各端一杯陶瓷热咖啡并肩相视微笑，玻璃桌上打开的笔记本散发微弱绿光，自然浅景深，无任何文字、无标志、无水印",
+   "params": {
+    "aspect_ratio": "16:9"
+   },
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "剧照 AI 生成（双参考图一致合成）"
+  },
+  {
+   "file": "assets/vo_a1.mp3",
+   "kind": "语音合成",
+   "model": "speech-2.8-turbo",
+   "voice": "Chinese (Mandarin)_News_Anchor",
+   "text": "两点半了，核心集群还在丢包，明早演示怎么办？",
+   "params": {
+    "speed": 1.24
+   },
+   "at": 0.25,
+   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
+   "credit": "配音 AI 合成（公开音色）",
+   "dur": 3.683,
+   "lines": [
+    {
+     "t0": 0.034,
+     "t1": 2.065,
+     "text": "两点半了，核心集群还在丢包"
+    },
+    {
+     "t0": 2.065,
+     "t1": 3.338,
+     "text": "明早演示怎么办？"
+    }
+   ]
+  },
+  {
+   "file": "assets/vo_b1.mp3",
+   "kind": "语音合成",
+   "model": "speech-2.8-turbo",
+   "voice": "female-yujie-jingpin",
+   "text": "别慌，切回灰度快照，我带运维稳住流量。",
+   "params": {
+    "speed": 1.24
+   },
+   "at": 4.0,
+   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
+   "credit": "配音 AI 合成（公开音色）",
+   "dur": 4.65,
+   "lines": [
+    {
+     "t0": 0.034,
+     "t1": 4.267,
+     "text": "别慌，切回灰度快照，我带运维稳住流量"
+    }
+   ]
+  },
+  {
+   "file": "assets/vo_a2.mp3",
+   "kind": "语音合成",
+   "model": "speech-2.8-turbo",
+   "voice": "Chinese (Mandarin)_News_Anchor",
+   "text": "天亮了，压测全线飘绿。",
+   "params": {
+    "speed": 1.22
+   },
+   "at": 8.65,
+   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
+   "credit": "配音 AI 合成（公开音色）",
+   "dur": 2.403,
+   "lines": [
+    {
+     "t0": 0.035,
+     "t1": 1.993,
+     "text": "天亮了，压测全线飘绿"
+    }
+   ]
+  },
+  {
+   "file": "assets/vo_b2.mp3",
+   "kind": "语音合成",
+   "model": "speech-2.8-turbo",
+   "voice": "female-yujie-jingpin",
+   "text": "但审计日志里，还有一条昨晚的异常请求。",
+   "params": {
+    "speed": 1.22
+   },
+   "at": 11.05,
+   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
+   "credit": "配音 AI 合成（公开音色）",
+   "dur": 3.683,
+   "lines": [
+    {
+     "t0": 0.035,
+     "t1": 3.148,
+     "text": "但审计日志里，还有一条昨晚的异常请求"
+    }
+   ]
+  },
+  {
+   "file": "assets/music.mp3",
+   "kind": "配乐",
+   "title": "Insistent: background loop",
+   "source": "https://opengameart.org/content/insistent-background-loop",
+   "download": "https://opengameart.org/sites/default/files/Insistent.ogg",
+   "license": "CC0 1.0",
+   "author": "yd",
+   "credit": "配乐 yd（CC0）",
+   "prep": {
+    "t": 15
+   },
+   "at": 0
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+  "en_name": "Digital human explainer with knowledge diagram",
+  "en_how": "AI-synthesized digital human talking-head explainer paired with synchronized dynamic SVG knowledge diagrams (Transformer Self-Attention Q/K/V token matrix, weighted Bezier arcs, and softmax bar readouts), opening full-frame hook, permanent AI-synthesis disclosure badge, sound-off highlighted captions, and 3-step closing checklist.",
+  "tech": ["HTML/CSS", "Canvas 2D", "SVG", "Playwright", "ffmpeg"]
+}
