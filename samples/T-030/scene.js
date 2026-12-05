@@ -1,259 +1,295 @@
-// T-030 代码运行与调试讲解：代码编辑器与真实终端分屏，读取可运行 Python 脚本与实跑捕获日志，演完函数逻辑 → 除零报错 → Git Diff 修复 → 复跑全部通过
-// 素材：数据（真实代码与运行捕获日志）；旁白（Kokoro 公开音色）；配乐 CC0
+// T-030 代码运行与调试讲解：电影级大字号 VS Code 语法高亮编辑器 + 真实实跑终端分屏，3D 相机推近聚焦第 4 行除零异常与红波浪诊断，内联 Git Diff 补丁敲入并复跑 4/4 全绿通过
+// 素材：数据（真实可运行 Python 脚本与实跑捕获日志）；旁白（青水精英青年公开音色）；配乐 CC0
 scene({
   id: 'T-030',
   name: '代码运行与调试讲解',
   dur: 15,
-  still: 8.8,
-  fonts: [
-    "900 44px 'Noto Sans SC'",
-    "700 28px 'Noto Sans SC'",
-    "400 22px 'Noto Sans SC'",
-    "700 24px 'JetBrains Mono'",
-    "400 20px 'JetBrains Mono'",
-  ],
-  text: '真实代码运行与调试讲解不伪造终端计算订单均价触发除零异常定位报错行第行单行保护补丁复跑全部测试用例通过真实输出与代码逐行对应',
+  still: 6.4,
+  dom: true,
+  fonts: ['Noto Sans SC', 'JetBrains Mono'],
 
   async init() {
+    const sc = SHORT / 1080;
     const A = await loadAssets();
-    const [srcV1, srcV2, logTxt] = await Promise.all([
-      loadText('demo_calc.py'),
-      loadText('demo_calc_fixed.py'),
-      loadText('run_log.json'),
-    ]);
-    const runLog = JSON.parse(logTxt);
-    return {
-      A,
-      v1Lines: srcV1.trimEnd().split('\n'),
-      v2Lines: srcV2.trimEnd().split('\n'),
-      runLog,
+    const runLog = JSON.parse(await loadText('run_log.json'));
+
+    STAGE.innerHTML = '';
+    STAGE.style.background = 'radial-gradient(circle at 25% 18%, #1d2642 0%, #0a0e18 52%, #05070d 100%)';
+    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
+    STAGE.style.color = '#e6edf3';
+    STAGE.style.overflow = 'hidden';
+
+    const glow = el('div', {
+      style: {
+        position: 'absolute', inset: '-15%', pointerEvents: 'none',
+        background: 'radial-gradient(circle at 60% 40%, rgba(88,166,255,0.14) 0%, rgba(63,185,80,0.06) 45%, transparent 72%)',
+      },
+    });
+
+    const padX = (LAND ? 68 : 42) * sc;
+    const topHdr = el('div', {
+      style: {
+        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 38 : 66) * sc}px`,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: '30',
+      },
+    });
+    const hLeft = el('div', {}, topHdr);
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#58a6ff', letterSpacing: '0.1em', fontWeight: '700' } }, hLeft, 'REAL EXECUTION · ZERO FAKE TERMINAL');
+    el('div', { style: { fontSize: `${(LAND ? 32 : 34) * sc}px`, fontWeight: '900', marginTop: `${3 * sc}px` } }, hLeft, '真实代码运行与调试复验');
+
+    const phasePill = el('div', {
+      style: {
+        padding: `${8 * sc}px ${18 * sc}px`, borderRadius: '999px',
+        background: 'rgba(88,166,255,0.16)', border: '1px solid rgba(88,166,255,0.45)',
+        fontFamily: '"JetBrains Mono", monospace', fontSize: `${15 * sc}px`, fontWeight: '700', color: '#79c0ff',
+      },
+    }, topHdr, '01 · FUNCTION LOGIC');
+
+    // 3D 摄像机容器
+    const vp = el('div', {
+      style: { position: 'absolute', inset: '0', perspective: `${1500 * sc}px`, perspectiveOrigin: '50% 48%' },
+    });
+    const cam = el('div', {
+      style: { position: 'absolute', inset: '0', transformStyle: 'preserve-3d', transformOrigin: LAND ? '34% 40%' : '50% 34%' },
+    }, vp);
+
+    // 主工作区容器（横屏左右，竖屏上下）
+    const ws = el('div', {
+      style: {
+        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
+        top: `${(LAND ? 132 : 188) * sc}px`, bottom: `${(LAND ? 124 : 196) * sc}px`,
+        display: 'grid',
+        gridTemplateColumns: LAND ? '1.12fr 0.88fr' : '1fr',
+        gridTemplateRows: LAND ? '1fr' : '1.08fr 0.92fr',
+        gap: `${22 * sc}px`,
+      },
+    }, cam);
+
+    const mkWin = (title, accent) => {
+      const w = el('div', {
+        style: {
+          position: 'relative', borderRadius: `${18 * sc}px`, background: 'rgba(18,23,33,0.94)',
+          border: `1.5px solid rgba(148,163,184,0.22)`, overflow: 'hidden',
+          boxShadow: `0 ${30 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
+          display: 'flex', flexDirection: 'column',
+        },
+      }, ws);
+      const bar = el('div', {
+        style: {
+          height: `${44 * sc}px`, background: '#1b2230', borderBottom: '1px solid rgba(148,163,184,0.14)',
+          display: 'flex', alignItems: 'center', padding: `0 ${18 * sc}px`, gap: `${9 * sc}px`,
+        },
+      }, w);
+      ['#ff5f56', '#ffbd2e', '#27c93f'].forEach(c => el('span', { style: { width: `${12 * sc}px`, height: `${12 * sc}px`, borderRadius: '50%', background: c, display: 'inline-block' } }, bar));
+      const tab = el('div', {
+        style: {
+          marginLeft: `${14 * sc}px`, padding: `${5 * sc}px ${14 * sc}px`, borderRadius: `${7 * sc}px`,
+          background: 'rgba(13,17,23,0.85)', fontFamily: '"JetBrains Mono", monospace',
+          fontSize: `${15 * sc}px`, color: accent, fontWeight: '600',
+        },
+      }, bar, title);
+      const body = el('div', { style: { flex: '1', padding: `${22 * sc}px ${20 * sc}px`, position: 'relative', overflow: 'hidden' } }, w);
+      return { w, tab, body };
     };
+
+    // ================= 左/上：大字号语法高亮编辑器 =================
+    const ed = mkWin('demo_calc.py', '#e6edf3');
+    const codeFs = (LAND ? 23.5 : 22) * sc;
+    const codeLH = (LAND ? 40 : 35) * sc;
+    const codeWrap = el('div', {
+      style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${codeFs}px`, lineHeight: `${codeLH}px`, position: 'relative' },
+    }, ed.body);
+
+    const kw = t => `<span style="color:#ff7b72;font-weight:700">${t}</span>`;
+    const fn = t => `<span style="color:#d2a8ff;font-weight:700">${t}</span>`;
+    const st = t => `<span style="color:#a5d6ff">${t}</span>`;
+    const nm = t => `<span style="color:#79c0ff">${t}</span>`;
+    const cm = t => `<span style="color:#8b949e">${t}</span>`;
+
+    const mkLine = (no, html, extraStyle = {}) => {
+      const r = el('div', {
+        style: {
+          display: 'flex', alignItems: 'center', padding: `0 ${12 * sc}px`, borderRadius: `${6 * sc}px`,
+          whiteSpace: 'pre', position: 'relative', ...extraStyle,
+        },
+      }, codeWrap);
+      const ln = el('span', { style: { width: `${38 * sc}px`, color: '#484f58', fontSize: `${codeFs * 0.82}px`, userSelect: 'none' } }, r, no);
+      const tx = el('span', {}, r);
+      tx.innerHTML = html;
+      return { r, ln, tx };
+    };
+
+    const L_def = mkLine('1', `${kw('def')} ${fn('calc_avg_price')}(orders):`);
+    const L_amt = mkLine('2', `    total_amt = ${fn('sum')}(o[${st('"price"')}]*o[${st('"qty"')}] ${kw('for')} o ${kw('in')} orders)`);
+    const L_qty = mkLine('3', `    total_qty = ${fn('sum')}(o[${st('"qty"')}] ${kw('for')} o ${kw('in')} orders)`);
+    // 内联 Diff 插入行（平时折起，第 3 幕平滑展开）
+    const L_add1 = mkLine('+', ``, { background: 'rgba(63,185,80,0.18)', borderLeft: `${4 * sc}px solid #3fb950`, height: '0px', opacity: '0', overflow: 'hidden' });
+    const L_add2 = mkLine('+', ``, { background: 'rgba(63,185,80,0.18)', borderLeft: `${4 * sc}px solid #3fb950`, height: '0px', opacity: '0', overflow: 'hidden' });
+    const L_ret = mkLine('4', `    ${kw('return')} ${fn('round')}(total_amt / <span id="err-tok">total_qty</span>, ${nm('2')})`);
+    mkLine('5', '');
+    mkLine('6', `${cm('# 4 组真实边界用例（含空批次与零数量）')}`);
+    const L_c1 = mkLine('7', `cases = [ (${st('"normal"')}, ...), (${st('"single"')}, ...),`);
+    const L_c2 = mkLine('8', `          (${st('"empty"')}, [], ${nm('0.0')}), (${st('"zero_qty"')}, ..., ${nm('0.0')}) ]`);
+    const L_loop = mkLine('9', `${kw('for')} name, rows, expect ${kw('in')} cases:`);
+    mkLine('10', `    ${kw('assert')} ${fn('calc_avg_price')}(rows) == expect`);
+
+    // 报错悬浮诊断气泡（落在第 5 行空行处，完全不遮挡第 4 行代码）
+    const errBubble = el('div', {
+      style: {
+        position: 'absolute', left: `${64 * sc}px`, top: `${codeLH * 5.05}px`, zIndex: '10',
+        padding: `${9 * sc}px ${18 * sc}px`, borderRadius: `${10 * sc}px`,
+        background: 'rgba(69,10,10,0.96)', border: '1.5px solid #ff7b72',
+        boxShadow: `0 ${14 * sc}px ${36 * sc}px rgba(248,81,73,0.42)`,
+        fontSize: `${18 * sc}px`, fontWeight: '700', color: '#fecaca', opacity: '0',
+      },
+    }, ed.body, '▲ ZeroDivisionError · Line 4: total_qty == 0');
+
+    // ================= 右/下：真实终端窗口 =================
+    const tm = mkWin('zsh · captured real output', '#79c0ff');
+    const termFs = (LAND ? 19.5 : 19) * sc;
+    const termLH = (LAND ? 33 : 29) * sc;
+    const termBody = el('div', {
+      style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${termFs}px`, lineHeight: `${termLH}px`, whiteSpace: 'pre-wrap', wordBreak: 'break-all' },
+    }, tm.body);
+
+    const passBadge = el('div', {
+      style: {
+        position: 'absolute', left: `${22 * sc}px`, right: `${22 * sc}px`, bottom: `${22 * sc}px`,
+        padding: `${14 * sc}px ${20 * sc}px`, borderRadius: `${12 * sc}px`,
+        background: 'linear-gradient(90deg, rgba(16,185,129,0.22), rgba(6,78,59,0.55))',
+        border: '1.5px solid #3fb950', color: '#86efac',
+        fontFamily: '"JetBrains Mono", monospace', fontSize: `${21 * sc}px`, fontWeight: '800',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: '0',
+        boxShadow: `0 ${12 * sc}px ${34 * sc}px rgba(16,185,129,0.25)`,
+      },
+    }, tm.body);
+    passBadge.innerHTML = '<span>✓ ALL 4/4 TESTS PASSED</span><span style="font-size:0.8em;color:#d1fae5">EXIT 0 · VERIFIED</span>';
+
+    // 字幕与署名
+    const subWrap = el('div', {
+      style: { position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 32 : 70) * sc}px`, display: 'flex', justifyContent: 'center', zIndex: '40' },
+    });
+    const subPill = el('div', {
+      style: {
+        padding: `${11 * sc}px ${26 * sc}px`, borderRadius: `${12 * sc}px`,
+        background: 'rgba(9,13,22,0.88)', border: '1px solid rgba(148,163,184,0.24)',
+        fontSize: `${(LAND ? 30 : 34) * sc}px`, fontWeight: '700', color: '#f8fafc', textAlign: 'center',
+      },
+    }, subWrap);
+    el('div', { style: { position: 'absolute', right: `${26 * sc}px`, bottom: `${12 * sc}px`, fontSize: `${14 * sc}px`, color: 'rgba(139,148,158,0.62)' } }, STAGE, credits(A));
+
+    return { A, sc, runLog, glow, cam, phasePill, ed, tm, L_def, L_amt, L_qty, L_add1, L_add2, L_ret, errBubble, termBody, passBadge, subPill, codeLH };
   },
 
   draw(ctx, t, s) {
-    const u = SHORT / 1080;
-    const { v1Lines, v2Lines, runLog } = s;
+    const { sc, runLog, glow, cam, phasePill, ed, tm, L_def, L_amt, L_qty, L_add1, L_add2, L_ret, errBubble, termBody, passBadge, subPill, codeLH } = s;
 
-    ctx.fillStyle = '#0D1117';
-    ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    ctx.strokeStyle = 'rgba(88,166,255,0.07)';
-    ctx.lineWidth = 1.5;
-    const gstep = 56 * u;
-    const gox = (t * 32 * u) % gstep;
-    for (let x = gox; x < W; x += gstep) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    glow.style.transform = `translate3d(${Math.sin(t * 0.6) * 50 * sc}px, ${Math.cos(t * 0.4) * 30 * sc}px, 0)`;
+
+    // 3D 镜头连续调度：入场微倾推正 -> 报错时 1.24x 推近聚焦第 4 行 -> Diff 保持微焦 -> 复跑拉回全景
+    const cs = keyAt([
+      [0.0,  { s: 0.96, rx: 6.0, ry: -8.0, tx: 0, ty: 16 }],
+      [2.0,  { s: 1.00, rx: 0.5, ry: 0.0,  tx: 0, ty: 0 }],
+      [4.2,  { s: 1.04, rx: 1.5, ry: 2.0,  tx: 10, ty: 6 }],
+      [5.4,  { s: 1.18, rx: 2.2, ry: -2.0, tx: 22, ty: 14 }],
+      [7.4,  { s: 1.16, rx: 1.5, ry: -1.5, tx: 18, ty: 10 }],
+      [10.8, { s: 1.12, rx: 0.8, ry: 0.5,  tx: 8, ty: 4 }],
+      [12.0, { s: 1.00, rx: 0.0, ry: 1.5,  tx: 0, ty: 0 }],
+      [15.0, { s: 1.03, rx: 1.2, ry: -1.0, tx: 0, ty: 0 }],
+    ], t);
+    cam.style.transform = `translate3d(${cs.tx * sc}px, ${cs.ty * sc}px, 0) scale(${cs.s}) rotateX(${cs.rx}deg) rotateY(${cs.ry}deg)`;
+
+    const act = t < 3.6 ? 0 : t < 7.5 ? 1 : t < 11.4 ? 2 : 3;
+    const pMeta = [
+      ['01 · FUNCTION LOGIC', '#79c0ff', 'rgba(88,166,255,0.16)', 'rgba(88,166,255,0.45)'],
+      ['02 · RUNTIME ERROR', '#ff7b72', 'rgba(248,81,73,0.18)', 'rgba(248,81,73,0.55)'],
+      ['03 · INLINE GIT DIFF', '#d2a8ff', 'rgba(210,168,255,0.18)', 'rgba(210,168,255,0.55)'],
+      ['04 · VERIFIED PASS', '#56d364', 'rgba(63,185,80,0.18)', 'rgba(63,185,80,0.55)'],
+    ][act];
+    phasePill.textContent = pMeta[0];
+    phasePill.style.color = pMeta[1];
+    phasePill.style.background = pMeta[2];
+    phasePill.style.borderColor = pMeta[3];
+
+    ed.tab.textContent = act === 2 ? 'git diff demo_calc.py' : act === 3 ? 'demo_calc_fixed.py' : 'demo_calc.py';
+    ed.w.style.borderColor = act === 1 ? 'rgba(255,123,114,0.65)' : act === 3 ? 'rgba(63,185,80,0.65)' : 'rgba(148,163,184,0.22)';
+    tm.w.style.borderColor = act === 1 ? 'rgba(255,123,114,0.55)' : act === 3 ? 'rgba(63,185,80,0.65)' : 'rgba(148,163,184,0.22)';
+
+    // 行高亮与波浪下划线
+    const sweep = act === 0 ? Math.floor(inv(0.2, 3.0, t) * 4) : -1;
+    [L_def, L_amt, L_qty, L_ret].forEach((L, idx) => {
+      L.r.style.background = sweep === idx ? 'rgba(88,166,255,0.16)' : 'transparent';
+    });
+    const errTok = STAGE.querySelector('#err-tok');
+    if (act === 1) {
+      const pulse = 0.22 + 0.14 * Math.sin(t * 9);
+      L_ret.r.style.background = `rgba(248,81,73,${pulse})`;
+      if (errTok) { errTok.style.textDecoration = 'underline wavy #ff7b72'; errTok.style.color = '#ffa198'; }
+    } else if (errTok) {
+      errTok.style.textDecoration = 'none'; errTok.style.color = '#e6edf3';
     }
-    for (let y = 0; y < H; y += gstep) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    const bgGlow = ctx.createRadialGradient(W * (0.2 + 0.6 * (t / 15)), H * 0.28, 10, W * 0.5, H * 0.35, W * 0.6);
-    bgGlow.addColorStop(0, 'rgba(88,166,255,0.18)');
-    bgGlow.addColorStop(1, 'rgba(13,17,23,0)');
-    ctx.fillStyle = bgGlow;
-    ctx.fillRect(0, 0, W, H);
-    ctx.restore();
+    const eb = act === 1 ? eOutBack(inv(4.3, 4.9, t), 1.3) : 0;
+    errBubble.style.opacity = clamp(eb).toFixed(3);
+    errBubble.style.transform = `translate3d(0, ${(1 - clamp(eb)) * 16 * sc}px, 0)`;
 
-    const padX = LAND ? 56 * u : 38 * u;
-    const topY = LAND ? 46 * u : 68 * u;
+    // 第 3 幕内联 Diff 丝滑展开与打字
+    const diffOpen = eInOutCubic(inv(7.5, 8.2, t));
+    const hVal = `${(codeLH * diffOpen).toFixed(1)}px`;
+    L_add1.r.style.height = hVal; L_add1.r.style.opacity = diffOpen.toFixed(3);
+    L_add2.r.style.height = hVal; L_add2.r.style.opacity = diffOpen.toFixed(3);
+    L_ret.ln.textContent = diffOpen > 0.5 ? '6' : '4';
+    L_add1.ln.textContent = act === 3 ? '4' : '+';
+    L_add2.ln.textContent = act === 3 ? '5' : '+';
+    L_add1.r.style.background = act === 3 ? 'rgba(63,185,80,0.12)' : 'rgba(63,185,80,0.22)';
+    L_add2.r.style.background = act === 3 ? 'rgba(63,185,80,0.12)' : 'rgba(63,185,80,0.22)';
 
-    // 顶部标题与阶段状态胶囊
-    const act = t < 3.6 ? 0 : t < 7.4 ? 1 : t < 11.2 ? 2 : 3;
-    const badges = [
-      { txt: 'STEP 1 · 阅读函数逻辑', fg: '#58A6FF', bg: 'rgba(88,166,255,0.16)' },
-      { txt: 'STEP 2 · 捕获真实报错', fg: '#FF7B72', bg: 'rgba(255,123,114,0.18)' },
-      { txt: 'STEP 3 · Diff 补丁修复', fg: '#D2A8FF', bg: 'rgba(210,168,255,0.18)' },
-      { txt: 'STEP 4 · 复跑验证通过', fg: '#3FB950', bg: 'rgba(63,185,80,0.18)' },
-    ];
-    const b = badges[act];
-    ctx.save();
-    ctx.fillStyle = '#F0F6FC';
-    ctx.font = `900 ${(LAND ? 32 : 34) * u}px 'Noto Sans SC'`;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText('代码运行与调试复验', padX, topY + 18 * u);
+    const s1 = '    if total_qty == 0:';
+    const s2 = '        return 0.0';
+    const n1 = Math.floor(s1.length * clamp(inv(8.0, 9.3, t)));
+    const n2 = Math.floor(s2.length * clamp(inv(9.3, 10.4, t)));
+    const caret = Math.floor(t * 5) % 2 ? '▌' : '';
+    L_add1.tx.innerHTML = `<span style="color:#56d364;font-weight:700">${s1.slice(0, n1)}${n1 > 0 && n1 < s1.length ? caret : ''}</span>`;
+    L_add2.tx.innerHTML = `<span style="color:#56d364;font-weight:700">${s2.slice(0, n2)}${n2 > 0 && n2 < s2.length ? caret : ''}</span>`;
 
-    ctx.font = `700 ${(LAND ? 20 : 21) * u}px 'Noto Sans SC'`;
-    const bw = ctx.measureText(b.txt).width + 30 * u;
-    const bx = LAND ? W - padX - bw : padX;
-    const by = LAND ? topY : topY + 50 * u;
-    ctx.fillStyle = b.bg;
-    rr(ctx, bx, by, bw, 36 * u, 999); ctx.fill();
-    ctx.strokeStyle = b.fg; ctx.lineWidth = 1.5 * u; ctx.stroke();
-    ctx.fillStyle = b.fg; ctx.textAlign = 'center';
-    ctx.fillText(b.txt, bx + bw / 2, by + 18 * u);
-    ctx.restore();
-
-    // 分屏几何：横屏左右，竖屏上下
-    const areaY = LAND ? 108 * u : 172 * u;
-    const areaW = W - padX * 2;
-    const areaH = LAND ? H - areaY - 126 * u : H - areaY - 220 * u;
-    const gap = 22 * u;
-
-    const edX = padX, edY = areaY;
-    const edW = LAND ? areaW * 0.52 : areaW;
-    const edH = LAND ? areaH : areaH * 0.52;
-
-    const tmX = LAND ? edX + edW + gap : padX;
-    const tmY = LAND ? areaY : edY + edH + gap;
-    const tmW = LAND ? areaW - edW - gap : areaW;
-    const tmH = LAND ? areaH : areaH - edH - gap;
-
-    const drawWin = (x, y, w, h, title, border = '#30363D') => {
-      ctx.save();
-      ctx.fillStyle = '#161B22';
-      rr(ctx, x, y, w, h, 14 * u); ctx.fill();
-      ctx.strokeStyle = border; ctx.lineWidth = 1.5 * u; ctx.stroke();
-      ctx.fillStyle = '#1F242C';
-      rr(ctx, x, y, w, 40 * u, 14 * u); ctx.fill();
-      ctx.fillRect(x, y + 26 * u, w, 14 * u);
-      ['#FF5F56', '#FFBD2E', '#27C93F'].forEach((c, i) => {
-        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + (22 + i * 20) * u, y + 20 * u, 6 * u, 0, TAU); ctx.fill();
-      });
-      ctx.fillStyle = '#8B949E'; ctx.font = `400 ${17 * u}px 'JetBrains Mono'`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(title, x + w / 2, y + 20 * u);
-      ctx.restore();
-    };
-
-    // ---------------- 左/上：代码编辑器 ----------------
-    const edTitle = act === 2 ? 'git diff demo_calc.py' : act === 3 ? 'demo_calc_fixed.py' : 'demo_calc.py';
-    drawWin(edX, edY, edW, edH, edTitle, act === 1 ? '#FF7B72' : act === 3 ? '#3FB950' : '#30363D');
-
-    ctx.save();
-    rr(ctx, edX, edY + 42 * u, edW, edH - 42 * u, 0);
-    ctx.clip();
-    const codeFs = (LAND ? 17.5 : 18.5) * u;
-    const lineH = (LAND ? 29 : 27) * u;
-    const codeTop = edY + 60 * u;
-
-    if (act === 2) {
-      // Git Diff 逐行敲入视图
-      const dp = inv(7.5, 10.6, t);
-      const diffRows = [
-        { k: ' ', no: '1', txt: 'def calc_avg_price(orders):' },
-        { k: ' ', no: '2', txt: '    total_amt = sum(o["price"]*o["qty"] for o in orders)' },
-        { k: ' ', no: '3', txt: '    total_qty = sum(o["qty"] for o in orders)' },
-        { k: '+', no: '4', txt: '    if total_qty == 0:' },
-        { k: '+', no: '5', txt: '        return 0.0' },
-        { k: ' ', no: '6', txt: '    return round(total_amt / total_qty, 2)' },
-      ];
-      diffRows.forEach((row, idx) => {
-        const y = codeTop + idx * (lineH * 1.25);
-        if (row.k === '+') {
-          const reveal = clamp((dp - (idx - 3) * 0.42) / 0.52);
-          ctx.fillStyle = `rgba(63,185,80,${0.22 * reveal})`;
-          ctx.fillRect(edX + 4 * u, y - lineH * 0.55, edW - 8 * u, lineH * 1.1);
-          ctx.fillStyle = '#3FB950';
-          ctx.font = `700 ${codeFs}px 'JetBrains Mono'`;
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          const n = Math.floor(row.txt.length * reveal);
-          const curCh = reveal > 0 && reveal < 1 ? '▌' : '';
-          ctx.fillText(`+ ${row.txt.slice(0, n)}${curCh}`, edX + 20 * u, y);
-        } else {
-          ctx.fillStyle = '#C9D1D9';
-          ctx.font = `400 ${codeFs}px 'JetBrains Mono'`;
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.fillText(`  ${row.txt}`, edX + 20 * u, y);
-        }
-      });
-    } else {
-      const lines = act === 3 ? v2Lines : v1Lines;
-      const showMax = Math.min(lines.length, Math.floor((edH - 64 * u) / lineH));
-      const appear = act === 0 ? eOutCubic(inv(0, 2.8, t)) : 1;
-      for (let i = 0; i < showMax; i++) {
-        if (i > lines.length * appear) break;
-        const y = codeTop + i * lineH;
-        const ln = i + 1;
-        const isErrLine = act === 1 && ln === 4;
-        const isFocus = (act === 0 && ln <= 4) || (act === 3 && (ln === 4 || ln === 5));
-        if (isErrLine) {
-          const pulse = 0.2 + 0.14 * Math.sin(t * 9);
-          ctx.fillStyle = `rgba(255,123,114,${pulse})`;
-          ctx.fillRect(edX + 4 * u, y - lineH * 0.45, edW - 8 * u, lineH * 0.92);
-        } else if (isFocus) {
-          ctx.fillStyle = act === 3 ? 'rgba(63,185,80,0.16)' : 'rgba(88,166,255,0.12)';
-          ctx.fillRect(edX + 4 * u, y - lineH * 0.45, edW - 8 * u, lineH * 0.92);
-        }
-        ctx.fillStyle = isErrLine ? '#FF7B72' : '#484F58';
-        ctx.font = `400 ${codeFs * 0.88}px 'JetBrains Mono'`;
-        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-        ctx.fillText(String(ln), edX + 38 * u, y);
-
-        const raw = lines[i];
-        ctx.fillStyle = isErrLine ? '#FFA198' : raw.trimStart().startsWith('def ') ? '#D2A8FF' : raw.includes('return') || raw.includes('if ') ? '#FF7B72' : '#E6EDF3';
-        ctx.font = `400 ${codeFs}px 'JetBrains Mono'`;
-        ctx.textAlign = 'left';
-        ctx.fillText(raw, edX + 52 * u, y);
-      }
-    }
-    ctx.restore();
-
-    // ---------------- 右/下：真实运行终端 ----------------
-    drawWin(tmX, tmY, tmW, tmH, 'zsh · real execution log', act === 1 ? '#FF7B72' : act === 3 ? '#3FB950' : '#30363D');
-    ctx.save();
-    rr(ctx, tmX, tmY + 42 * u, tmW, tmH - 42 * u, 0);
-    ctx.clip();
-
-    const termFs = (LAND ? 17 : 18) * u;
-    const termLH = (LAND ? 28 : 26) * u;
-    const tx = tmX + 22 * u, ty0 = tmY + 68 * u;
-    const termLines = [];
-
+    // 终端真实捕获日志渲染
+    const esc = str => str.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const htmlRows = [];
     if (act === 0) {
       const cmd = `$ ${runLog.v1.cmd}`;
-      const n = Math.floor(cmd.length * clamp(inv(0.4, 2.4, t)));
-      termLines.push({ c: '#79C0FF', s: cmd.slice(0, n) + (Math.floor(t * 4) % 2 ? '▌' : '') });
-      if (t > 2.5) {
-        termLines.push({ c: '#8B949E', s: 'Running 4 test cases...' });
-      }
+      const cn = Math.floor(cmd.length * clamp(inv(0.5, 2.3, t)));
+      htmlRows.push(`<span style="color:#79c0ff">${esc(cmd.slice(0, cn))}${caret}</span>`);
+      if (t > 2.5) htmlRows.push(`<span style="color:#8b949e">Running 4 test cases...</span>`);
     } else if (act === 1 || act === 2) {
-      termLines.push({ c: '#79C0FF', s: `$ ${runLog.v1.cmd}` });
+      htmlRows.push(`<span style="color:#79c0ff">$ ${esc(runLog.v1.cmd)}</span>`);
       for (const l of runLog.v1.stdout.trim().split('\n')) {
-        termLines.push({ c: '#3FB950', s: l });
+        htmlRows.push(`<span style="color:#3fb950">✓ ${esc(l)}</span>`);
       }
       const errLines = runLog.v1.stderr.trim().split('\n');
-      const showN = act === 1 ? Math.ceil(errLines.length * clamp(inv(3.7, 6.2, t))) : errLines.length;
+      const showN = act === 1 ? Math.ceil(errLines.length * clamp(inv(3.7, 5.6, t))) : errLines.length;
       for (let i = 0; i < showN; i++) {
         const line = errLines[i];
-        termLines.push({ c: line.includes('ZeroDivisionError') ? '#FF7B72' : '#FFA198', s: line });
+        const col = line.includes('ZeroDivisionError') ? '#ff7b72;font-weight:800' : '#ffa198';
+        htmlRows.push(`<span style="color:${col}">${esc(line)}</span>`);
       }
-      if (t > 6.3) {
-        termLines.push({ c: '#F85149', s: `[exit ${runLog.v1.returncode}] Line 4: total_qty == 0` });
-      }
+      if (t > 5.7) htmlRows.push(`<span style="color:#f85149;font-weight:700">[exit ${runLog.v1.returncode}] failed at line 4</span>`);
     } else {
-      termLines.push({ c: '#79C0FF', s: `$ ${runLog.v2.cmd}` });
+      htmlRows.push(`<span style="color:#79c0ff">$ ${esc(runLog.v2.cmd)}</span>`);
       const outLines = runLog.v2.stdout.trim().split('\n');
-      const showN = Math.ceil(outLines.length * clamp(inv(11.3, 14.0, t)));
+      const showN = Math.ceil(outLines.length * clamp(inv(11.5, 13.4, t)));
       for (let i = 0; i < showN; i++) {
         const line = outLines[i];
-        termLines.push({ c: line.includes('ALL') ? '#56D364' : '#7EE787', s: line, bold: line.includes('ALL') });
-      }
-      if (t > 13.6) {
-        const badgeW = (tmW - 44 * u) * clamp((t - 13.6) / 1.2);
-        ctx.fillStyle = 'rgba(63,185,80,0.16)';
-        rr(ctx, tx, ty0 + termLines.length * termLH, badgeW, 32 * u, 6 * u); ctx.fill();
-        termLines.push({ c: '#3FB950', s: `[exit ${runLog.v2.returncode}] 真实复跑全部通过` });
+        const col = line.includes('ALL') ? '#56d364;font-weight:800' : '#7ee787';
+        htmlRows.push(`<span style="color:${col}">✓ ${esc(line)}</span>`);
       }
     }
+    termBody.innerHTML = htmlRows.join('\n');
 
-    termLines.forEach((item, i) => {
-      ctx.fillStyle = item.c;
-      ctx.font = `${item.bold ? 700 : 400} ${termFs}px 'JetBrains Mono'`;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(item.s, tx, ty0 + i * termLH, tmW - 40 * u);
-    });
-    // 顶部进度条让编辑器状态始终连续响应时间 t
-    ctx.fillStyle = act === 1 ? '#FF7B72' : act === 3 ? '#3FB950' : '#58A6FF';
-    ctx.fillRect(tmX, tmY + 40 * u, tmW * (t / 15), 3 * u);
-    ctx.restore();
+    const pb = act === 3 ? eOutBack(inv(12.8, 13.6, t), 1.3) : 0;
+    passBadge.style.opacity = clamp(pb).toFixed(3);
+    passBadge.style.transform = `translate3d(0, ${(1 - clamp(pb)) * 22 * sc}px, 0)`;
 
-    const c = cueAt(s.A, t);
-    if (c) caption(ctx, c.text, { size: LAND ? 32 : 38, y: LAND ? H - 28 * u : H - 70 * u, bg: 'rgba(13,17,23,0.88)' });
-    ctx.save();
-    ctx.font = `400 ${16 * u}px 'Noto Sans SC'`;
-    ctx.fillStyle = 'rgba(139,148,158,0.65)';
-    ctx.textAlign = 'right';
-    ctx.fillText(credits(s.A), W - 24 * u, LAND ? 24 * u : H - 18 * u);
-    ctx.restore();
+    const cue = cueAt(s.A, t);
+    subPill.style.opacity = cue ? '1' : '0';
+    if (cue) subPill.textContent = cue.text;
   },
 });

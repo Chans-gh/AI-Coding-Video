@@ -26,19 +26,28 @@ QS = Path(os.environ.get("QINGSHUI_SKILL") or next(
 UA = "AI-Coding-Video-sample-builder/0.1 (https://github.com/Chans-gh/AI-Coding-Video)"
 
 
-def check():
-    if not os.environ.get("QINGSHUI_API_KEY"):
-        sys.exit("缺环境变量 QINGSHUI_API_KEY")
-    if not (QS / "scripts" / "run.js").exists():
-        sys.exit(f"找不到青水 Skill：{QS}（把 Chans-gh/AI-Video-Project 克隆到本仓库旁边，或设 QINGSHUI_SKILL）")
+def check(job_type="tts"):
+    if not os.environ.get("QINGSHUI_API_KEY") and not (QS / ".env").exists():
+        sys.exit("缺环境变量 QINGSHUI_API_KEY（或青水 Skill 下的 .env）")
+    need = "api.js" if job_type == "tts" else "run.js"
+    if not (QS / "scripts" / need).exists():
+        sys.exit(f"找不到青水 Skill：{QS}/scripts/{need}（请设 QINGSHUI_SKILL）")
 
 
 def fetch(url, dest):
     """带签名的临时链接：只下到输出目录，链接本身不留"""
+    if shutil.which("curl"):
+        for i in range(4):
+            r = subprocess.run(["curl", "-fsSL", "--max-time", "45", "-o", str(dest), url], capture_output=True, text=True)
+            if r.returncode == 0 and Path(dest).exists() and Path(dest).stat().st_size > 0:
+                return dest
+            if i == 3:
+                raise RuntimeError(f"curl 下载失败：{r.stderr.strip()}")
+            time.sleep(2 * 2 ** i)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for i in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
+            with urllib.request.urlopen(req, timeout=45) as r, open(dest, "wb") as f:
                 shutil.copyfileobj(r, f)
             return dest
         except Exception:
@@ -142,7 +151,7 @@ def main():
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
-    check()
+    check(job.get("type", "tts"))
     res = speech(job, out) if job["type"] == "tts" else visual(job, out)
     print(json.dumps(res, ensure_ascii=False))
 

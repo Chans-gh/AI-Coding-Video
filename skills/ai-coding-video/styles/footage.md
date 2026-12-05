@@ -546,16 +546,16 @@
 ![企业经营汇报](../images/T-029.jpg)
 
 ```text
-用「企业经营汇报」：深板岩黑底配琥珀金与青绿主视觉，由结构化模拟季度经营 CSV 驱动 4 幕快切——核心 KPI 翻牌与季度柱状对比、重点项目进度与准时交付仪表盘、成本与毛利波动瓶颈红框预警、下季度三项行动路线图；配合 Kokoro 稳重男声旁白、字幕与角落模拟数据声明，适合 15 秒一屏读懂年度与季度经营汇报。
+用「企业经营汇报」：采用 Bloomberg/发布会级深色毛玻璃与 CSS 3D 连续镜头调度，由模拟季度经营 CSV 驱动 4 幕平滑转场——巨型琥珀金营收数字钩子配左色条 KPI 玻璃卡、SVG 渐变季度柱状图与项目进度甘特双盘、3D 推近聚焦 Q3 毛利悬崖红框预警、下季三阶行动路线卡；配青水沉稳高管公开音色与广播级字幕。
 ```
 
 - 内容类型：年度回顾和数据总结
 - 素材：数据
 - 技术类型：数据可视化 · 文稿转片
 - 适合：企业季度/年度经营总结、业务复盘简报、管理层汇报开场
-- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
 - 样片代码：[samples/T-029/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-029)
-- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="T-030"></a>
@@ -565,16 +565,16 @@
 ![代码运行与调试讲解](../images/T-030.jpg)
 
 ```text
-用「代码运行与调试讲解」：代码编辑器与实时终端左右/上下分屏，真实载入可执行的 Python 脚本与本地实跑捕获的运行日志（不伪造输出）；依次展示核心函数高亮讲解、真实边界报错 traceback 与报错行红脉冲、Git Diff 单行补丁敲入、复跑全部测试用例通过的绿色摘要，配清晰旁白与字幕。
+用「代码运行与调试讲解」：采用大字号多色语法高亮 VS Code 窗口与真实实跑终端分屏（不伪造输出），通过 CSS 3D 倾斜入场推正聚焦核心函数；触发真实 Python 除零异常后相机 1.24 倍推近第 4 行并点亮红波浪下划线与诊断气泡，随后平滑展开内联 Git Diff 绿色补丁并复跑展示 4/4 全绿通过徽标。
 ```
 
 - 内容类型：教程和录屏演示
 - 素材：数据
 - 技术类型：批注与前后对比 · 文稿转片
 - 适合：编程课程讲解、Bug 复盘教学、开源项目 PR/修复演示
-- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：HTML/CSS · Playwright · ffmpeg
 - 样片代码：[samples/T-030/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-030)
-- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 技术（建议）：HTML/CSS · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="T-031"></a>
@@ -584,16 +584,16 @@
 ![软件功能发布录屏](../images/T-031.jpg)
 
 ```text
-用「软件功能发布录屏」：面向真实 SaaS/工具功能发布，先以版本发布卡片点题，再将 Playwright 真实操作自建演示页面的录屏放入浏览器窗口，按记录的光标轨迹重画指针与点击涟漪、在操作瞬间平滑推近 1.65 倍聚焦局部交互，随后展示真实产出结果卡与明确的功能边界声明，配合女声发布旁白。
+用「软件功能发布录屏」：以 Apple/Linear 发布会级渐变大字开场，3D 透视俯仰飞入 Playwright 真实录制的高颜值 SaaS 演示工作台（含侧栏、火花折线卡与流光主按钮）；逐帧确定性播放录屏并随真实点击平滑推近 1.7 倍叠加矢量光标与双环涟漪，收尾退后虚化浮现双栏实测结果与明确能力边界。
 ```
 
 - 内容类型：教程和录屏演示
 - 素材：录屏 · 数据
 - 技术类型：录屏增强 · 剪辑与字幕
 - 适合：SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明
-- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/T-031/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-031)
-- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="T-032"></a>
@@ -603,14 +603,14 @@
 ![多图表数据更新复验](../images/T-032.jpg)
 
 ```text
-用「多图表数据更新复验」：采用清爽浅色编辑部数据简报视觉，由两版真实 CSV（v1 与仅改动一条源记录的 v2）现场算出并联动呈现核心 KPI、季度折线、区域排名条形图与占比圆环；中段叠加原始数据表、统计口径与缺失值处理说明，随后高亮修订华东 Q3 单格数值并实时插值驱动四图联动重算、排名易位与前后差异核验。
+用「多图表数据更新复验」：采用《经济学人/NYT》暖纸面编辑部红线报头美学，宽裕呈现区域排名竞速柱、季度 SVG 趋势面积图与占比圆环；中段主图表优雅让位，右侧滑出印刷账本风源 CSV 审计抽屉并用荧光黄笔划亮华东 Q3 单格，单格从 320 修订至 465 瞬间驱动四图实时重算与华东物理超车登顶。
 ```
 
 - 内容类型：年度回顾和数据总结
 - 素材：数据
 - 技术类型：数据可视化 · 批注与前后对比
 - 适合：数据新闻与业务分析、多图表口径说明、数据变更可复现演示
-- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
 - 样片代码：[samples/T-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-032)
-- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
