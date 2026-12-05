@@ -1,38 +1,28 @@
-// G-033 双人写实剧情短剧：《雨夜灰度》——双角色定妆锚定，场次一雨夜会议室正反打对峙，场次二清晨落地窗双人同框延续与悬念收尾
-// 素材：生图（角色定妆参考 + 清晨双人同框剧照）；生视频（参考图生视频正反打两镜）；语音合成（双公开女声对白）；配乐 CC0
+// G-033 双人写实剧情短剧：《雨夜灰度》——三段 5 秒音画同生视频（0-5s / 5-10s / 10-15s）1:1 严格播放，直接使用视频生成原声对白实现完全口型同步
+// 素材：生图（角色定妆锚点 + 清晨双人首帧）；生视频（三段 5 秒音画同生视频）；原声（直接抽自三段生成视频）；配乐 CC0
 scene({
   id: 'G-033',
   name: '双人写实剧情短剧',
   dur: 15,
-  still: 10.2,
+  still: 12.2,
   dom: true,
   fonts: ['Noto Sans SC', 'Noto Serif SC', 'JetBrains Mono'],
 
   async init() {
     const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const [vidA, vidB, imgS2, refA, refB] = await Promise.all([
+    const [vidA, vidB, vidS2] = await Promise.all([
       loadVideo('scene1_a.mp4'),
       loadVideo('scene1_b.mp4'),
-      loadImage('scene2_both.jpg'),
-      loadImage('ref_a.jpg'),
-      loadImage('ref_b.jpg'),
+      loadVideo('scene2_both.mp4'),
     ]);
 
-    // 整理四句双人对白时间轴（兼容首次快速检查与语音合成后的逐句时间戳）
-    const voices = A.items.filter(it => it.kind === '语音合成');
-    const roles = [
-      { key: 'vo_a1.mp3', who: '林浅', title: '技术负责人', color: '#38bdf8', ref: 'assets/ref_a.jpg' },
-      { key: 'vo_b1.mp3', who: '苏岚', title: '项目总监', color: '#f59e0b', ref: 'assets/ref_b.jpg' },
-      { key: 'vo_a2.mp3', who: '林浅', title: '技术负责人', color: '#38bdf8', ref: 'assets/ref_a.jpg' },
-      { key: 'vo_b2.mp3', who: '苏岚', title: '项目总监', color: '#f59e0b', ref: 'assets/ref_b.jpg' },
+    // 三段 5 秒原声对白字幕（按实测音频语音起止点精确对齐）
+    const cues = [
+      { t0: 0.45, t1: 4.8, who: '林浅', title: '技术负责人', color: '#38bdf8', text: '两点半了，核心集群还在丢包，明早演示怎么办？' },
+      { t0: 5.45, t1: 9.8, who: '苏岚', title: '项目总监', color: '#f59e0b', text: '别慌，先切回灰度快照，我带运维稳住流量。' },
+      { t0: 10.35, t1: 12.55, who: '林浅', title: '技术负责人', color: '#38bdf8', text: '天亮了，压测全线飘绿。' },
+      { t0: 12.55, t1: 15.0, who: '苏岚', title: '项目总监', color: '#f59e0b', text: '但日志里，还有一条异常请求。' },
     ];
-    const cues = roles.map((r, i) => {
-      const it = voices.find(v => v.file.endsWith(r.key)) || voices[i] || {};
-      const at = Number(it.at || (i === 0 ? 0.45 : i === 1 ? 4.45 : i === 2 ? 8.95 : 11.4));
-      const d = Number(it.dur || (i === 2 ? 2.1 : 3.2));
-      return { ...r, t0: at, t1: at + d + 0.25, text: it.text || '' };
-    });
 
     function drawCover(ctx, src, cw, ch, zoom, dx, dy, fx = 0.5, fy = 0.5) {
       const sw = src.videoWidth || src.naturalWidth || src.width || 960;
@@ -74,37 +64,37 @@ scene({
     }, frameBox);
     const vctx = vcan.getContext('2d');
 
-    // 电影色彩氛围叠层（雨夜冷青 -> 清晨暖金光晕）
-    const atmos = el('div', {
+    // 电影暗角与清晨暖光叠层
+    el('div', {
       style: {
         position: 'absolute', inset: '0', pointerEvents: 'none',
-        background: 'radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(2,6,14,0.68) 100%)',
+        background: 'radial-gradient(ellipse at 50% 45%, transparent 54%, rgba(2,6,14,0.62) 100%)',
       },
     }, frameBox);
     const sunFlare = el('div', {
       style: {
         position: 'absolute', inset: '0', pointerEvents: 'none', opacity: '0',
-        background: 'radial-gradient(circle at 76% 18%, rgba(255,208,122,0.34) 0%, rgba(255,176,80,0.12) 34%, transparent 66%)',
+        background: 'radial-gradient(circle at 76% 18%, rgba(255,208,122,0.3) 0%, rgba(255,176,80,0.1) 34%, transparent 66%)',
       },
     }, frameBox);
 
-    // 雨夜斜丝微光 SVG（场次一专属，场次二淡出）
+    // 场次一窗外细雨微光 SVG（0-10s）
     const rainSvg = el('svg:svg', {
       viewBox: '0 0 1280 720', preserveAspectRatio: 'none',
-      style: { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', opacity: '0.26' },
+      style: { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', opacity: '0.24' },
     }, frameBox);
-    const drops = Array.from({ length: 28 }, (_, i) => {
+    const drops = Array.from({ length: 24 }, (_, i) => {
       const x = ((i * 197 + 43) % 1240) + 20;
       const y0 = (i * 113) % 720;
-      const len = 36 + (i % 4) * 18;
+      const len = 34 + (i % 4) * 16;
       const ln = el('svg:line', {
         x1: String(x), y1: String(y0), x2: String(x - 10), y2: String(y0 + len),
-        stroke: 'rgba(186,230,253,0.7)', 'stroke-width': i % 3 === 0 ? '1.8' : '1.1', 'stroke-linecap': 'round',
+        stroke: 'rgba(186,230,253,0.68)', 'stroke-width': i % 3 === 0 ? '1.6' : '1.0', 'stroke-linecap': 'round',
       }, rainSvg);
-      return { ln, x, y0, len, sp: 440 + (i % 5) * 95 };
+      return { ln, x, y0, len, sp: 430 + (i % 5) * 90 };
     });
 
-    // 悬念审计告警浮窗（11.4s 尾声悬念时柔和切入）
+    // 悬念审计告警浮窗（12.4s 柔和弹出）
     const anomalyCard = el('div', {
       style: {
         position: 'absolute',
@@ -130,7 +120,7 @@ scene({
       style: { fontSize: `${16 * sc}px`, fontWeight: '600', color: '#f1f5f9', marginTop: `${4 * sc}px` },
     }, anomalyCard, '异常鉴权请求待溯源 · 下集待续');
 
-    // 右下角角色定妆锚点对照（直观展示跨镜头服装/发色一致性）
+    // 右下角角色定妆锚点对照
     const anchorDock = el('div', {
       style: {
         position: 'absolute',
@@ -145,21 +135,21 @@ scene({
       },
     }, frameBox);
     function makeThumb(src, name, accent) {
-      const box = el('div', { style: { display: 'flex', alignItems: 'center', gap: `${8 * sc}px`, opacity: '0.55', transition: 'none' } }, anchorDock);
-      const av = el('img', {
+      const box = el('div', { style: { display: 'flex', alignItems: 'center', gap: `${8 * sc}px`, opacity: '0.55' } }, anchorDock);
+      el('img', {
         src, style: {
           width: `${38 * sc}px`, height: `${38 * sc}px`, borderRadius: '999px',
           objectFit: 'cover', objectPosition: '50% 18%', border: `2px solid ${accent}`,
         },
       }, box);
-      const lb = el('div', { style: { fontSize: `${13 * sc}px`, fontWeight: '700', color: '#e2e8f0' } }, box, name);
-      return { box, av, lb };
+      el('div', { style: { fontSize: `${13 * sc}px`, fontWeight: '700', color: '#e2e8f0' } }, box, name);
+      return { box };
     }
     const thumbA = makeThumb(asset('ref_a.jpg'), '林浅', '#38bdf8');
     el('div', { style: { width: '1px', height: `${24 * sc}px`, background: 'rgba(255,255,255,0.18)' } }, anchorDock);
     const thumbB = makeThumb(asset('ref_b.jpg'), '苏岚', '#f59e0b');
 
-    // 顶部影院信息栏（场次时间码 + 剧名 + 常驻透明 AI 虚构标识）
+    // 顶部影院信息栏
     const topBar = el('div', {
       style: {
         position: 'absolute',
@@ -190,7 +180,7 @@ scene({
     const topRight = el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: LAND ? 'flex-end' : 'space-between', gap: `${14 * sc}px` } }, topBar);
     const tcEl = el('div', {
       style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#94a3b8' },
-    }, topRight, 'SHOT 1A · 35MM');
+    }, topRight, 'SHOT 1A · 原声同生');
     el('div', {
       style: {
         padding: `${5 * sc}px ${12 * sc}px`, borderRadius: '999px',
@@ -199,7 +189,7 @@ scene({
       },
     }, topRight, 'AI 生成 · 原创虚构剧情');
 
-    // 底部电影字幕区（横屏落于下黑边，绝不遮挡人物面部；竖屏置于底部暗场区）
+    // 底部电影字幕区
     const subWrap = el('div', {
       style: {
         position: 'absolute',
@@ -213,7 +203,6 @@ scene({
     });
     const spkLine = el('div', {
       style: {
-        display: 'flex', alignItems: 'center', gap: `${10 * sc}px`,
         fontSize: `${15 * sc}px`, fontWeight: '700', letterSpacing: '0.08em', color: '#7dd3fc',
       },
     }, subWrap, '林浅 · 技术负责人');
@@ -227,20 +216,15 @@ scene({
       },
     }, subWrap, '');
 
-    // 片尾细进度条
     const progTrack = el('div', {
-      style: {
-        position: 'absolute', left: '0', right: '0', bottom: '0', height: `${4 * sc}px`,
-        background: 'rgba(255,255,255,0.08)', zIndex: '25',
-      },
+      style: { position: 'absolute', left: '0', right: '0', bottom: '0', height: `${4 * sc}px`, background: 'rgba(255,255,255,0.08)', zIndex: '25' },
     });
     const progFill = el('div', {
       style: { width: '0%', height: '100%', background: 'linear-gradient(90deg, #38bdf8, #f59e0b)' },
     }, progTrack);
 
-    // 全局引用
     this.ctx = {
-      vidA, vidB, imgS2, vctx, cw, ch, drawCover, drops, rainSvg, sunFlare,
+      vidA, vidB, vidS2, vctx, cw, ch, drawCover, drops, rainSvg, sunFlare,
       anomalyCard, thumbA, thumbB, epTag, sceneMeta, tcEl, spkLine, capText, progFill, cues,
     };
   },
@@ -248,70 +232,56 @@ scene({
   async draw(ctx, t) {
     const s = this.ctx;
     s.progFill.style.width = `${clamp(t / 15, 0, 1) * 100}%`;
-
-    // 场次划分：
-    // 0.0 - 4.35s : 场次一 镜1A（林浅雨夜焦虑）
-    // 4.35 - 8.55s: 场次一 镜1B（苏岚冷静稳局）
-    // 8.55 - 15.0s: 场次二 清晨双人同框（0.5s 柔和叠化）
-    const cut1 = 3.95;
-    const cut2 = 8.6;
-    const fadeW = 0.55;
-
     s.vctx.clearRect(0, 0, s.cw, s.ch);
 
-    if (t < cut1) {
-      const p = clamp(t / cut1, 0, 1);
-      const f = await s.vidA.at(Math.min(t, Math.max(0.1, (s.vidA.dur || 5) - 0.08)));
-      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.055, -p * 12, 0, 0.48, 0.24);
-      s.rainSvg.style.opacity = '0.28';
+    // 严格 1:1 实时切镜（0-5s / 5-10s / 10-15s），与三段视频原声音轨毫秒对齐，确保口型完全一致
+    if (t < 5.0) {
+      const p = clamp(t / 5.0, 0, 1);
+      const f = await videoAt(s.vidA, t, { mode: 'clamp' });
+      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.04, -p * 8, 0, 0.5, 0.18);
+      s.rainSvg.style.opacity = '0.24';
       s.sunFlare.style.opacity = '0';
       s.epTag.textContent = 'EP01 · 场次一';
       s.epTag.style.background = 'rgba(56,189,248,0.16)';
       s.epTag.style.borderColor = 'rgba(56,189,248,0.45)';
       s.epTag.style.color = '#7dd3fc';
       s.sceneMeta.textContent = '《雨夜灰度》 · 23:40 玻璃会议室';
-      s.tcEl.textContent = 'SHOT 1A · 正打 · 35MM';
+      s.tcEl.textContent = 'SHOT 1A · 正打 · 原声同生';
       s.thumbA.box.style.opacity = '1';
       s.thumbB.box.style.opacity = '0.42';
-    } else if (t < cut2 + fadeW) {
-      const lt = t - cut1;
-      const p = clamp(lt / (cut2 - cut1), 0, 1);
-      const f = await s.vidB.at(Math.min(lt, Math.max(0.1, (s.vidB.dur || 5) - 0.08)));
-      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.05, p * 10, 0, LAND ? 0.5 : 0.62, 0.08);
-      if (t >= cut2) {
-        const mix = eInOutCubic((t - cut2) / fadeW);
-        s.vctx.save();
-        s.vctx.globalAlpha = mix;
-        s.drawCover(s.vctx, s.imgS2, s.cw, s.ch, 1.01 + mix * 0.015, 0, 0, 0.5, 0.08);
-        s.vctx.restore();
-        s.rainSvg.style.opacity = String(0.28 * (1 - mix));
-        s.sunFlare.style.opacity = String(mix * 0.85);
-      } else {
-        s.rainSvg.style.opacity = '0.28';
-        s.sunFlare.style.opacity = '0';
-      }
-      s.epTag.textContent = t >= cut2 + fadeW * 0.5 ? 'EP02 · 场次二' : 'EP01 · 场次一';
-      s.sceneMeta.textContent = t >= cut2 + fadeW * 0.5 ? '《雨夜灰度》 · 06:10 清晨落地窗' : '《雨夜灰度》 · 23:40 玻璃会议室';
-      s.tcEl.textContent = t >= cut2 + fadeW * 0.5 ? 'SHOT 02 · 双人延续 · 35MM' : 'SHOT 1B · 反打 · 35MM';
-      s.thumbA.box.style.opacity = t >= cut2 ? '1' : '0.42';
+    } else if (t < 10.0) {
+      const lt = t - 5.0;
+      const p = clamp(lt / 5.0, 0, 1);
+      const f = await videoAt(s.vidB, lt, { mode: 'clamp' });
+      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.04, p * 8, 0, 0.5, 0.14);
+      s.rainSvg.style.opacity = '0.24';
+      s.sunFlare.style.opacity = '0';
+      s.epTag.textContent = 'EP01 · 场次一';
+      s.epTag.style.background = 'rgba(56,189,248,0.16)';
+      s.epTag.style.borderColor = 'rgba(56,189,248,0.45)';
+      s.epTag.style.color = '#7dd3fc';
+      s.sceneMeta.textContent = '《雨夜灰度》 · 23:40 玻璃会议室';
+      s.tcEl.textContent = 'SHOT 1B · 反打 · 原声同生';
+      s.thumbA.box.style.opacity = '0.42';
       s.thumbB.box.style.opacity = '1';
     } else {
-      const p = clamp((t - cut2) / (15 - cut2), 0, 1);
-      s.drawCover(s.vctx, s.imgS2, s.cw, s.ch, 1.015 + p * 0.08, (p - 0.5) * -16, -p * 4, 0.5, 0.08);
+      const lt = t - 10.0;
+      const p = clamp(lt / 5.0, 0, 1);
+      const f = await videoAt(s.vidS2, lt, { mode: 'clamp' });
+      s.drawCover(s.vctx, f, s.cw, s.ch, 1.015 + p * 0.045, 0, -p * 4, 0.5, 0.12);
       s.rainSvg.style.opacity = '0';
-      s.sunFlare.style.opacity = String(0.75 + 0.25 * Math.sin(t * 1.4));
+      s.sunFlare.style.opacity = String(0.65 + 0.25 * Math.sin(t * 1.4));
       s.epTag.textContent = 'EP02 · 场次二';
       s.epTag.style.background = 'rgba(245,158,11,0.18)';
       s.epTag.style.borderColor = 'rgba(245,158,11,0.5)';
       s.epTag.style.color = '#fcd34d';
       s.sceneMeta.textContent = '《雨夜灰度》 · 06:10 清晨落地窗';
-      s.tcEl.textContent = 'SHOT 02 · 状态延续 · 35MM';
-      s.thumbA.box.style.opacity = t < 11.2 ? '1' : '0.68';
-      s.thumbB.box.style.opacity = t >= 11.2 ? '1' : '0.68';
+      s.tcEl.textContent = 'SHOT 02 · 双人原声延续';
+      s.thumbA.box.style.opacity = t < 12.55 ? '1' : '0.68';
+      s.thumbB.box.style.opacity = t >= 12.55 ? '1' : '0.68';
     }
 
-    // 雨丝连续飘落
-    if (t < cut2 + fadeW) {
+    if (t < 10.0) {
       for (const d of s.drops) {
         const y = (d.y0 + t * d.sp) % 760 - 40;
         d.ln.setAttribute('y1', y.toFixed(1));
@@ -319,17 +289,14 @@ scene({
       }
     }
 
-    // 悬念审计告警卡（11.4s 弹出）
-    const ap = eInOutCubic(clamp((t - 11.1) / 0.5, 0, 1));
+    const ap = eInOutCubic(clamp((t - 12.55) / 0.45, 0, 1));
     s.anomalyCard.style.opacity = String(ap);
     s.anomalyCard.style.transform = `translateY(${(1 - ap) * -12}px)`;
 
-    // 同步双人台词与角色标牌
-    const active = s.cues.find(c => t >= c.t0 - 0.12 && t <= c.t1) || (t < cut1 ? s.cues[0] : t < cut2 ? s.cues[1] : t < 11.2 ? s.cues[2] : s.cues[3]);
+    const active = s.cues.find(c => t >= c.t0 && t < c.t1) || (t < 5 ? s.cues[0] : t < 10 ? s.cues[1] : t < 12.55 ? s.cues[2] : s.cues[3]);
     s.spkLine.textContent = `${active.who} · ${active.title}`;
     s.spkLine.style.color = active.color;
-    const vis = (t >= active.t0 - 0.12 && t <= active.t1 + 0.35) ? 1 : 0.35;
     s.capText.textContent = active.text;
-    s.capText.style.opacity = String(vis);
+    s.capText.style.opacity = (t >= active.t0 - 0.15 && t <= active.t1 + 0.15) ? '1' : '0.35';
   },
 });

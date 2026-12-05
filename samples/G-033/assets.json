@@ -19,32 +19,6 @@
    "edit": "从原创多视角定妆表裁出正面半身参考图并去掉元数据"
   },
   {
-   "file": "assets/scene1_a.mp4",
-   "kind": "生视频",
-   "model": "grok-imagine-video-1.5",
-   "prompt": "保持人物形象<IMAGE_0>完全一致（黑长微卷发、米白衬衫），深夜现代玻璃会议室，窗外细雨霓虹模糊，她坐在会议桌前朝画面右侧微微蹙眉焦急说话，电脑微蓝冷光映在脸侧，电影级35mm写实摄影，浅景深，无文字无字幕无水印",
-   "params": {
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "grok_mode": "reference-to-video"
-   },
-   "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "视频 AI 生成（参考图生视频）"
-  },
-  {
-   "file": "assets/scene1_b.mp4",
-   "kind": "生视频",
-   "model": "grok-imagine-video-1.5",
-   "prompt": "保持人物形象<IMAGE_0>完全一致（金色长发、纯白西装套装），同一间深夜现代玻璃会议室，窗外细雨夜景，她朝画面左侧神情沉着冷静地说话并轻抬手势稳住局面，冷暖电影光影与前镜一致，35mm写实镜头，浅景深，无文字无字幕无水印",
-   "params": {
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "grok_mode": "reference-to-video"
-   },
-   "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "视频 AI 生成（参考图生视频）"
-  },
-  {
    "file": "assets/scene2_both.jpg",
    "kind": "生图",
    "model": "gpt-image-2.5-flare",
@@ -53,96 +27,76 @@
     "aspect_ratio": "16:9"
    },
    "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "剧照 AI 生成（双参考图一致合成）"
+   "credit": "首帧剧照 AI 生成（双参考图一致合成）"
   },
   {
-   "file": "assets/vo_a1.mp3",
-   "kind": "语音合成",
-   "model": "speech-2.8-turbo",
-   "voice": "Chinese (Mandarin)_News_Anchor",
-   "text": "两点半了，核心集群还在丢包，明早演示怎么办？",
+   "file": "assets/scene1_a.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（黑长微卷发、米白衬衫）。深夜现代玻璃会议室，窗外细雨城市夜景模糊，冷蓝电脑光映在桌面。她坐在会议桌前朝画面右侧微微蹙眉，用清晰自然的普通话女声口型说：“两点半了，核心集群还在丢包，明早演示怎么办？”语气紧迫真实，口型与说话完全同步，电影35mm写实中近景摄影，固定平稳机位，浅景深，无文字无字幕无水印。",
    "params": {
-    "speed": 1.24
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "grok_mode": "reference-to-video"
    },
-   "at": 0.25,
-   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
-   "credit": "配音 AI 合成（公开音色）",
-   "dur": 3.683,
-   "lines": [
-    {
-     "t0": 0.034,
-     "t1": 2.065,
-     "text": "两点半了，核心集群还在丢包"
-    },
-    {
-     "t0": 2.065,
-     "t1": 3.338,
-     "text": "明早演示怎么办？"
-    }
-   ]
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 音画同生（参考图生视频）"
   },
   {
-   "file": "assets/vo_b1.mp3",
-   "kind": "语音合成",
-   "model": "speech-2.8-turbo",
-   "voice": "female-yujie-jingpin",
-   "text": "别慌，切回灰度快照，我带运维稳住流量。",
-   "params": {
-    "speed": 1.24
-   },
-   "at": 4.0,
-   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
-   "credit": "配音 AI 合成（公开音色）",
-   "dur": 4.65,
-   "lines": [
-    {
-     "t0": 0.034,
-     "t1": 4.267,
-     "text": "别慌，切回灰度快照，我带运维稳住流量"
-    }
-   ]
+   "file": "assets/scene1_a.mp3",
+   "kind": "原声",
+   "of": "assets/scene1_a.mp4",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（黑长微卷发、米白衬衫）。深夜现代玻璃会议室，她用清晰自然的普通话女声口型说：“两点半了，核心集群还在丢包，明早演示怎么办？”",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "对白原声 随画面 AI 生成",
+   "at": 0
   },
   {
-   "file": "assets/vo_a2.mp3",
-   "kind": "语音合成",
-   "model": "speech-2.8-turbo",
-   "voice": "Chinese (Mandarin)_News_Anchor",
-   "text": "天亮了，压测全线飘绿。",
+   "file": "assets/scene1_b.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（金色长发、纯白西装套装）。同一间深夜现代玻璃会议室，窗外细雨夜景，冷暖电影光影与前镜一致。她坐在会议桌前朝画面左侧神情沉着冷静，轻抬手势稳住局面，用清晰自然的普通话女声口型说：“别慌，先切回灰度快照，我带运维稳住流量。”语调坚定从容，口型与说话完全同步，电影35mm写实中近景摄影，人物头部留出充足上方空间，固定平稳机位，浅景深，无文字无字幕无水印。",
    "params": {
-    "speed": 1.22
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "grok_mode": "reference-to-video"
    },
-   "at": 8.65,
-   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
-   "credit": "配音 AI 合成（公开音色）",
-   "dur": 2.403,
-   "lines": [
-    {
-     "t0": 0.035,
-     "t1": 1.993,
-     "text": "天亮了，压测全线飘绿"
-    }
-   ]
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 音画同生（参考图生视频）"
   },
   {
-   "file": "assets/vo_b2.mp3",
-   "kind": "语音合成",
-   "model": "speech-2.8-turbo",
-   "voice": "female-yujie-jingpin",
-   "text": "但审计日志里，还有一条昨晚的异常请求。",
+   "file": "assets/scene1_b.mp3",
+   "kind": "原声",
+   "of": "assets/scene1_b.mp4",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "保持人物形象<IMAGE_0>完全一致（金色长发、纯白西装套装）。同一间深夜现代玻璃会议室，她用清晰自然的普通话女声口型说：“别慌，先切回灰度快照，我带运维稳住流量。”",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "对白原声 随画面 AI 生成",
+   "at": 5
+  },
+  {
+   "file": "assets/scene2_both.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "清晨温暖金色阳光透过高层落地窗洒入现代办公室，两人端着热咖啡并肩坐着，保持首帧人物发色、服装与场景完全一致。左侧黑发米白衬衫女性微笑着转头，用清晰自然的普通话女声口型说：“天亮了，压测全线飘绿。”右侧金发白西装女性随即神情微凝，用清晰自然的普通话女声口型回答：“但日志里，还有一条异常请求。”自然流畅的口型与眼神互动，电影35mm写实镜头，平稳轻微缓推，无文字无字幕无水印。",
    "params": {
-    "speed": 1.22
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "grok_mode": "first-last-frame"
    },
-   "at": 11.05,
-   "license": "AI 合成（公开音色），随本仓库按 MIT 发布",
-   "credit": "配音 AI 合成（公开音色）",
-   "dur": 3.683,
-   "lines": [
-    {
-     "t0": 0.035,
-     "t1": 3.148,
-     "text": "但审计日志里，还有一条昨晚的异常请求"
-    }
-   ]
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 音画同生（首帧双人延续）"
+  },
+  {
+   "file": "assets/scene2_both.mp3",
+   "kind": "原声",
+   "of": "assets/scene2_both.mp4",
+   "model": "grok-imagine-video-1.5",
+   "prompt": "清晨办公室双人对话原声：“天亮了，压测全线飘绿。”“但日志里，还有一条异常请求。”",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "对白原声 随画面 AI 生成",
+   "at": 10
   },
   {
    "file": "assets/music.mp3",
