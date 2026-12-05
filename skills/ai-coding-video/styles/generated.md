@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（31 种）
+# G 类：AI 生成素材（32 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -595,3 +595,22 @@
 - 样片代码：[samples/G-031/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-031)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[Lemo 说明](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/comic-history/STYLE.md)
+
+<a id="G-032"></a>
+
+## G-032 MG 科学原理动画
+
+![MG 科学原理动画](../images/G-032.jpg)
+
+```text
+用「MG 科学原理动画」：采用深海蓝高对比 Kurzgesagt 矢量科普美学，以手写 SVG 反渗透装置底图搭配代码驱动的确定性分子粒子运动——提出盐水变直饮纯水问题，液压活塞下压至 0.6 MPa 克服渗透压推动水分子穿过 0.0001 微米半透膜并拦截橙色盐离子，随后推入 1000× 圆形微观放大镜展示纳米级孔径筛分，片尾给出三步机制总结与简化示意边界。
+```
+
+- 内容类型：知识科普讲解
+- 素材：生图 · 语音合成
+- 技术类型：生成矢量与动效素材 · 语音合成驱动
+- 适合：物理与化学机制科普、工艺流程动画、独立知识短片
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-032)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

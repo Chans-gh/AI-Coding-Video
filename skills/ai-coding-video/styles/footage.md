@@ -1,4 +1,4 @@
-# T 类：公共领域素材（32 种）
+# T 类：公共领域素材（35 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -614,3 +614,60 @@
 - 样片代码：[samples/T-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-032)
 - 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-033"></a>
+
+## T-033 实物使用与对比测评
+
+![实物使用与对比测评](../images/T-033.jpg)
+
+```text
+用「实物使用与对比测评」：以暗铝质感双机展台对峙开场，导入两款授权无标实物多视角图（轻薄笔记本与平板手写笔），通过 CSS 3D 镜头推拉依次呈现双机 3/4 视角展台、侧面激光卡尺实测厚度对照与微距工艺特写、CSV 驱动的五维客观参数对比表与胜出标记，收尾给出双栏适用人群与产品局限声明。
+```
+
+- 内容类型：产品广告和带货
+- 素材：照片 · 数据
+- 技术类型：批注与前后对比 · 数据可视化
+- 适合：数码与消费品横评、同条件实测对比、客观选购指南
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-033/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-033)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-034"></a>
+
+## T-034 三维结构与机制讲解
+
+![三维结构与机制讲解](../images/T-034.jpg)
+
+```text
+用「三维结构与机制讲解」：用 Blender Python 工程建模导出单缸往复柱塞泵多部件 glTF 网格并在 Three.js 影棚光照下渲染；依次展示 CAD 灰模线框组装到金属 PBR 赋材、外壳平滑切开为半透明剖面与红边切口、真实曲柄连杆运动学驱动活塞与进排液单向阀球联动吸排流体粒子，屏幕 2D 层以世界坐标投影动态引线实时追踪关键零件。
+```
+
+- 内容类型：知识科普讲解
+- 素材：三维模型 · 数据
+- 技术类型：数据可视化 · 批注与前后对比
+- 适合：机械与工业结构科普、产品内部原理拆解、工程教学演示
+- 技术（已验证）：WebGL · Three.js · Blender · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-034/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-034)
+- 技术（建议）：WebGL · Three.js · Blender · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-035"></a>
+
+## T-035 真人口播与知识图解
+
+![真人口播与知识图解](../images/T-035.jpg)
+
+```text
+用「真人口播与知识图解」：面向知识口播账号，以公共领域专家出镜录像与醒目提问钩子开场；随后将口播画面优雅收束至侧栏/上栏，另一侧联动展开与讲稿同步的动态 SVG 知识图解 B-roll（火箭发射过载曲线、深空全向宇宙辐射屏蔽剖面），配静音可读大字关键词高亮字幕、实时声波条与收尾三点总结卡。
+```
+
+- 内容类型：口播 / 数字人
+- 素材：录像 · 数据
+- 技术类型：剪辑与字幕 · 批注与前后对比
+- 适合：知识科普口播号、专家访谈可视化拆解、静音信息流教育短视频
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-035/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-035)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[NASA](https://images.nasa.gov/details/What%20Are%20the%20Dangers%20of%20Going%20to%20Space)

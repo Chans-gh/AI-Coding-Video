@@ -1,5 +1,5 @@
 {
- "count": 274,
+ "count": 278,
  "styles": [
   {
    "id": "C-001",
@@ -8981,6 +8981,51 @@
    ]
   },
   {
+   "id": "G-032",
+   "class": "G",
+   "name": "MG 科学原理动画",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-032.jpg",
+   "prompt": "用「MG 科学原理动画」：采用深海蓝高对比 Kurzgesagt 矢量科普美学，以手写 SVG 反渗透装置底图搭配代码驱动的确定性分子粒子运动——提出盐水变直饮纯水问题，液压活塞下压至 0.6 MPa 克服渗透压推动水分子穿过 0.0001 微米半透膜并拦截橙色盐离子，随后推入 1000× 圆形微观放大镜展示纳米级孔径筛分，片尾给出三步机制总结与简化示意边界。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "生图",
+    "语音合成"
+   ],
+   "techniques": [
+    "生成矢量与动效素材",
+    "语音合成驱动"
+   ],
+   "fit": "物理与化学机制科普、工艺流程动画、独立知识短片",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-032/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-032"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -10381,6 +10426,147 @@
     {
      "label": "AI Coding Video",
      "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-033",
+   "class": "T",
+   "name": "实物使用与对比测评",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-033.jpg",
+   "prompt": "用「实物使用与对比测评」：以暗铝质感双机展台对峙开场，导入两款授权无标实物多视角图（轻薄笔记本与平板手写笔），通过 CSS 3D 镜头推拉依次呈现双机 3/4 视角展台、侧面激光卡尺实测厚度对照与微距工艺特写、CSV 驱动的五维客观参数对比表与胜出标记，收尾给出双栏适用人群与产品局限声明。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "数码与消费品横评、同条件实测对比、客观选购指南",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-033/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-033"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-034",
+   "class": "T",
+   "name": "三维结构与机制讲解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-034.jpg",
+   "prompt": "用「三维结构与机制讲解」：用 Blender Python 工程建模导出单缸往复柱塞泵多部件 glTF 网格并在 Three.js 影棚光照下渲染；依次展示 CAD 灰模线框组装到金属 PBR 赋材、外壳平滑切开为半透明剖面与红边切口、真实曲柄连杆运动学驱动活塞与进排液单向阀球联动吸排流体粒子，屏幕 2D 层以世界坐标投影动态引线实时追踪关键零件。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "三维模型",
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "批注与前后对比"
+   ],
+   "fit": "机械与工业结构科普、产品内部原理拆解、工程教学演示",
+   "verified": [
+    "WebGL",
+    "Three.js",
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "WebGL",
+    "Three.js",
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-034/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-034"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-035",
+   "class": "T",
+   "name": "真人口播与知识图解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-035.jpg",
+   "prompt": "用「真人口播与知识图解」：面向知识口播账号，以公共领域专家出镜录像与醒目提问钩子开场；随后将口播画面优雅收束至侧栏/上栏，另一侧联动展开与讲稿同步的动态 SVG 知识图解 B-roll（火箭发射过载曲线、深空全向宇宙辐射屏蔽剖面），配静音可读大字关键词高亮字幕、实时声波条与收尾三点总结卡。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "口播 / 数字人",
+   "materials": [
+    "录像",
+    "数据"
+   ],
+   "techniques": [
+    "剪辑与字幕",
+    "批注与前后对比"
+   ],
+   "fit": "知识科普口播号、专家访谈可视化拆解、静音信息流教育短视频",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-035/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-035"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "NASA",
+     "url": "https://images.nasa.gov/details/What%20Are%20the%20Dangers%20of%20Going%20to%20Space"
     }
    ]
   }

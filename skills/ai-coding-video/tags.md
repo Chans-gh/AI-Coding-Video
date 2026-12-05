@@ -58,7 +58,7 @@
 | 类型 | 难度 | 条目 | 有样片 |
 |---|---|---|---|
 | **公共领域素材** | | | |
-| 剪辑与字幕 | 轻 | [T-002](styles/footage.md#T-002) · [T-003](styles/footage.md#T-003) · [T-004](styles/footage.md#T-004) · [T-005](styles/footage.md#T-005) · [T-006](styles/footage.md#T-006) · [T-010](styles/footage.md#T-010) · [T-022](styles/footage.md#T-022) · [T-025](styles/footage.md#T-025) · [T-028](styles/footage.md#T-028) · [T-031](styles/footage.md#T-031) | 是（10） |
+| 剪辑与字幕 | 轻 | [T-002](styles/footage.md#T-002) · [T-003](styles/footage.md#T-003) · [T-004](styles/footage.md#T-004) · [T-005](styles/footage.md#T-005) · [T-006](styles/footage.md#T-006) · [T-010](styles/footage.md#T-010) · [T-022](styles/footage.md#T-022) · [T-025](styles/footage.md#T-025) · [T-028](styles/footage.md#T-028) · [T-031](styles/footage.md#T-031) · [T-035](styles/footage.md#T-035) | 是（11） |
 | 节拍对齐剪辑 | 轻 | [G-024](styles/generated.md#G-024) · [G-027](styles/generated.md#G-027) · [G-029](styles/generated.md#G-029) · [G-030](styles/generated.md#G-030) · [T-006](styles/footage.md#T-006) · [T-025](styles/footage.md#T-025) | 是（6） |
 | 多机位同步 | 轻 | [T-013](styles/footage.md#T-013) | 是（1） |
 | 文字稿剪辑 | 中 | [T-016](styles/footage.md#T-016) | 是（1） |
@@ -69,9 +69,9 @@
 | 抠像合成 | 中 | [T-017](styles/footage.md#T-017) · [T-022](styles/footage.md#T-022) | 是（2） |
 | 追踪与姿态叠加 | 中 | [T-017](styles/footage.md#T-017) · [T-023](styles/footage.md#T-023) | 是（2） |
 | 录屏增强 | 轻 | [T-009](styles/footage.md#T-009) · [T-031](styles/footage.md#T-031) | 是（2） |
-| 数据可视化 | 轻 | [T-001](styles/footage.md#T-001) · [T-004](styles/footage.md#T-004) · [T-007](styles/footage.md#T-007) · [T-010](styles/footage.md#T-010) · [T-015](styles/footage.md#T-015) · [T-019](styles/footage.md#T-019) · [T-020](styles/footage.md#T-020) · [T-023](styles/footage.md#T-023) · [T-026](styles/footage.md#T-026) · [T-027](styles/footage.md#T-027) · [T-028](styles/footage.md#T-028) · [T-029](styles/footage.md#T-029) · [T-032](styles/footage.md#T-032) | 是（13） |
+| 数据可视化 | 轻 | [T-001](styles/footage.md#T-001) · [T-004](styles/footage.md#T-004) · [T-007](styles/footage.md#T-007) · [T-010](styles/footage.md#T-010) · [T-015](styles/footage.md#T-015) · [T-019](styles/footage.md#T-019) · [T-020](styles/footage.md#T-020) · [T-023](styles/footage.md#T-023) · [T-026](styles/footage.md#T-026) · [T-027](styles/footage.md#T-027) · [T-028](styles/footage.md#T-028) · [T-029](styles/footage.md#T-029) · [T-032](styles/footage.md#T-032) · [T-033](styles/footage.md#T-033) · [T-034](styles/footage.md#T-034) | 是（15） |
 | 传感器与轨迹叠加 | 轻 | [T-013](styles/footage.md#T-013) | 是（1） |
-| 批注与前后对比 | 轻 | [T-008](styles/footage.md#T-008) · [T-011](styles/footage.md#T-011) · [T-020](styles/footage.md#T-020) · [T-026](styles/footage.md#T-026) · [T-028](styles/footage.md#T-028) · [T-030](styles/footage.md#T-030) · [T-032](styles/footage.md#T-032) | 是（7） |
+| 批注与前后对比 | 轻 | [T-008](styles/footage.md#T-008) · [T-011](styles/footage.md#T-011) · [T-020](styles/footage.md#T-020) · [T-026](styles/footage.md#T-026) · [T-028](styles/footage.md#T-028) · [T-030](styles/footage.md#T-030) · [T-032](styles/footage.md#T-032) · [T-033](styles/footage.md#T-033) · [T-034](styles/footage.md#T-034) · [T-035](styles/footage.md#T-035) | 是（10） |
 | 文稿转片 | 轻 | [T-014](styles/footage.md#T-014) · [T-024](styles/footage.md#T-024) · [T-026](styles/footage.md#T-026) · [T-029](styles/footage.md#T-029) · [T-030](styles/footage.md#T-030) | 是（5） |
 | 实景三维重建 | 重 | [T-021](styles/footage.md#T-021) | 是（1） |
 | 相机反求与 AR 叠加 | 重 | [T-021](styles/footage.md#T-021) | 是（1） |
@@ -79,7 +79,7 @@
 | 生图加代码动画 | 轻 | [G-001](styles/generated.md#G-001) · [G-007](styles/generated.md#G-007) · [G-009](styles/generated.md#G-009) · [G-012](styles/generated.md#G-012) · [G-017](styles/generated.md#G-017) · [G-018](styles/generated.md#G-018) · [G-019](styles/generated.md#G-019) · [G-021](styles/generated.md#G-021) · [G-029](styles/generated.md#G-029) · [G-030](styles/generated.md#G-030) · [G-031](styles/generated.md#G-031) | 是（11） |
 | 图生视频与首尾帧 | 轻 | [G-002](styles/generated.md#G-002) · [G-003](styles/generated.md#G-003) · [G-004](styles/generated.md#G-004) · [G-005](styles/generated.md#G-005) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-011](styles/generated.md#G-011) · [G-016](styles/generated.md#G-016) · [G-020](styles/generated.md#G-020) · [G-021](styles/generated.md#G-021) · [G-022](styles/generated.md#G-022) · [G-024](styles/generated.md#G-024) · [G-025](styles/generated.md#G-025) · [G-026](styles/generated.md#G-026) · [G-027](styles/generated.md#G-027) · [G-028](styles/generated.md#G-028) | 是（16） |
 | 角色一致性 | 中 | [G-005](styles/generated.md#G-005) · [G-012](styles/generated.md#G-012) · [G-023](styles/generated.md#G-023) · [G-024](styles/generated.md#G-024) · [G-026](styles/generated.md#G-026) · [G-031](styles/generated.md#G-031) | 是（6） |
-| 语音合成驱动 | 轻 | [G-001](styles/generated.md#G-001) · [G-002](styles/generated.md#G-002) · [G-005](styles/generated.md#G-005) · [G-007](styles/generated.md#G-007) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-012](styles/generated.md#G-012) · [G-013](styles/generated.md#G-013) · [G-017](styles/generated.md#G-017) · [G-018](styles/generated.md#G-018) · [G-020](styles/generated.md#G-020) · [G-023](styles/generated.md#G-023) · [G-031](styles/generated.md#G-031) | 是（13） |
+| 语音合成驱动 | 轻 | [G-001](styles/generated.md#G-001) · [G-002](styles/generated.md#G-002) · [G-005](styles/generated.md#G-005) · [G-007](styles/generated.md#G-007) · [G-008](styles/generated.md#G-008) · [G-010](styles/generated.md#G-010) · [G-012](styles/generated.md#G-012) · [G-013](styles/generated.md#G-013) · [G-017](styles/generated.md#G-017) · [G-018](styles/generated.md#G-018) · [G-020](styles/generated.md#G-020) · [G-023](styles/generated.md#G-023) · [G-031](styles/generated.md#G-031) · [G-032](styles/generated.md#G-032) | 是（14） |
 | 数字人口播 | 中 | [G-002](styles/generated.md#G-002) | 是（1） |
 | 对口型与译制 | 中 | — | 否 |
 | 视频转视频与风格重绘 | 中 | [G-028](styles/generated.md#G-028) | 是（1） |
@@ -87,7 +87,7 @@
 | 扩图与局部重绘 | 轻 | [G-006](styles/generated.md#G-006) · [G-025](styles/generated.md#G-025) | 是（2） |
 | 生成三维资产加代码渲染 | 中 | [G-015](styles/generated.md#G-015) | 是（1） |
 | 生成场景与自由运镜 | 重 | — | 否 |
-| 生成矢量与动效素材 | 轻 | [G-013](styles/generated.md#G-013) | 是（1） |
+| 生成矢量与动效素材 | 轻 | [G-013](styles/generated.md#G-013) · [G-032](styles/generated.md#G-032) | 是（2） |
 | 生成音乐与音效 | 轻 | [G-014](styles/generated.md#G-014) | 是（1） |
 | 音画同生视频 | 轻 | [G-014](styles/generated.md#G-014) · [G-022](styles/generated.md#G-022) | 是（2） |
 | 分镜到成片编排 | 中 | [G-016](styles/generated.md#G-016) · [G-023](styles/generated.md#G-023) | 是（2） |

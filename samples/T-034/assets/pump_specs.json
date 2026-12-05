@@ -1,0 +1,16 @@
+{
+  "title": "单缸往复柱塞泵 · 单向阀剖面机构",
+  "kinematics": {
+    "crank_radius_mm": 38,
+    "rod_length_mm": 155,
+    "stroke_mm": 76,
+    "rated_pressure_mpa": 1.2
+  },
+  "parts": [
+    { "id": "piston", "name": "往复活塞头", "role": "在缸筒内上下往复改变容积" },
+    { "id": "valve_in", "name": "进液单向阀", "role": "吸液下行负压开启，排液锁闭防倒流" },
+    { "id": "valve_out", "name": "排液单向阀", "role": "压缩升压推开出液，吸液关闭保压" },
+    { "id": "crank", "name": "曲柄连杆机构", "role": "将旋转运动转为直线往复冲程" }
+  ],
+  "boundary": "工程结构示意：基于典型往复式单向阀柱塞泵原理，略去 O 型密封圈、紧固螺栓与阀座微倒角。"
+}
