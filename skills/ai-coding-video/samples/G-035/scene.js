@@ -1,29 +1,28 @@
-// G-035 数字人口播与知识图解：原创写实数字人讲师全屏开场抛出核心问题并常驻 AI 数字人合成标识，随后优雅收束为双分屏，另一侧同步展开 Transformer 自注意力机制（Q/K/V 词元矩阵与加权贝塞尔连线）动态 SVG 图解与三步总结卡
-// 素材：生图（数字人形象参考图）；生视频（参考图生视频半身口播）；语音合成（成熟女声公开音色）；配乐 CC0
+// G-035 数字人口播与知识图解：原创写实数字人讲师两段首尾衔接音画同生口播（0-8s + 8-15s），直接使用视频原声对白实现完全口型同步，开场全屏钩子并常驻 AI 数字人合成标识，随后优雅收束为双分屏展开 Transformer 自注意力机制（Q/K/V 词元矩阵与加权贝塞尔连线）动态 SVG 图解与三步总结卡
+// 素材：生图（数字人形象参考图）；生视频（两段首尾衔接音画同生口播）；原声（直接抽自生成视频）；配乐 CC0
 scene({
   id: 'G-035',
   name: '数字人口播与知识图解',
   dur: 15,
-  still: 9.8,
+  still: 10.6,
   dom: true,
   fonts: ['Noto Sans SC', 'JetBrains Mono'],
 
   async init() {
     const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const vid = await loadVideo('avatar_talk.mp4');
+    const [vid1, vid2] = await Promise.all([
+      loadVideo('avatar_p1.mp4'),
+      loadVideo('avatar_p2.mp4'),
+    ]);
 
-    const voItem = A.items.find(it => it.kind === '语音合成') || {};
-    const voAt = Number(voItem.at || 0.35);
-    const voLines = (voItem.lines && voItem.lines.length)
-      ? voItem.lines.map(l => ({ t0: voAt + l.t0, t1: voAt + l.t1, text: l.text }))
-      : [
-          { t0: 0.35, t1: 2.5, text: '大模型如何抓准句子重点？' },
-          { t0: 2.5, t1: 5.8, text: '自注意力会为每个词生成 Q / K / V' },
-          { t0: 5.8, t1: 9.6, text: '再用点积算出词间权重，高分连线锁定“街道”' },
-          { t0: 9.6, t1: 12.2, text: '瞬间完成语义消歧' },
-          { t0: 12.2, t1: 14.6, text: '本讲师由 AI 数字人合成' },
-        ];
+    // 按两段原声音轨实测语音波形谷值精确对齐的字幕节拍
+    const voLines = [
+      { t0: 0.35, t1: 2.8, text: '大模型如何抓准句子重点？' },
+      { t0: 2.8, t1: 7.8, text: '自注意力机制会为每个词生成 Q / K / V 三个向量' },
+      { t0: 8.0, t1: 10.75, text: '再用点积加权把高分连线锁定到“街道”' },
+      { t0: 10.75, t1: 12.5, text: '瞬间完成语义消歧' },
+      { t0: 12.5, t1: 14.95, text: '本讲师由 AI 数字人合成' },
+    ];
 
     const keywords = ['自注意力', 'Q / K / V', '点积', '权重', '街道', '语义消歧', 'AI 数字人', '人工智能'];
     function highlightLine(text) {
@@ -308,7 +307,7 @@ scene({
     });
 
     this.ctx = {
-      vid, vcan, vctx, avCard, diagCard, diagA, diagB,
+      vid1, vid2, vcan, vctx, avCard, diagCard, diagA, diagB,
       waveBars, qkvGroup, arcs, scoreLabels, pulseDot, tokenBoxes, barFills, fusionG,
       sumCards, capBar, voLines, highlightLine,
     };
@@ -316,11 +315,13 @@ scene({
 
   async draw(ctx, t) {
     const s = this.ctx;
-    // 8 秒数字人口播视频采用确定性往返循环，1:1 绘制并用 CSS object-fit: cover 杜绝任何分屏拉伸畸变
-    const f = await videoAt(s.vid, t, { mode: 'pingpong' });
+    // 严格 1:1 播放两段首尾衔接音画同生视频（0-8s 与 8-15s），与原生音频毫秒同步
+    const f = t < 8.0
+      ? await videoAt(s.vid1, t, { mode: 'clamp' })
+      : await videoAt(s.vid2, t - 8.0, { mode: 'clamp' });
     s.vctx.clearRect(0, 0, 1280, 720);
     s.vctx.drawImage(f, 0, 0, 1280, 720);
-    const z = 1.02 + 0.045 * Math.sin(t * 0.65);
+    const z = 1.02 + 0.035 * Math.sin(t * 0.65);
     s.vcan.style.transform = `scale(${z.toFixed(4)})`;
 
     // 动态声波条
@@ -343,20 +344,20 @@ scene({
       ? `translateX(${(1 - sp) * 44}px)`
       : `translateY(${(1 - sp) * 44}px)`;
 
-    // 图解 A -> B 切换（12.1s）
-    const sw = eInOutCubic(clamp((t - 12.1) / 0.45, 0, 1));
+    // 图解 A -> B 切换（12.45s，卡在“语义消歧”与“本讲师由 AI 数字人合成”之间的停顿谷值）
+    const sw = eInOutCubic(clamp((t - 12.45) / 0.45, 0, 1));
     s.diagA.style.opacity = String(1 - sw);
     s.diagB.style.opacity = String(sw);
 
-    // Step 1: Q/K/V 向量芯片展开（3.1-4.2s）
-    s.qkvGroup.setAttribute('opacity', String(eInOutCubic(clamp((t - 3.1) / 0.65, 0, 1))));
+    // Step 1: Q/K/V 向量芯片展开（3.2-4.6s，配合前半段讲 Q/K/V）
+    s.qkvGroup.setAttribute('opacity', String(eInOutCubic(clamp((t - 3.2) / 0.7, 0, 1))));
 
-    // Step 2: 加权贝塞尔连线与 Softmax 权重柱（5.5-8.4s）
-    const ap = eInOutCubic(clamp((t - 5.5) / 1.4, 0, 1));
+    // Step 2: 加权贝塞尔连线与 Softmax 权重柱（8.1-9.8s，配合后半段讲点积加权锁定“街道”）
+    const ap = eInOutCubic(clamp((t - 8.1) / 1.35, 0, 1));
     for (const a of s.arcs) {
       a.path.setAttribute('stroke-dashoffset', String((1 - ap) * 520));
     }
-    const lp = eInOutCubic(clamp((t - 6.6) / 0.6, 0, 1));
+    const lp = eInOutCubic(clamp((t - 9.0) / 0.55, 0, 1));
     for (const sl of s.scoreLabels) {
       sl.lbl.setAttribute('opacity', String(lp));
     }
@@ -364,7 +365,7 @@ scene({
       b.bf.setAttribute('width', (48 * b.w * ap).toFixed(1));
     }
     // 锁定高分词元“街道”高亮边框
-    const lockP = eInOutCubic(clamp((t - 6.8) / 0.5, 0, 1));
+    const lockP = eInOutCubic(clamp((t - 9.1) / 0.5, 0, 1));
     const hotBox = s.tokenBoxes.find(x => x.tk.hot);
     if (hotBox) {
       hotBox.rect.setAttribute('fill', lockP > 0.2 ? `rgba(255,194,26,${(0.28 * lockP).toFixed(2)})` : 'rgba(30,41,59,0.9)');
@@ -372,10 +373,10 @@ scene({
       hotBox.rect.setAttribute('stroke-width', lockP > 0.2 ? '3' : '1.5');
     }
 
-    // Step 3: 融合消歧结果条（9.1s 亮起）+ 主注意力弧脉冲光珠持续流动
-    s.fusionG.setAttribute('opacity', String(eInOutCubic(clamp((t - 9.1) / 0.55, 0, 1))));
-    if (t >= 6.4 && t < 12.2) {
-      const u = ((t - 6.4) * 0.68) % 1;
+    // Step 3: 融合消歧结果条（10.3s 亮起）+ 主注意力弧脉冲光珠持续流动
+    s.fusionG.setAttribute('opacity', String(eInOutCubic(clamp((t - 10.3) / 0.55, 0, 1))));
+    if (t >= 8.9 && t < 12.2) {
+      const u = ((t - 8.9) * 0.72) % 1;
       const x0 = 64, y0 = 138, cx = 211, cy = 22, x1 = 358, y1 = 138;
       const px = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1;
       const py = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1;
@@ -386,9 +387,9 @@ scene({
       s.pulseDot.setAttribute('opacity', '0');
     }
 
-    // 结尾三步总结卡依次滑入（12.3s 起）
+    // 结尾三步总结卡依次滑入（12.55s 起）
     s.sumCards.forEach((c, idx) => {
-      const p = eInOutCubic(clamp((t - (12.25 + idx * 0.35)) / 0.45, 0, 1));
+      const p = eInOutCubic(clamp((t - (12.55 + idx * 0.35)) / 0.45, 0, 1));
       c.style.opacity = String(p);
       c.style.transform = `translateX(${(1 - p) * 20}px)`;
     });
