@@ -1,4 +1,4 @@
-# T 类：公共领域素材（28 种）
+# T 类：公共领域素材（32 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -538,3 +538,79 @@
 - 样片代码：[samples/T-028/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-028)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[Lemo 说明](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/caption-news/STYLE.md)
+
+<a id="T-029"></a>
+
+## T-029 企业经营汇报
+
+![企业经营汇报](../images/T-029.jpg)
+
+```text
+用「企业经营汇报」：深板岩黑底配琥珀金与青绿主视觉，由结构化模拟季度经营 CSV 驱动 4 幕快切——核心 KPI 翻牌与季度柱状对比、重点项目进度与准时交付仪表盘、成本与毛利波动瓶颈红框预警、下季度三项行动路线图；配合 Kokoro 稳重男声旁白、字幕与角落模拟数据声明，适合 15 秒一屏读懂年度与季度经营汇报。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 文稿转片
+- 适合：企业季度/年度经营总结、业务复盘简报、管理层汇报开场
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-029/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-029)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-030"></a>
+
+## T-030 代码运行与调试讲解
+
+![代码运行与调试讲解](../images/T-030.jpg)
+
+```text
+用「代码运行与调试讲解」：代码编辑器与实时终端左右/上下分屏，真实载入可执行的 Python 脚本与本地实跑捕获的运行日志（不伪造输出）；依次展示核心函数高亮讲解、真实边界报错 traceback 与报错行红脉冲、Git Diff 单行补丁敲入、复跑全部测试用例通过的绿色摘要，配清晰旁白与字幕。
+```
+
+- 内容类型：教程和录屏演示
+- 素材：数据
+- 技术类型：批注与前后对比 · 文稿转片
+- 适合：编程课程讲解、Bug 复盘教学、开源项目 PR/修复演示
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-030/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-030)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-031"></a>
+
+## T-031 软件功能发布录屏
+
+![软件功能发布录屏](../images/T-031.jpg)
+
+```text
+用「软件功能发布录屏」：面向真实 SaaS/工具功能发布，先以版本发布卡片点题，再将 Playwright 真实操作自建演示页面的录屏放入浏览器窗口，按记录的光标轨迹重画指针与点击涟漪、在操作瞬间平滑推近 1.65 倍聚焦局部交互，随后展示真实产出结果卡与明确的功能边界声明，配合女声发布旁白。
+```
+
+- 内容类型：教程和录屏演示
+- 素材：录屏 · 数据
+- 技术类型：录屏增强 · 剪辑与字幕
+- 适合：SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-031/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-031)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-032"></a>
+
+## T-032 多图表数据更新复验
+
+![多图表数据更新复验](../images/T-032.jpg)
+
+```text
+用「多图表数据更新复验」：采用清爽浅色编辑部数据简报视觉，由两版真实 CSV（v1 与仅改动一条源记录的 v2）现场算出并联动呈现核心 KPI、季度折线、区域排名条形图与占比圆环；中段叠加原始数据表、统计口径与缺失值处理说明，随后高亮修订华东 Q3 单格数值并实时插值驱动四图联动重算、排名易位与前后差异核验。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 批注与前后对比
+- 适合：数据新闻与业务分析、多图表口径说明、数据变更可复现演示
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-032)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

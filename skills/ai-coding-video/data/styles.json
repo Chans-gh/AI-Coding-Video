@@ -1,5 +1,5 @@
 {
- "count": 270,
+ "count": 274,
  "styles": [
   {
    "id": "C-001",
@@ -10204,6 +10204,175 @@
     {
      "label": "Lemo 说明",
      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/caption-news/STYLE.md"
+    }
+   ]
+  },
+  {
+   "id": "T-029",
+   "class": "T",
+   "name": "企业经营汇报",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-029.jpg",
+   "prompt": "用「企业经营汇报」：深板岩黑底配琥珀金与青绿主视觉，由结构化模拟季度经营 CSV 驱动 4 幕快切——核心 KPI 翻牌与季度柱状对比、重点项目进度与准时交付仪表盘、成本与毛利波动瓶颈红框预警、下季度三项行动路线图；配合 Kokoro 稳重男声旁白、字幕与角落模拟数据声明，适合 15 秒一屏读懂年度与季度经营汇报。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "文稿转片"
+   ],
+   "fit": "企业季度/年度经营总结、业务复盘简报、管理层汇报开场",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-029/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-029"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-030",
+   "class": "T",
+   "name": "代码运行与调试讲解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-030.jpg",
+   "prompt": "用「代码运行与调试讲解」：代码编辑器与实时终端左右/上下分屏，真实载入可执行的 Python 脚本与本地实跑捕获的运行日志（不伪造输出）；依次展示核心函数高亮讲解、真实边界报错 traceback 与报错行红脉冲、Git Diff 单行补丁敲入、复跑全部测试用例通过的绿色摘要，配清晰旁白与字幕。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "文稿转片"
+   ],
+   "fit": "编程课程讲解、Bug 复盘教学、开源项目 PR/修复演示",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-030/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-030"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-031",
+   "class": "T",
+   "name": "软件功能发布录屏",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-031.jpg",
+   "prompt": "用「软件功能发布录屏」：面向真实 SaaS/工具功能发布，先以版本发布卡片点题，再将 Playwright 真实操作自建演示页面的录屏放入浏览器窗口，按记录的光标轨迹重画指针与点击涟漪、在操作瞬间平滑推近 1.65 倍聚焦局部交互，随后展示真实产出结果卡与明确的功能边界声明，配合女声发布旁白。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "录屏",
+    "数据"
+   ],
+   "techniques": [
+    "录屏增强",
+    "剪辑与字幕"
+   ],
+   "fit": "SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-031/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-031"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-032",
+   "class": "T",
+   "name": "多图表数据更新复验",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-032.jpg",
+   "prompt": "用「多图表数据更新复验」：采用清爽浅色编辑部数据简报视觉，由两版真实 CSV（v1 与仅改动一条源记录的 v2）现场算出并联动呈现核心 KPI、季度折线、区域排名条形图与占比圆环；中段叠加原始数据表、统计口径与缺失值处理说明，随后高亮修订华东 Q3 单格数值并实时插值驱动四图联动重算、排名易位与前后差异核验。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "批注与前后对比"
+   ],
+   "fit": "数据新闻与业务分析、多图表口径说明、数据变更可复现演示",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-032/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-032"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
     }
    ]
   }

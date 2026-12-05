@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PulseBoard v2.4 — 服务延迟诊断台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    background: #0b101b; color: #e5edf8; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; background: #12192b; border-bottom: 1px solid #22304d;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
+  .badge {
+    background: #173a34; color: #34d399; border: 1px solid #246858;
+    font-size: 13px; padding: 3px 10px; border-radius: 999px; font-family: monospace;
+  }
+  .tabs { display: flex; gap: 10px; }
+  .tab-btn {
+    background: #1a243d; color: #94a3b8; border: 1px solid #293757;
+    padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+  main { flex: 1; padding: 26px 32px; display: flex; flex-direction: column; gap: 20px; }
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #12192b; border: 1px solid #22304d; border-radius: 12px; padding: 16px 22px;
+  }
+  .actions { display: flex; gap: 12px; }
+  .btn-primary {
+    background: #2563eb; color: #fff; border: none; padding: 10px 20px;
+    border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .btn-secondary {
+    background: #1d2842; color: #e2e8f0; border: 1px solid #33456b;
+    padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .btn-secondary.ready { background: #0f3b31; border-color: #10b981; color: #6ee7b7; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: #12192b; border: 1px solid #22304d; border-radius: 12px; padding: 20px;
+  }
+  .card-label { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+  .card-val { font-size: 32px; font-weight: 800; font-family: monospace; color: #f8fafc; }
+  .card-sub { font-size: 13px; color: #38bdf8; margin-top: 6px; }
+  .panel {
+    flex: 1; background: #12192b; border: 1px solid #22304d; border-radius: 12px;
+    padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .panel-title { font-size: 15px; font-weight: 700; color: #cbd5e1; display: flex; justify-content: space-between; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: #64748b; padding: 10px 8px; border-bottom: 1px solid #22304d; }
+  td { padding: 11px 8px; border-bottom: 1px solid #1b253d; font-family: monospace; }
+  .pill-ok { background: #12362a; color: #34d399; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+  .pill-warn { background: #3f1d1d; color: #f87171; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+  .export-box {
+    background: #0d1424; border: 1px solid #246858; border-radius: 8px;
+    padding: 12px 16px; font-family: monospace; font-size: 13px; color: #6ee7b7;
+    display: none;
+  }
+  .export-box.show { display: block; }
+  footer {
+    padding: 10px 32px; background: #0e1422; border-top: 1px solid #1e293b;
+    font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>PulseBoard</span>
+    <span class="badge">v2.4.0</span>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview">总览看板</button>
+    <button class="tab-btn" data-tab="latency">延迟诊断</button>
+    <button class="tab-btn" data-tab="rules">边界说明</button>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <div>
+      <div style="font-size:16px;font-weight:700" id="view-title">全局服务状态（本地样本集）</div>
+      <div style="font-size:13px;color:#94a3b8;margin-top:4px" id="view-sub">已加载 4 个服务节点离线日志 · 等待执行巡检</div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="btn-run-diag">一键执行巡检</button>
+      <button class="btn-secondary" id="btn-export">导出诊断快照</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">样本日志行数</div>
+      <div class="card-val" id="m-rows">24,800</div>
+      <div class="card-sub">本地 JSON / CSV 离线读取</div>
+    </div>
+    <div class="card">
+      <div class="card-label">P95 响应耗时</div>
+      <div class="card-val" id="m-p95">48 ms</div>
+      <div class="card-sub" id="m-p95-sub">基线参考区间 ≤ 60 ms</div>
+    </div>
+    <div class="card">
+      <div class="card-label">异常节点数</div>
+      <div class="card-val" id="m-warn">0</div>
+      <div class="card-sub" id="m-warn-sub">点击「一键执行巡检」复核</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">
+      <span>节点诊断明细</span>
+      <span id="scan-status" style="color:#38bdf8;font-size:13px">待巡检</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>节点 ID</th><th>接口路径</th><th>P95 延迟</th><th>错误率</th><th>状态</th></tr>
+      </thead>
+      <tbody id="node-rows">
+        <tr><td>api-gw-01</td><td>/v2/orders/query</td><td>38 ms</td><td>0.02%</td><td><span class="pill-ok">待检</span></td></tr>
+        <tr><td>auth-core-02</td><td>/v2/session/verify</td><td>24 ms</td><td>0.00%</td><td><span class="pill-ok">待检</span></td></tr>
+        <tr><td>report-agg-03</td><td>/v2/metrics/rollup</td><td>52 ms</td><td>0.04%</td><td><span class="pill-ok">待检</span></td></tr>
+        <tr><td>search-idx-04</td><td>/v2/catalog/filter</td><td>49 ms</td><td>0.01%</td><td><span class="pill-ok">待检</span></td></tr>
+      </tbody>
+    </table>
+    <div class="export-box" id="export-box"></div>
+  </div>
+</main>
+<footer>
+  <span>功能边界：仅支持本地 JSON/CSV 日志诊断 · 单次上限 100,000 条 · 不含实时告警推送</span>
+  <span>PulseBoard Local Demo · MIT</span>
+</footer>
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+tabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    if (tab === 'latency') {
+      document.getElementById('view-title').textContent = '延迟诊断模式 · 分位数瓶颈定位';
+      document.getElementById('view-sub').textContent = '已启用慢查询阈值检测（P95 > 120 ms 标红）';
+    } else if (tab === 'rules') {
+      document.getElementById('view-title').textContent = '能力边界与限制说明';
+      document.getElementById('view-sub').textContent = '单次离线导入上限 10 万条记录 · 无自动云端上报';
+    } else {
+      document.getElementById('view-title').textContent = '全局服务状态（本地样本集）';
+      document.getElementById('view-sub').textContent = '已加载 4 个服务节点离线日志 · 等待执行巡检';
+    }
+  });
+});
+
+document.getElementById('btn-run-diag').addEventListener('click', () => {
+  document.getElementById('scan-status').textContent = '巡检完成 · 检出 1 处慢查询预警';
+  document.getElementById('scan-status').style.color = '#f87171';
+  document.getElementById('m-p95').textContent = '142 ms';
+  document.getElementById('m-p95-sub').textContent = 'report-agg-03 超出 120 ms 阈值';
+  document.getElementById('m-warn').textContent = '1';
+  document.getElementById('m-warn').style.color = '#f87171';
+  document.getElementById('m-warn-sub').textContent = '建议检查索引与分页缓存';
+  document.getElementById('node-rows').innerHTML = `
+    <tr><td>api-gw-01</td><td>/v2/orders/query</td><td>38 ms</td><td>0.02%</td><td><span class="pill-ok">正常</span></td></tr>
+    <tr><td>auth-core-02</td><td>/v2/session/verify</td><td>24 ms</td><td>0.00%</td><td><span class="pill-ok">正常</span></td></tr>
+    <tr><td>report-agg-03</td><td>/v2/metrics/rollup</td><td style="color:#f87171;font-weight:700">142 ms</td><td>0.18%</td><td><span class="pill-warn">慢查询预警</span></td></tr>
+    <tr><td>search-idx-04</td><td>/v2/catalog/filter</td><td>49 ms</td><td>0.01%</td><td><span class="pill-ok">正常</span></td></tr>
+  `;
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const btn = document.getElementById('btn-export');
+  btn.classList.add('ready');
+  btn.textContent = '已导出快照 ✓';
+  const box = document.getElementById('export-box');
+  box.classList.add('show');
+  box.textContent = '已导出快照：pulseboard-v2.4.0-diag.json | 扫描 24,800 行 | 3 正常 · 1 预警 (report-agg-03: 142 ms)';
+});
+</script>
+</body>
+</html>
