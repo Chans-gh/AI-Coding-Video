@@ -133,7 +133,8 @@ scene({
     const lensSalt = el('svg:g', {}, lensSvg);
     el('svg:circle', { r: '36', fill: '#f97316', stroke: '#ffedd5', 'stroke-width': '4' }, lensSalt);
     el('svg:text', { y: '6', fill: '#fff', 'font-size': '16', 'font-weight': '900', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, lensSalt, 'Na⁺ 截留');
-    el('svg:text', { x: '200', y: '358', fill: '#fcd34d', 'font-size': '15', 'font-weight': '700', 'font-family': 'Noto Sans SC', 'text-anchor': 'middle' }, lensSvg, 'H₂O 0.28 nm 穿过 ✓ · 水合盐离子 0.72 nm 拦截 ✕');
+    el('svg:text', { x: '200', y: '312', fill: '#6ee7b7', 'font-size': '15', 'font-weight': '800', 'font-family': 'Noto Sans SC', 'text-anchor': 'middle' }, lensSvg, 'H₂O 0.28 nm 穿过 ✓');
+    el('svg:text', { x: '200', y: '338', fill: '#fcd34d', 'font-size': '15', 'font-weight': '800', 'font-family': 'Noto Sans SC', 'text-anchor': 'middle' }, lensSvg, '水合盐离子 0.72 nm 拦截 ✕');
 
     // ================= 末段三步总结 + 简化边界卡（11.5-15.0s） =================
     const endBar = el('div', {
