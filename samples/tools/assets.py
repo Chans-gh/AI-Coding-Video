@@ -378,10 +378,91 @@ def sub_lines(js, show=None):
 
 
 # ---------- 录屏：用 Playwright 照 steps 操作本仓库的页面，同时记下鼠标轨迹 ----------
+def _record_py(job, work):
+    """Node 版 playwright 不可用时，用 Python 版 playwright 录屏并输出与 record.js 相同的 track.json。"""
+    from playwright.sync_api import sync_playwright
+
+    w, h = job.get("size", [1280, 720])
+    exe = os.environ.get("CHROME")
+    track, pos = [], [w / 2, h / 2]
+
+    def ease(k):
+        return k * k * (3 - 2 * k)
+
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
+        ctx = b.new_context(
+            locale=job.get("locale", "zh-CN"),
+            viewport={"width": w, "height": h},
+            record_video_dir=str(work),
+            record_video_size={"width": w, "height": h},
+        )
+        t0 = time.monotonic()
+        pg = ctx.new_page()
+        pg.goto(job["url"])
+        pg.wait_for_load_state("load")
+
+        def log(down=0):
+            track.append([round(time.monotonic() - t0, 3), round(pos[0] / w, 4), round(pos[1] / h, 4), down])
+
+        def glide(x, y, dur):
+            n = max(2, round(dur * 30))
+            x0, y0 = pos
+            for i in range(1, n + 1):
+                k = ease(i / n)
+                pos[0], pos[1] = x0 + (x - x0) * k, y0 + (y - y0) * k
+                pg.mouse.move(pos[0], pos[1])
+                log()
+                time.sleep(dur / n)
+
+        def center(sel):
+            bb = pg.locator(sel).first.bounding_box()
+            return bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
+
+        log()
+        for step in job["steps"]:
+            op, a = step[0], step[1:]
+            if op == "wait":
+                end = time.monotonic() + a[0]
+                while time.monotonic() < end:
+                    log()
+                    time.sleep(1 / 30)
+            elif op in ("move", "click"):
+                x, y = center(a[0])
+                glide(x, y, a[1] if len(a) > 1 else 0.7)
+                if op == "click":
+                    pg.mouse.down()
+                    log(1)
+                    time.sleep(0.08)
+                    pg.mouse.up()
+                    log()
+            elif op == "scroll":
+                y = pg.evaluate(
+                    "([s, off]) => document.querySelector(s).getBoundingClientRect().top + scrollY - off",
+                    [a[0], a[1] if len(a) > 1 else 0],
+                )
+                pg.evaluate("v => scrollTo({ top: v, behavior: 'smooth' })", y)
+                end = time.monotonic() + (a[2] if len(a) > 2 else 1.2)
+                while time.monotonic() < end:
+                    log()
+                    time.sleep(1 / 30)
+            elif op == "key":
+                pg.keyboard.press(a[0])
+                log()
+        log()
+        v = pg.video
+        pg.close()
+        ctx.close()
+        b.close()
+        shutil.move(str(v.path()), str(work / "video.webm"))
+    (work / "track.json").write_text(json.dumps(track), encoding="utf-8")
+    return work / "video.webm", track
+
+
 def record(sid, item):
     """item["record"] = {"page": 相对样片目录的 HTML, "size": [宽, 高], "steps": [[动作, 参数…], …]}
     动作：wait 秒 / move 选择器 [秒] / click 选择器 [秒]（先移过去再点）/ scroll 选择器 [留出的像素] [秒]（平滑滚到它）/ key 按键。
-    交给 tools/record.js（Node 版 Playwright）去录；返回 (原始 webm, 鼠标轨迹 [[秒, x, y, 是否按下], …])，坐标是 0–1，画面里由 scene.js 重画鼠标"""
+    交给 tools/record.js（Node 版 Playwright）去录，缺失 Node playwright 时退回 Python 版；返回 (原始 webm, 鼠标轨迹 [[秒, x, y, 是否按下], …])，坐标是 0–1，画面里由 scene.js 重画鼠标"""
     spec = item["record"]
     work = OUT / "rec" / sid
     shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
@@ -390,6 +471,8 @@ def record(sid, item):
     r = subprocess.run(["node", str(Path(__file__).with_name("record.js")), str(work / "spec.json"), str(work)],
                        cwd=SAMPLES, capture_output=True, text=True)
     if r.returncode:
+        if "Cannot find module 'playwright'" in r.stderr:
+            return _record_py(job, work)
         raise RuntimeError("录屏失败：" + (r.stderr.strip().splitlines() or ["?"])[-1])
     return work / "video.webm", json.loads((work / "track.json").read_text())
 

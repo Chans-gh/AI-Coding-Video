@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "cmd": "python3 samples/T-030/assets/demo_calc.py",
+    "returncode": 1,
+    "stdout": "PASS normal: avg=96.0\nPASS single: avg=50.0\n",
+    "stderr": "Traceback (most recent call last):\n  File \"samples/T-030/assets/demo_calc.py\", line 15, in <module>\n    got = calc_avg_price(rows)\n  File \"samples/T-030/assets/demo_calc.py\", line 4, in calc_avg_price\n    return round(total_amt / total_qty, 2)\nZeroDivisionError: division by zero\n"
+  },
+  "v2": {
+    "cmd": "python3 samples/T-030/assets/demo_calc_fixed.py",
+    "returncode": 0,
+    "stdout": "PASS normal: avg=96.0\nPASS single: avg=50.0\nPASS empty: avg=0.0\nPASS zero_qty: avg=0.0\nALL 4/4 TESTS PASSED\n",
+    "stderr": ""
+  },
+  "diff": [
+    " def calc_avg_price(orders):",
+    "     total_amt = sum(o[\"price\"] * o[\"qty\"] for o in orders)",
+    "     total_qty = sum(o[\"qty\"] for o in orders)",
+    "+    if total_qty == 0:",
+    "+        return 0.0",
+    "     return round(total_amt / total_qty, 2)"
+  ]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480">
+  <defs>
+    <linearGradient id="saltBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#082f49" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="pureBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="memGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <!-- 装置外框：左原水高压腔 / 右纯水渗透腔 -->
+  <rect x="60" y="70" width="840" height="340" rx="26" fill="#0b172a" stroke="#334155" stroke-width="5"/>
+  <rect x="70" y="130" width="396" height="270" rx="14" fill="url(#saltBg)"/>
+  <rect x="494" y="130" width="396" height="270" rx="14" fill="url(#pureBg)"/>
+  <!-- 中央 0.0001 微米半透膜 -->
+  <rect x="468" y="84" width="24" height="312" rx="6" fill="url(#memGrad)" opacity="0.22"/>
+  <line x1="480" y1="84" x2="480" y2="396" stroke="#22d3ee" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <!-- 进水与浓水排口管 -->
+  <path d="M 18 220 L 62 220 M 18 356 L 62 356 M 898 280 L 942 280" stroke="#64748b" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 18 220 L 62 220" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 18 356 L 62 356" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 898 280 L 942 280" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+</svg>

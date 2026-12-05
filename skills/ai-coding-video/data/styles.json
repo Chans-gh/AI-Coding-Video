@@ -1,5 +1,5 @@
 {
- "count": 270,
+ "count": 281,
  "styles": [
   {
    "id": "C-001",
@@ -8981,6 +8981,194 @@
    ]
   },
   {
+   "id": "G-032",
+   "class": "G",
+   "name": "MG 科学原理动画",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-032.jpg",
+   "prompt": "用「MG 科学原理动画」：采用深海蓝高对比 Kurzgesagt 矢量科普美学，以手写 SVG 反渗透装置底图搭配代码驱动的确定性分子粒子运动——提出盐水变直饮纯水问题，液压活塞下压至 0.6 MPa 克服渗透压推动水分子穿过 0.0001 微米半透膜并拦截橙色盐离子，随后推入 1000× 圆形微观放大镜展示纳米级孔径筛分，片尾给出三步机制总结与简化示意边界。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "生图",
+    "语音合成"
+   ],
+   "techniques": [
+    "生成矢量与动效素材",
+    "语音合成驱动"
+   ],
+   "fit": "物理与化学机制科普、工艺流程动画、独立知识短片",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-032/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-032"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-033",
+   "class": "G",
+   "name": "双人写实剧情短剧",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-033.jpg",
+   "prompt": "用「双人写实剧情短剧」：基于两位原创写实角色定妆参考图，以参考图音画同生视频与双人清晨首帧音画同生视频保持服装发色、光影与口型完全一致；直接使用视频生成的原声对白而非后期配音，采用 2.39:1 电影遮幅与场次时间标，串联「场次一雨夜会议室正反打对峙」与「场次二清晨落地窗双人对话与悬念收尾」，配轻柔底乐、环境雨声与电影字幕条，角标注明 AI 原创虚构剧情。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "角色一致性",
+    "音画同生视频",
+    "图生视频与首尾帧"
+   ],
+   "fit": "AI 写实短剧分集示范、多镜头正反打对白、职场/都市连续剧情片",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-033/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-033"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-034",
+   "class": "G",
+   "name": "原创二维动漫连续叙事",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-034.jpg",
+   "prompt": "用「原创二维动漫连续叙事」：先生成原创二维赛璐璐风角色定妆三视图与表情设定表，再以同一设定表作为参考链连续生成海边石阶远景建立、木桥飞跃中景动漫视频与夕阳微笑近景特写；代码层以设定卡开场衔接远/中/近三镜推拉运镜、漫画速度线与飘落光斑，配少女公开音色独白与风铃音效。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频",
+    "语音合成"
+   ],
+   "techniques": [
+    "角色一致性",
+    "图生视频与首尾帧",
+    "分镜到成片编排"
+   ],
+   "fit": "原创二维番剧预告、动漫短剧连续叙事、角色 IP 设定展示",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-034/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-034"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-035",
+   "class": "G",
+   "name": "数字人口播与知识图解",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-035.jpg",
+   "prompt": "用「数字人口播与知识图解」：基于原创写实数字人形象参考图生成两段首尾衔接的音画同生半身讲解镜头，直接使用视频自带原声对白而非后期配音，实现全片 15 秒自然口型同步；开场全屏抛出核心问题并常驻「AI 数字人合成 · 非真人」透明标识，随后优雅收束为口播+图解双分屏，另一侧同步展开动态 SVG 知识图解（自注意力机制 Q/K/V 词元矩阵与加权贝塞尔脉冲连线），配静音可读高亮字幕与三步总结卡。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "口播 / 数字人",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "数字人口播",
+    "音画同生视频",
+    "图生视频与首尾帧"
+   ],
+   "fit": "AI 数字人知识博主、课程概念讲解口播、企业虚拟讲师短视频",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-035/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-035"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -10204,6 +10392,324 @@
     {
      "label": "Lemo 说明",
      "url": "https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/caption-news/STYLE.md"
+    }
+   ]
+  },
+  {
+   "id": "T-029",
+   "class": "T",
+   "name": "企业经营汇报",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-029.jpg",
+   "prompt": "用「企业经营汇报」：采用 Bloomberg/发布会级深色毛玻璃与 CSS 3D 连续镜头调度，由模拟季度经营 CSV 驱动 4 幕平滑转场——巨型琥珀金营收数字钩子配左色条 KPI 玻璃卡、SVG 渐变季度柱状图与项目进度甘特双盘、3D 推近聚焦 Q3 毛利悬崖红框预警、下季三阶行动路线卡；配青水沉稳高管公开音色与广播级字幕。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "文稿转片"
+   ],
+   "fit": "企业季度/年度经营总结、业务复盘简报、管理层汇报开场",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-029/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-029"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-030",
+   "class": "T",
+   "name": "代码运行与调试讲解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-030.jpg",
+   "prompt": "用「代码运行与调试讲解」：采用大字号多色语法高亮 VS Code 窗口与真实实跑终端分屏（不伪造输出），通过 CSS 3D 倾斜入场推正聚焦核心函数；触发真实 Python 除零异常后相机 1.24 倍推近第 4 行并点亮红波浪下划线与诊断气泡，随后平滑展开内联 Git Diff 绿色补丁并复跑展示 4/4 全绿通过徽标。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "文稿转片"
+   ],
+   "fit": "编程课程讲解、Bug 复盘教学、开源项目 PR/修复演示",
+   "verified": [
+    "HTML/CSS",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-030/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-030"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-031",
+   "class": "T",
+   "name": "软件功能发布录屏",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-031.jpg",
+   "prompt": "用「软件功能发布录屏」：以 Apple/Linear 发布会级渐变大字开场，3D 透视俯仰飞入 Playwright 真实录制的高颜值 SaaS 演示工作台（含侧栏、火花折线卡与流光主按钮）；逐帧确定性播放录屏并随真实点击平滑推近 1.7 倍叠加矢量光标与双环涟漪，收尾退后虚化浮现双栏实测结果与明确能力边界。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "录屏",
+    "数据"
+   ],
+   "techniques": [
+    "录屏增强",
+    "剪辑与字幕"
+   ],
+   "fit": "SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-031/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-031"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-032",
+   "class": "T",
+   "name": "多图表数据更新复验",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-032.jpg",
+   "prompt": "用「多图表数据更新复验」：采用《经济学人/NYT》暖纸面编辑部红线报头美学，宽裕呈现区域排名竞速柱、季度 SVG 趋势面积图与占比圆环；中段主图表优雅让位，右侧滑出印刷账本风源 CSV 审计抽屉并用荧光黄笔划亮华东 Q3 单格，单格从 320 修订至 465 瞬间驱动四图实时重算与华东物理超车登顶。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "批注与前后对比"
+   ],
+   "fit": "数据新闻与业务分析、多图表口径说明、数据变更可复现演示",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-032/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-032"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-033",
+   "class": "T",
+   "name": "实物使用与对比测评",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-033.jpg",
+   "prompt": "用「实物使用与对比测评」：以暗铝质感双机展台对峙开场，导入两款授权无标实物多视角图（轻薄笔记本与平板手写笔），通过 CSS 3D 镜头推拉依次呈现双机 3/4 视角展台、侧面激光卡尺实测厚度对照与微距工艺特写、CSV 驱动的五维客观参数对比表与胜出标记，收尾给出双栏适用人群与产品局限声明。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "数码与消费品横评、同条件实测对比、客观选购指南",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-033/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-033"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-034",
+   "class": "T",
+   "name": "三维结构与机制讲解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-034.jpg",
+   "prompt": "用「三维结构与机制讲解」：用 Blender Python 工程建模导出单缸往复柱塞泵多部件 glTF 网格并在 Three.js 影棚光照下渲染；依次展示 CAD 灰模线框组装到金属 PBR 赋材、外壳平滑切开为半透明剖面与红边切口、真实曲柄连杆运动学驱动活塞与进排液单向阀球联动吸排流体粒子，屏幕 2D 层以世界坐标投影动态引线实时追踪关键零件。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "三维模型",
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "批注与前后对比"
+   ],
+   "fit": "机械与工业结构科普、产品内部原理拆解、工程教学演示",
+   "verified": [
+    "WebGL",
+    "Three.js",
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "WebGL",
+    "Three.js",
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-034/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-034"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-035",
+   "class": "T",
+   "name": "真人口播与知识图解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-035.jpg",
+   "prompt": "用「真人口播与知识图解」：面向知识口播账号，以公共领域专家出镜录像与醒目提问钩子开场；随后将口播画面优雅收束至侧栏/上栏，另一侧联动展开与讲稿同步的动态 SVG 知识图解 B-roll（火箭发射过载曲线、深空全向宇宙辐射屏蔽剖面），配静音可读大字关键词高亮字幕、实时声波条与收尾三点总结卡。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "口播 / 数字人",
+   "materials": [
+    "录像",
+    "数据"
+   ],
+   "techniques": [
+    "剪辑与字幕",
+    "批注与前后对比"
+   ],
+   "fit": "知识科普口播号、专家访谈可视化拆解、静音信息流教育短视频",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-035/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-035"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "NASA",
+     "url": "https://images.nasa.gov/details/What%20Are%20the%20Dangers%20of%20Going%20to%20Space"
     }
    ]
   }

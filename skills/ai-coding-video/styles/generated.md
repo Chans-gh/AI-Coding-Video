@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（31 种）
+# G 类：AI 生成素材（35 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -595,3 +595,79 @@
 - 样片代码：[samples/G-031/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-031)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[Lemo 说明](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/comic-history/STYLE.md)
+
+<a id="G-032"></a>
+
+## G-032 MG 科学原理动画
+
+![MG 科学原理动画](../images/G-032.jpg)
+
+```text
+用「MG 科学原理动画」：采用深海蓝高对比 Kurzgesagt 矢量科普美学，以手写 SVG 反渗透装置底图搭配代码驱动的确定性分子粒子运动——提出盐水变直饮纯水问题，液压活塞下压至 0.6 MPa 克服渗透压推动水分子穿过 0.0001 微米半透膜并拦截橙色盐离子，随后推入 1000× 圆形微观放大镜展示纳米级孔径筛分，片尾给出三步机制总结与简化示意边界。
+```
+
+- 内容类型：知识科普讲解
+- 素材：生图 · 语音合成
+- 技术类型：生成矢量与动效素材 · 语音合成驱动
+- 适合：物理与化学机制科普、工艺流程动画、独立知识短片
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-032)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-033"></a>
+
+## G-033 双人写实剧情短剧
+
+![双人写实剧情短剧](../images/G-033.jpg)
+
+```text
+用「双人写实剧情短剧」：基于两位原创写实角色定妆参考图，以参考图音画同生视频与双人清晨首帧音画同生视频保持服装发色、光影与口型完全一致；直接使用视频生成的原声对白而非后期配音，采用 2.39:1 电影遮幅与场次时间标，串联「场次一雨夜会议室正反打对峙」与「场次二清晨落地窗双人对话与悬念收尾」，配轻柔底乐、环境雨声与电影字幕条，角标注明 AI 原创虚构剧情。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频
+- 技术类型：角色一致性 · 音画同生视频 · 图生视频与首尾帧
+- 适合：AI 写实短剧分集示范、多镜头正反打对白、职场/都市连续剧情片
+- 技术（已验证）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-033/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-033)
+- 技术（建议）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-034"></a>
+
+## G-034 原创二维动漫连续叙事
+
+![原创二维动漫连续叙事](../images/G-034.jpg)
+
+```text
+用「原创二维动漫连续叙事」：先生成原创二维赛璐璐风角色定妆三视图与表情设定表，再以同一设定表作为参考链连续生成海边石阶远景建立、木桥飞跃中景动漫视频与夕阳微笑近景特写；代码层以设定卡开场衔接远/中/近三镜推拉运镜、漫画速度线与飘落光斑，配少女公开音色独白与风铃音效。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频 · 语音合成
+- 技术类型：角色一致性 · 图生视频与首尾帧 · 分镜到成片编排
+- 适合：原创二维番剧预告、动漫短剧连续叙事、角色 IP 设定展示
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-034/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-034)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-035"></a>
+
+## G-035 数字人口播与知识图解
+
+![数字人口播与知识图解](../images/G-035.jpg)
+
+```text
+用「数字人口播与知识图解」：基于原创写实数字人形象参考图生成两段首尾衔接的音画同生半身讲解镜头，直接使用视频自带原声对白而非后期配音，实现全片 15 秒自然口型同步；开场全屏抛出核心问题并常驻「AI 数字人合成 · 非真人」透明标识，随后优雅收束为口播+图解双分屏，另一侧同步展开动态 SVG 知识图解（自注意力机制 Q/K/V 词元矩阵与加权贝塞尔脉冲连线），配静音可读高亮字幕与三步总结卡。
+```
+
+- 内容类型：口播 / 数字人
+- 素材：生图 · 生视频
+- 技术类型：数字人口播 · 音画同生视频 · 图生视频与首尾帧
+- 适合：AI 数字人知识博主、课程概念讲解口播、企业虚拟讲师短视频
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-035/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-035)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

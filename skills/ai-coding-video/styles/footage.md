@@ -1,4 +1,4 @@
-# T 类：公共领域素材（28 种）
+# T 类：公共领域素材（35 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -538,3 +538,136 @@
 - 样片代码：[samples/T-028/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-028)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[Lemo 说明](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/caption-news/STYLE.md)
+
+<a id="T-029"></a>
+
+## T-029 企业经营汇报
+
+![企业经营汇报](../images/T-029.jpg)
+
+```text
+用「企业经营汇报」：采用 Bloomberg/发布会级深色毛玻璃与 CSS 3D 连续镜头调度，由模拟季度经营 CSV 驱动 4 幕平滑转场——巨型琥珀金营收数字钩子配左色条 KPI 玻璃卡、SVG 渐变季度柱状图与项目进度甘特双盘、3D 推近聚焦 Q3 毛利悬崖红框预警、下季三阶行动路线卡；配青水沉稳高管公开音色与广播级字幕。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 文稿转片
+- 适合：企业季度/年度经营总结、业务复盘简报、管理层汇报开场
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-029/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-029)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-030"></a>
+
+## T-030 代码运行与调试讲解
+
+![代码运行与调试讲解](../images/T-030.jpg)
+
+```text
+用「代码运行与调试讲解」：采用大字号多色语法高亮 VS Code 窗口与真实实跑终端分屏（不伪造输出），通过 CSS 3D 倾斜入场推正聚焦核心函数；触发真实 Python 除零异常后相机 1.24 倍推近第 4 行并点亮红波浪下划线与诊断气泡，随后平滑展开内联 Git Diff 绿色补丁并复跑展示 4/4 全绿通过徽标。
+```
+
+- 内容类型：教程和录屏演示
+- 素材：数据
+- 技术类型：批注与前后对比 · 文稿转片
+- 适合：编程课程讲解、Bug 复盘教学、开源项目 PR/修复演示
+- 技术（已验证）：HTML/CSS · Playwright · ffmpeg
+- 样片代码：[samples/T-030/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-030)
+- 技术（建议）：HTML/CSS · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-031"></a>
+
+## T-031 软件功能发布录屏
+
+![软件功能发布录屏](../images/T-031.jpg)
+
+```text
+用「软件功能发布录屏」：以 Apple/Linear 发布会级渐变大字开场，3D 透视俯仰飞入 Playwright 真实录制的高颜值 SaaS 演示工作台（含侧栏、火花折线卡与流光主按钮）；逐帧确定性播放录屏并随真实点击平滑推近 1.7 倍叠加矢量光标与双环涟漪，收尾退后虚化浮现双栏实测结果与明确能力边界。
+```
+
+- 内容类型：教程和录屏演示
+- 素材：录屏 · 数据
+- 技术类型：录屏增强 · 剪辑与字幕
+- 适合：SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-031/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-031)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-032"></a>
+
+## T-032 多图表数据更新复验
+
+![多图表数据更新复验](../images/T-032.jpg)
+
+```text
+用「多图表数据更新复验」：采用《经济学人/NYT》暖纸面编辑部红线报头美学，宽裕呈现区域排名竞速柱、季度 SVG 趋势面积图与占比圆环；中段主图表优雅让位，右侧滑出印刷账本风源 CSV 审计抽屉并用荧光黄笔划亮华东 Q3 单格，单格从 320 修订至 465 瞬间驱动四图实时重算与华东物理超车登顶。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 批注与前后对比
+- 适合：数据新闻与业务分析、多图表口径说明、数据变更可复现演示
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-032)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-033"></a>
+
+## T-033 实物使用与对比测评
+
+![实物使用与对比测评](../images/T-033.jpg)
+
+```text
+用「实物使用与对比测评」：以暗铝质感双机展台对峙开场，导入两款授权无标实物多视角图（轻薄笔记本与平板手写笔），通过 CSS 3D 镜头推拉依次呈现双机 3/4 视角展台、侧面激光卡尺实测厚度对照与微距工艺特写、CSV 驱动的五维客观参数对比表与胜出标记，收尾给出双栏适用人群与产品局限声明。
+```
+
+- 内容类型：产品广告和带货
+- 素材：照片 · 数据
+- 技术类型：批注与前后对比 · 数据可视化
+- 适合：数码与消费品横评、同条件实测对比、客观选购指南
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-033/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-033)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-034"></a>
+
+## T-034 三维结构与机制讲解
+
+![三维结构与机制讲解](../images/T-034.jpg)
+
+```text
+用「三维结构与机制讲解」：用 Blender Python 工程建模导出单缸往复柱塞泵多部件 glTF 网格并在 Three.js 影棚光照下渲染；依次展示 CAD 灰模线框组装到金属 PBR 赋材、外壳平滑切开为半透明剖面与红边切口、真实曲柄连杆运动学驱动活塞与进排液单向阀球联动吸排流体粒子，屏幕 2D 层以世界坐标投影动态引线实时追踪关键零件。
+```
+
+- 内容类型：知识科普讲解
+- 素材：三维模型 · 数据
+- 技术类型：数据可视化 · 批注与前后对比
+- 适合：机械与工业结构科普、产品内部原理拆解、工程教学演示
+- 技术（已验证）：WebGL · Three.js · Blender · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-034/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-034)
+- 技术（建议）：WebGL · Three.js · Blender · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-035"></a>
+
+## T-035 真人口播与知识图解
+
+![真人口播与知识图解](../images/T-035.jpg)
+
+```text
+用「真人口播与知识图解」：面向知识口播账号，以公共领域专家出镜录像与醒目提问钩子开场；随后将口播画面优雅收束至侧栏/上栏，另一侧联动展开与讲稿同步的动态 SVG 知识图解 B-roll（火箭发射过载曲线、深空全向宇宙辐射屏蔽剖面），配静音可读大字关键词高亮字幕、实时声波条与收尾三点总结卡。
+```
+
+- 内容类型：口播 / 数字人
+- 素材：录像 · 数据
+- 技术类型：剪辑与字幕 · 批注与前后对比
+- 适合：知识科普口播号、专家访谈可视化拆解、静音信息流教育短视频
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-035/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-035)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[NASA](https://images.nasa.gov/details/What%20Are%20the%20Dangers%20of%20Going%20to%20Space)
