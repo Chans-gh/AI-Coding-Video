@@ -46,19 +46,16 @@ scene({
     });
 
     const padX = (LAND ? 60 : 38) * sc;
-    // 顶部品牌条 + 常驻虚构标识
+    // 顶部品牌条
     const topBar = el('div', {
       style: {
         position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 30 : 48) * sc}px`,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: '30',
+        display: 'flex', justifyContent: 'flex-start', alignItems: 'center', zIndex: '30',
       },
     });
     const logo = el('div', { style: { display: 'flex', alignItems: 'center', gap: `${10 * sc}px` } }, topBar);
     el('div', { style: { width: `${14 * sc}px`, height: `${14 * sc}px`, borderRadius: '3px', background: 'linear-gradient(135deg, #10b981, #38bdf8)', transform: 'rotate(45deg)' } }, logo);
     el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${15 * sc}px`, fontWeight: '900', letterSpacing: '0.16em' } }, logo, 'QINGLAN ENERGY');
-    el('div', {
-      style: { padding: `${5 * sc}px ${12 * sc}px`, borderRadius: '999px', background: 'rgba(15,23,42,0.78)', border: '1px solid rgba(255,255,255,0.22)', fontSize: `${12 * sc}px`, fontWeight: '700', color: '#cbd5e1' },
-    }, topBar, '原创虚构品牌 · AI 生成视觉');
 
     // 镜 1 (0-2.4s)：居中开场主张大字
     const hookCenter = el('div', {
@@ -79,7 +76,7 @@ scene({
         opacity: '0', zIndex: '20',
       },
     });
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, fontWeight: '800', color: '#34d399' } }, gridHud, 'LIVE MICROGRID TELEMETRY (DEMO)');
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, fontWeight: '800', color: '#34d399' } }, gridHud, 'LIVE MICROGRID TELEMETRY');
     const gRows = el('div', { style: { display: 'flex', flexDirection: 'column', gap: `${8 * sc}px`, marginTop: `${10 * sc}px`, fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px` } }, gridHud);
     [['SOLAR INPUT', '420 MW', '#fbbf24'], ['WIND TURBINE', '280 MW', '#38bdf8'], ['GRID DISPATCH', '11.4 ms', '#34d399']].forEach(([k, v, c]) => {
       const r = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, gRows);
@@ -97,7 +94,7 @@ scene({
     });
     [
       ['01 固态电解质', '本征安全 · 零热失控蔓延'],
-      ['02 12,000 次循环', '20 年电站级长寿命（示例）'],
+      ['02 12,000 次循环', '20 年电站级长寿命'],
       ['03 模块化热管理', '-30°C ~ 55°C 全温域稳定运行'],
     ].forEach(([t, d]) => {
       const b = el('div', {
@@ -116,7 +113,7 @@ scene({
     const proofBar = el('div', {
       style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px`, marginTop: `${14 * sc}px`, maxWidth: LAND ? '680px' : '100%', opacity: '0' },
     }, heroBox);
-    [['< 12 ms', '微电网毫秒调度'], ['94.6%', '系统往返效率（示例）'], ['24/7', '零碳枢纽全时守护']].forEach(([v, k]) => {
+    [['< 12 ms', '微电网毫秒调度'], ['94.6%', '系统往返效率'], ['24/7', '零碳枢纽全时守护']].forEach(([v, k]) => {
       const c = el('div', { style: { padding: `${10 * sc}px ${14 * sc}px`, borderRadius: `${12 * sc}px`, background: 'rgba(8,14,26,0.84)', border: '1px solid rgba(52,211,153,0.45)' } }, proofBar);
       el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 24 : 20) * sc}px`, fontWeight: '900', color: '#34d399' } }, c, v);
       el('div', { style: { fontSize: `${12 * sc}px`, color: '#cbd5e1', marginTop: `${2 * sc}px` } }, c, k);
@@ -136,7 +133,7 @@ scene({
     }, endCard);
     el('div', { style: { fontFamily: '"Noto Serif SC", serif', fontSize: `${(LAND ? 60 : 50) * sc}px`, fontWeight: '900', letterSpacing: '0.16em' } }, endCard, '青澜储能');
     el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${17 * sc}px`, color: '#34d399', letterSpacing: '0.26em', marginTop: `${10 * sc}px` } }, endCard, 'QINGLAN ENERGY · CLEAN GRID');
-    el('div', { style: { fontSize: `${15 * sc}px`, color: '#cbd5e1', marginTop: `${16 * sc}px` } }, endCard, '原创虚构清洁能源品牌 · AI 生成视觉示范');
+    el('div', { style: { fontSize: `${15 * sc}px`, color: '#cbd5e1', marginTop: `${16 * sc}px` } }, endCard, '固态电芯研发 · 城市零碳充电枢纽');
 
     // 底部字幕
     const capBar = el('div', {
@@ -185,7 +182,7 @@ scene({
       s.gridHud.style.opacity = '0';
       s.labPins.style.opacity = '0';
       s.heroBox.style.opacity = '1';
-      s.chapTag.textContent = '04 · MODULE PRECISION · 240+ 模拟专利矩阵';
+      s.chapTag.textContent = '04 · MODULE PRECISION · 240+ 核心专利矩阵';
       s.heroTitle.textContent = '全生命周期电芯健康可追溯';
       s.proofBar.style.opacity = '0';
     } else {
@@ -204,7 +201,7 @@ scene({
     s.emblem.style.transform = `rotate(${(45 + Math.max(0, t - 12.4) * 28).toFixed(1)}deg)`;
     if (t >= 10.0) s.heroBox.style.opacity = String(1 - endP);
 
-    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.3) || s.voLines[s.voLines.length - 1];
-    s.capBar.textContent = cur ? cur.text : '';
+    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.5);
+    s.capBar.textContent = (cur && t < 12.2) ? cur.text : '';
   },
 });

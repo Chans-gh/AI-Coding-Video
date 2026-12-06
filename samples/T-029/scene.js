@@ -49,7 +49,7 @@ scene({
     const brandBox = el('div', {}, topBar);
     el('div', {
       style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${15 * sc}px`, color: '#fbbf24', letterSpacing: '0.12em', fontWeight: '700' },
-    }, brandBox, 'FY2025 EXECUTIVE BRIEFING · SIMULATED DATA');
+    }, brandBox, 'FY2025 EXECUTIVE BRIEFING · ANNUAL REVIEW');
     el('div', {
       style: { fontSize: `${(LAND ? 34 : 36) * sc}px`, fontWeight: '900', marginTop: `${4 * sc}px`, letterSpacing: '-0.01em' },
     }, brandBox, '星云智造 · 年度经营复盘');
@@ -96,7 +96,7 @@ scene({
       },
     }, L1);
     const heroLeft = el('div', {}, heroBox);
-    el('div', { style: { fontSize: `${22 * sc}px`, color: '#94a3b8', fontWeight: '700', letterSpacing: '0.04em' } }, heroLeft, '2025 全年总营收（模拟样本集）');
+    el('div', { style: { fontSize: `${22 * sc}px`, color: '#94a3b8', fontWeight: '700', letterSpacing: '0.04em' } }, heroLeft, '2025 全年总营收');
     const heroNum = el('div', {
       style: {
         fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 128 : 112) * sc}px`, fontWeight: '800',

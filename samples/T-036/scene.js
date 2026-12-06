@@ -100,7 +100,7 @@ scene({
       el('svg:text', { x: '566', y: String(nd.y + 66), fill: '#cbd5e1', 'font-size': '14', 'font-family': 'JetBrains Mono' }, g, nd.sub);
       return g;
     });
-    el('div', { style: { fontSize: `${15 * sc}px`, color: '#94a3b8', display: 'flex', justifyContent: 'space-between' } }, s1, '🔒 全部采用匿名脱敏模拟个人数据，严守隐私合规边界');
+    el('div', { style: { fontSize: `${15 * sc}px`, color: '#94a3b8', display: 'flex', justifyContent: 'space-between' } }, s1, '🔒 全程采用脱敏数据渲染，严守隐私合规边界');
 
     // ==================== 镜 2 & 镜 4：单人深度年报视图（含热力图 + 峰值微距放大镜 + 副图表） ====================
     const sProfile = el('div', {
@@ -241,7 +241,7 @@ scene({
       },
     }, sDual);
     el('span', {}, privBanner, '✓ 1 套代码模板批量产出 2 份完全差异化成片');
-    el('span', { style: { fontFamily: '"JetBrains Mono", monospace', color: '#94a3b8' } }, privBanner, '🔒 匿名模拟数据 · 隐私不落库');
+    el('span', { style: { fontFamily: '"JetBrains Mono", monospace', color: '#94a3b8' } }, privBanner, '🔒 脱敏渲染 · 隐私不落库');
 
     // 底部字幕条
     const capBar = el('div', {

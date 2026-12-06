@@ -51,8 +51,8 @@ FIELDS = {'题材': 'theme', '素材兼容': 'media_compat', '内容类型': 'co
           '样片代码': 'render_code', '风格包': 'pack', '参考': 'refs'}
 REPO_LINKS = {'render_code': 'samples/', 'pack': 'packs/'}
 CLASS_NAME = {'C': '纯代码', 'T': '公共领域素材', 'G': 'AI 生成素材'}
-ASSET_LIMIT = 15_000_000          # 常规 T、G 样片的 assets/ 合计上限（15 MB）
-ASSET_LIMIT_EXTENDED = 50_000_000 # meta.json 声明 extended: true 的加长/高画质案例样片上限（50 MB）
+ASSET_LIMIT = 20_000_000          # 常规 T、G 样片的 assets/ 合计上限（20 MB，画质优先不强压）
+ASSET_LIMIT_EXTENDED = 80_000_000 # meta.json 声明 extended: true 的加长/高画质案例样片上限（80 MB）
 AUDIO_KINDS = {'旁白', '配乐', '音效', '原声'}   # assets.json 里声音的种类（不算素材种类）
 
 

@@ -54,7 +54,7 @@ python3 new_pack.py my-green --from C-044 --accent '#2BD99F' --my-styles   # 起
 python3 batch.py pack:my-green --vs C-044 --ar 16x9                        # 出「原样片（左）vs 改后（右）」单帧对比图
 ```
 
-`batch.py` 每个样片每个画幅只打一行摘要（✓，或 ✗ 加原因），详细日志在 `out/<编号>-<画幅>.log`。自动检查：脚本报错、黑屏或白屏、画面不动（比较相隔 0.2 秒的两帧）、声音静音或削波、时长（C 类 3–5 秒，T 类、G 类 8–15 秒）、视频体积（C 类超过 2.5 MB、T 类和 G 类超过 4 MB 自动加大压缩，仍超就报 ✗）。总览图 `out/sheet.jpg` 每行一个样片，横竖各 4 帧，最多 6 个样片一张，多的写 `sheet-2.jpg`。先看摘要，再看总览图，只有 ✗ 或看着可疑的才单独打开。
+`batch.py` 每个样片每个画幅只打一行摘要（✓，或 ✗ 加原因），详细日志在 `out/<编号>-<画幅>.log`。自动检查：脚本报错、黑屏或白屏、画面不动（比较相隔 0.2 秒的两帧）、声音静音或削波、时长（C 类 3–5 秒，常规 T/G 类 8–15 秒，`extended` 案例样片 20–90 秒）、视频体积（画质优先：C 类 4 MB，常规 T/G 类 15 MB，`extended` 案例样片与完整风格包演示片 80 MB，T/G 类默认 CRF 18 + 192k 音频，仅超出高上限时渐进微调）。总览图 `out/sheet.jpg` 每行一个样片，横竖各 4 帧，最多 6 个样片一张，多的写 `sheet-2.jpg`。先看摘要，再看总览图，只有 ✗ 或看着可疑的才单独打开。
 
 改了 `lib.js` 或 `synth.py` 的注释后跑 `python3 tools/apidoc.py` 更新 `API.md`（`--check` 检查是否过期）。
 
@@ -98,7 +98,7 @@ Remotion 样片不走 `player.html`：`render.py` 认出目录里的 `scene.jsx`
 
 ## T 类、G 类样片
 
-目录里比 C 类多两样：`assets/`（素材，合计不超过 10 MB）和 `assets.json`（素材清单：每份的文件、种类、出处链接、许可，G 类另记模型名、参数和提示词；字段见 `tools/assets.py` 开头）。
+目录里比 C 类多两样：`assets/`（素材，画质优先不强压，常规合计不超过 20 MB、`meta.json` 声明 `"extended": true` 的加长高画质案例样片不超过 80 MB）和 `assets.json`（素材清单：每份的文件、种类、出处链接、许可，G 类另记模型名、参数和提示词；字段见 `tools/assets.py` 开头）。
 
 ```bash
 python3 tools/assets.py T-007        # 照 assets.json 下载或生成素材，统一成 30 帧/秒、去掉元数据，写进 assets/；旁白的逐字时间换成字幕写回 assets.json
@@ -118,6 +118,7 @@ python3 batch.py T-007 --quick       # 之后和 C 类一样出片、检查、�
 - 画面可以画在 Canvas 2D 上，也可以写 `dom: true` 用 SVG 或 HTML 网页画面（画在盖住画布的 `STAGE` 里）；库在场景的 `libs` 里声明，见上面「用到的库」。
 - C 类画面全部由代码算出，不引用任何外部图片、视频或生成模型。字体只用开源字体，写进 `package.json`。
 - C 类声音只用 `lib/synth.py` 的合成器（自带电子音），不调用第三方声音模型，不用曲库、录音或采样。动作发生的时刻放一个对应材质的音，写法见 Skill 的[声音篇](../skills/ai-coding-video/sound.md)。
+- **画质优先、画面纯粹**：T/G 类样片不为控制文件大小而把高清素材压糊；样片本身即效果示范，画面顶部或角落不强加「AI 生成 · 虚构剧集」「AI 示意画面」「模拟数据」等破坏观感的免责角标，素材来源、模型与许可统一记在 `assets.json`（CC BY 署名按许可正常标注）。
 - 横竖两版用同一份代码：读 `W`、`H`、`LAND`（是否横屏）来定构图。不要只把竖屏画面拉伸或裁切成横屏。
 - 做完后跑 `tools/mark.py` 登记进风格条目（缩略图、「技术（已验证）」「样片代码」），条目格式见 Skill 的 [README](../skills/ai-coding-video/README.md)。
 

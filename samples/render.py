@@ -26,10 +26,10 @@ ARGS = ["--force-color-profile=srgb", "--use-angle=swiftshader", "--enable-unsaf
         "--allow-file-access-from-files", "--disable-web-security"]
 SIZE = {"16x9": (1920, 1080), "9x16": (1080, 1920)}
 MAX_BYTES = 4_000_000          # C 类视频流体积上限：超过就加大压缩重编
-ASSET_CLASSES = "TG"           # 带素材的 T 类、G 类：8–15 秒，每个视频（含声音）不超过 12 MB
-MAX_FILE_TG = 12_000_000
-MAX_BYTES_TG = 11_000_000
-FULL_MAX_FILE = 60_000_000     # 风格包完整演示片与 extended 加长案例样片（20–90 秒）每个视频不超过 60 MB
+ASSET_CLASSES = "TG"           # 带素材的 T 类、G 类：8–15 秒，画质优先，每个视频（含声音）不超过 15 MB
+MAX_FILE_TG = 15_000_000
+MAX_BYTES_TG = 14_000_000
+FULL_MAX_FILE = 80_000_000     # 风格包完整演示片与 extended 加长案例样片（20–90 秒）每个视频不超过 80 MB
 
 
 def is_asset_class(sid):
@@ -304,15 +304,16 @@ def encode(p, sid, ar, log):
     full = is_full(sid, ar)
     limit = (FULL_MAX_FILE - 2_000_000 if full else MAX_BYTES_TG if is_asset_class(sid)
              else MAX_BYTES * max(1, p.dur / 5))  # 风格包演示片与 extended 案例样片上限放宽，保证高画质
-    init_crf = "18" if (full and not sid.startswith("pack:")) else "21"
+    hq = full or is_asset_class(sid)
+    init_crf = "18" if hq else "21"
     enc = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(p.fps),
                             "-vcodec", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", init_crf,
                             "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-    frames = p.frames() if hasattr(p, "frames") else [p.frame(i / p.fps, quality=97 if full else 95) for i in range(round(p.dur * p.fps))]
+    frames = p.frames() if hasattr(p, "frames") else [p.frame(i / p.fps, quality=97 if hq else 95) for i in range(round(p.dur * p.fps))]
     for b in frames:
         enc.stdin.write(b)
     enc.stdin.close(); enc.wait()
-    for crf in (22, 24, 26, 28, 31):              # 仅超过高上限时才渐进微调重编，避免画质断崖劣化
+    for crf in (20, 22, 24, 26, 28):              # 画质优先：仅超过高上限时才渐进微调重编，不为体积压糊画面
         if silent.stat().st_size <= limit:
             break
         log.append(f"视频 {silent.stat().st_size / 1e6:.2f} MB 超过上限，用 crf {crf} 重编")
@@ -322,7 +323,7 @@ def encode(p, sid, ar, log):
         tmp.replace(silent)
     vbytes = silent.stat().st_size
     wav, _, _ = make_sound(sid, p.dur, f"-{ar}", ar)
-    abr = "192k" if full else "128k"
+    abr = "192k" if hq else "128k"
     audio = ["-i", str(wav), "-c:a", "aac", "-b:a", abr] if wav else []   # 不用 -shortest：声音按采样取整，比画面短一点点，-shortest 会剪掉最后几帧
     mp4 = where(sid) / f"{stem(sid)}-{ar}.mp4"
     # 去掉元数据和编码器信息（容器标签、x264 写进码流的参数 SEI），成片里不留软件、设备信息
