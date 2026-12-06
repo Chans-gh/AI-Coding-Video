@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（39 种）
+# G 类：AI 生成素材（40 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -745,5 +745,24 @@
 - 适合：精品微短剧定档宣发预告、漫剧/AI 短剧项目发布会片花、数字人角色群像与世界观首发宣传片
 - 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/G-039/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-039)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-040"></a>
+
+## G-040 影视剧片尾曲与滚动演职员表
+
+![影视剧片尾曲与滚动演职员表](../images/G-040.jpg)
+
+```text
+用「影视剧片尾曲与滚动演职员表」：围绕原创黑金悬疑微短剧《鎏金暗局》32 秒终章片尾（加长高画质案例样片），采用公开许可 CC BY 3.0 人声主题曲《Stay (for this Moment)》（unreal_dm ft. Snowflake）与横竖双画幅共 10 段原生 1080p 主演余韵慢镜（沈清晏、林微澜、苏绯、陆昭与破晓天际线空镜）；代码层由一份结构化 CREDITS_DATA JSON 统一驱动四幕复杂视频与文字编排——第一幕全屏余韵定格、呼吸片名与由实测五频段歌曲能量驱动的实时音频频谱悬浮卡；第二幕视频视口丝滑缩放为黄金比例分屏并轮播四位领衔主演档案卡；第三幕平滑切入画中画慢镜回放窗、同步双语歌词台与天鹅绒渐隐遮罩下的亚像素匀速双列对齐演职员表（职衔右对齐、姓名左对齐，含 CC BY 3.0 音乐完整署名）；第四幕在终章电吉他和弦中重回全屏破晓空镜与烫金落版。改一行演职员配置即可双画幅精准重渲，把过去传统后期软件里极耗时的片尾文字与视频组合变得极其简单。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生视频
+- 技术类型：图生视频与首尾帧 · 剪辑与字幕 · 分镜到成片编排
+- 适合：影视剧与微短剧片尾曲（ED）包装、电影滚动演职员表与彩蛋分屏、纪录片与动漫番剧终章字幕与版权署名
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-040/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-040)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
