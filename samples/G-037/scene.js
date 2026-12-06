@@ -1,10 +1,10 @@
-// G-037 活动宣传与会后回顾双版联展：前半段（0-7.5s）会前报名宣传版（动态日程卡、三轨议程、时间地点）；后半段（7.5-15s）会后回顾版（三张统一影调活动示意画面 + 成果数据），全程明确标注「AI 示意画面 · 非真实拍摄现场」
-// 素材：生图（会场 / 工作坊 / 展台三张示意画面）；语音合成（活力少女公开音色）；配乐 CC0
+// G-037 活动宣传与会后回顾双版联展（6 镜快节奏双阶段版）：
+// 镜1 (0-2.4s) 会前大字日期海报 + 动态倒计时环 → 镜2 (2.4-5.2s) 三轨议程瀑布流卡片 → 镜3 (5.2-7.4s) 报名行动号召 + SVG 模拟二维码席位卡 → 镜4 (7.4-10.0s) 章节闪切进入会后主会场回顾 → 镜5 (10.0-12.4s) 工作坊+开源展台快节奏双联切镜 → 镜6 (12.4-15.0s) 三图拼贴总结墙 + 参会数据落版，全程标注「AI 示意画面 · 非真实拍摄现场」
 scene({
   id: 'G-037',
   name: '活动宣传与会后回顾双版联展',
   dur: 15,
-  still: 9.8,
+  still: 13.4,
   dom: true,
   fonts: ['Noto Sans SC', 'JetBrains Mono'],
 
@@ -28,189 +28,208 @@ scene({
     }
 
     STAGE.innerHTML = '';
-    STAGE.style.background = 'radial-gradient(circle at 80% 15%, #2b1d5e 0%, #0e1024 55%, #070814 100%)';
+    STAGE.style.background = 'radial-gradient(circle at 80% 15%, #2d1e66 0%, #0e1024 55%, #060712 100%)';
     STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
     STAGE.style.color = '#f8fafc';
     STAGE.style.overflow = 'hidden';
 
-    const padX = (LAND ? 56 : 34) * sc;
+    const padX = (LAND ? 52 : 32) * sc;
 
-    // 顶部双阶段切换标
+    // 顶部双阶段指示 + AI 示意声明
     const topBar = el('div', {
       style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 28 : 46) * sc}px`,
+        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 24 : 42) * sc}px`,
         display: 'flex', flexDirection: LAND ? 'row' : 'column',
         justifyContent: 'space-between', alignItems: LAND ? 'center' : 'flex-start',
-        gap: `${10 * sc}px`, zIndex: '30',
+        gap: `${8 * sc}px`, zIndex: '35',
       },
     });
-    const phaseTabs = el('div', { style: { display: 'flex', gap: `${10 * sc}px` } }, topBar);
-    const tabA = el('div', {
-      style: {
-        padding: `${6 * sc}px ${16 * sc}px`, borderRadius: '999px',
-        background: '#7c3aed', color: '#fff', fontFamily: '"JetBrains Mono", monospace',
-        fontSize: `${14 * sc}px`, fontWeight: '800',
-      },
-    }, phaseTabs, 'PART A · 会前报名宣传');
-    const tabB = el('div', {
-      style: {
-        padding: `${6 * sc}px ${16 * sc}px`, borderRadius: '999px',
-        background: 'rgba(15,23,42,0.75)', border: '1px solid rgba(148,163,184,0.3)',
-        color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace',
-        fontSize: `${14 * sc}px`, fontWeight: '800',
-      },
-    }, phaseTabs, 'PART B · 会后现场回顾');
-
-    const aiBadge = el('div', {
-      style: {
-        padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px',
-        background: 'rgba(245,158,11,0.18)', border: '1px solid rgba(245,158,11,0.55)',
-        fontSize: `${13 * sc}px`, fontWeight: '800', color: '#fde68a',
-      },
+    const tabs = el('div', { style: { display: 'flex', gap: `${8 * sc}px` } }, topBar);
+    const tabA = el('div', { style: { padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px', background: '#7c3aed', color: '#fff', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, tabs, 'PART A · 会前报名宣传');
+    const tabB = el('div', { style: { padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px', background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(148,163,184,0.3)', color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, tabs, 'PART B · 会后现场回顾');
+    el('div', {
+      style: { padding: `${5 * sc}px ${13 * sc}px`, borderRadius: '999px', background: 'rgba(245,158,11,0.2)', border: '1px solid rgba(245,158,11,0.58)', fontSize: `${12 * sc}px`, fontWeight: '800', color: '#fde68a' },
     }, topBar, 'AI 示意画面 · 非真实拍摄现场');
 
-    // ---- PART A (0-7.5s)：会前报名宣传动效海报 ----
-    const partA = el('div', {
+    const stage = el('div', {
       style: {
         position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${(LAND ? 98 : 158) * sc}px`, bottom: `${(LAND ? 130 : 206) * sc}px`,
-        display: 'grid',
-        gridTemplateColumns: LAND ? '1.05fr 0.95fr' : '1fr',
-        gap: `${24 * sc}px`, alignItems: 'center', zIndex: '15',
+        top: `${(LAND ? 88 : 148) * sc}px`, bottom: `${(LAND ? 120 : 196) * sc}px`,
+        overflow: 'hidden',
       },
     });
-    const promoLeft = el('div', {}, partA);
-    el('div', {
-      style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${15 * sc}px`, fontWeight: '800', color: '#a78bfa', letterSpacing: '0.12em' },
-    }, promoLeft, '2026.10.18 · SHANGHAI · OPEN REGISTRATION');
-    el('div', {
-      style: { fontSize: `${(LAND ? 46 : 38) * sc}px`, fontWeight: '900', lineHeight: '1.22', marginTop: `${10 * sc}px`, whiteSpace: 'pre-line', background: 'linear-gradient(90deg, #fff, #c4b5fd, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' },
-    }, promoLeft, '开放代码影像日\nOpen Code Video Day');
-    el('div', {
-      style: { fontSize: `${18 * sc}px`, color: '#cbd5e1', marginTop: `${14 * sc}px`, lineHeight: '1.6' },
-    }, promoLeft, '用代码与生成模型重构视频生产管线 · 全天 3 轨议程 + 实战工作坊 + 开源作品展');
-    el('div', {
-      style: {
-        display: 'inline-flex', alignItems: 'center', gap: `${12 * sc}px`, marginTop: `${22 * sc}px`,
-        padding: `${12 * sc}px ${22 * sc}px`, borderRadius: `${12 * sc}px`,
-        background: 'linear-gradient(90deg, #7c3aed, #2563eb)', color: '#fff',
-        fontSize: `${18 * sc}px`, fontWeight: '900', boxShadow: '0 14px 36px rgba(124,58,237,0.45)',
-      },
-    }, promoLeft, '立即锁定免费席位 → 10 月 18 日 09:30');
 
-    const agendaCol = el('div', { style: { display: 'flex', flexDirection: 'column', gap: `${14 * sc}px` } }, partA);
+    // ==================== 镜 1 (0-2.4s)：会前巨型日期海报钩子 ====================
+    const s1 = el('div', {
+      style: {
+        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
+        background: 'radial-gradient(circle at 30% 40%, rgba(124,58,237,0.38), rgba(10,12,28,0.95) 68%)',
+        border: '1.5px solid rgba(167,139,250,0.45)', display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: `${28 * sc}px`,
+      },
+    }, stage);
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 20 : 16) * sc}px`, fontWeight: '900', color: '#38bdf8', letterSpacing: '0.2em' } }, s1, 'SHANGHAI · 2026.10.18 · OPEN REGISTRATION');
+    el('div', { style: { fontSize: `${(LAND ? 68 : 48) * sc}px`, fontWeight: '900', marginTop: `${10 * sc}px`, background: 'linear-gradient(90deg, #fff, #c4b5fd, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } }, s1, '开放代码影像日');
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 26 : 20) * sc}px`, fontWeight: '800', color: '#e2e8f0', marginTop: `${6 * sc}px`, letterSpacing: '0.1em' } }, s1, 'OPEN CODE VIDEO DAY 2026');
+    const cdPill = el('div', {
+      style: { marginTop: `${22 * sc}px`, padding: `${10 * sc}px ${22 * sc}px`, borderRadius: '999px', background: 'rgba(124,58,237,0.28)', border: '1.5px solid #a78bfa', fontFamily: '"JetBrains Mono", monospace', fontSize: `${16 * sc}px`, fontWeight: '900', color: '#fde047' },
+    }, s1, '● 免费报名开启 · 3 大主题赛道 + 实战工作坊');
+
+    // ==================== 镜 2 (2.4-5.2s)：三轨议程瀑布流卡片 ====================
+    const s2 = el('div', {
+      style: {
+        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
+        background: 'linear-gradient(155deg, rgba(16,22,46,0.96), rgba(8,10,22,0.98))',
+        border: '1.5px solid rgba(56,189,248,0.4)', padding: `${(LAND ? 28 : 18) * sc}px`,
+        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', opacity: '0',
+      },
+    }, stage);
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, s2, 'FULL-DAY SCHEDULE · 三轨硬核议程一览');
+    const trGrid = el('div', { style: { display: 'grid', gridTemplateColumns: LAND ? 'repeat(3, 1fr)' : '1fr', gap: `${16 * sc}px`, flex: '1', margin: `${14 * sc}px 0` } }, s2);
     const tracks = [
-      { tm: '09:30', t: '主会场 Keynote · 代码驱动视频工作流', d: '模板工程、确定性渲染与多画幅自适应架构' },
-      { tm: '13:30', t: '实战工作坊 · 15 分钟写出可复验数据片', d: 'CSV / JSON 热更新与自动化质检实操' },
-      { tm: '16:00', t: '开源展台 · 40+ 创作者作品现场体验', d: '短剧、动漫、科学动画与三维引擎联合演示' },
+      { tm: '09:30 · TRACK A', col: '#a78bfa', t: '主会场 Keynote', d: '代码驱动视频生产管线、多画幅自适应与确定性渲染实践' },
+      { tm: '13:30 · TRACK B', col: '#38bdf8', t: '实战工作坊', d: '现场 15 分钟写出 CSV 热更新数据短片与自动化质检脚本' },
+      { tm: '16:00 · TRACK C', col: '#34d399', t: '开源作品展', d: '40+ 创作者短剧、二维动漫与三维引擎作品沉浸体验' },
     ];
-    const trackCards = tracks.map(tr => {
+    const trCards = tracks.map(tr => {
       const c = el('div', {
-        style: {
-          padding: `${16 * sc}px ${20 * sc}px`, borderRadius: `${16 * sc}px`,
-          background: 'rgba(15,23,42,0.85)', border: '1.5px solid rgba(167,139,250,0.35)',
-          opacity: '0', transform: 'translateX(26px)',
-        },
-      }, agendaCol);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '800', color: '#38bdf8' } }, c, tr.tm);
-      el('div', { style: { fontSize: `${19 * sc}px`, fontWeight: '800', color: '#fff', marginTop: `${4 * sc}px` } }, c, tr.t);
-      el('div', { style: { fontSize: `${14 * sc}px`, color: '#94a3b8', marginTop: `${4 * sc}px` } }, c, tr.d);
+        style: { padding: `${18 * sc}px`, borderRadius: `${16 * sc}px`, background: 'rgba(15,23,42,0.88)', border: `1.5px solid ${tr.col}88`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' },
+      }, trGrid);
+      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', color: tr.col } }, c, tr.tm);
+      el('div', { style: { fontSize: `${(LAND ? 24 : 20) * sc}px`, fontWeight: '900', marginTop: `${6 * sc}px` } }, c, tr.t);
+      el('div', { style: { fontSize: `${14 * sc}px`, color: '#cbd5e1', lineHeight: '1.55', marginTop: `${6 * sc}px` } }, c, tr.d);
       return c;
     });
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, color: '#94a3b8' } }, s2, 'VENUE: 上海开源影像中心 · 免费向社区开发者与创作者开放');
 
-    // ---- PART B (7.5-15.0s)：会后现场回顾画廊（清晰标注 AI 示意画面） ----
-    const partB = el('div', {
+    // ==================== 镜 3 (5.2-7.4s)：报名行动号召 + 矢量模拟二维码席位卡 ====================
+    const s3 = el('div', {
       style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${(LAND ? 94 : 156) * sc}px`, bottom: `${(LAND ? 128 : 204) * sc}px`,
-        borderRadius: `${22 * sc}px`, overflow: 'hidden',
-        border: '1.5px solid rgba(56,189,248,0.45)',
-        boxShadow: `0 ${26 * sc}px ${70 * sc}px rgba(0,0,0,0.6)`,
-        opacity: '0', zIndex: '20',
+        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
+        background: 'linear-gradient(135deg, #1e1b4b, #0f172a)', border: '2px solid #8b5cf6',
+        display: 'flex', flexDirection: LAND ? 'row' : 'column', alignItems: 'center', justifyContent: 'center',
+        gap: `${(LAND ? 48 : 22) * sc}px`, padding: `${28 * sc}px`, opacity: '0',
       },
-    });
+    }, stage);
+    const qrSvg = el('svg:svg', { viewBox: '0 0 120 120', style: { width: `${(LAND ? 190 : 150) * sc}px`, height: `${(LAND ? 190 : 150) * sc}px`, background: '#fff', padding: '10px', borderRadius: `${14 * sc}px`, flexShrink: '0' } }, s3);
+    // 确定性装饰模拟二维码块
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+      const corner = (r < 3 && c < 3) || (r < 3 && c > 6) || (r > 6 && c < 3);
+      if (corner || ((r * 7 + c * 13) % 3 === 0)) {
+        el('svg:rect', { x: String(c * 12 + 1), y: String(r * 12 + 1), width: '10', height: '10', rx: '2', fill: '#0f172a' }, qrSvg);
+      }
+    }
+    const ctaR = el('div', { style: { textAlign: LAND ? 'left' : 'center' } }, s3);
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#fde047' } }, ctaR, 'LIMITED 500 SEATS · 模拟报名入口示意');
+    el('div', { style: { fontSize: `${(LAND ? 40 : 32) * sc}px`, fontWeight: '900', marginTop: `${6 * sc}px` } }, ctaR, '立即锁定 10 月 18 日席位');
+    el('div', { style: { fontSize: `${16 * sc}px`, color: '#cbd5e1', marginTop: `${8 * sc}px` } }, ctaR, '扫码登记即可获取全套开源课程代码模板与工作坊资料');
+
+    // ==================== 镜 4 & 镜 5 (7.4-12.4s)：会后回顾单镜 + 工作坊/展台快节奏双联画廊 ====================
+    const sRecap = el('div', {
+      style: {
+        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`, overflow: 'hidden',
+        border: '1.5px solid rgba(56,189,248,0.5)', opacity: '0', zIndex: '18',
+      },
+    }, stage);
     const cw = LAND ? 1280 : 720, ch = LAND ? 680 : 940;
-    const rcan = el('canvas', { width: String(cw), height: String(ch), style: { width: '100%', height: '100%', display: 'block' } }, partB);
+    const rcan = el('canvas', { width: String(cw), height: String(ch), style: { width: '100%', height: '100%', display: 'block' } }, sRecap);
     const rctx = rcan.getContext('2d');
-    el('div', {
-      style: { position: 'absolute', inset: '0', background: 'linear-gradient(180deg, rgba(7,8,20,0.2) 0%, rgba(7,8,20,0.84) 100%)' },
-    }, partB);
+    el('div', { style: { position: 'absolute', inset: '0', background: 'linear-gradient(180deg, rgba(6,7,18,0.12) 0%, rgba(6,7,18,0.82) 100%)', pointerEvents: 'none' } }, sRecap);
+    const rCap = el('div', { style: { position: 'absolute', left: `${26 * sc}px`, right: `${26 * sc}px`, bottom: `${22 * sc}px`, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' } }, sRecap);
+    const rLeft = el('div', {}, rCap);
+    const rTag = el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, rLeft, 'RECAP 01 · MAIN KEYNOTE');
+    const rTitle = el('div', { style: { fontSize: `${(LAND ? 34 : 26) * sc}px`, fontWeight: '900', marginTop: `${4 * sc}px` } }, rLeft, '主会场主题分享 · 满座开讲');
 
-    const recapInfo = el('div', {
+    // ==================== 镜 6 (12.4-15.0s)：三图拼贴总结墙 + 参会数据落版 ====================
+    const sWall = el('div', {
       style: {
-        position: 'absolute', left: `${28 * sc}px`, right: `${28 * sc}px`, bottom: `${24 * sc}px`,
-        display: 'flex', flexDirection: LAND ? 'row' : 'column',
-        justifyContent: 'space-between', alignItems: LAND ? 'flex-end' : 'flex-start', gap: `${14 * sc}px`,
+        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
+        background: 'linear-gradient(155deg, rgba(12,18,38,0.98), rgba(6,8,18,0.99))',
+        border: '1.5px solid rgba(56,189,248,0.45)', padding: `${(LAND ? 24 : 16) * sc}px`,
+        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: `${14 * sc}px`, opacity: '0', zIndex: '22',
       },
-    }, partB);
-    const rText = el('div', {}, recapInfo);
-    const rSubTag = el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '800', color: '#38bdf8' } }, rText, 'RECAP 01 / 03 · MAIN KEYNOTE');
-    const rTitle = el('div', { style: { fontSize: `${(LAND ? 34 : 28) * sc}px`, fontWeight: '900', marginTop: `${4 * sc}px` } }, rText, '主会场主题分享 · 满座开讲');
-
-    const statRow = el('div', { style: { display: 'flex', gap: `${12 * sc}px` } }, recapInfo);
-    [['520+', '现场创作者（模拟）'], ['46 件', '开源影像作品'], ['98%', '满意度反馈']].forEach(([v, k]) => {
-      const b = el('div', {
-        style: {
-          padding: `${10 * sc}px ${16 * sc}px`, borderRadius: `${12 * sc}px`,
-          background: 'rgba(9,14,26,0.82)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.18)',
-        },
-      }, statRow);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 24 : 20) * sc}px`, fontWeight: '900', color: '#fde047' } }, b, v);
-      el('div', { style: { fontSize: `${12 * sc}px`, color: '#cbd5e1' } }, b, k);
+    }, stage);
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, sWall, 'POST-EVENT RECAP SUMMARY · 会后回顾全景墙（AI 示意画面）');
+    const col3 = el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px`, flex: '1', minHeight: '0' } }, sWall);
+    [
+      { src: asset('recap_stage.jpg'), lb: '主会场 Keynote' },
+      { src: asset('recap_workshop.jpg'), lb: '实战工作坊' },
+      { src: asset('recap_demo.jpg'), lb: '开源作品展台' },
+    ].forEach(it => {
+      const f = el('div', { style: { position: 'relative', borderRadius: `${14 * sc}px`, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)' } }, col3);
+      el('img', { src: it.src, style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } }, f);
+      el('div', { style: { position: 'absolute', left: `${10 * sc}px`, bottom: `${10 * sc}px`, padding: `${4 * sc}px ${10 * sc}px`, borderRadius: `${6 * sc}px`, background: 'rgba(6,8,18,0.82)', fontSize: `${13 * sc}px`, fontWeight: '800' } }, f, it.lb);
+    });
+    const stats = el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px` } }, sWall);
+    [['520+ 人', '参会开发者与创作者（模拟）'], ['46 件', '现场共创开源影像作品'], ['98%', '工作坊综合满意度']].forEach(([v, k]) => {
+      const b = el('div', { style: { padding: `${12 * sc}px ${16 * sc}px`, borderRadius: `${12 * sc}px`, background: 'rgba(30,41,59,0.75)', border: '1px solid rgba(56,189,248,0.3)', textAlign: 'center' } }, stats);
+      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 28 : 22) * sc}px`, fontWeight: '900', color: '#fde047' } }, b, v);
+      el('div', { style: { fontSize: `${12 * sc}px`, color: '#cbd5e1', marginTop: `${2 * sc}px` } }, b, k);
     });
 
-    // 底部字幕
     const capBar = el('div', {
       style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 24 : 52) * sc}px`,
-        padding: `${14 * sc}px ${24 * sc}px`, borderRadius: `${14 * sc}px`,
-        background: 'rgba(9,14,28,0.9)', border: '1px solid rgba(148,163,184,0.26)',
-        fontSize: `${(LAND ? 26 : 27) * sc}px`, fontWeight: '800', textAlign: 'center', color: '#f8fafc', zIndex: '30',
+        position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 22 : 48) * sc}px`,
+        padding: `${13 * sc}px ${22 * sc}px`, borderRadius: `${14 * sc}px`,
+        background: 'rgba(9,14,28,0.92)', border: '1px solid rgba(148,163,184,0.28)',
+        fontSize: `${(LAND ? 25 : 26) * sc}px`, fontWeight: '800', textAlign: 'center', color: '#f8fafc', zIndex: '35',
       },
     });
 
-    this.ctx = {
-      imgStage, imgWork, imgDemo, rctx, cw, ch, drawCover,
-      tabA, tabB, partA, partB, promoLeft, trackCards, rSubTag, rTitle, capBar, voLines,
-    };
+    this.ctx = { imgStage, imgWork, imgDemo, rctx, cw, ch, drawCover, tabA, tabB, s1, s2, trCards, s3, sRecap, rTag, rTitle, sWall, capBar, voLines };
   },
 
   async draw(ctx, t) {
     const s = this.ctx;
-    const isB = t >= 7.5;
-    const sw = eInOutCubic(clamp((t - 7.25) / 0.5, 0, 1));
+    const isB = t >= 7.4;
+    s.tabA.style.background = isB ? 'rgba(15,23,42,0.8)' : '#7c3aed';
+    s.tabA.style.color = isB ? '#94a3b8' : '#fff';
+    s.tabB.style.background = isB ? '#0284c7' : 'rgba(15,23,42,0.8)';
+    s.tabB.style.color = isB ? '#fff' : '#94a3b8';
 
-    s.tabA.style.background = isB ? 'rgba(15,23,42,0.75)' : '#7c3aed';
-    s.tabA.style.color = isB ? '#94a3b8' : '#ffffff';
-    s.tabB.style.background = isB ? '#0284c7' : 'rgba(15,23,42,0.75)';
-    s.tabB.style.color = isB ? '#ffffff' : '#94a3b8';
+    const p2 = eInOutCubic(clamp((t - 2.2) / 0.4, 0, 1));
+    const p3 = eInOutCubic(clamp((t - 5.0) / 0.4, 0, 1));
+    const p4 = eInOutCubic(clamp((t - 7.25) / 0.4, 0, 1));
+    const p6 = eInOutCubic(clamp((t - 12.25) / 0.45, 0, 1));
 
-    s.partA.style.opacity = String(1 - sw);
-    s.partB.style.opacity = String(sw);
+    s.s1.style.opacity = String(1 - p2);
+    s.s1.style.transform = `scale(${(1.0 + t * 0.025).toFixed(4)})`;
+    s.s2.style.opacity = String(p2 * (1 - p3));
+    s.s3.style.opacity = String(p3 * (1 - p4));
+    s.s3.style.transform = `scale(${(0.96 + p3 * 0.04 + Math.max(0, t - 5.2) * 0.015).toFixed(4)})`;
+    s.sRecap.style.opacity = String(p4 * (1 - p6));
+    s.sWall.style.opacity = String(p6);
+    s.sWall.style.transform = `scale(${(0.96 + p6 * 0.04 + Math.max(0, t - 12.4) * 0.008).toFixed(4)})`;
 
-    // Part A 动效：左侧呼吸微缩放 + 右侧三条日程依次弹入
-    s.promoLeft.style.transform = `translateY(${(Math.sin(t * 1.1) * 4).toFixed(1)}px)`;
-    s.trackCards.forEach((c, idx) => {
-      const p = eOutCubic(clamp((t - (0.7 + idx * 0.65)) / 0.55, 0, 1));
-      c.style.opacity = String(p);
-      c.style.transform = `translateX(${((1 - p) * 26).toFixed(1)}px)`;
-    });
+    if (p2 > 0.01 && p3 < 0.99) {
+      s.trCards.forEach((c, i) => {
+        const tp = eOutCubic(clamp((t - (2.45 + i * 0.35)) / 0.45, 0, 1));
+        c.style.opacity = String(tp);
+        c.style.transform = `translateY(${((1 - tp) * 20).toFixed(1)}px)`;
+      });
+    }
 
-    // Part B 动效：三张统一影调活动示意画面每 2.5s 平滑接力推进
-    if (sw > 0.01) {
-      const lt = Math.max(0, t - 7.5);
-      const idx = lt < 2.5 ? 0 : (lt < 5.0 ? 1 : 2);
-      const localP = clamp((lt - idx * 2.5) / 2.5, 0, 1);
-      const imgs = [s.imgStage, s.imgWork, s.imgDemo];
-      const meta = [
-        ['RECAP 01 / 03 · MAIN KEYNOTE', '主会场主题分享 · 520 位开发者齐聚'],
-        ['RECAP 02 / 03 · HANDS-ON WORKSHOP', '实战工作坊 · 现场跑通自动化数据短片'],
-        ['RECAP 03 / 03 · CREATOR DEMO GALLERY', '开源展台 · 46 件生成影像作品互动体验'],
-      ];
+    if (p4 > 0.01 && p6 < 0.99) {
       s.rctx.clearRect(0, 0, s.cw, s.ch);
-      s.drawCover(s.rctx, imgs[idx], s.cw, s.ch, 1.02 + localP * 0.09, (idx % 2 === 0 ? -1 : 1) * localP * 20, 0);
-      s.rSubTag.textContent = meta[idx][0];
-      s.rTitle.textContent = meta[idx][1];
+      if (t < 10.0) {
+        const p = clamp((t - 7.4) / 2.6, 0, 1);
+        s.drawCover(s.rctx, s.imgStage, s.cw, s.ch, 1.03 + p * 0.10, -p * 24, 0);
+        s.rTag.textContent = 'RECAP 01 · MAIN KEYNOTE';
+        s.rTitle.textContent = '主会场主题分享 · 520 位开发者齐聚';
+      } else {
+        // 镜 5：工作坊 + 展台双联分屏动感剪辑
+        const p = clamp((t - 10.0) / 2.4, 0, 1);
+        const halfW = s.cw / 2;
+        s.rctx.save(); s.rctx.beginPath(); s.rctx.rect(0, 0, halfW - 4, s.ch); s.rctx.clip();
+        s.drawCover(s.rctx, s.imgWork, halfW, s.ch, 1.05 + p * 0.10, -p * 18, 0);
+        s.rctx.restore();
+        s.rctx.save(); s.rctx.beginPath(); s.rctx.rect(halfW + 4, 0, halfW - 4, s.ch); s.rctx.clip();
+        s.rctx.translate(halfW, 0);
+        s.drawCover(s.rctx, s.imgDemo, halfW, s.ch, 1.05 + p * 0.10, p * 18, 0);
+        s.rctx.restore();
+        s.rTag.textContent = 'RECAP 02 & 03 · WORKSHOP + DEMO GALLERY';
+        s.rTitle.textContent = '实战工作坊 × 46 件开源影像作品互动展';
+      }
     }
 
     const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.3) || s.voLines[s.voLines.length - 1];
