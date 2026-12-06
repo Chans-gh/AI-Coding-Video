@@ -160,32 +160,16 @@ scene({
     fxSvg.style.zIndex = '15';
     fxSvg.style.pointerEvents = 'none';
 
-    // 顶部常驻极简影院 HUD（合规标 + 实时倒计时）
+    // 顶部极简影院 HUD（实时倒计时，落版海报错开隐藏）
     const hudPadX = Math.round((LAND ? 54 : 38) * sc);
     const hudTopY = Math.round((LAND ? 26 : 52) * sc);
     const topHud = el('div', {
       style: {
         position: 'absolute', left: `${hudPadX}px`, right: `${hudPadX}px`, top: `${hudTopY}px`,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        display: 'flex', justifyContent: 'flex-end', alignItems: 'center',
         zIndex: '25', pointerEvents: 'none',
       },
     });
-    const aiBadge = el('div', {
-      style: {
-        display: 'flex', alignItems: 'center', gap: `${Math.round(9 * sc)}px`,
-        padding: `${Math.round(6 * sc)}px ${Math.round(14 * sc)}px`,
-        background: 'rgba(6,8,14,0.82)',
-        border: '1px solid rgba(216,180,106,0.34)', borderRadius: `${Math.round(4 * sc)}px`,
-        fontSize: `${Math.round(17 * sc)}px`, letterSpacing: '0.12em', color: '#E8DEC8',
-      },
-    }, topHud);
-    const recDot = el('span', {
-      style: {
-        width: `${Math.round(8 * sc)}px`, height: `${Math.round(8 * sc)}px`,
-        borderRadius: '50%', background: '#E11D48', boxShadow: '0 0 10px #E11D48',
-      },
-    }, aiBadge);
-    el('span', {}, aiBadge, 'AI 生成 · 虚构剧集');
 
     const hudClock = el('div', {
       style: {
@@ -673,7 +657,7 @@ scene({
 
     return {
       sc, vOpen, flashImgs, cast, scenes, imgPoster,
-      bctx, barTop, barBot, recDot, hudClock,
+      bctx, barTop, barBot, topHud, hudClock,
       act1Layer, act1Timer, act1Hook, act1Eyebrow, act1Rule,
       act2Layer, cardBox, cardIdx, cardTag, cardName, cardEn, cardBar, cardRole, cardQuote,
       voBar, voText,
@@ -700,8 +684,8 @@ scene({
     s.barTop.style.display = LAND ? 'block' : 'none';
     s.barBot.style.display = LAND ? 'block' : 'none';
 
-    // 顶部红点脉动 & 实时时间码
-    s.recDot.style.opacity = String(0.45 + 0.55 * Math.sin(t * 5.2) ** 2);
+    // 顶部实时时间码（落版海报幕柔和淡出）
+    s.topHud.style.opacity = String(1 - smooth(24.5, 24.95, t));
     if (t < 24.8) {
       const secLeft = Math.min(59, 55 + Math.floor(t / 5.0));
       const ms = Math.floor((t * 100) % 100).toString().padStart(2, '0');

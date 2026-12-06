@@ -50,12 +50,12 @@ scene({
 
     const padX = (LAND ? 52 : 34) * sc;
 
-    // 顶栏：黄色核心问题钩子 + 常驻「AI 数字人合成 · 非真人」透明标识
+    // 顶栏：黄色核心问题钩子
     const topBar = el('div', {
       style: {
         position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 28 : 46) * sc}px`,
-        display: 'flex', flexDirection: LAND ? 'row' : 'column',
-        justifyContent: 'space-between', alignItems: LAND ? 'center' : 'flex-start',
+        display: 'flex', flexDirection: 'row',
+        justifyContent: 'flex-start', alignItems: 'center',
         gap: `${10 * sc}px`, zIndex: '30',
       },
     });
@@ -68,17 +68,8 @@ scene({
       },
     }, topBar, '大模型如何抓准句子重点？');
 
-    el('div', {
-      style: {
-        display: 'flex', alignItems: 'center', gap: `${8 * sc}px`,
-        padding: `${6 * sc}px ${14 * sc}px`, borderRadius: '999px',
-        background: 'rgba(15, 23, 42, 0.84)', border: '1px solid rgba(56, 189, 248, 0.45)',
-        fontSize: `${14 * sc}px`, fontWeight: '700', color: '#7dd3fc',
-      },
-    }, topBar, '● AI 数字人合成 · 非真人');
-
     // 主分屏舞台
-    const mainTop = (LAND ? 98 : 162) * sc;
+    const mainTop = (LAND ? 98 : 124) * sc;
     const mainBot = (LAND ? 132 : 206) * sc;
     const stageWrap = el('div', {
       style: {

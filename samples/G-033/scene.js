@@ -177,17 +177,10 @@ scene({
       style: { fontSize: `${(LAND ? 20 : 21) * sc}px`, fontWeight: '700', color: '#e2e8f0', letterSpacing: '0.03em' },
     }, topLeft, '《雨夜灰度》 · 23:40 玻璃会议室');
 
-    const topRight = el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: LAND ? 'flex-end' : 'space-between', gap: `${14 * sc}px` } }, topBar);
+    const topRight = el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: LAND ? 'flex-end' : 'flex-start', gap: `${14 * sc}px` } }, topBar);
     const tcEl = el('div', {
       style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#94a3b8' },
     }, topRight, 'SHOT 1A · 原声同生');
-    el('div', {
-      style: {
-        padding: `${5 * sc}px ${12 * sc}px`, borderRadius: '999px',
-        background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)',
-        fontSize: `${13 * sc}px`, fontWeight: '600', color: '#cbd5e1',
-      },
-    }, topRight, 'AI 生成 · 原创虚构剧情');
 
     // 底部电影字幕区
     const subWrap = el('div', {

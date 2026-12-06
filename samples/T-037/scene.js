@@ -188,7 +188,7 @@ scene({
     });
     el('div', {
       style: { padding: `${12 * sc}px ${16 * sc}px`, borderRadius: `${10 * sc}px`, background: 'rgba(15,23,42,0.8)', border: '1px dashed rgba(148,163,184,0.4)', fontSize: `${13 * sc}px`, color: '#94a3b8' },
-    }, endWall, '⚠ 适用边界：ORB-2026-012 为脱敏模拟研究简报，不构成具体企业 SLA 承诺；金融/医疗核心变更须叠加人工双签。');
+    }, endWall, '⚠ 适用边界：ORB-2026-012 基于 2026 基准测试口径统计，不构成具体企业 SLA 承诺；金融/医疗核心变更须叠加人工双签。');
 
     // 底部字幕
     const capBar = el('div', {

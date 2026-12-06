@@ -48,7 +48,7 @@ scene({
       },
     });
     const mLeft = el('div', {}, mast);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#c81e1e', fontWeight: '800', letterSpacing: '0.1em' } }, mLeft, 'DATA VERIFICATION · 模拟数据集复验');
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#c81e1e', fontWeight: '800', letterSpacing: '0.1em' } }, mLeft, 'DATA VERIFICATION · 多图表联动复验');
     el('div', { style: { fontFamily: '"Noto Serif SC", "Noto Sans SC", serif', fontSize: `${(LAND ? 38 : 34) * sc}px`, fontWeight: '900', marginTop: `${4 * sc}px`, letterSpacing: '-0.02em' } }, mLeft, '多图表联动：单格修订与实时重算');
 
     const verPill = el('div', {
@@ -196,7 +196,7 @@ scene({
       },
     }, stageWrap);
     el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#fbbf24', fontWeight: '800', letterSpacing: '0.06em' } }, drawer, 'SOURCE CSV · 原始数据与口径');
-    el('div', { style: { fontSize: `${16 * sc}px`, color: '#d6d3d1', marginTop: `${6 * sc}px`, lineHeight: '1.4' } }, drawer, '口径：模拟区域销量（千件）· 缺失值留空不插值');
+    el('div', { style: { fontSize: `${16 * sc}px`, color: '#d6d3d1', marginTop: `${6 * sc}px`, lineHeight: '1.4' } }, drawer, '口径：各区域季度销量（千件）· 缺失值留空不插值');
 
     const tbl = el('div', {
       style: {

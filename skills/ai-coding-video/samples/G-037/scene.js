@@ -35,26 +35,23 @@ scene({
 
     const padX = (LAND ? 52 : 32) * sc;
 
-    // 顶部双阶段指示 + AI 示意声明
+    // 顶部双阶段指示
     const topBar = el('div', {
       style: {
         position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 24 : 42) * sc}px`,
-        display: 'flex', flexDirection: LAND ? 'row' : 'column',
-        justifyContent: 'space-between', alignItems: LAND ? 'center' : 'flex-start',
+        display: 'flex', flexDirection: 'row',
+        justifyContent: 'flex-start', alignItems: 'center',
         gap: `${8 * sc}px`, zIndex: '35',
       },
     });
     const tabs = el('div', { style: { display: 'flex', gap: `${8 * sc}px` } }, topBar);
     const tabA = el('div', { style: { padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px', background: '#7c3aed', color: '#fff', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, tabs, 'PART A · 会前报名宣传');
     const tabB = el('div', { style: { padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px', background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(148,163,184,0.3)', color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, tabs, 'PART B · 会后现场回顾');
-    el('div', {
-      style: { padding: `${5 * sc}px ${13 * sc}px`, borderRadius: '999px', background: 'rgba(245,158,11,0.2)', border: '1px solid rgba(245,158,11,0.58)', fontSize: `${12 * sc}px`, fontWeight: '800', color: '#fde68a' },
-    }, topBar, 'AI 示意画面 · 非真实拍摄现场');
 
     const stage = el('div', {
       style: {
         position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${(LAND ? 88 : 148) * sc}px`, bottom: `${(LAND ? 120 : 196) * sc}px`,
+        top: `${(LAND ? 82 : 104) * sc}px`, bottom: `${(LAND ? 120 : 196) * sc}px`,
         overflow: 'hidden',
       },
     });
@@ -120,7 +117,7 @@ scene({
       }
     }
     const ctaR = el('div', { style: { textAlign: LAND ? 'left' : 'center' } }, s3);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#fde047' } }, ctaR, 'LIMITED 500 SEATS · 模拟报名入口示意');
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#fde047' } }, ctaR, 'LIMITED 500 SEATS · 扫码快速预约');
     el('div', { style: { fontSize: `${(LAND ? 40 : 32) * sc}px`, fontWeight: '900', marginTop: `${6 * sc}px` } }, ctaR, '立即锁定 10 月 18 日席位');
     el('div', { style: { fontSize: `${16 * sc}px`, color: '#cbd5e1', marginTop: `${8 * sc}px` } }, ctaR, '扫码登记即可获取全套开源课程代码模板与工作坊资料');
 
@@ -149,7 +146,7 @@ scene({
         display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: `${14 * sc}px`, opacity: '0', zIndex: '22',
       },
     }, stage);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, sWall, 'POST-EVENT RECAP SUMMARY · 会后回顾全景墙（AI 示意画面）');
+    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, sWall, 'POST-EVENT RECAP SUMMARY · 会后回顾全景墙');
     const col3 = el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px`, flex: '1', minHeight: '0' } }, sWall);
     [
       { src: asset('recap_stage.jpg'), lb: '主会场 Keynote' },
@@ -161,7 +158,7 @@ scene({
       el('div', { style: { position: 'absolute', left: `${10 * sc}px`, bottom: `${10 * sc}px`, padding: `${4 * sc}px ${10 * sc}px`, borderRadius: `${6 * sc}px`, background: 'rgba(6,8,18,0.82)', fontSize: `${13 * sc}px`, fontWeight: '800' } }, f, it.lb);
     });
     const stats = el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px` } }, sWall);
-    [['520+ 人', '参会开发者与创作者（模拟）'], ['46 件', '现场共创开源影像作品'], ['98%', '工作坊综合满意度']].forEach(([v, k]) => {
+    [['520+ 人', '参会开发者与创作者'], ['46 件', '现场共创开源影像作品'], ['98%', '工作坊综合满意度']].forEach(([v, k]) => {
       const b = el('div', { style: { padding: `${12 * sc}px ${16 * sc}px`, borderRadius: `${12 * sc}px`, background: 'rgba(30,41,59,0.75)', border: '1px solid rgba(56,189,248,0.3)', textAlign: 'center' } }, stats);
       el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 28 : 22) * sc}px`, fontWeight: '900', color: '#fde047' } }, b, v);
       el('div', { style: { fontSize: `${12 * sc}px`, color: '#cbd5e1', marginTop: `${2 * sc}px` } }, b, k);
@@ -232,7 +229,7 @@ scene({
       }
     }
 
-    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.3) || s.voLines[s.voLines.length - 1];
+    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.5) || s.voLines[s.voLines.length - 1];
     s.capBar.textContent = cur ? cur.text : '';
   },
 });

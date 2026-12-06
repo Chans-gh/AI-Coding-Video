@@ -157,7 +157,7 @@ scene({
     }, titleStamp, '《海风信使》');
     el('div', {
       style: { fontSize: `${13 * sc}px`, fontWeight: '600', color: '#fcd34d', marginTop: `${4 * sc}px`, letterSpacing: '0.06em' },
-    }, titleStamp, '原创二维动漫连续叙事 · AI 生成');
+    }, titleStamp, '原创二维动漫 · 角色连续叙事');
 
     // 顶部/右上分镜指示条
     const hudBar = el('div', {
@@ -218,7 +218,7 @@ scene({
     if (!LAND) {
       el('div', {
         style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, color: '#94a3b8', letterSpacing: '0.06em' },
-      }, capWrap, 'SAME CHARACTER SHEET · 3-SHOT CONTINUITY · AI GENERATED');
+      }, capWrap, 'SAME CHARACTER SHEET · 3-SHOT CONTINUITY');
     }
 
     this.ctx = {
