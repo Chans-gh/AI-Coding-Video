@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（38 种）
+# G 类：AI 生成素材（39 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -726,5 +726,24 @@
 - 适合：多风格视觉提案比稿、同脚本跨渠道风格改版教学、AI 影像表达方法对照课程
 - 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/G-038/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-038)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-039"></a>
+
+## G-039 沉浸式短剧发布宣传片
+
+![沉浸式短剧发布宣传片](../images/G-039.jpg)
+
+```text
+用「沉浸式短剧发布宣传片」：围绕原创黑金悬疑微短剧《鎏金暗局》（28 秒加长案例样片），以多视角数字人角色资产为一致性锚点，通过生图模型合成横竖双画幅四人官方主视觉海报与角色剧照，再用视频模型生成双画幅 16 段高清动态镜头——含白昼纯白西装到暗夜黑色礼服的首尾帧一镜换装、以及三段 1:1 原生中文口型同步对白实拍；代码层全程以 2.39:1 电影宽银幕、零点实时倒计时 HUD、杂志感破框人物档案卡、SVG 红金四人关系拓扑网动态拉丝、角色专属色标双语字幕、光刃快切与 0.25 秒骤停（Silence Drop），最终推入 2.5D 视差烫金流光官方海报与「全网预约开启」印章落版，并常驻「AI 生成 · 虚构剧集」标注。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频 · 语音合成
+- 技术类型：角色一致性 · 音画同生视频 · 分镜到成片编排
+- 适合：精品微短剧定档宣发预告、漫剧/AI 短剧项目发布会片花、数字人角色群像与世界观首发宣传片
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-039/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-039)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

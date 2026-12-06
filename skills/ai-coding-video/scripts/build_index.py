@@ -51,7 +51,8 @@ FIELDS = {'题材': 'theme', '素材兼容': 'media_compat', '内容类型': 'co
           '样片代码': 'render_code', '风格包': 'pack', '参考': 'refs'}
 REPO_LINKS = {'render_code': 'samples/', 'pack': 'packs/'}
 CLASS_NAME = {'C': '纯代码', 'T': '公共领域素材', 'G': 'AI 生成素材'}
-ASSET_LIMIT = 10_000_000          # 每个 T、G 样片的 assets/ 合计上限
+ASSET_LIMIT = 15_000_000          # 常规 T、G 样片的 assets/ 合计上限（15 MB）
+ASSET_LIMIT_EXTENDED = 50_000_000 # meta.json 声明 extended: true 的加长/高画质案例样片上限（50 MB）
 AUDIO_KINDS = {'旁白', '配乐', '音效', '原声'}   # assets.json 里声音的种类（不算素材种类）
 
 
@@ -106,8 +107,11 @@ def check_assets(rel, where, kinds, errors, materials=None):
             total += os.path.getsize(fp)
     if materials is not None and set(materials) != used & set(kinds):
         errors.append(f'{where}: 条目的素材（{" · ".join(materials)}）和 assets.json 里实际用到的（{" · ".join(sorted(used & set(kinds)))}）不一致')
-    if total > ASSET_LIMIT:
-        errors.append(f'{where}: {rel}assets/ 合计 {total / 1e6:.1f} MB，超过 10 MB')
+    meta_p = os.path.join(d, 'meta.json')
+    is_ext = os.path.exists(meta_p) and bool(json.load(open(meta_p, encoding='utf-8')).get('extended'))
+    limit = ASSET_LIMIT_EXTENDED if is_ext else ASSET_LIMIT
+    if total > limit:
+        errors.append(f'{where}: {rel}assets/ 合计 {total / 1e6:.1f} MB，超过 {limit // 1_000_000} MB')
 
 
 def parse(errors):

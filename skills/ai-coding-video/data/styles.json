@@ -1,5 +1,5 @@
 {
- "count": 289,
+ "count": 290,
  "styles": [
   {
    "id": "C-001",
@@ -9299,6 +9299,55 @@
    "render_code": {
     "path": "samples/G-038/",
     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-038"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-039",
+   "class": "G",
+   "name": "沉浸式短剧发布宣传片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-039.jpg",
+   "prompt": "用「沉浸式短剧发布宣传片」：围绕原创黑金悬疑微短剧《鎏金暗局》（28 秒加长案例样片），以多视角数字人角色资产为一致性锚点，通过生图模型合成横竖双画幅四人官方主视觉海报与角色剧照，再用视频模型生成双画幅 16 段高清动态镜头——含白昼纯白西装到暗夜黑色礼服的首尾帧一镜换装、以及三段 1:1 原生中文口型同步对白实拍；代码层全程以 2.39:1 电影宽银幕、零点实时倒计时 HUD、杂志感破框人物档案卡、SVG 红金四人关系拓扑网动态拉丝、角色专属色标双语字幕、光刃快切与 0.25 秒骤停（Silence Drop），最终推入 2.5D 视差烫金流光官方海报与「全网预约开启」印章落版，并常驻「AI 生成 · 虚构剧集」标注。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频",
+    "语音合成"
+   ],
+   "techniques": [
+    "角色一致性",
+    "音画同生视频",
+    "分镜到成片编排"
+   ],
+   "fit": "精品微短剧定档宣发预告、漫剧/AI 短剧项目发布会片花、数字人角色群像与世界观首发宣传片",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-039/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-039"
    },
    "pack": null,
    "refs": [

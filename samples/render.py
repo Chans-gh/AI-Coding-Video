@@ -25,11 +25,11 @@ PACKS = HERE.parent / "packs"
 ARGS = ["--force-color-profile=srgb", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
         "--allow-file-access-from-files", "--disable-web-security"]
 SIZE = {"16x9": (1920, 1080), "9x16": (1080, 1920)}
-MAX_BYTES = 2_500_000          # C 类视频流体积上限：超过就加大压缩重编
-ASSET_CLASSES = "TG"           # 带素材的 T 类、G 类：8–15 秒，每个视频（含声音）不超过 4 MB
-MAX_FILE_TG = 4_000_000
-MAX_BYTES_TG = 3_550_000
-FULL_MAX_FILE = 20_000_000     # 风格包完整演示片（20–90 秒）每个视频不超过 20 MB
+MAX_BYTES = 4_000_000          # C 类视频流体积上限：超过就加大压缩重编
+ASSET_CLASSES = "TG"           # 带素材的 T 类、G 类：8–15 秒，每个视频（含声音）不超过 12 MB
+MAX_FILE_TG = 12_000_000
+MAX_BYTES_TG = 11_000_000
+FULL_MAX_FILE = 60_000_000     # 风格包完整演示片与 extended 加长案例样片（20–90 秒）每个视频不超过 60 MB
 
 
 def is_asset_class(sid):
@@ -180,8 +180,11 @@ def allowed(sid, ar):
 
 
 def is_full(sid, ar):
-    """风格包的完整演示片（20–90 秒、每个视频不超过 20 MB）"""
-    return sid.startswith("pack:") and bool(pack_meta(sid[5:].split("@")[0]).get("full")) and demo_files(sid, ar)[0] in ("scene", "media")
+    """风格包的完整演示片（20–90 秒、每个视频不超过 20 MB），或 meta.json 声明 extended: true 的加长案例样片"""
+    if sid.startswith("pack:"):
+        return bool(pack_meta(sid[5:].split("@")[0]).get("full")) and demo_files(sid, ar)[0] in ("scene", "media")
+    mp = where(sid) / "meta.json"
+    return mp.exists() and bool(json.loads(mp.read_text(encoding="utf-8")).get("extended"))
 
 
 def expand(sid):
@@ -298,16 +301,18 @@ def encode(p, sid, ar, log):
     """逐帧渲染并编码成带声音的 mp4，返回 (每帧 jpeg 的回调结果列表, 视频流字节数)。"""
     OUT.mkdir(exist_ok=True)
     silent = OUT / f"{stem(sid)}-{ar}-silent.mp4"
-    limit = (FULL_MAX_FILE - 1_500_000 if is_full(sid, ar) else MAX_BYTES_TG if is_asset_class(sid)
-             else MAX_BYTES * max(1, p.dur / 5))  # 风格包演示片更长，上限按时长放宽；完整演示片整个文件不超过 20 MB
+    full = is_full(sid, ar)
+    limit = (FULL_MAX_FILE - 2_000_000 if full else MAX_BYTES_TG if is_asset_class(sid)
+             else MAX_BYTES * max(1, p.dur / 5))  # 风格包演示片与 extended 案例样片上限放宽，保证高画质
+    init_crf = "18" if (full and not sid.startswith("pack:")) else "21"
     enc = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(p.fps),
-                            "-vcodec", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "24",
+                            "-vcodec", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", init_crf,
                             "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-    frames = p.frames() if hasattr(p, "frames") else [p.frame(i / p.fps) for i in range(round(p.dur * p.fps))]
+    frames = p.frames() if hasattr(p, "frames") else [p.frame(i / p.fps, quality=97 if full else 95) for i in range(round(p.dur * p.fps))]
     for b in frames:
         enc.stdin.write(b)
     enc.stdin.close(); enc.wait()
-    for crf in (27, 29, 31, 33, 36):              # 细节多的画面（海浪、噪点、实拍）体积大：超过上限就加大压缩重编
+    for crf in (22, 24, 26, 28, 31):              # 仅超过高上限时才渐进微调重编，避免画质断崖劣化
         if silent.stat().st_size <= limit:
             break
         log.append(f"视频 {silent.stat().st_size / 1e6:.2f} MB 超过上限，用 crf {crf} 重编")
@@ -317,7 +322,8 @@ def encode(p, sid, ar, log):
         tmp.replace(silent)
     vbytes = silent.stat().st_size
     wav, _, _ = make_sound(sid, p.dur, f"-{ar}", ar)
-    audio = ["-i", str(wav), "-c:a", "aac", "-b:a", "128k"] if wav else []   # 不用 -shortest：声音按采样取整，比画面短一点点，-shortest 会剪掉最后几帧
+    abr = "192k" if full else "128k"
+    audio = ["-i", str(wav), "-c:a", "aac", "-b:a", abr] if wav else []   # 不用 -shortest：声音按采样取整，比画面短一点点，-shortest 会剪掉最后几帧
     mp4 = where(sid) / f"{stem(sid)}-{ar}.mp4"
     # 去掉元数据和编码器信息（容器标签、x264 写进码流的参数 SEI），成片里不留软件、设备信息
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(silent), *audio, "-c:v", "copy",

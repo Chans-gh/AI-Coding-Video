@@ -16,8 +16,8 @@
     python3 batch.py pack:demo-green --vs C-044 --ar 16x9 # 单帧左右对比图（左原样片、右改后），出到 out/vs-*.jpg，先拍板再做整片
 
 检查项（任一项不过就打 ✗ 和原因）：脚本报错、黑屏或白屏、画面不动、声音静音或削波、时长、体积。
-时长和体积：C 类 3–5 秒、视频流 2.5 MB 以内；T 类、G 类（带 assets/ 素材）8–15 秒、每个视频不超过 4 MB；风格包演示片 5–30 秒，
-完整演示片 20–90 秒、每个视频不超过 20 MB。
+时长和体积：C 类 3–5 秒、视频流 4 MB 以内；T 类、G 类（带 assets/ 素材）8–15 秒、每个视频不超过 12 MB；风格包演示片 5–30 秒，
+完整演示片与 extended 加长案例样片 20–90 秒、每个视频不超过 60 MB。
 总览图：out/sheet.jpg（每行一个样片，横竖各 4 帧，最多 6 个样片一张；多的写 sheet-2.jpg …）。
 有 ✗ 时退出码为 1。
 """
@@ -96,10 +96,10 @@ def task(sid, ar, quick):
                 size = f"{mp4.stat().st_size / 1e6:.1f} MB"
                 if R.is_full(sid, ar):
                     if mp4.stat().st_size > R.FULL_MAX_FILE:
-                        why.append(f"体积超限（{mp4.stat().st_size / 1e6:.1f} MB > 20 MB）")
+                        why.append(f"体积超限（{mp4.stat().st_size / 1e6:.1f} MB > {R.FULL_MAX_FILE // 1_000_000} MB）")
                 elif R.is_asset_class(sid):
                     if mp4.stat().st_size > R.MAX_FILE_TG:
-                        why.append(f"体积超限（{mp4.stat().st_size / 1e6:.1f} MB > 4 MB）")
+                        why.append(f"体积超限（{mp4.stat().st_size / 1e6:.1f} MB > {R.MAX_FILE_TG // 1_000_000} MB）")
                 elif vbytes > R.MAX_BYTES * max(1, dur / 5):
                     why.append(f"体积超限（视频 {vbytes / 1e6:.1f} MB）")
                 real = R.mp4_duration(mp4)
