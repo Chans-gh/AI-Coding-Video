@@ -1,4 +1,4 @@
-# T 类：公共领域素材（35 种）
+# T 类：公共领域素材（40 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -671,3 +671,98 @@
 - 样片代码：[samples/T-035/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-035)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[NASA](https://images.nasa.gov/details/What%20Are%20the%20Dangers%20of%20Going%20to%20Space)
+
+<a id="T-036"></a>
+
+## T-036 个性化年度报告批量生成
+
+![个性化年度报告批量生成](../images/T-036.jpg)
+
+```text
+用「个性化年度报告批量生成」：由同一套参数化视频模板驱动两组明确标明的匿名模拟个人年度行为数据（晨光读者 vs 代码夜行者），实时切换 52 周×7 天热力图格、核心指标卡、峰值月份与专属成就徽章，直观演示「1 套代码模板 → N 份差异化个人年报」的批量出片管线，并标注匿名脱敏与隐私不落库边界。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 批注与前后对比
+- 适合：App 用户年度盘点批量出片、学习/运动个人成长回顾、团队成员个性化年终卡
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-036/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-036)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-037"></a>
+
+## T-037 研究报告与制度文档转视频
+
+![研究报告与制度文档转视频](../images/T-037.jpg)
+
+```text
+用「研究报告与制度文档转视频」：基于一份真实排版的多页开放研究简报（含逐页扫描图与页码坐标清单），在三维纸面运镜下先以荧光高亮描出第 1 页核心结论，再翻页聚焦第 2 页指标柱状图与引用依据；随后演示「原文表 3-1 指标修订（v1.0 → v1.1）」如何触发标注与结论卡片自动同步更新，并给出适用边界与局限声明。
+```
+
+- 内容类型：企业培训和课件
+- 素材：照片 · 数据
+- 技术类型：批注与前后对比 · 数据可视化
+- 适合：企业研究报告速览、内部制度修订宣贯、政策白皮书与论文要点解读
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-037/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-037)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-038"></a>
+
+## T-038 新闻更正与持续事件追踪
+
+![新闻更正与持续事件追踪](../images/T-038.jpg)
+
+```text
+用「新闻更正与持续事件追踪」：围绕 NASA 公开可核验的旅行者一号遥测故障与修复事件，采用新闻编辑部更正卡片风格——先回放 v1 初报（2023-11-14 通信乱码），随即盖下红色「UPDATE · 事实更新」编审印章划掉过期判断，推入 2024-04-20 与 2024-06-13 两轮官方进展对照表、来源时间线与改片差异记录，完整示范负责任的持续追踪与更正流程。
+```
+
+- 内容类型：新闻资讯解说
+- 素材：数据
+- 技术类型：批注与前后对比 · 数据可视化
+- 适合：科技与财经事件追踪、新闻核查与更正通报、版本演进时间线复盘
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-038/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-038)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[NASA JPL](https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/)
+
+<a id="T-039"></a>
+
+## T-039 企业岗位 SOP 操作与纠错培训
+
+![企业岗位 SOP 操作与纠错培训](../images/T-039.jpg)
+
+```text
+用「企业岗位 SOP 操作与纠错培训」：以真实可核验的「生产配置发布前四步灰度核查」为例，搭配 Playwright 真实录制的内部发布控制台操作画面与结构化步骤清单；先按步拆解拉取快照、Diff 校验、5% 灰度与回滚基线，随后以红绿双栏直观对照「跳过校验直接全量推送」的典型错误示范与标准合规动作，标注 SOP v2.4 可按配置一键重渲。
+```
+
+- 内容类型：企业培训和课件
+- 素材：录屏 · 数据
+- 技术类型：录屏增强 · 批注与前后对比
+- 适合：企业新员工岗位培训、研发/运维标准操作流程（SOP）宣导、合规与纠错演练
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-039/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-039)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-040"></a>
+
+## T-040 长访谈多主题切片短视频
+
+![长访谈多主题切片短视频](../images/T-040.jpg)
+
+```text
+用「长访谈多主题切片短视频」：基于一段 54 秒公共领域宇航员访谈长素材及其逐词时间轴与人脸追踪轨迹，顶部全景波形条标出三段完整保留上下文的主题切片（历史跨度 / 时代转折 / 开放协作），下方同步播放对应实拍原声片段并配实时双语高亮字幕与上下文完整性徽标，直观呈现「一次转录、多条不失真拆条」的播客与访谈生产方法。
+```
+
+- 内容类型：播客和访谈可视化
+- 素材：录像 · 数据
+- 技术类型：高光切片 · 自动改画幅 · 剪辑与字幕
+- 适合：播客与深度访谈矩阵拆条、创始人专访金句系列、发布会长录像多主题分发
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-040/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-040)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[NASA](https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission)

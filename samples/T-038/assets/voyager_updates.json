@@ -1,0 +1,35 @@
+{
+ "event": "NASA 旅行者一号星际遥测故障与修复追踪",
+ "source_org": "NASA Jet Propulsion Laboratory (JPL)",
+ "source_url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/",
+ "v1_initial": {
+  "date": "2023-11-14",
+  "tag": "v1.0 初报",
+  "headline": "旅行者一号回传重复二进制乱码，科学遥测中断",
+  "status": "故障原因未明，地面无法解读工程健康状态",
+  "risk": "若飞行数据子系统（FDS）永久失效，任务或提前终止"
+ },
+ "v2_correction": {
+  "date": "2024-04-20",
+  "tag": "v2.0 更正与进展",
+  "headline": "JPL 定位 3% 损坏存储芯片并重编代码，工程遥测恢复可读",
+  "diff_rows": [
+   {
+    "field": "故障根因",
+    "old": "未知通信中断",
+    "new": "FDS 单块 3% 内存芯片损坏"
+   },
+   {
+    "field": "处理方案",
+    "old": "重启系统尝试失败",
+    "new": "拆分代码重映射至其余可用内存区"
+   },
+   {
+    "field": "最终结果",
+    "old": "科学数据中断",
+    "new": "2024-06-13 四台科学仪器全部恢复回传"
+   }
+  ],
+  "edit_log": "改片记录：替换镜 2 状态卡，保留 v1 初报时间轴并叠加官方更正依据"
+ }
+}
