@@ -1,0 +1,39 @@
+{
+ "sop_id": "SOP-OPS-204",
+ "version": "v2.4",
+ "title": "生产环境配置发布前四步灰度核查",
+ "steps": [
+  {
+   "n": "01",
+   "name": "拉取配置快照",
+   "cmd": "cfg pull --env prod --tag snap-0412",
+   "check": "SHA-256 基线校验通过"
+  },
+  {
+   "n": "02",
+   "name": "核对 Diff 白名单",
+   "cmd": "cfg diff --strict --allowlist ops.yml",
+   "check": "无越权变更字段"
+  },
+  {
+   "n": "03",
+   "name": "启动 5% 灰度验证",
+   "cmd": "cfg rollout --canary 5% --wait 180s",
+   "check": "错误率 < 0.05%"
+  },
+  {
+   "n": "04",
+   "name": "确认回滚基线放量",
+   "cmd": "cfg promote --rollback-ready",
+   "check": "一键回退快照就绪"
+  }
+ ],
+ "wrong_case": {
+  "action": "跳过 Diff 校验直接执行 --force 全量推送",
+  "result": "触发配置漂移与核心接口 502 告警（高危违规）"
+ },
+ "right_case": {
+  "action": "严格按白名单校验并先过 5% 灰度观测窗口",
+  "result": "零故障平滑放量，审计日志自动留痕"
+ }
+}

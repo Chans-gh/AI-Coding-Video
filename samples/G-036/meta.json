@@ -1,0 +1,10 @@
+{
+ "en_name": "Fictional brand positioning & scene film",
+ "en_how": "Full 4-beat corporate brand film for an original fictional clean-tech brand (Qinglan Energy): golden-hour microgrid drone video opening, solid-state battery lab & zero-carbon waterfront charging hub proof scenes, editorial Swiss typography, and clean brand lockup with AI-fiction disclosure.",
+ "tech": [
+  "HTML/CSS",
+  "Canvas 2D",
+  "Playwright",
+  "ffmpeg"
+ ]
+}

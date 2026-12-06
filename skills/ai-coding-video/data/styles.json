@@ -1,5 +1,5 @@
 {
- "count": 281,
+ "count": 289,
  "styles": [
   {
    "id": "C-001",
@@ -9169,6 +9169,146 @@
    ]
   },
   {
+   "id": "G-036",
+   "class": "G",
+   "name": "虚构品牌定位与场景宣传片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-036.jpg",
+   "prompt": "用「虚构品牌定位与场景宣传片」：以原创虚构清洁能源品牌「青澜储能」为例，区别于纯抽象片头，在 15 秒内完整走完「品牌定位开场（风光微电网航拍视频）→ 核心研发与场景依据（固态储能实验室与零碳港口充电枢纽）→ 指标背书与品牌落版」四段式叙事；搭配瑞士编辑部冷峻排版、稳健男声公开音色旁白与角标「原创虚构品牌 · AI 生成视觉」。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "生图",
+    "生视频",
+    "语音合成"
+   ],
+   "techniques": [
+    "分镜到成片编排",
+    "语音合成驱动"
+   ],
+   "fit": "科技企业品牌形象片、组织使命与业务场景介绍、新品生态发布会暖场片",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-036/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-036"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-037",
+   "class": "G",
+   "name": "活动宣传与会后回顾双版联展",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-037.jpg",
+   "prompt": "用「活动宣传与会后回顾双版联展」：围绕同一场开放代码影像日活动，前半段（0–7.5 秒）呈现「会前报名宣传版」，以动态日程卡、三轨议程、时间地点与报名入口引爆期待；后半段（7.5–15 秒）无缝切入「会后现场回顾版」，通过三张统一影调的活动示意画面（主会场、工作坊、互动展台）叠加参会成果数据，全程显著标明「AI 示意画面 · 非真实拍摄现场」，守住真实与生成边界。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "生图",
+    "语音合成"
+   ],
+   "techniques": [
+    "分镜到成片编排",
+    "语音合成驱动"
+   ],
+   "fit": "峰会/工作坊会前预热与会后复盘、社区活动双阶段宣传、品牌线下沙龙回顾",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-037/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-037"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-038",
+   "class": "G",
+   "name": "同脚本三画风独立对照演绎",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-038.jpg",
+   "prompt": "用「同脚本三画风独立对照演绎」：不改变任何事实与脚本内容（城市雨水花园削减 65% 地表径流），连续展示同一核心科普脚本的三种完全独立视觉表现方法——第一段纯矢量扁平信息图（SVG 剖面与动态数据流）、第二段手工分层纸艺微缩插画（立体卡纸光影与手写体注记）、第三段写实建筑生态影像（阳光雨后生态草沟视频叠玻璃遥测 HUD），底部常驻对照条清晰标出「同事实脚本 · 仅替换视觉表达」。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "生图",
+    "生视频",
+    "语音合成"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "分镜到成片编排",
+    "语音合成驱动"
+   ],
+   "fit": "多风格视觉提案比稿、同脚本跨渠道风格改版教学、AI 影像表达方法对照课程",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-038/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-038"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -10710,6 +10850,234 @@
     {
      "label": "NASA",
      "url": "https://images.nasa.gov/details/What%20Are%20the%20Dangers%20of%20Going%20to%20Space"
+    }
+   ]
+  },
+  {
+   "id": "T-036",
+   "class": "T",
+   "name": "个性化年度报告批量生成",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-036.jpg",
+   "prompt": "用「个性化年度报告批量生成」：由同一套参数化视频模板驱动两组明确标明的匿名模拟个人年度行为数据（晨光读者 vs 代码夜行者），实时切换 52 周×7 天热力图格、核心指标卡、峰值月份与专属成就徽章，直观演示「1 套代码模板 → N 份差异化个人年报」的批量出片管线，并标注匿名脱敏与隐私不落库边界。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "批注与前后对比"
+   ],
+   "fit": "App 用户年度盘点批量出片、学习/运动个人成长回顾、团队成员个性化年终卡",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-036/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-036"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-037",
+   "class": "T",
+   "name": "研究报告与制度文档转视频",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-037.jpg",
+   "prompt": "用「研究报告与制度文档转视频」：基于一份真实排版的多页开放研究简报（含逐页扫描图与页码坐标清单），在三维纸面运镜下先以荧光高亮描出第 1 页核心结论，再翻页聚焦第 2 页指标柱状图与引用依据；随后演示「原文表 3-1 指标修订（v1.0 → v1.1）」如何触发标注与结论卡片自动同步更新，并给出适用边界与局限声明。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "企业研究报告速览、内部制度修订宣贯、政策白皮书与论文要点解读",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-037/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-037"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-038",
+   "class": "T",
+   "name": "新闻更正与持续事件追踪",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-038.jpg",
+   "prompt": "用「新闻更正与持续事件追踪」：围绕 NASA 公开可核验的旅行者一号遥测故障与修复事件，采用新闻编辑部更正卡片风格——先回放 v1 初报（2023-11-14 通信乱码），随即盖下红色「UPDATE · 事实更新」编审印章划掉过期判断，推入 2024-04-20 与 2024-06-13 两轮官方进展对照表、来源时间线与改片差异记录，完整示范负责任的持续追踪与更正流程。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "新闻资讯解说",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "科技与财经事件追踪、新闻核查与更正通报、版本演进时间线复盘",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-038/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-038"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "NASA JPL",
+     "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/"
+    }
+   ]
+  },
+  {
+   "id": "T-039",
+   "class": "T",
+   "name": "企业岗位 SOP 操作与纠错培训",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-039.jpg",
+   "prompt": "用「企业岗位 SOP 操作与纠错培训」：以真实可核验的「生产配置发布前四步灰度核查」为例，搭配 Playwright 真实录制的内部发布控制台操作画面与结构化步骤清单；先按步拆解拉取快照、Diff 校验、5% 灰度与回滚基线，随后以红绿双栏直观对照「跳过校验直接全量推送」的典型错误示范与标准合规动作，标注 SOP v2.4 可按配置一键重渲。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "录屏",
+    "数据"
+   ],
+   "techniques": [
+    "录屏增强",
+    "批注与前后对比"
+   ],
+   "fit": "企业新员工岗位培训、研发/运维标准操作流程（SOP）宣导、合规与纠错演练",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-039/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-039"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-040",
+   "class": "T",
+   "name": "长访谈多主题切片短视频",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-040.jpg",
+   "prompt": "用「长访谈多主题切片短视频」：基于一段 54 秒公共领域宇航员访谈长素材及其逐词时间轴与人脸追踪轨迹，顶部全景波形条标出三段完整保留上下文的主题切片（历史跨度 / 时代转折 / 开放协作），下方同步播放对应实拍原声片段并配实时双语高亮字幕与上下文完整性徽标，直观呈现「一次转录、多条不失真拆条」的播客与访谈生产方法。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "播客和访谈可视化",
+   "materials": [
+    "录像",
+    "数据"
+   ],
+   "techniques": [
+    "高光切片",
+    "自动改画幅",
+    "剪辑与字幕"
+   ],
+   "fit": "播客与深度访谈矩阵拆条、创始人专访金句系列、发布会长录像多主题分发",
+   "verified": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-040/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-040"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "NASA",
+     "url": "https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission"
     }
    ]
   }

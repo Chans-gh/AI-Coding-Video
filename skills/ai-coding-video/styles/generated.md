@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（35 种）
+# G 类：AI 生成素材（38 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -669,5 +669,62 @@
 - 适合：AI 数字人知识博主、课程概念讲解口播、企业虚拟讲师短视频
 - 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/G-035/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-035)
+- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-036"></a>
+
+## G-036 虚构品牌定位与场景宣传片
+
+![虚构品牌定位与场景宣传片](../images/G-036.jpg)
+
+```text
+用「虚构品牌定位与场景宣传片」：以原创虚构清洁能源品牌「青澜储能」为例，区别于纯抽象片头，在 15 秒内完整走完「品牌定位开场（风光微电网航拍视频）→ 核心研发与场景依据（固态储能实验室与零碳港口充电枢纽）→ 指标背书与品牌落版」四段式叙事；搭配瑞士编辑部冷峻排版、稳健男声公开音色旁白与角标「原创虚构品牌 · AI 生成视觉」。
+```
+
+- 内容类型：品牌宣传片
+- 素材：生图 · 生视频 · 语音合成
+- 技术类型：分镜到成片编排 · 语音合成驱动
+- 适合：科技企业品牌形象片、组织使命与业务场景介绍、新品生态发布会暖场片
+- 技术（已验证）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-036/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-036)
+- 技术（建议）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-037"></a>
+
+## G-037 活动宣传与会后回顾双版联展
+
+![活动宣传与会后回顾双版联展](../images/G-037.jpg)
+
+```text
+用「活动宣传与会后回顾双版联展」：围绕同一场开放代码影像日活动，前半段（0–7.5 秒）呈现「会前报名宣传版」，以动态日程卡、三轨议程、时间地点与报名入口引爆期待；后半段（7.5–15 秒）无缝切入「会后现场回顾版」，通过三张统一影调的活动示意画面（主会场、工作坊、互动展台）叠加参会成果数据，全程显著标明「AI 示意画面 · 非真实拍摄现场」，守住真实与生成边界。
+```
+
+- 内容类型：品牌宣传片
+- 素材：生图 · 语音合成
+- 技术类型：分镜到成片编排 · 语音合成驱动
+- 适合：峰会/工作坊会前预热与会后复盘、社区活动双阶段宣传、品牌线下沙龙回顾
+- 技术（已验证）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-037/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-037)
+- 技术（建议）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-038"></a>
+
+## G-038 同脚本三画风独立对照演绎
+
+![同脚本三画风独立对照演绎](../images/G-038.jpg)
+
+```text
+用「同脚本三画风独立对照演绎」：不改变任何事实与脚本内容（城市雨水花园削减 65% 地表径流），连续展示同一核心科普脚本的三种完全独立视觉表现方法——第一段纯矢量扁平信息图（SVG 剖面与动态数据流）、第二段手工分层纸艺微缩插画（立体卡纸光影与手写体注记）、第三段写实建筑生态影像（阳光雨后生态草沟视频叠玻璃遥测 HUD），底部常驻对照条清晰标出「同事实脚本 · 仅替换视觉表达」。
+```
+
+- 内容类型：知识科普讲解
+- 素材：生图 · 生视频 · 语音合成
+- 技术类型：生图加代码动画 · 分镜到成片编排 · 语音合成驱动
+- 适合：多风格视觉提案比稿、同脚本跨渠道风格改版教学、AI 影像表达方法对照课程
+- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 样片代码：[samples/G-038/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-038)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
