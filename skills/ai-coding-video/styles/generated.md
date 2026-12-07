@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（43 种）
+# G 类：AI 生成素材（45 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -821,5 +821,43 @@
 - 适合：职业成长经验分享、行业观察与高管观点专栏、商业纪录片风个人 IP 深度表达
 - 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/G-043/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-043)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-044"></a>
+
+## G-044 企业综合宣传片
+
+![企业综合宣传片](../images/G-044.jpg)
+
+```text
+用「企业综合宣传片」：直接读取真实企业官网（以环球青藤 hqwx.com 为例），截取无弹窗的品牌升级顶栏、五大战略入口、云私塾 7.0 智慧平台产品矩阵与八大课程类目导航等真实页面资产，与四段原生 1080p 商业大片级 AI 实景镜头（建工晨光大桥、AI 科技工作室、暖光学习成长、日出城市航拍）虚实融合；代码层提炼官网翡翠绿、科技蓝与云私塾紫蓝品牌 VI，五幕 TVC 快切编排依次展开 23 周年品牌升级、云私塾 7.0 四大能力卡片联动、八大课程导航实时扫描高亮、以科技赋能奋斗者与双叶萌芽 Logo 烫光落版，配行政男声高清旁白与弦乐大片配乐。
+```
+
+- 内容类型：品牌宣传片
+- 素材：照片 · 生视频
+- 技术类型：图生视频与首尾帧 · 语音合成驱动 · 分镜到成片编排
+- 适合：企业官网品牌升级宣传片、科技与教育公司形象 TVC、年度战略发布片与虚实结合商业广告
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-044/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-044)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[环球青藤](https://www.hqwx.com/)
+
+<a id="G-045"></a>
+
+## G-045 活动现场回顾
+
+![活动现场回顾](../images/G-045.jpg)
+
+```text
+用「活动现场回顾」：22 秒高燃行业峰会暨科技展览 Aftermovie（加长高画质档），先由脚本自动计算六路 1080p 现场与人物素材（千人曲面主舞台、白色西装主旨演讲、AI 机械臂展区、现场探馆走播、圆桌思辨、压轴礼花欢呼）的帧间运动能量高光窗口，并用节拍检测算法提取配乐精确 133.78 BPM 的 49 拍时间网格；代码层开场以 6 格实时素材池逐拍扫描打分并锁定高光区间，随后严丝合缝踩在 4 拍重拍切入人物×现场大镜头混剪，中段提速为 2 拍斜切双分屏高燃连击并叠实时音频 EQ 脉冲条，尾声一拍一卡弹射四张滚屏数据总结卡（参会人数、论坛场次、展商规模与全网触达）定格收尾。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：生视频 · 数据
+- 技术类型：节拍对齐剪辑 · 高光切片 · 图生视频与首尾帧
+- 适合：行业峰会与大型展览会后回顾（Aftermovie）、发布会快闪燃剪、品牌线下活动数据总结片
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-045/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-045)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

@@ -1,4 +1,4 @@
-# T 类：公共领域素材（40 种）
+# T 类：公共领域素材（41 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -766,3 +766,22 @@
 - 样片代码：[samples/T-040/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-040)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[NASA](https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission)
+
+<a id="T-041"></a>
+
+## T-041 PPT/PDF 课程转视频
+
+![PPT/PDF 课程转视频](../images/T-041.jpg)
+
+```text
+用「PPT/PDF 课程转视频」：以 50 页真实港交所上市公司业绩公告（腾讯控股 2026 Q3 业绩公布，0700.HK）为例，先由脚本提炼 5 页核心财务与运营单页并导出精确表格行与段落像素坐标；代码层开场将多页文档以扑克扇形动态展开并重组为三步精读课程大纲，随后在双栏教学舞台中随新闻主播中文旁白逐页翻动、平滑微距缩放聚焦关键财务行，以正片叠底荧光笔涂抹和错峰红框标签精准划出原文依据，另一侧同步驱动分部营收增速柱图、剔除新 AI 投入后的 Non-IFRS 利润还原桥（含 P.03 Hy4/WorkBuddy 生态实锤卡）与单季资本开支 5 倍飙升柱图，结尾汇总三步课程笔记与出处标注。
+```
+
+- 内容类型：企业培训和课件
+- 素材：照片 · 数据
+- 技术类型：文稿转片 · 批注与前后对比 · 数据可视化
+- 适合：财报与研报 PDF 课程化精读、PPT 培训课件自动转讲解视频、长文档结构化拆解与企业内训
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-041/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-041)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
