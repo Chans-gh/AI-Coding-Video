@@ -34,10 +34,10 @@ def score(m):
     a_dir = HERE / "assets"
     dur = m.dur
 
-    # 1. CC0 演播室轻柔 Lofi 配乐（开场与落幕自然呼吸，对白期间柔和让位）
+    # 1. CC0 演播室轻柔 Lofi 配乐（开场 0-1.45s 与收尾 21.85-22.80s 纯音乐呼吸，对白期间柔和让位）
     mus = loop_music(a_dir / "music.mp3", dur, xf=1.5)
     t = np.arange(len(mus)) / SR
-    env = np.full(len(mus), 0.11, dtype=np.float32)
+    env = np.full(len(mus), 0.09, dtype=np.float32)
 
     def ramp(t0, t1, v0, v1):
         mask = (t >= t0) & (t < t1)
@@ -47,29 +47,31 @@ def score(m):
     def hold(t0, t1, v):
         env[(t >= t0) & (t < t1)] = v
 
-    ramp(0.0, 0.35, 0.0, 0.34)
-    hold(0.35, 1.50, 0.34)
-    ramp(1.50, 1.85, 0.34, 0.09)
-    hold(1.85, 20.85, 0.09)
-    ramp(20.85, 21.30, 0.09, 0.28)
-    ramp(21.30, dur, 0.28, 0.0)
+    ramp(0.0, 0.30, 0.0, 0.34)
+    hold(0.30, 1.20, 0.34)
+    ramp(1.20, 1.48, 0.34, 0.09)
+    hold(1.48, 21.75, 0.09)
+    ramp(21.75, 22.10, 0.09, 0.30)
+    ramp(22.10, dur, 0.30, 0.0)
     m.put(mus * env[:, None], 0.0, 0.85)
 
-    # 2. 四段 Grok 1.5 原生中文问答对白（与 scene.js 多机位切点 1:1 严格对齐）
-    q1 = fade(load(a_dir / "cam_b_q1.mp3", ss=0.0, dur=4.65), 0.03, 0.10)
-    a1 = fade(load(a_dir / "cam_c_a1.mp3", ss=0.0, dur=7.00), 0.03, 0.12)
-    q2 = fade(load(a_dir / "cam_b_q2.mp3", ss=0.20, dur=3.10), 0.03, 0.10)
-    a2 = fade(load(a_dir / "cam_c_a2.mp3", ss=0.0, dur=5.45), 0.03, 0.18)
+    # 2. 四段 Grok 1.5 原生中文问答对白（严格 1:1 对齐 scene.js 起止点 1.45 / 6.10 / 13.10 / 16.20）
+    #    每段对白完全说完后才切回静音双人全景（A2 结束于 16.20 + 5.57 = 21.77s，21.85s 切收尾）
+    q1 = fade(load(a_dir / "cam_b_q1.mp3", ss=0.0, dur=4.65), 0.02, 0.10)
+    a1 = fade(load(a_dir / "cam_c_a1.mp3", ss=0.0, dur=7.00), 0.02, 0.12)
+    q2 = fade(load(a_dir / "cam_b_q2.mp3", ss=0.20, dur=3.10), 0.02, 0.10)
+    a2 = fade(load(a_dir / "cam_c_a2.mp3", ss=0.0, dur=5.68), 0.02, 0.16)
 
-    m.put(q1, 1.80, 1.00, pan=-0.10)
-    m.put(a1, 6.45, 1.00, pan=0.10)
-    m.put(q2, 13.45, 1.00, pan=-0.10)
-    m.put(a2, 16.55, 1.00, pan=0.10)
+    m.put(q1, 1.45, 1.00, pan=-0.10)
+    m.put(a1, 6.10, 1.00, pan=0.10)
+    m.put(q2, 13.10, 1.00, pan=-0.10)
+    m.put(a2, 16.20, 1.00, pan=0.10)
 
     # 3. 极克制的广电导播台机位/分屏切换微音效（CC0）
     tick = load(a_dir / "sfx_tick.mp3")
     swish = load(a_dir / "sfx_swish.mp3")
-    for tk in (1.78, 6.43, 8.83, 10.63, 16.53):
+    for tk in (1.43, 6.08, 10.73, 16.18):
         m.put(tick, tk, 0.14)
-    m.put(swish, 13.40, 0.26)   # 双机位交锋分屏切入
-    m.put(swish, 20.90, 0.18)   # 拉回双人全景收尾
+    m.put(swish, 8.46, 0.24)    # 双机位倾听反应分屏切入
+    m.put(swish, 13.06, 0.26)   # 双机位交锋追问分屏切入
+    m.put(swish, 21.80, 0.18)   # 说完后拉回双人全景微笑收尾
