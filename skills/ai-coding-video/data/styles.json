@@ -1,5 +1,5 @@
 {
- "count": 294,
+ "count": 297,
  "styles": [
   {
    "id": "C-001",
@@ -9534,6 +9534,94 @@
    ]
   },
   {
+   "id": "G-044",
+   "class": "G",
+   "name": "企业综合宣传片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-044.jpg",
+   "prompt": "用「企业综合宣传片」：直接读取真实企业官网（以环球青藤 hqwx.com 为例），截取无弹窗的品牌升级顶栏、五大战略入口、云私塾 7.0 智慧平台产品矩阵与八大课程类目导航等真实页面资产，与四段原生 1080p 商业大片级 AI 实景镜头（建工晨光大桥、AI 科技工作室、暖光学习成长、日出城市航拍）虚实融合；代码层提炼官网翡翠绿、科技蓝与云私塾紫蓝品牌 VI，五幕 TVC 快切编排依次展开 23 周年品牌升级、云私塾 7.0 四大能力卡片联动、八大课程导航实时扫描高亮、以科技赋能奋斗者与双叶萌芽 Logo 烫光落版，配行政男声高清旁白与弦乐大片配乐。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "照片",
+    "生视频"
+   ],
+   "techniques": [
+    "图生视频与首尾帧",
+    "语音合成驱动",
+    "分镜到成片编排"
+   ],
+   "fit": "企业官网品牌升级宣传片、科技与教育公司形象 TVC、年度战略发布片与虚实结合商业广告",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-044/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-044"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "环球青藤",
+     "url": "https://www.hqwx.com/"
+    }
+   ]
+  },
+  {
+   "id": "G-045",
+   "class": "G",
+   "name": "活动现场回顾",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-045.jpg",
+   "prompt": "用「活动现场回顾」：22 秒高燃行业峰会暨科技展览 Aftermovie（加长高画质档），先由脚本自动计算六路 1080p 现场与人物素材（千人曲面主舞台、白色西装主旨演讲、AI 机械臂展区、现场探馆走播、圆桌思辨、压轴礼花欢呼）的帧间运动能量高光窗口，并用节拍检测算法提取配乐精确 133.78 BPM 的 49 拍时间网格；代码层开场以 6 格实时素材池逐拍扫描打分并锁定高光区间，随后严丝合缝踩在 4 拍重拍切入人物×现场大镜头混剪，中段提速为 2 拍斜切双分屏高燃连击并叠实时音频 EQ 脉冲条，尾声一拍一卡弹射四张滚屏数据总结卡（参会人数、论坛场次、展商规模与全网触达）定格收尾。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "生视频",
+    "数据"
+   ],
+   "techniques": [
+    "节拍对齐剪辑",
+    "高光切片",
+    "图生视频与首尾帧"
+   ],
+   "fit": "行业峰会与大型展览会后回顾（Aftermovie）、发布会快闪燃剪、品牌线下活动数据总结片",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-045/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-045"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -11303,6 +11391,50 @@
     {
      "label": "NASA",
      "url": "https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission"
+    }
+   ]
+  },
+  {
+   "id": "T-041",
+   "class": "T",
+   "name": "PPT/PDF 课程转视频",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-041.jpg",
+   "prompt": "用「PPT/PDF 课程转视频」：以 50 页真实港交所上市公司业绩公告（腾讯控股 2026 Q3 业绩公布，0700.HK）为例，先由脚本提炼 5 页核心财务与运营单页并导出精确表格行与段落像素坐标；代码层开场将多页文档以扑克扇形动态展开并重组为三步精读课程大纲，随后在双栏教学舞台中随新闻主播中文旁白逐页翻动、平滑微距缩放聚焦关键财务行，以正片叠底荧光笔涂抹和错峰红框标签精准划出原文依据，另一侧同步驱动分部营收增速柱图、剔除新 AI 投入后的 Non-IFRS 利润还原桥（含 P.03 Hy4/WorkBuddy 生态实锤卡）与单季资本开支 5 倍飙升柱图，结尾汇总三步课程笔记与出处标注。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "文稿转片",
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "财报与研报 PDF 课程化精读、PPT 培训课件自动转讲解视频、长文档结构化拆解与企业内训",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-041/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-041"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
     }
    ]
   }
