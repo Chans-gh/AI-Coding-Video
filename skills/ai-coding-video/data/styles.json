@@ -1,5 +1,5 @@
 {
- "count": 297,
+ "count": 299,
  "styles": [
   {
    "id": "C-001",
@@ -9612,6 +9612,94 @@
    "render_code": {
     "path": "samples/G-045/",
     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-045"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-046",
+   "class": "G",
+   "name": "实拍岗位操作培训",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-046.jpg",
+   "prompt": "用「实拍岗位操作培训」：22.5 秒门店标准作业（SOP）实操教学片（以精品咖啡门店 4 步出品流程为例），锚定同一咖啡师角色跨「称粉布粉 → 15kg 水平压粉 → 9 Bar 恒压萃取 → 60℃ 奶泡拉花」四道工序保持一致光照与吧台动线，并由视觉追踪脚本逐帧导出粉碗、压粉锤、双流萃取口与拉花杯口的归一化坐标轨迹；代码层顶部布置四步操作识别进度条，画内叠加精密拐角对象追踪靶框、2.2× 圆形光学局部放大镜（压粉步内置 0.0° 水平参考线）、侧边实时勾选质检单与底部无框分步字幕，尾声呈现四步微缩实证条与「SOP 4/4 核查通过 · 准予出品」认证印章。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "生视频",
+    "数据"
+   ],
+   "techniques": [
+    "追踪与姿态叠加",
+    "角色一致性",
+    "语音合成驱动"
+   ],
+   "fit": "餐饮茶饮门店岗位 SOP 培训、零售/制造标准作业指导书（WI）、新人入职实操考核与质检复核",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-046/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-046"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "G-047",
+   "class": "G",
+   "name": "正误对比与纠错教学",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-047.jpg",
+   "prompt": "用「正误对比与纠错教学」：24.8 秒物品组装排错教学片（以摄影三脚架快装板防滑脱组装为例），同机位同布光生成「错误平推虚搭并最终侧滑跌落」「正确 30° 斜卡入槽拧紧锁止」与「讲师轻提复检」三段实拍感视频，并按红阳极氧化快装板色域逐帧追踪导出运动轨迹；代码层四幕依次完成：50/50 实时双屏正误对照与滑脱定格警示、追踪光学聚光灯局部高亮叠加 0.5× 慢动作回放与红色错因折线标注、纯 Canvas 2D 45° 燕尾槽力学剖面动画解析单侧悬空倾覆原理，以及 2.2× 局部放大镜三步正确操作示范与轻提复检防滑脱口诀落版。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "生视频",
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "追踪与姿态叠加",
+    "语音合成驱动"
+   ],
+   "fit": "硬件与器材组装纠错、安全隐患警示教学、产品使用避坑指南、售后客服高频误操作排查",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-047/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-047"
    },
    "pack": null,
    "refs": [
