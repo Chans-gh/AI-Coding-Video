@@ -34,17 +34,23 @@ scene({
       ev_crowd: vCrowd,
     };
 
-    // 根据真实拍点数组计算当前瞬间节拍冲击值 (0..1，落地即 1 迅速指数衰减)
+    // 根据真实拍点数组计算当前瞬间节拍脉冲 (0..1，带 35ms 丝滑起幅 + 指数回落，避免硬跳)
     function beatImpulse(t) {
       let best = 0;
       for (let i = 0; i < BEATS.length; i++) {
         const dt = t - BEATS[i];
-        if (dt >= 0 && dt < 0.28) {
-          const v = Math.exp(-dt * 12.5);
+        if (dt >= -0.035 && dt < 0.30) {
+          const v = dt < 0 ? eOutCubic((dt + 0.035) / 0.035) : Math.exp(-dt * 10.5);
           if (v > best) best = v;
         }
       }
       return best;
+    }
+
+    // 单向丝滑卡点推镜曲线：切镜前 0.32s 顺滑推入，随后匀速柔推，永不回缩抽搐
+    function smoothShotZoom(lt, dur, base = 1.01, punch = 0.042, drift = 0.038) {
+      const p = clamp(lt / Math.max(0.1, dur), 0, 1);
+      return base + punch * eOutCubic(clamp(lt / 0.32, 0, 1)) + drift * p;
     }
 
     function currentBeatIndex(t) {
@@ -145,9 +151,9 @@ scene({
       ctx.restore();
     }
 
-    // 斜切双分屏辅助函数（人物 × 现场高燃连击）
+    // 斜切双分屏辅助函数（人物 × 现场高燃连击：单向丝滑推镜 + 光束随拍脉动）
     function drawDiagSplit(vA, vB, labelA, labelB, lt, pulse, panYA = 0, panYB = 0) {
-      const sl = 1.04 + 0.05 * pulse + lt * 0.05;
+      const sl = smoothShotZoom(lt, 0.90, 1.02, 0.032, 0.035);
       const skew = (LAND ? 110 : 0) * sc;
 
       if (LAND) {
@@ -283,7 +289,8 @@ scene({
         for (let i = 0; i < 6; i++) {
           const c = HL.clips[i];
           const v = VMAP[c.id];
-          const vEl = await videoAt(v, Math.min(4.92, (c.in * 0.5) + t * 0.55), { mode: 'clamp' });
+          // 1:1 原生 30fps 零重复帧顺滑播放（每条素材 4.033s，覆盖 0..3.809s 全程不抽帧）
+          const vEl = await videoAt(v, t, { mode: 'clamp' });
           const col = i % cols, row = Math.floor(i / cols);
           const x = padX + col * (cellW + gap);
           const y = topArea + row * (cellH + gap);
@@ -294,7 +301,8 @@ scene({
           rr(ctx, x, y, cellW, cellH, 12 * sc);
           ctx.clip();
           const panY = c.id === 'ev_host' ? cellH * 0.14 : 0;
-          drawCoverVideo(vEl, x, y, cellW, cellH, locked ? 1.05 : 1.0, 0, panY);
+          const lockZoom = locked ? lerp(1.0, 1.045, eOutCubic(clamp((t - lockTimes[i]) / 0.35, 0, 1))) : 1.0;
+          drawCoverVideo(vEl, x, y, cellW, cellH, lockZoom, 0, panY);
           // 未锁定时微压暗，锁定瞬间提亮闪光
           ctx.fillStyle = locked ? `rgba(56,189,248,${justLock ? 0.22 : 0.04})` : 'rgba(5,9,20,0.48)';
           ctx.fillRect(x, y, cellW, cellH);
@@ -323,11 +331,11 @@ scene({
           ctx.fillStyle = locked ? '#FACC15' : '#94A3B8';
           ctx.fillText(locked ? `★ ${c.score} LOCKED` : `SCAN ${Math.round(62 + (t * 25 + i * 7) % 30)}%`, x + cellW - 12 * sc, y + cellH - barH + 17 * sc);
 
-          // 高光区间时间轴条（0..5s）
+          // 高光区间时间轴条（0..4.03s）
           const trX = x + 12 * sc, trW = cellW - 24 * sc, trY = y + cellH - 16 * sc, trH = 6 * sc;
           ctx.fillStyle = 'rgba(148,163,184,0.28)';
           ctx.fillRect(trX, trY, trW, trH);
-          const inP = c.in / 5.0, outP = c.out / 5.0;
+          const inP = c.in / 4.03, outP = c.out / 4.03;
           ctx.fillStyle = locked ? '#FACC15' : '#38BDF8';
           ctx.fillRect(trX + trW * inP, trY, trW * (outP - inP), trH);
           ctx.restore();
@@ -353,14 +361,13 @@ scene({
       }
 
       // ════════════════════════════════════════════════════════
-      // ACT 2 (3.809 - 10.984s): 4 拍重拍卡点人物×现场大镜头混剪
+      // ACT 2 (3.809 - 10.984s): 4 拍重拍卡点人物×现场大镜头混剪（纯 1:1 帧 + 丝滑单向推镜）
       // ════════════════════════════════════════════════════════
       else if (t < 10.984) {
-        const beatKick = 1.03 + 0.045 * pulse;
         if (t < 5.603) {
           const lt = t - 3.809;
-          const elSt = await videoAt(vStage, Math.min(4.92, 3.10 + lt * 1.0), { mode: 'clamp' });
-          drawCoverVideo(elSt, 0, 0, W, H, beatKick + lt * 0.03, 0, 0);
+          const elSt = await videoAt(vStage, 2.10 + lt, { mode: 'clamp' });
+          drawCoverVideo(elSt, 0, 0, W, H, smoothShotZoom(lt, 1.794, 1.01, 0.045, 0.045), 0, 0);
           // 居中峰会巨幕主标题炸出
           const p = eOutCubic(clamp(lt / 0.38, 0, 1));
           ctx.fillStyle = 'rgba(5,9,20,0.34)';
@@ -381,27 +388,36 @@ scene({
           ctx.restore();
         } else if (t < 7.396) {
           const lt = t - 5.603;
-          const elKn = await videoAt(vKeynote, Math.min(4.92, 1.90 + lt * 1.0), { mode: 'clamp' });
-          drawCoverVideo(elKn, 0, 0, W, H, beatKick + lt * 0.025, 0, 0);
+          const elKn = await videoAt(vKeynote, 1.50 + lt, { mode: 'clamp' });
+          drawCoverVideo(elKn, 0, 0, W, H, smoothShotZoom(lt, 1.793), 0, 0);
           drawShotBadge('KEYNOTE · 主旨演讲', '前沿洞见 · 定义下一代智能', '行业领袖齐聚主舞台，68 场深度趋势分享', lt, '#38BDF8');
         } else if (t < 9.190) {
           const lt = t - 7.396;
-          const elBt = await videoAt(vBooth, Math.min(4.92, 1.70 + lt * 1.0), { mode: 'clamp' });
-          drawCoverVideo(elBt, 0, 0, W, H, beatKick + lt * 0.025, 0, 0);
+          const elBt = await videoAt(vBooth, 1.35 + lt, { mode: 'clamp' });
+          drawCoverVideo(elBt, 0, 0, W, H, smoothShotZoom(lt, 1.794), 0, 0);
           drawShotBadge('TECH EXPO · 智造展区', '具身智能与 AI 硬件实景交互', '140+ 领军科技展商沉浸式展台零距离体验', lt, '#FACC15');
         } else {
           const lt = t - 9.190;
-          const elHs = await videoAt(vHost, Math.min(4.92, 2.00 + lt * 1.0), { mode: 'clamp' });
+          const elHs = await videoAt(vHost, 1.65 + lt, { mode: 'clamp' });
           // 给走播人物头部留出更舒展的呼吸构图
-          drawCoverVideo(elHs, 0, 0, W, H, beatKick + lt * 0.025, 0, (LAND ? 52 : 68) * sc);
+          drawCoverVideo(elHs, 0, 0, W, H, smoothShotZoom(lt, 1.794), 0, (LAND ? 52 : 68) * sc);
           drawShotBadge('ON SITE · 现场走播', '直击万平展馆高能人气现场', '全天候探馆互动与新品首发实景直击', lt, '#34D399');
         }
 
-        // 切镜瞬间白闪卡点反馈
+        // 边缘极柔拍点光晕呼吸（不抖画面，保留音乐节奏能量）
+        if (pulse > 0.04) {
+          const eg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+          eg.addColorStop(0, 'rgba(56,189,248,0)');
+          eg.addColorStop(1, `rgba(56,189,248,${(0.11 * pulse).toFixed(3)})`);
+          ctx.fillStyle = eg;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 切镜瞬间柔化白闪卡点反馈
         for (const ct of [3.809, 5.603, 7.396, 9.190]) {
           const dt = t - ct;
-          if (dt >= 0 && dt < 0.14) {
-            ctx.fillStyle = `rgba(224,242,254,${((1 - dt / 0.14) * 0.38).toFixed(3)})`;
+          if (dt >= 0 && dt < 0.16) {
+            ctx.fillStyle = `rgba(224,242,254,${(Math.pow(1 - dt / 0.16, 2) * 0.34).toFixed(3)})`;
             ctx.fillRect(0, 0, W, H);
           }
         }
@@ -412,29 +428,28 @@ scene({
       // ACT 3 (10.984 - 17.263s): 圆桌 → 2 拍斜切双屏高燃连击 → 压轴礼花
       // ════════════════════════════════════════════════════════
       else if (t < 17.263) {
-        const beatKick = 1.03 + 0.05 * pulse;
         if (t < 12.778) {
           const lt = t - 10.984;
-          const elPn = await videoAt(vPanel, Math.min(4.92, 1.20 + lt * 1.0), { mode: 'clamp' });
-          drawCoverVideo(elPn, 0, 0, W, H, beatKick + lt * 0.03, 0, 0);
+          const elPn = await videoAt(vPanel, 0.95 + lt, { mode: 'clamp' });
+          drawCoverVideo(elPn, 0, 0, W, H, smoothShotZoom(lt, 1.794), 0, 0);
           drawShotBadge('ROUNDTABLE · 圆桌思辨', '跨界碰撞 · 产学研深度对话', '多场高峰圆桌共探产业落地新范式', lt, '#C084FC');
         } else if (t < 13.675) {
           const lt = t - 12.778;
-          const [elA1, elB1] = await Promise.all([videoAt(vKeynote, 3.1 + lt, { mode: 'clamp' }), videoAt(vStage, 1.2 + lt, { mode: 'clamp' })]);
+          const [elA1, elB1] = await Promise.all([videoAt(vKeynote, 2.50 + lt, { mode: 'clamp' }), videoAt(vStage, 0.90 + lt, { mode: 'clamp' })]);
           drawDiagSplit(elA1, elB1, 'KEYNOTE · 人物演讲', 'STAGE · 千人主会场', lt, pulse, (LAND ? 44 : 46) * sc, 0);
         } else if (t < 14.572) {
           const lt = t - 13.675;
-          const [elA2, elB2] = await Promise.all([videoAt(vHost, 2.3 + lt, { mode: 'clamp' }), videoAt(vBooth, 2.5 + lt, { mode: 'clamp' })]);
+          const [elA2, elB2] = await Promise.all([videoAt(vHost, 2.00 + lt, { mode: 'clamp' }), videoAt(vBooth, 2.10 + lt, { mode: 'clamp' })]);
           drawDiagSplit(elA2, elB2, 'HOST · 现场探馆', 'EXPO · 具身智能展台', lt, pulse, 42 * sc, 0);
         } else if (t < 15.469) {
           const lt = t - 14.572;
-          const [elA3, elB3] = await Promise.all([videoAt(vPanel, 2.6 + lt, { mode: 'clamp' }), videoAt(vCrowd, 0.8 + lt, { mode: 'clamp' })]);
+          const [elA3, elB3] = await Promise.all([videoAt(vPanel, 2.20 + lt, { mode: 'clamp' }), videoAt(vCrowd, 0.60 + lt, { mode: 'clamp' })]);
           drawDiagSplit(elA3, elB3, 'PANEL · 思想交锋', 'FINALE · 热烈反响', lt, pulse);
         } else {
           // 15.469 - 17.263s: 压轴满屏金色礼花欢呼高潮
           const lt = t - 15.469;
-          const elCr1 = await videoAt(vCrowd, Math.min(4.92, 2.65 + lt * 1.15), { mode: 'clamp' });
-          drawCoverVideo(elCr1, 0, 0, W, H, beatKick + lt * 0.04, 0, 0);
+          const elCr1 = await videoAt(vCrowd, 2.10 + lt, { mode: 'clamp' });
+          drawCoverVideo(elCr1, 0, 0, W, H, smoothShotZoom(lt, 1.794, 1.01, 0.048, 0.055), 0, 0);
           ctx.fillStyle = 'rgba(5,9,20,0.28)';
           ctx.fillRect(0, 0, W, H);
           const cp = eOutCubic(clamp(lt / 0.35, 0, 1));
@@ -451,10 +466,18 @@ scene({
           ctx.restore();
         }
 
+        if (pulse > 0.04) {
+          const eg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+          eg.addColorStop(0, 'rgba(250,204,21,0)');
+          eg.addColorStop(1, `rgba(250,204,21,${(0.09 * pulse).toFixed(3)})`);
+          ctx.fillStyle = eg;
+          ctx.fillRect(0, 0, W, H);
+        }
+
         for (const ct of [10.984, 12.778, 13.675, 14.572, 15.469]) {
           const dt = t - ct;
-          if (dt >= 0 && dt < 0.14) {
-            ctx.fillStyle = `rgba(255,255,255,${((1 - dt / 0.14) * 0.42).toFixed(3)})`;
+          if (dt >= 0 && dt < 0.16) {
+            ctx.fillStyle = `rgba(255,255,255,${(Math.pow(1 - dt / 0.16, 2) * 0.36).toFixed(3)})`;
             ctx.fillRect(0, 0, W, H);
           }
         }
@@ -466,8 +489,8 @@ scene({
       // ════════════════════════════════════════════════════════
       else {
         const lt = t - 17.263;
-        const elCr2 = await videoAt(vCrowd, Math.min(4.95, 3.8 + lt * 0.22), { mode: 'clamp' });
-        drawCoverVideo(elCr2, 0, 0, W, H, 1.12 + lt * 0.02, 0, 0);
+        const elCr2 = await videoAt(vCrowd, lt, { mode: 'pingpong' });
+        drawCoverVideo(elCr2, 0, 0, W, H, 1.08 + lt * 0.015, 0, 0);
 
         const dimA = lerp(0.76, 0.88, eOutCubic(clamp(lt / 0.55, 0, 1)));
         ctx.fillStyle = `rgba(5,10,22,${dimA.toFixed(3)})`;
