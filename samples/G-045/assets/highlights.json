@@ -6,8 +6,8 @@
       "label": "主会场全景灯光",
       "tag": "STAGE",
       "score": 98.2,
-      "in": 3.1,
-      "out": 4.9,
+      "in": 2.1,
+      "out": 3.9,
       "selected": true
     },
     {
@@ -16,8 +16,8 @@
       "label": "主旨演讲高光",
       "tag": "KEYNOTE",
       "score": 97.1,
-      "in": 1.9,
-      "out": 3.7,
+      "in": 1.5,
+      "out": 3.3,
       "selected": true
     },
     {
@@ -26,8 +26,8 @@
       "label": "AI 机械臂展区",
       "tag": "EXPO",
       "score": 98.2,
-      "in": 1.7,
-      "out": 3.5,
+      "in": 1.35,
+      "out": 3.15,
       "selected": true
     },
     {
@@ -36,8 +36,8 @@
       "label": "现场走播探馆",
       "tag": "HOST",
       "score": 97.6,
-      "in": 2.2,
-      "out": 4.0,
+      "in": 1.65,
+      "out": 3.45,
       "selected": true
     },
     {
@@ -46,8 +46,8 @@
       "label": "圆桌思想交锋",
       "tag": "PANEL",
       "score": 97.9,
-      "in": 1.2,
-      "out": 3.0,
+      "in": 0.95,
+      "out": 2.75,
       "selected": true
     },
     {
@@ -56,8 +56,8 @@
       "label": "全场起立欢呼",
       "tag": "FINALE",
       "score": 98.2,
-      "in": 3.1,
-      "out": 4.9,
+      "in": 2.1,
+      "out": 3.9,
       "selected": true
     }
   ],
