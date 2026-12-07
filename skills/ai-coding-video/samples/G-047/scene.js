@@ -750,23 +750,24 @@ scene({
           const [tx, ty] = geom.map(tr[0], tr[1]);
           drawReticle(tx, ty, 92 * sc, 92 * sc, COL.ok, 0.92);
 
-          // 追踪点旁轻盈复检确认标
+          // 追踪点左侧纯净墙面处轻盈复检确认标（完全避开讲师面部）
           const pTag = eOutQuart(clamp((lt - 0.55) / 0.45, 0, 1));
           if (pTag > 0.01) {
             ctx.save();
             ctx.globalAlpha = pTag;
-            const px = clamp(tx + 68 * sc, W * 0.54, W - 260 * sc);
-            const py = ty - 6 * sc;
-            drawHairline(tx + 46 * sc, ty, px, py, COL.ok, 1.6);
+            const bw = 224 * sc;
+            const px = clamp(tx - 64 * sc - bw, 36 * sc, W * 0.36);
+            const py = clamp(ty, 130 * sc, H - 280 * sc);
+            drawHairline(tx - 46 * sc, ty, px + bw, py, COL.ok, 1.6);
             ctx.fillStyle = 'rgba(10,24,20,0.84)';
-            rr(ctx, px, py - 24 * sc, 218 * sc, 48 * sc, 8 * sc);
+            rr(ctx, px, py - 24 * sc, bw, 48 * sc, 8 * sc);
             ctx.fill();
             ctx.fillStyle = COL.ok;
             ctx.fillRect(px, py - 24 * sc, 3.5 * sc, 48 * sc);
             ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
             ctx.font = `800 ${16 * sc}px "Noto Sans SC", sans-serif`;
             ctx.fillStyle = '#A7F3D0';
-            ctx.fillText('✓ 轻提复检 · 零松动', px + 14 * sc, py);
+            ctx.fillText('✓ 轻提复检 · 零松动', px + 16 * sc, py);
             ctx.restore();
           }
 

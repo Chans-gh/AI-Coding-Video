@@ -20,7 +20,7 @@
       "file": "assets/asm_check.mp4",
       "kind": "生视频",
       "model": "grok-imagine-video-1.5 (first-last-frame from gpt-image-2.5-flare keyframe)",
-      "prompt": "Steady bright Scandinavian studio medium training shot. The poised East Asian woman instructor in a crisp white zip-up sporty top stands behind the birch workbench holding the assembled mirrorless camera locked completely flush onto the crimson quick-release plate and black tripod ball head, giving two firm upward safety pull-checks with one hand while steadying the tripod head with the other to confirm zero wobble, then smiling warmly and nodding reassuringly toward camera. No text, no watermark.",
+      "prompt": "Steady bright Scandinavian studio medium training shot. The poised East Asian woman instructor in a crisp white zip-up sporty top stands calmly behind the birch workbench. The matte-black mirrorless camera stays permanently bolted onto the crimson quick-release plate and black tripod ball head with zero separation. Her right hand grips the camera body while her left hand checks the silver locking knob, then she gently lifts the entire tripod-and-camera assembly together as one rigid locked unit and sets it steadily down with a calm closed-mouth smile and nod. No talking, no text, no watermark.",
       "license": "AI 生成视频，随本仓库按 MIT 发布",
       "credit": "视频 AI 生成（讲师成品轻提复检示范）"
     },
