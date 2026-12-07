@@ -34,7 +34,17 @@ const BROLL_CUES = [
 
 async function arollAt(s, t) {
   if (t < 10.0) {
-    return await videoAt(s.aroll1, t, { mode: 'clamp' });
+    // aroll_p1 原片 0.00-0.95s 为闭口微笑缓冲，第一句「在家手冲咖啡总觉得发苦？」11 个音节的实际口型落在 0.95-2.40s；
+    // 2.40s 起与原声 1:1 严格对齐。此处将 0.00-2.40s 精确重映射至对应音素帧，彻底消除前 2 秒闭口说话问题。
+    let vt = t;
+    if (t < 0.06) {
+      vt = lerp(0.90, 0.96, t / 0.06);
+    } else if (t < 2.15) {
+      vt = lerp(0.96, 2.38, (t - 0.06) / (2.15 - 0.06));
+    } else if (t < 2.40) {
+      vt = lerp(2.38, 2.40, (t - 2.15) / (2.40 - 2.15));
+    }
+    return await videoAt(s.aroll1, vt, { mode: 'clamp' });
   }
   return await videoAt(s.aroll2, t - 10.0, { mode: 'clamp' });
 }
