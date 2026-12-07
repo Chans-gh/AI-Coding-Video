@@ -397,9 +397,10 @@ html[data-lang="en"] .row-lab { min-width: 6.6em; }
 .lb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px; }
 .lb .card-meta { margin: 0; }
 .lb .card-meta code { color: rgba(255, 255, 255, .6); }
-.lb-btns { display: flex; gap: 8px; }
-.lb-btns button { font: 700 13px/1 var(--mono); padding: 9px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; background: transparent; color: #fff; cursor: pointer; }
-.lb-btns button:hover { border-color: #fff; }
+.lb-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-btns button, .lb-btns a { font: 700 13px/1 var(--mono); padding: 9px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; background: transparent; color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.lb-btns button:hover, .lb-btns a:hover { border-color: #fff; }
+.lb-dl { border-color: rgba(255, 255, 255, .48) !important; background: rgba(255, 255, 255, .08) !important; }
 .lb-close { background: rgba(255, 255, 255, .12) !important; }
 
 

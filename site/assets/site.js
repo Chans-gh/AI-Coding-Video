@@ -241,10 +241,15 @@
     cur = c;
     const id = c.id, ar = root.dataset.ar;
     lb.dataset.ar = ar;
-    lv.poster = `media/s/${id}-${ar}.jpg`; lv.src = `media/${id}-${ar}.mp4`;
+    lv.poster = `media/s/${id}-${ar}.jpg`; lv.src = `media/m/${id}-${ar}.mp4`;
     lv.muted = false; lv.play().catch(() => {});
     lb.querySelector('.lb-id').textContent = id;
     lb.querySelector('.lb-name').innerHTML = c.querySelector('.card-meta h4').innerHTML;
+    const dl = lb.querySelector('.lb-dl');
+    if (dl) {
+      dl.href = `${lb.dataset.release || 'media/'}${id}-${ar}.mp4`;
+      dl.download = `${id}-${ar}.mp4`;
+    }
   }
   function lbStep(d) { const l = matched(), i = l.indexOf(cur); lbShow(l[(i + d + l.length) % l.length]); }
   // 卡片描述：只露两行，放不下的才显示「更多」；鼠标移到「更多」上浮出全文，移出卡片描述区收起；触屏上点「更多」开关，点别处收起

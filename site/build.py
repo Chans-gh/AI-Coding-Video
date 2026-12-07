@@ -27,10 +27,12 @@ SKILL = REPO_DIR / "skills" / "ai-coding-video"
 SAMPLES = REPO_DIR / "samples"
 PACKS = REPO_DIR / "packs"
 _MEDIA = REPO_DIR / "media.json"
-LISTED = json.loads(_MEDIA.read_text(encoding="utf-8"))["files"] if _MEDIA.exists() else {}
+_MEDIA_DATA = json.loads(_MEDIA.read_text(encoding="utf-8")) if _MEDIA.exists() else {}
+LISTED = _MEDIA_DATA.get("files", {})
+RELEASE_BASE = _MEDIA_DATA.get("release", "https://github.com/Chans-gh/AI-Coding-Video/releases/download/media/")
 FONTSRC = Path(os.environ.get("FONTSRC") or SAMPLES / "node_modules" / "@fontsource")
 
-VERSION = "v22 · 2026-11-27"
+VERSION = "v23 · 2026-12-07"
 CASE_ORDER = ["news-artemis", "course-first-video", "shop-handbag"]  # 「真实应用」卡片的先后：第 1、2、3 支
 REPO = "https://github.com/Chans-gh/AI-Coding-Video"
 BRANCH = "main"
@@ -241,12 +243,13 @@ def gallery(styles, ids):
       <button type="button" class="pg-next">{both("下一页", "Next")}</button>
       <span class="pg-info"><span lang="zh">共 <b class="pg-total"></b> 支</span><span lang="en"><b class="pg-total"></b> samples</span></span>
     </nav>
-    <dialog class="lb" id="lightbox" aria-label="样片 / Sample">
+    <dialog class="lb" id="lightbox" data-release="{esc(RELEASE_BASE)}" aria-label="样片 / Sample">
       <div class="lb-in">
         <video controls playsinline loop></video>
         <div class="lb-bar">
           <div class="card-meta"><code class="lb-id"></code><h4 class="lb-name"></h4></div>
           <div class="lb-btns">
+            <a class="lb-dl" href="#" target="_blank" rel="noopener" download>{both("下载 1080p 原片", "Download 1080p")}</a>
             <button type="button" class="lb-prev">{both("上一支", "Previous")}</button>
             <button type="button" class="lb-next">{both("下一支", "Next")}</button>
             <button type="button" class="lb-close">{both("关闭", "Close")}</button>
@@ -578,7 +581,7 @@ def case_html(n, c, by):
       <div class="case-main">
         <div class="case-screen"><video data-src="media/case-{n}-mid.mp4" data-poster="media/case-{n}.jpg" controls playsinline preload="none" aria-label="{esc(c["title"])}"></video></div>
         <div class="case-bar" data-dur="{end:.2f}">{bar}<i class="cb-head" aria-hidden="true"></i></div>
-        <p class="case-links"><a href="media/case-{n}.mp4">{both("原版 1080p", "Full 1080p")}</a><a href="{REPO}/tree/{BRANCH}/cases/{n}">{both("分镜脚本和代码", "Storyboard & code")}</a><a href="{REPO}/blob/{BRANCH}/cases/{n}/log.md">{both("制作记录", "Production log")}</a></p>
+        <p class="case-links"><a href="{esc(RELEASE_BASE)}case-{n}.mp4" target="_blank" rel="noopener" download>{both("下载原版 1080p", "Download 1080p")}</a><a href="{REPO}/tree/{BRANCH}/cases/{n}">{both("分镜脚本和代码", "Storyboard & code")}</a><a href="{REPO}/blob/{BRANCH}/cases/{n}/log.md">{both("制作记录", "Production log")}</a></p>
       </div>
       <div class="case-side">
         <ol class="case-toc">{toc}</ol>
