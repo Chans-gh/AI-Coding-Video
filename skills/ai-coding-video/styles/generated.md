@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（40 种）
+# G 类：AI 生成素材（43 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -765,4 +765,61 @@
 - 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/G-040/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-040)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-041"></a>
+
+## G-041 双人多机位专业访谈
+
+![双人多机位专业访谈](../images/G-041.jpg)
+
+```text
+用「双人多机位专业访谈」：22 秒广播级演播室双人专业问答样片（加长高画质档），锚定两位差异化原创数字人角色资产，先经生图模型生成光影、胡桃木格栅背景与桌面电容麦完全一致的 A/B/C 三机位定妆帧，再用视频模型生成 5 段原生 1080p 音画同生中文问答实拍镜头；代码层按导播时间轴在 A 机双人全景、B 机主持人单机位、C 机嘉宾单机位与双机位交锋分屏间精准切换，基于实测音频 RMS 包络实时点亮当前说话人的声纹识别胶囊（HOST / GUEST），利用逐帧人脸追踪坐标驱动 9:16 竖屏丝滑跟焦裁切（Auto Reframing），底部配合双色 Q&A 问答徽标与关键词高亮字幕。
+```
+
+- 内容类型：播客和访谈可视化
+- 素材：生视频
+- 技术类型：多机位同步 · 自动改画幅 · 音画同生视频
+- 适合：行业大咖双人访谈、播客视频化切片、专业对话栏目多机位剪辑与横转竖自动跟焦示范
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-041/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-041)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-042"></a>
+
+## G-042 生活知识口播与 B-roll 混剪
+
+![生活知识口播与 B-roll 混剪](../images/G-042.jpg)
+
+```text
+用「生活知识口播与 B-roll 混剪」：20 秒居家生活科普口播样片《手冲咖啡 92℃ 黄金法则》（加长高画质档），以两段末帧无缝衔接的 1080p 原生中文口型口播为主线（A-roll），搭配三段高质感微距实拍风格 B-roll（鹅颈壶蒸汽测温、V60 闷蒸鼓泡、琥珀咖啡滴落）；代码层以语义映射表 BROLL_CUES 驱动四种主辅切换语法——全屏 A-roll 抛悬念、L-cut 声画延续切入全屏 B-roll、圆角主播画中画（PiP）叠大幅微距镜头、1:1 主辅双屏同步对照及回归全屏三点速记收尾，同步叠出 92℃ 温区条、30s 环形闷蒸计时、1:15 粉水比卡与逐词弹性高亮动态字幕。
+```
+
+- 内容类型：口播 / 数字人
+- 素材：生视频
+- 技术类型：数字人口播 · 音画同生视频 · 剪辑与字幕
+- 适合：生活技巧科普、美食饮品知识口播、居家好物经验分享与短视频 A/B-roll 节奏混剪
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-042/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-042)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-043"></a>
+
+## G-043 职场观点多景别情境讲解
+
+![职场观点多景别情境讲解](../images/G-043.jpg)
+
+```text
+用「职场观点多景别情境讲解」：20 秒纪录片质感职场洞察个人独白样片《定义交付标准》（加长高画质档），同一位写实数字人讲者在现代高空写字楼空间内连续跨越三档电影景别——WS 远景落地窗长廊跟拍行走、MS 中景玻璃会议室条理阐释、CU 夕阳落地窗近景特写直视压轴，三段 1080p 原生中文口型与环境声 1:1 严格同步；代码层平滑编排「单屏人物屏 → 58/42 人物屏 + 办公场景屏双屏联动（含思维对照卡）→ 纯场景屏都市暮色全幅（配交付三要素依次点亮与画外音延续）→ 近景人物屏压轴落版」，兼顾横竖双画幅高级杂志质感。
+```
+
+- 内容类型：口播 / 数字人
+- 素材：生视频
+- 技术类型：角色一致性 · 音画同生视频 · 分镜到成片编排
+- 适合：职业成长经验分享、行业观察与高管观点专栏、商业纪录片风个人 IP 深度表达
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-043/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-043)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
