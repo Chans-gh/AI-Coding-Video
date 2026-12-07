@@ -7,11 +7,11 @@
 | `src/index.html` | 页面模板，`{{…}}` 是占位符 | 改文案改这里 |
 | `assets/site.css`、`assets/site.js` | 样式和交互 | 直接改 |
 | `build.py` | 填模板、拷样片、裁字体；`--page` 只出页面和字体 | 本地预览时跑；发布时由 CI 跑 |
-| `small.py` | 把 `media/` 里的原版视频、静帧缩小成卡片用的小版，放进 `media/s/`（卡片长边 768、风格包 1280，H.264 CRF 27）；首页轮播的几支（`HERO`，第一支是默认）另出 1280 宽的放进 `media/m/`；原版没变就不重出 | `build.py` 和发布时自动调用 |
+| `small.py` | 从 `media/` 原版增量生成两档网页派生文件：`media/s/`（卡片长边 768、风格包 1280，CRF 27）、`media/m/`（首页轮播 `HERO` 与 Lightbox 弹窗共用的流畅播放版，长边 1280、CRF 25 + 96k AAC，原版 ≤ 1 MB 直接复用）；按原版 `sha256` 比对，没变就不重出；在 CI 里生成后自动清理 `media/` 根目录冗余原版副本 | `build.py` 和发布时自动调用 |
 | `llms.txt` | 给 AI 检索用的简介和文档链接（[llms.txt 约定](https://llmstxt.org/)），页面 `<head>` 里另有 canonical、Open Graph 分享卡片 | 直接改；README 改了定位或入口时一起改 |
 | `index.html` | 生成物 | 不进仓库，发布时生成 |
 | `fonts/` | 按页面用到的字裁出来的字体（思源黑体、思源宋体、JetBrains Mono，均为 OFL） | 生成物，不进仓库，发布时生成 |
-| `media/` | 样片视频和静帧，从 `samples/` 拷来；`media/s/` 是卡片用的小版，`media/m/` 是首页大视频。卡片的视频和静帧都是快滚到时才由 `site.js` 填上；首页大视频用 `media/m/` 的 1280 宽版，放大播放用原版 | 生成物，不进仓库 |
+| `media/` | 样片媒体目录：`media/s/` 是卡片缩略版，`media/m/` 是首页轮播与放大弹窗共用的 1280px 网页流畅播放版（确保 Safari/iOS 全端秒开）；真正无妥协的 CRF 18 1080p 原版留在 GitHub Release「media」，在弹窗和案例区提供「下载 1080p 原片」直链，线上 Pages 打包前由 `small.py` 自动清理冗余原版副本，稳控整站体积在 1 GB 以内 | 生成物，不进仓库 |
 
 ```bash
 cd samples && npm install && cd ..   # 字体来源（@fontsource）
@@ -20,8 +20,8 @@ python3 site/build.py
 cd site && python3 -m http.server   # 本地预览 http://localhost:8000
 ```
 
-页面最底下的「真实应用」一节由 `build.py` 的 `cases_html()` 从 `cases/<名字>/case.json` 生成（设计见 [cases/README.md](../cases/README.md#介绍页模块)）：`status` 是「完成」、成片和封面登记在 `media.json`、每段有实际起止的案例放播放器，其余只出一张「制作中」的卡片。卡片只加载封面 `media/case-<名字>.jpg`，点开才加载中版 `case-<名字>-mid.mp4`；原版 `case-<名字>.mp4` 只给链接。案例的成片不出小版。整支汇总里的「用时和用量」读 `log.md` 末尾「## 汇总」下的表。
+页面最底下的「真实应用」一节由 `build.py` 的 `cases_html()` 从 `cases/<名字>/case.json` 生成（设计见 [cases/README.md](../cases/README.md#介绍页模块)）：`status` 是「完成」、成片和封面登记在 `media.json`、每段有实际起止的案例放播放器，其余只出一张「制作中」的卡片。卡片只加载封面 `media/case-<名字>.jpg`，点开才加载中版 `case-<名字>-mid.mp4`；「下载原版 1080p」直接链接到 GitHub Release「media」里的 `case-<名字>.mp4`。案例的成片不出小版。整支汇总里的「用时和用量」读 `log.md` 末尾「## 汇总」下的表。
 
 卡片上的「技术」一行：C 类取 `styles.json` 的 `verified`（技术标签，点了按技术筛），T、G 类取 `techniques`，中英文名来自 `tags.json` 的 `techniques`；T、G 类下面另有「素材」一行（`materials`）。C 类技术标签不是英文的，英文名登记在 `tags.json` 的 `tags_en`。T、G 类的顶部筛选另有一排「技术」（`site.js` 的 `qtech`，只露出当前类型的技术类型）。卡片描述只露两行，放不下的才显示「更多」，鼠标移上去（触屏上点一下）浮出全文。
 
-版本号和日期写在 `build.py` 的 `VERSION`。推到 `main` 后由 `.github/workflows/pages.yml` 发布到 GitHub Pages（仓库设置里 Pages 的来源选 GitHub Actions）：先 `build.py --page` 按最新的 Skill 数据和样片生成页面和字体，再把静帧从 `samples/`、`packs/` 拷进 `media/`，视频从 Release「media」下载进 `media/`，再跑 `small.py` 出小版（原版和 `small.py` 都没变时直接用缓存；变了就接着上一次的缓存，`small.py` 按内容比，只重出新增或改过的）。需要 ffmpeg（本地没有时 `small.py` 用 imageio-ffmpeg 自带的）。
+版本号和日期写在 `build.py` 的 `VERSION`。推到 `main` 后由 `.github/workflows/pages.yml` 发布到 GitHub Pages（仓库设置里 Pages 的来源选 GitHub Actions）：先 `build.py --page` 按最新的 Skill 数据和样片生成页面和字体，再拷静帧并从 Release「media」下载视频，缓存并运行 `small.py` 增量生成 `media/s/` 与 `media/m/`，且在 CI 中自动清理 `media/` 根目录冗余原版副本（仅保留 `s/`、`m/`、案例中版/封面与 `og:image`），原版 1080p 母带由 Release 直链提供下载。需要 ffmpeg（本地没有时 `small.py` 用 imageio-ffmpeg 自带的）。
