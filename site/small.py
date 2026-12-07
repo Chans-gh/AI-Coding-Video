@@ -2,7 +2,7 @@
 
 读 site/media/ 里的原版 *.mp4、*.jpg（1080p），按用途输出两档并做 sha256 增量缓存（原版没变就不重出）：
 - site/media/s/：卡片缩略版（样片长边 768、风格包 1280，H.264 CRF 27 + 64k AAC）与小静帧；
-- site/media/m/：首页轮播（HERO）与 Lightbox 放大弹窗共用的网页流畅播放版（长边 1280，H.264 CRF 25 + 96k AAC，+faststart；原版 ≤ 1 MB 直接复用不重压，压后更大也留原版；另含 HERO 的 1280 宽静帧）。
+- site/media/m/：首页轮播（HERO）与 Lightbox 放大弹窗共用的网页流畅播放版（长边 1280，H.264 CRF 27 + 80k AAC，+faststart；原版 ≤ 500 KB 直接复用不重压，压后更大也留原版；另含 HERO 的 1280 宽静帧）。
 真正的 CRF 18 高画质原版 1080p 保留在 GitHub Release「media」，弹窗和案例区提供原片直链下载；
 在 GitHub Actions（GITHUB_ACTIONS=true）构建 Pages 时，生成完 s/ 与 m/ 后自动清理 site/media/ 根目录的冗余原版副本，将整站产物稳控在 1 GB 以内。
 需要 ffmpeg（找不到就用 imageio-ffmpeg 自带的）。
@@ -24,8 +24,8 @@ MID_OUT = MEDIA / "m"
 LONG = {"card": 768, "pack": 1280}
 CRF = 27
 WEB_LONG = 1280
-WEB_CRF = 25
-WEB_PASSTHROUGH = 1_000_000   # 原版 ≤ 1 MB 直接复用，不重复转码
+WEB_CRF = 27
+WEB_PASSTHROUGH = 500_000     # 原版 ≤ 500 KB 直接复用，不重复转码
 # 首页轮播的样片，按这个顺序排，第一支是默认；site/build.py 也读这里
 HERO = ("T-001", "G-005", "C-001")
 HERO_LONG = 1280
@@ -65,8 +65,8 @@ def job(src, out=OUT, long=None, seen=None, web=False):
                 return src.name, False, rec
             shutil.copy2(src, dst)
             return src.name, True, rec
-        args = ["-vf", scale(src.name, WEB_LONG), "-c:v", "libx264", "-preset", "medium", "-crf", str(WEB_CRF),
-                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-threads", "2"]
+        args = ["-vf", scale(src.name, WEB_LONG), "-c:v", "libx264", "-preset", "fast", "-crf", str(WEB_CRF),
+                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", "-threads", "2"]
         rec = sha256(src) + " web " + " ".join(args)
         if dst.exists() and rec == (seen or {}).get(src.name):
             return src.name, False, rec
