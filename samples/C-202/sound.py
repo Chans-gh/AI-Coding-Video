@@ -1,17 +1,15 @@
-"""C-202 六段切镜，每秒两拍，低音与整秒的切镜对齐。"""
-from synth import hz, kick, clap, hat, saw, tick, pluck, whoosh
+"""C-202 MoviePy 卡点字卡片头：每 1.5 秒一次强力卡点底鼓与切镜咔哒、扫频转场与终场钟声"""
+from synth import pad, kick, hat, tick, whoosh, impact, bell, hz
 
 
 def score(m):
-    for i, n in enumerate((41, 44, 48, 46, 44, 41)):
-        m.put(kick(m), i, .5)
-        m.put(saw(hz(n), .35, 670), i, .19)
-        m.put(clap(m), i+.5, .23)
-        m.put(pluck(hz(n+24), .33), i+.5, .28)
-        for j in range(4):
-            m.put(hat(m), i+.125+.25*j, .1 if j%2 else .07, pan=.24*(-1)**j)
-        if i != 5:
-            m.put(tick(m, 1900), i+.75, .08)
-    m.put(whoosh(m, .38), .68, .19)
-    m.put(whoosh(m, .54), 2.62, .15)
-    m.put(pluck(hz(72), .92), 5, .3)
+    m.put(pad([hz(48), hz(55), hz(60)], m.dur, cutoff=1400), 0.0, .22)
+    for beat_t in (0.0, 1.5, 3.0, 4.5):
+        m.put(kick(m), beat_t, .36)
+        m.put(tick(m, 2600), beat_t + 0.02, .22)
+        m.put(hat(m), beat_t + .5, .16)
+        m.put(hat(m), beat_t + 1., .1)
+    m.put(whoosh(m, 0.45, 350, 3200), 1.31, .2)
+    m.put(whoosh(m, 0.45, 350, 3200), 2.81, .2)
+    m.put(impact(m), 4.5, .32)
+    m.put(bell(hz(76), 1.2), 4.55, .2)

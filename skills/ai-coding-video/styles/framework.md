@@ -1,4 +1,4 @@
-# 整套视频框架（13 种）
+# 整套视频框架（15 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [技术标签](../tags.md)
 
@@ -50,7 +50,7 @@
 ![HyperFrames 编排发布片](../images/C-198.jpg)
 
 ```text
-用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，在暗色渐变与细网格底上用 GSAP 编排大标题和斜向扫光。网页预览展开成播放器，画面里的元素随进度条分层运动，最后同时展示横竖版的排版效果，配科技发布会节奏电子音。
+用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，暗色渐变与细网格底上由 GSAP 时间轴编排大标题入场、斜向扫光掠过、三张关键指标卡片依次弹入，最后拉出巨型核心数字收尾，横竖屏自适应排版，配科技发布会节奏电子音。
 ```
 
 - 题材：信息讲解与产品发布
@@ -122,7 +122,7 @@
 ![MoviePy 卡点字卡片头](../images/C-202.jpg)
 
 ```text
-用「MoviePy 卡点字卡片头」风格：用 Pillow 画高对比度大字和几何色块，每秒按鼓点换一个关键词，分别让文字拼合、沿斜线入场、跟着低音缩放或拖出残影。用底部的分段进度条串起各镜，交由 MoviePy v2 对齐合成鼓点并导出 MP4。
+用「MoviePy 卡点字卡片头」风格：用 Pillow 批量绘制四张高对比度大字报卡点字卡与几何色块斜边，交由 MoviePy v2 编排按节拍切镜、缓动弹入、轻微推镜与底部全局进度条，并锁定合成电子鼓点时间轴直接导出 MP4。
 ```
 
 - 题材：平面设计与动态排版
@@ -240,3 +240,39 @@
 - 样片代码：[samples/C-211/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-211)
 - 技术（建议）：Skia · NumPy · ffmpeg
 - 参考：[Skia](https://skia.org/) · [skia-python](https://kyamagu.github.io/skia-python/)
+
+<a id="C-214"></a>
+
+## C-214 HyperFrames 网页转场与双画幅
+
+![HyperFrames 网页转场与双画幅](../images/C-214.jpg)
+
+```text
+用「HyperFrames 网页转场与双画幅」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，在暗色渐变与细网格底上用 GSAP 编排大标题和斜向扫光。网页预览展开成播放器，画面里的元素随进度条分层运动，最后同时展示横竖版的排版效果，配科技发布会节奏电子音。
+```
+
+- 题材：信息讲解与产品发布
+- 素材兼容：原生（暗色科技）
+- 适合：网页动效、设计工具演示、响应式布局
+- 技术（已验证）：HyperFrames · HTML/CSS · SVG · GSAP · ffmpeg
+- 样片代码：[samples/C-214/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-214)
+- 技术（建议）：HyperFrames · HTML/CSS · SVG · GSAP · ffmpeg
+- 参考：[HyperFrames](https://github.com/heygen-com/hyperframes)
+
+<a id="C-215"></a>
+
+## C-215 MoviePy 动态大字海报
+
+![MoviePy 动态大字海报](../images/C-215.jpg)
+
+```text
+用「MoviePy 动态大字海报」风格：用 Pillow 画高对比度大字和几何色块，每秒按鼓点换一个关键词，分别让文字拼合、沿斜线入场、跟着低音缩放或拖出残影。用底部的分段进度条串起各镜，交由 MoviePy v2 对齐合成鼓点并导出 MP4。
+```
+
+- 题材：平面设计与动态排版
+- 素材兼容：原生（扁平栅格）
+- 适合：活动开场、节拍快剪、动态排版
+- 技术（已验证）：MoviePy · Pillow · NumPy · ffmpeg
+- 样片代码：[samples/C-215/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-215)
+- 技术（建议）：MoviePy · Pillow · NumPy · ffmpeg
+- 参考：[MoviePy](https://github.com/Zulko/moviepy)

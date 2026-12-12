@@ -1,85 +1,36 @@
-// C-044 暗色科技发布会：芯片从多层晶圆中合拢，切到同一任务的帧率对照，十格刻度最后收束成大数字。
+// C-044 暗色科技发布会：近黑渐变加发丝网格，界面卡片吸附进场、一道扫光、柱状图长起，最后让十倍数字和说明同时停留。
+// 由 opus40 的同名场景改写，横屏重新构图。
 scene({
-  id:'C-044',name:'暗色科技发布会',dur:6,still:5.45,
-  fonts:["700 42px 'Noto Sans SC'","900 116px 'Noto Sans SC'","700 48px 'JetBrains Mono'","420px 'Bebas Neue'"],
-  text:'渲染速度新一代上一代同一任务帧用时秒并行渲染核心每秒帧',
-  draw(g,t){
-    const u=SHORT/1080,w=W/u,h=H/u,white='#fafaff',lilac='#b3abff',blue='#63ddff',low='#a3a5c2';
-    const cn=n=>(n>67?'900 ':'700 ')+n+"px 'Noto Sans SC'",mono=n=>"700 "+n+"px 'JetBrains Mono'";
-    g.save();g.scale(u,u);
-    function words(s,x,y,font,col,align='center'){g.textAlign=align;g.font=font;g.fillStyle=col;g.fillText(s,x,y);}
-    function box(x,y,a,b,r,c){g.fillStyle=c;rr(g,x,y,a,b,r);g.fill();}
-    function grad(x,y,a,b,cs){
-      const c=g.createLinearGradient(x,y,a,b);cs.forEach((v,i)=>c.addColorStop(i/(cs.length-1),v));return c;
+  id: 'C-044', name: '暗色科技发布会', dur: 5, still: 4.53,
+  fonts: ["700 40px 'Noto Sans SC'", "380px 'Bebas Neue'"],
+  text: '渲染速度对比上一代',
+  init() { return { L: LAND ? { glow: [560, 520], cx: 140, cy: [360, 300], num: [1430, 720], cap: 800, ng: [360, 720] } : { glow: [540, 620], cx: 180, cy: [420, 360], num: [540, 1140], cap: 1215, ng: [780, 1150] } }; },
+  draw(ctx, t, s) {
+    const L = s.L;
+    const g = ctx.createRadialGradient(W / 2, H * .37, 50, W / 2, H * .42, LONG * .68); g.addColorStop(0, '#16152A'); g.addColorStop(1, '#05050A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    const acc = '#8B7BFF';
+    const gl = ctx.createRadialGradient(L.glow[0], L.glow[1], 0, L.glow[0], L.glow[1], 500); gl.addColorStop(0, 'rgba(139,123,255,.28)'); gl.addColorStop(1, 'rgba(139,123,255,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+    // card snaps into grid
+    const e = eOutExpo(inv(0, .88, t)), cx = L.cx, cy = lerp(L.cy[0], L.cy[1], e), cw = 720, ch = 480;
+    ctx.save(); ctx.globalAlpha = e; rr(ctx, cx, cy, cw, ch, 28);
+    const cg = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch); cg.addColorStop(0, 'rgba(255,255,255,.10)'); cg.addColorStop(1, 'rgba(255,255,255,.03)'); ctx.fillStyle = cg; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.clip();
+    [0, 1, 2].forEach(i => { ctx.fillStyle = ['#FF5F57', '#FEBC2E', '#28C840'][i]; ctx.beginPath(); ctx.arc(cx + 40 + i * 30, cy + 40, 8, 0, TAU); ctx.fill(); });
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = "700 30px 'Noto Sans SC'"; ctx.fillText('Render Queue', cx + 40, cy + 110);
+    const bars = [.35, .5, .42, .7, .62, .88, 1]; bars.forEach((b, i) => { const h = 220 * b * eOutCubic(inv(.55 + i * .17, 1.18 + i * .17, t)); const bg2 = ctx.createLinearGradient(0, cy + 420 - h, 0, cy + 420); bg2.addColorStop(0, acc); bg2.addColorStop(1, 'rgba(139,123,255,.15)'); ctx.fillStyle = bg2; rr(ctx, cx + 40 + i * 94, cy + 420 - h, 60, h, 10); ctx.fill(); });
+    // light sweep
+    const sx = lerp(-400, 1400, inv(.45, 2.12, t)); const sg = ctx.createLinearGradient(sx - 200, 0, sx + 200, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sg; ctx.save(); ctx.transform(1, 0, -.4, 1, 0, 0); ctx.fillRect(sx - 200, cy, 400 + ch, ch); ctx.restore();
+    ctx.restore();
+    // big number
+    const n = inv(2.12, 4.15, t); if (n > 0) {
+      const v = lerp(1, 10, eOutCubic(n)); ctx.textAlign = 'center';
+      const ng = ctx.createLinearGradient(0, L.ng[0], 0, L.ng[1]); ng.addColorStop(0, '#FFFFFF'); ng.addColorStop(1, acc);
+      ctx.save(); ctx.globalAlpha = smooth(0, .3, n); ctx.shadowColor = 'rgba(139,123,255,.8)'; ctx.shadowBlur = 60 + 24 * Math.exp(-(((t - 3.83) / .3) ** 2)); ctx.fillStyle = ng; ctx.font = "380px 'Bebas Neue'"; ctx.fillText((v >= 9.95 ? '10' : v.toFixed(1)) + '×', L.num[0], L.num[1]); ctx.restore();
+      ctx.globalAlpha = smooth(.5, .9, n); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = "700 40px 'Noto Sans SC'"; ctx.fillText('渲染速度 · 对比上一代', L.num[0], L.cap); ctx.globalAlpha = 1; ctx.textAlign = 'left';
     }
-    const bg=g.createRadialGradient(w*.5,h*.45,0,w*.5,h*.45,Math.max(w,h)*.59);
-    bg.addColorStop(0,'#211950');bg.addColorStop(1,'#030613');box(0,0,w,h,0,bg);
-    for(let i=-28;i<=28;i++){
-      const x=w/2+i*52;
-      box(x,0,1,h,0,'#9b99ff11');box(0,h/2+i*52,w,1,0,'#9b99ff11');
-    }
-    const cut=smooth(1.38,1.84,t),hero=smooth(3.67,4.36,t);
-    if(cut<1){
-      g.save();g.translate(w/2,h*.46);g.globalAlpha=1-cut;g.scale(1+.45*cut,.55+.18*cut);
-      g.rotate(-.63-.16*t);
-      const join=smooth(.05,1.16,t);
-      for(let j=0;j<3;j++){
-        const d=(1-j)*(171*(1-join)+24),sz=510-j*37;
-        g.save();g.translate(-d,d);
-        g.shadowBlur=50;g.shadowColor='#725afa';
-        box(-sz/2,-sz/2,sz,sz,28,grad(-260,-240,260,250,[blue,'#e0ddff','#7467e8','#301c57',lilac]));
-        g.shadowBlur=0;box(-sz/2+6,-sz/2+6,sz-12,sz-12,24,'#100f30');
-        if(j===2){
-          for(let a=0;a<10;a++)for(let b=0;b<10;b++){
-            const x=-191+a*39,y=-191+b*39;
-            box(x,y,32,32,4,grad(x,y,x+32,y+32,[t*12>a+b?blue:'#6657ca','#422e99']));
-          }
-          box(-100,-100,200,200,21,'#131539');words('X2',0,37,mono(109),white);
-        }
-        g.restore();
-      }
-      g.restore();g.globalAlpha=1-cut;words('并行渲染核心',w/2,h*.88,cn(69),white);g.globalAlpha=1;
-    }
-    if(t>1.38&&hero<1){
-      g.save();g.globalAlpha=cut*(1-hero);
-      const x=LAND?224:82,span=w-2*x;
-      const y=h*.32,space=LAND?228:367;
-      words('同一任务，300 帧',w/2,h*.156,cn(77),white);
-      for(let j=0;j<2;j++){
-        const a=y+j*space,q=smooth(1.68+j*.49,2.35+j*.82,t);
-        const color=j?blue:lilac;
-        words(j?'新一代':'上一代',x,a,cn(54),white,'left');
-        words(j?'300 fps':'30 fps',w-x,a,mono(53),color,'right');
-        for(let i=0;i<10;i++){
-          const v=span/10,b=x+i*v,fill=clamp(q*(j?10:1)-i);
-          box(b,a+49,v-9,LAND?83:107,9,'#8984d22d');
-          if(fill>0)box(b,a+49,(v-9)*fill,LAND?83:107,9,grad(b,a+49,b,a+160,['#eeeaff',color,'#6643e5']));
-        }
-      }
-      g.globalAlpha*=smooth(2.83,3.21,t);words('用时  10 秒  →  1 秒',w/2,h*.875,cn(65),white);
-      g.restore();
-    }
-    if(hero>0){
-      g.save();g.translate(w/2,h*.49);g.globalAlpha=hero;
-      for(let k=0;k<10;k++){
-        g.save();g.rotate(k*TAU/10+.24*t);
-        const r=160+450*hero;
-        box(r,0,525*(1-hero)+165,4,2,grad(r,0,r+260,0,[lilac,'#8867fd00']));g.restore();
-      }
-      const size=(LAND?595:501)*(.55+.45*eOutBack(inv(3.83,4.65,t)));
-      g.shadowColor='#7151ffba';g.shadowBlur=59;
-      const sw=(t-4.3)*906-677;
-      const sheen=grad(sw-845,-270,sw+794,95,['#6d55e9','#c9b9ff','#fff','#acb3ff','#5c71f4']);
-      words('10×',0,size*.348,"900 "+size+"px Arial",sheen);
-      g.shadowBlur=0;words('渲染速度',0,LAND?-305:-364,cn(76),white);
-      words('30 fps   →   300 fps',0,LAND?355:383,mono(LAND?52:49),blue);
-      g.restore();
-    }
-    for(const a of [1.59,3.97]){
-      const x=(t-a)*w*2.9;
-      if(Math.abs(x)<w){g.save();g.transform(1,0,-.21,1,w*.61+x,0);
-        box(-136,0,290,h,0,grad(-136,0,154,0,['#9383ff00','#beceff65','#9383ff00']));g.restore();}
-    }
-    g.restore();
   }
 });
