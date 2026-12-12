@@ -1,115 +1,190 @@
-// C-125 机密档案袋：init 里用正弦扭曲的条纹加分形噪声生成木纹桌面；牛皮纸档案夹上压一张米色备忘纸，打字机字按一张时刻表逐字敲出（每个字落下时轻微上下错位）；之后黑色涂抹条从左往右盖住敏感词、荧光笔刷过代号、红铅笔圈出时间并画箭头，“机密”旧橡皮章砸下；回形针和地图图钉是平涂小道具，台灯光圈压暗四周。
-// 风格提示词：用机密档案袋风格：台灯光圈下的深色木桌，牛皮纸档案夹和米色备忘纸，打字机字随旁白逐词敲出，旧橡皮章在关键词上重重砸下，红铅笔箭头和勾、荧光笔划痕、黑色涂抹条、回形针和地图图钉，配打字机、纸张和盖章音效。
-// 题材：印刷、版画与装饰 · 适合：揭秘、内幕、案件和历史档案
+// C-125 机密档案袋：分层绘制木纹、牛皮纸和港区图，打字、涂抹、圈注与落章共享原声音时间线；横版左右排，竖版上下排。
 scene({
-  id: 'C-125', name: '机密档案袋', dur: 5, still: 4.3,
-  fonts: ["700 40px 'Noto Serif SC'", "700 40px 'JetBrains Mono'", "900 80px 'Noto Sans SC'"],
-  text: '绝密行动代号夜莺地点东港码头号仓库时间凌晨点接头人穿灰大衣读后销毁机密档案编号TOPSECRET',
+  id: 'C-125', name: '机密档案袋', dur: 5, still: 4.55,
+  fonts: ["700 48px 'Noto Serif SC'", "700 28px 'JetBrains Mono'", "900 90px 'Noto Sans SC'"],
+  text: '绝密备忘行动代号夜莺地点东港码头号仓库时间凌晨点接头人穿灰大衣读后销毁机密档案编号港区示意图：。0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   init() {
-    const wood = mk(Math.round(W / 2), Math.round(H / 2)), g = wood.getContext('2d');
-    const img = g.createImageData(wood.width, wood.height), d = img.data;
+    const fw = LAND ? 1480 : 936, fh = LAND ? 852 : 1550;
+    const wood = mk(W / 2, H / 2), g = wood.getContext('2d');
+    const img = g.createImageData(wood.width, wood.height), rng = mulberry32(125);
     for (let y = 0; y < wood.height; y++) for (let x = 0; x < wood.width; x++) {
-      const n = fbm(x * .006, y * .05, 4), ring = .5 + .5 * Math.sin((y * .09 + n * 9 + Math.sin(x * .004) * 3)), v = .55 + .3 * ring + .15 * n, i = (y * wood.width + x) * 4;
-      d[i] = 92 * v; d[i + 1] = 56 * v; d[i + 2] = 34 * v; d[i + 3] = 255;
+      const n = fbm(x * .005, y * .044, 4);
+      const grain = Math.sin(y * .45 + n * 22 + 4 * Math.sin(x * .008));
+      const v = .37 + .74 * n + .06 * grain + .11 * rng();
+      img.data.set([91 * v, 51 * v, 30 * v, 255], 4 * (y * wood.width + x));
     }
     g.putImageData(img, 0, 0);
-    return { wood, paper: makePaper('#F1E8D2', { w: 600, h: 800, seed: 125, blot: 8, grain: 14 }) };
+    const file = makePaper('#C59A60', {w: fw, h: fh, seed: 78, blot: 26, grain: 34});
+    const paper = makePaper('#F4EAD1', {w: 830, h: 916, seed: 125, grain: 15});
+    const stamp = mk(450, 224), ink = stamp.getContext('2d');
+    ink.strokeStyle = ink.fillStyle = '#B51516';
+    for (const [inset, width] of [[12, 11], [26, 3]]) {
+      ink.lineWidth = width;
+      rr(ink, inset, inset, 450 - 2 * inset, 224 - 2 * inset, 9); ink.stroke();
+    }
+    ink.textAlign = 'center';
+    ink.font = "900 116px 'Noto Sans SC'"; ink.fillText('机 密', 225, 137);
+    ink.font = "700 25px 'JetBrains Mono'"; ink.fillText('C L A S S I F I E D', 225, 179);
+    // 印泥的缺口随印版一起变换，不能每帧重新闪动。
+    ink.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 5200; i++) {
+      ink.globalAlpha = .3 + .7 * rng();
+      ink.fillRect(rng() * 450, rng() * 224, 1 + rng() ** 4 * 6, .7 + rng() * 2);
+    }
+    const map = makePaper('#E6DDC3', {w: 516, h: 400, seed: 51, grain: 22});
+    const m = map.getContext('2d');
+    m.save(); m.beginPath(); m.rect(16, 16, 484, 322); m.clip();
+    m.translate(218, 170); m.rotate(-.32);
+    for (let j = -5; j < 6; j++) for (let i = -5; i < 7; i++) {
+      const x = i * 75, y = j * 55;
+      m.fillStyle = '#92866A50'; m.fillRect(x, y, 65, 45);
+      for (let h = 0; h < 5; h++) {
+        m.fillStyle = rng() > .48 ? '#81795F80' : '#B1A181';
+        m.fillRect(x + 3 + h * 12, y + 4, 9, 12 + rng() * 24);
+      }
+    }
+    const sea = new Path2D('M-400 74 L-80 74 L-80 128 L-45 128 L-45 74 L-12 74 L-12 95 L38 95 L38 50 L115 50 L115 114 L141 114 L141 50 L168 50 L168 130 L190 130 L190 50 L400 50 L400 400 L-400 400 Z');
+    m.fillStyle = '#83A5AA'; m.fill(sea); m.strokeStyle = '#3C5C62'; m.lineWidth = 3; m.stroke(sea);
+    m.clip(sea); m.strokeStyle = '#F4F0D86B'; m.lineWidth = 1;
+    for (let y = 52; y < 314; y += 7) {
+      m.beginPath(); m.moveTo(-400, y); m.lineTo(400, y); m.stroke();
+    }
+    m.restore();
+    m.strokeStyle = '#313C3744'; m.lineWidth = 1;
+    for (let x = 18; x < 500; x += 48) { m.beginPath(); m.moveTo(x, 16); m.lineTo(x, 338); m.stroke(); }
+    for (let y = 18; y < 338; y += 46) { m.beginPath(); m.moveTo(16, y); m.lineTo(500, y); m.stroke(); }
+    m.strokeStyle = '#605745'; m.strokeRect(16, 16, 484, 322);
+    m.fillStyle = '#36312C'; m.font = "700 25px 'Noto Serif SC'"; m.fillText('港 区 示 意 图', 22, 378);
+    m.font = "700 22px 'JetBrains Mono'"; m.fillText('PIER   /   07', 323, 378);
+    m.fill(new Path2D('M461 35 L446 87 L461 76 L476 87 Z'));
+    return { wood, file, paper, map, stamp, fw, fh };
   },
   draw(ctx, t, s) {
-    const u = SHORT / 1080, INK = '#26221E', RED = '#C3262B';
+    const {fw, fh} = s, BLACK = '#28221D', RED = '#B42720';
+    const text = (str, x, y, font, color = BLACK, align = 'left') => {
+      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(str, x, y);
+    };
+    const mono = px => "700 " + px + "px 'JetBrains Mono'";
+    const serif = px => "700 " + px + "px 'Noto Serif SC'";
+    const layer = (img, x, y, w, h, depth) => {
+      ctx.save(); ctx.shadowBlur = depth; ctx.shadowColor = '#1C0D05A6';
+      ctx.shadowOffsetX = depth * .26; ctx.shadowOffsetY = depth * .58;
+      ctx.drawImage(img, x, y, w, h); ctx.restore();
+    };
     ctx.drawImage(s.wood, 0, 0, W, H);
-    // 档案夹
-    const fw = (LAND ? 1280 : 960) * u, fh = (LAND ? 860 : 1400) * u, fx = (W - fw) / 2 + (LAND ? 60 * u : 0), fy = (H - fh) / 2 + 30 * u;
-    ctx.save(); ctx.translate(fx + fw / 2, fy + fh / 2); ctx.rotate(-.015 + t * .004); ctx.scale(1 + t * .025, 1 + t * .025);   // 镜头缓推 ctx.translate(-fw / 2, -fh / 2);
-    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(16 * u, 22 * u, fw, fh);
-    ctx.fillStyle = '#C49A5E'; rr(ctx, fw * .06, -50 * u, 300 * u, 80 * u, 12 * u); ctx.fill();
-    ctx.fillStyle = INK; ctx.font = `700 ${Math.round(30 * u)}px 'JetBrains Mono'`; ctx.textAlign = 'left'; ctx.fillText('TOP SECRET', fw * .06 + 30 * u, -2 * u);
-    ctx.fillStyle = '#C9A066'; ctx.fillRect(0, 0, fw, fh);
-    ctx.strokeStyle = 'rgba(80,50,20,.25)'; ctx.lineWidth = 2 * u; ctx.strokeRect(14 * u, 14 * u, fw - 28 * u, fh - 28 * u);
-    ctx.fillStyle = 'rgba(80,50,20,.5)'; ctx.font = `700 ${Math.round(26 * u)}px 'JetBrains Mono'`; ctx.textAlign = 'right'; ctx.fillText('档案编号 0125-B', fw - 40 * u, fh - 40 * u);
-    // 备忘纸
-    const pw = (LAND ? 820 : 820) * u, ph = (LAND ? 760 : 1100) * u, px = LAND ? 70 * u : (fw - pw) / 2, py = LAND ? 50 * u : 90 * u;
-    ctx.save(); ctx.translate(px, py); ctx.rotate(.012);
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(8 * u, 10 * u, pw, ph);
-    ctx.drawImage(s.paper, 0, 0, pw, ph);
-    ctx.fillStyle = INK; ctx.font = `700 ${Math.round(46 * u)}px 'Noto Serif SC'`; ctx.textAlign = 'center'; ctx.fillText('绝 密 备 忘', pw / 2, 90 * u);
-    ctx.fillRect(60 * u, 116 * u, pw - 120 * u, 3 * u);
-    // 打字：一行一行，每字 0.05 秒
-    const LINES = ['行动代号：夜莺', '地点：东港码头 7 号仓库', '时间：凌晨 3 点', '接头人：穿灰大衣', '读后销毁。'];
-    const lh = (LAND ? 104 : 150) * u, x0 = 50 * u, y0 = (LAND ? 210 : 250) * u, fs = Math.round((LAND ? 44 : 58) * u);
-    ctx.font = `700 ${fs}px 'Noto Serif SC'`; ctx.textAlign = 'left';
-    let tc = .3; const pos = {};
-    LINES.forEach((ln, i) => {
-      let x = x0; const y = y0 + i * lh;
-      [...ln].forEach((ch, k) => {
+    const zoom = SHORT / 1080 * (1 + .045 * smooth(0, 4, t));
+    const impact = t >= 4 ? Math.exp(-24 * (t - 4)) * Math.sin((t - 4) * 112) : 0;
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + (20 + 13 * impact) * zoom);
+    ctx.rotate(lerp(-.027, -.009, smooth(0, 4, t)));
+    ctx.scale(zoom, zoom);
+    ctx.translate(-fw / 2, -fh / 2);
+    // 所有纸面元素都在文件夹左上角坐标系内。
+    ctx.fillStyle = '#CCA46A'; rr(ctx, 38, -54, 350, 94, 14); ctx.fill();
+    text('TOP SECRET   /   B', 64, -16, mono(25));
+    layer(s.file, 0, 0, fw, fh, 34);
+    ctx.strokeStyle = '#6F462B75'; ctx.lineWidth = 2; ctx.strokeRect(15, 15, fw - 30, fh - 30);
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = '#65411E40'; ctx.fillRect(23 + i * 5, 20, 2, fh - 40);
+    }
+    // 备忘纸及复写底页
+    const pw = 830, ph = LAND ? 752 : 938;
+    ctx.save(); ctx.translate(LAND ? 76 : 61, LAND ? 51 : 66); ctx.rotate(.008);
+    ctx.save(); ctx.rotate(-.03); layer(s.paper, -18, 16, pw, ph, 12); ctx.restore();
+    layer(s.paper, 0, 0, pw, ph, 14);
+    ctx.fillStyle = '#B653444A'; ctx.fillRect(49, 0, 2, ph);
+    text('0125-B', 104, 88, mono(23), '#645D51');
+    text('绝 密 备 忘', pw / 2, 102, serif(61), BLACK, 'center');
+    text('01 / 01', pw - 52, 88, mono(23), '#645D51', 'right');
+    ctx.fillStyle = '#473D30'; ctx.fillRect(65, 133, 718, 4); ctx.fillRect(65, 142, 718, 1);
+    const lines = ['行动代号：夜莺', '地点：东港码头 7 号仓库', '时间：凌晨 3 点', '接头人：穿灰大衣', '读后销毁。'];
+    const fs = LAND ? 48 : 56, lh = LAND ? 107 : 139, y0 = LAND ? 233 : 256;
+    const pos = []; let tc = .3;
+    ctx.font = serif(fs); ctx.textAlign = 'left';
+    lines.forEach((ln, i) => {
+      const y = y0 + i * lh; let x = 94;
+      ctx.fillStyle = '#6D665A49'; ctx.fillRect(68, y + 23, 710, 1.4);
+      pos[i] = [];
+      for (const [k, ch] of [...ln].entries()) {
         const w = ctx.measureText(ch).width;
-        if (t >= tc) { const jit = (hash2(i, k) - .5) * 4 * u, fresh = clamp((t - tc) / .05); ctx.globalAlpha = .75 + .25 * hash2(k, i + 9); ctx.fillStyle = INK; ctx.fillText(ch, x, y + jit - (1 - fresh) * 6 * u); ctx.globalAlpha = 1; }
-        pos[`${i}:${k}`] = [x, y, w];
+        pos[i].push({x, y, w});
+        if (t >= tc) {
+          ctx.globalAlpha = .84 + .16 * hash2(k, i + 9);
+          ctx.fillStyle = BLACK;
+          ctx.fillText(ch, x, y + (hash2(i, k) - .5) * 3 - 8 * (1 - inv(tc, tc + .05, t)));
+          ctx.globalAlpha = 1;
+        }
         x += w; tc += ch === ' ' ? .02 : .05;
-      });
+      }
       tc += .12;
     });
-    const span = (i, a, b) => { const p0 = pos[`${i}:${a}`], p1 = pos[`${i}:${b}`]; return [p0[0], p0[1], p1[0] + p1[2] - p0[0]]; };
-    // 荧光笔：代号“夜莺”
-    let p = clamp((t - 3.0) / .25);
-    if (p > 0) { const [x, y, w] = span(0, 5, 6); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,228,40,.85)'; ctx.fillRect(x - 6 * u, y - fs * .8, (w + 12 * u) * eOutCubic(p), fs * 1.05); ctx.globalCompositeOperation = 'source-over'; }
-    // 涂抹条：码头名、接头人
-    [[1, 3, 6, 2.6], [3, 4, 7, 2.8]].forEach(([i, a, b, t0]) => {
-      const q = clamp((t - t0) / .22); if (q <= 0) return;
-      const [x, y, w] = span(i, a, b);
-      ctx.fillStyle = '#111'; ctx.beginPath();
-      const ww = (w + 14 * u) * eOutCubic(q);
-      ctx.moveTo(x - 7 * u, y - fs * .82); ctx.lineTo(x - 7 * u + ww, y - fs * .86); ctx.lineTo(x - 7 * u + ww, y + fs * .22); ctx.lineTo(x - 7 * u, y + fs * .18); ctx.fill();
-    });
-    // 红铅笔：圈出“凌晨 3 点”、打勾、画箭头
-    p = clamp((t - 3.25) / .35);
-    if (p > 0) {
-      const [x, y, w] = span(2, 3, 8), cx = x + w / 2, cy = y - fs * .3;
-      ctx.strokeStyle = RED; ctx.lineWidth = 5 * u; ctx.lineCap = 'round';
-      const ring = circlePts(cx, cy, w * .62, 50, -2.6, -2.6 + TAU * 1.08, .12, 9).map(([a, b]) => [a, cy + (b - cy) * .5]);
-      ctx.beginPath(); drawPartial(ctx, ring, eOutCubic(p)); ctx.stroke();
-      const q = clamp((t - 3.55) / .25);
-      if (q > 0) {
-        const ax = cx + w * .65, ay = cy + 10 * u, bx = ax + 150 * u, by = ay + 110 * u;
-        ctx.beginPath(); drawPartial(ctx, linePts(bx, by, ax + 10 * u, ay + 6 * u, 10, 3 * u, 4), eOutCubic(q)); ctx.stroke();
-        if (q >= 1) { ctx.beginPath(); ctx.moveTo(ax + 40 * u, ay + 2 * u); ctx.lineTo(ax + 10 * u, ay + 6 * u); ctx.lineTo(ax + 26 * u, ay + 32 * u); ctx.stroke(); }
+    const span = (row, a, b) => {
+      const p = pos[row][a], q = pos[row][b];
+      return [p.x, p.y, q.x + q.w - p.x];
+    };
+    ctx.save();
+    for (const [row, a, b, start] of [[1, 3, 6, 2.6], [3, 4, 7, 2.8], [0, 5, 6, 3]]) {
+      const [x, y, w] = span(row, a, b);
+      const length = (w + 13) * eOutCubic(inv(start, start + .22, t));
+      if (!length) continue;
+      ctx.globalCompositeOperation = row ? 'source-over' : 'multiply';
+      ctx.fillStyle = row ? '#161616' : '#FFDD37D9';
+      for (let k = 0; k < 12; k++) {
+        ctx.fillRect(x - 5 - hash2(k, 3) * 3, y - fs * .93 + k * fs * .096, length, fs * .13);
       }
-      const c = clamp((t - 3.75) / .15);
-      if (c > 0) { const [lx, ly] = pos['4:0']; ctx.beginPath(); drawPartial(ctx, [[lx - 46 * u, ly - 20 * u], [lx - 32 * u, ly - 4 * u], [lx - 8 * u, ly - 40 * u]], c); ctx.stroke(); }
     }
     ctx.restore();
-    // 回形针
-    ctx.save(); ctx.translate(px + 60 * u, py - 20 * u); ctx.rotate(-.2);
-    ctx.strokeStyle = '#B8BEC6'; ctx.lineWidth = 7 * u; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(0, 90 * u); ctx.lineTo(0, 10 * u); ctx.arc(18 * u, 10 * u, 18 * u, Math.PI, 0); ctx.lineTo(36 * u, 110 * u); ctx.arc(22 * u, 110 * u, 14 * u, 0, Math.PI); ctx.lineTo(8 * u, 30 * u); ctx.stroke();
-    ctx.restore();
-    // 小地图卡 + 图钉
-    const mx = LAND ? fw - 340 * u : fw - 330 * u, my = LAND ? 120 * u : fh - 330 * u;
-    ctx.save(); ctx.translate(mx, my); ctx.rotate(.08);
-    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(8 * u, 10 * u, 280 * u, 220 * u);
-    ctx.fillStyle = '#E4DCC4'; ctx.fillRect(0, 0, 280 * u, 220 * u);
-    ctx.fillStyle = '#9FC2D8'; ctx.beginPath(); ctx.moveTo(0, 140 * u); ctx.bezierCurveTo(80 * u, 120 * u, 140 * u, 180 * u, 280 * u, 150 * u); ctx.lineTo(280 * u, 220 * u); ctx.lineTo(0, 220 * u); ctx.fill();
-    ctx.strokeStyle = '#8A7A5A'; ctx.lineWidth = 3 * u; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(20 * u + k * 60 * u, 0); ctx.lineTo(40 * u + k * 55 * u, 130 * u); ctx.stroke(); }
-    const pp = eOutBack(clamp((t - 2.2) / .2), 3);
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(176 * u, 132 * u, 14 * u * pp, 0, TAU); ctx.fill();
-    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(170 * u, 124 * u - (1 - pp) * 40 * u, 16 * u, 0, TAU); ctx.fill();
-    ctx.restore();
-    // 机密章
-    const sp = clamp((t - 4.0) / .12);
-    if (sp > 0) {
-      const sc = lerp(2.2, 1, eOutCubic(sp));
-      ctx.save(); ctx.translate(LAND ? fw * .78 : fw * .55, LAND ? fh * .7 : fh * .66); ctx.rotate(-.3); ctx.scale(sc, sc); ctx.globalAlpha = .85 * sp; ctx.globalCompositeOperation = 'multiply';
-      ctx.strokeStyle = ctx.fillStyle = RED; ctx.lineWidth = 10 * u; rr(ctx, -170 * u, -80 * u, 340 * u, 160 * u, 12 * u); ctx.stroke();
-      ctx.lineWidth = 3 * u; rr(ctx, -155 * u, -65 * u, 310 * u, 130 * u, 8 * u); ctx.stroke();
-      ctx.font = `900 ${Math.round(100 * u)}px 'Noto Sans SC'`; ctx.textAlign = 'center'; ctx.fillText('机密', 0, 36 * u);
-      ctx.restore();
+    const [x, y, w] = span(2, 3, 8), cx = x + w / 2, cy = y - fs * .34;
+    ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = RED; ctx.lineWidth = 5;
+    const ring = circlePts(cx, cy, w * .6, 76, -2.6, -2.6 + TAU * 1.08, .045, 9)
+      .map(([a, b]) => [a, cy + (b - cy) * .3 - (a - cx) * .05]);
+    drawPartial(ctx, ring, eOutCubic(inv(3.25, 3.6, t)));
+    const ax = cx + w * .63;
+    drawPartial(ctx, [[ax+128,cy+59],[ax+72,cy+27],[ax,cy],[ax+41,cy-5],[ax,cy],[ax+21,cy+30]], inv(3.55,3.8,t));
+    const last = pos[4][0].y;
+    drawPartial(ctx, [[57,last-22],[68,last-6],[87,last-48]], inv(3.75,3.9,t));
+    // 抛光钢丝
+    ctx.save(); ctx.translate(26, -18); ctx.rotate(-.14);
+    const clip = new Path2D('M0 73 V10 A17 17 0 0 1 34 10 V111 A12 12 0 0 1 10 111 V21');
+    for (const [lw, color] of [[9, '#443D35'], [6, '#989793'], [2, '#FFFBED']]) {
+      ctx.lineWidth = lw; ctx.strokeStyle = color; ctx.stroke(clip);
+    }
+    ctx.restore(); ctx.restore();
+    // 港区卡片在打出地点时滑入，随后标记图钉。
+    const arrive = eOutCubic(inv(.78, 1.4, t));
+    const mx = LAND ? 944 : 49, my = LAND ? 61 : 1066;
+    ctx.save(); ctx.translate(mx + (1 - arrive) * (LAND ? 1150 : -1100), my + 55 * (1 - arrive));
+    ctx.rotate((LAND ? .048 : -.043) + (1 - arrive) * .13);
+    layer(s.map, 0, 0, 516, 400, 16);
+    ctx.strokeStyle = RED; ctx.lineWidth = 4;
+    ctx.setLineDash([10, 8]);
+    drawPartial(ctx, [[35,82],[102,61],[135,151],[201,131],[218,184],[305,156]], inv(1.42,2.18,t));
+    ctx.setLineDash([]);
+    if (t >= 2.12) {
+      const lift = 1 - eOutBack(inv(2.12, 2.32, t));
+      ctx.translate(305, 156);
+      ctx.beginPath(); ctx.arc(0, 0, 31, 0, TAU); ctx.stroke();
+      ctx.translate(0, -60 * lift);
+      ctx.shadowColor = '#24100599'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 8;
+      const ruby = ctx.createRadialGradient(-6,-8,1,0,0,18);
+      ruby.addColorStop(0, '#FFECE0'); ruby.addColorStop(.3, '#E74A2E'); ruby.addColorStop(1, '#811510');
+      ctx.fillStyle = ruby; ctx.beginPath(); ctx.arc(0,0,17,0,TAU); ctx.fill();
     }
     ctx.restore();
-    // 台灯光圈
-    const lg = ctx.createRadialGradient(W * .45, H * .4, SHORT * .2, W * .45, H * .45, LONG * .7);
-    lg.addColorStop(0, 'rgba(255,200,120,.08)'); lg.addColorStop(.6, 'rgba(10,5,0,.35)'); lg.addColorStop(1, 'rgba(0,0,0,.88)');
-    ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-    // 落章震一下
-    if (t > 4.0 && t < 4.15) { const k = (4.15 - t) / .15 * 8 * u; ctx.drawImage(ctx.canvas, 0, Math.sin(t * 140) * k); }
+    // 编号与橡皮章独立占位，避开正文和地图。
+    const sx = LAND ? 1182 : 744, sy = LAND ? 620 : 1250;
+    const sw = LAND ? 388 : 296;
+    text('档 案 编 号', sx, sy + 145, serif(22), '#5A3925', 'center');
+    text('NO. 0125-B', sx, sy + 182, mono(32), '#4C3426', 'center');
+    if (t > 3.91) {
+      const fall = inv(3.91,4,t), scale = 1 + .56 * (1 - fall) ** 2 + impact * .025;
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(-.205); ctx.scale(scale,scale);
+      ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .95 * fall ** 3;
+      ctx.drawImage(s.stamp, -sw/2, -sw/4, sw, sw/2); ctx.restore();
+    }
+    ctx.restore();
+    const lamp = ctx.createRadialGradient(W*.41,H*.39,SHORT*.24,W*.45,H*.44,LONG*.66);
+    lamp.addColorStop(0,'rgba(255,211,139,.045)'); lamp.addColorStop(.61,'rgba(38,14,0,.14)');
+    lamp.addColorStop(1,'rgba(10,4,0,.88)'); ctx.fillStyle = lamp; ctx.fillRect(0,0,W,H);
   }
 });

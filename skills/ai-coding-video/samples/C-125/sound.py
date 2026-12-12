@@ -16,6 +16,7 @@ def score(m):
             tc += .02 if ch == ' ' else .05
         m.put(bell(hz(93), .4, ratio=3.0, index=.5), tc, .1)
         tc += .12
+    m.put(filt(m.noise(.39), "band", [650, 3500]), .81, .085, pan=.3)
     m.put(woodblock(500, .08), 2.2, .3)
     for t0 in (2.6, 2.8, 3.0):
         m.put(filt(m.noise(.22), "band", [800, 3000]), t0, .15)
