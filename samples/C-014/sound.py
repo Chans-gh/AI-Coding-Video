@@ -14,6 +14,7 @@ def score(m):
     m.put(surf(m, m.dur + .5), 0, .6)
     m.put(drone(hz(40), m.dur + .5, .25), 0, .06)
     m.put(whoosh(m, 1.6, 200, 1400), .1, .3, pan=-.4)                 # 巨浪升起
-    for k, n in enumerate([62, 63, 67, 69, 70, 69]):                    # 都节音阶 D Eb G A Bb
-        m.put(string(m, hz(n), 1.8, damp=.996, bright=.6), .3 + k * .375, .38, pan=.3 - k * .1)
+    for k, n in enumerate([62, 63, 67, 69, 70, 69, 67, 63, 62]):                    # 都节音阶 D Eb G A Bb
+        m.put(string(m, hz(n), 1.8, damp=.996, bright=.6), .26 + k * .47, .38, pan=.3 - k * .1)
+    m.put(whoosh(m, 1.8, 1700, 340), 2.28, .27, pan=.3)
     m.put(string(m, hz(50), 2.5, damp=.997, bright=.3), 0, .4)

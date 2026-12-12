@@ -14,8 +14,8 @@ def score(m):
         else:
             m.put(hat(m), t0, .06, .25)
         m.put(square(hz(arp[i % 8]), beat * .4), t0, .05, -.3)
-    for k in range(40):                     # 金币：和 scene.js 的 .4 + k*.12 对齐，跳跃时段没吃到的也算吃到
-        t0 = .4 + k * .12 + .02
+    for k in range(40):                     # 金币：和 scene.js 的 .4 + k*.12 对齐，每枚都在人物轨迹上
+        t0 = .4 + k * .12
         if t0 < m.dur:
             m.put(bell(hz(96 + (k % 3) * 2), .25), t0, .04, .4)
     for j in (1.2, 3.1):

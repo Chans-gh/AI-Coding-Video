@@ -13,8 +13,9 @@ def squeak(m, d):
 
 def score(m):
     m.put(pad([hz(60), hz(64), hz(67)], m.dur + .5, 900, a=.6), 0, .12)
-    for a, b in [(0, .55), (.62, 1.0), (1.08, 1.45), (1.52, 1.9), (1.98, 2.36)]:   # 每一段笔画
-        m.put(squeak(m, b - a), a, .16, pan=m.rng.uniform(-.3, .3))
-    for k, (t0, n) in enumerate([(1.0, 72), (1.45, 76), (1.9, 79), (2.36, 84)]):  # 方框画完
-        m.put(pluck(hz(n), .5, 3500), t0, .45, pan=-.3 + k * .2)
-    m.put(whoosh(m, .6, 400, 1600), 2.4, .2)                                       # 镜头拉远
+    for start in (0, .66, 1.36, 2.06, 2.76, 3.46):
+        m.put(squeak(m, .52), start, .14, pan=m.rng.uniform(-.27, .27))
+    for k, n in enumerate((72, 76, 79, 84)):
+        m.put(pluck(hz(n), .57, 3500), 1.17 + .7 * k, .39, pan=-.3 + k * .2)
+    m.put(whoosh(m, .56, 480, 1600), 3.45, .18)
+    m.put(pluck(hz(88), .72), 4.0, .26)

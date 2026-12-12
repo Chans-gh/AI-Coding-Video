@@ -16,6 +16,6 @@ def score(m):
     m.put(bell(hz(88), 1.4), .6, .1)
     m.put(beep(1320, .07), .8, .1)
     m.put(beep(1760, .09), .9, .1)
-    for k in range(14):
-        m.put(tick(m, 2000), .15 + k * .449 / 1.25, .05, -.2 if k % 2 else .2)
+    for k in range(11):
+        m.put(tick(m, 2000), .025 + k * beat, .05, -.2 if k % 2 else .2)
     m.put(bell(hz(84), 2.0), 4.0, .14)

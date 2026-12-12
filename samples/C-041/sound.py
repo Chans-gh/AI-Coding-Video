@@ -1,17 +1,15 @@
-"""C-041 公式推导：每拍多加一项正弦，声音也是一样：基音之上每拍叠一个奇次谐波（音量 1/n），
-声音一拍比一拍更像方波；新项出现时一声轻提示。"""
-from synth import beep, tt
+"""C-041 公式推导：三次叠加与画面 1、3、8 项对应，奇次谐波按 1/n 衰减。"""
+from synth import bell, tt
 import numpy as np
 
 
-def tone(f, d, a):
-    t = tt(d)
-    return a * np.sin(2 * np.pi * f * t) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .3 + .001)
-
-
 def score(m):
-    beat = 60 / 160
-    for k in range(8):
-        n = 2 * k + 1
-        m.put(tone(110 * n, m.dur - k * beat, .6 / n), k * beat, .5)
-        m.put(beep(1760, .05), k * beat, .08)
+    t = tt(m.dur)
+    wave = np.zeros_like(t)
+    for start, end, terms in [(0, .06, (1,)), (1.44, 1.78, (3, 5)), (3.05, 3.46, range(7, 16, 2))]:
+        gain = np.clip((t - start) / (end - start), 0, 1)
+        for n in terms:
+            wave += gain * gain * (3 - 2 * gain) * np.sin(2 * np.pi * 110 * n * t) / n
+        m.put(bell(440 if start == 0 else 660 if start < 2 else 880, .9), start, .32)
+    pulse = .45 + .55 * np.cos(np.pi * 2 * t) ** 4
+    m.put(wave * pulse * np.clip((m.dur - t) / .32, 0, 1), 0, .115)

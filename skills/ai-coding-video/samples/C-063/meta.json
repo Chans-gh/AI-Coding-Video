@@ -1,6 +1,6 @@
 {
   "en_name": "Tilt-shift miniature",
-  "en_how": "A procedurally generated town shot from above in three-quarter view, then given a tilt-shift pass in Canvas 2D so only one horizontal band stays sharp while everything above and below blurs by distance; saturation and contrast are pushed and the cars and pedestrians move at timelapse speed under drifting cloud shadows.",
+  "en_how": "An elevated camera tracks a tram across a busy junction. Instanced buildings, trees and pedestrians cast shadows in Three.js. Two layers of blur keep the tram and crossing in focus.",
   "tech": [
     "Three.js",
     "WebGL",
