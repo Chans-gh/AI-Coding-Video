@@ -1,5 +1,5 @@
 {
- "count": 299,
+ "count": 303,
  "styles": [
   {
    "id": "C-001",
@@ -1909,7 +1909,7 @@
    "file": "styles/canvas-2d.md",
    "layer": "canvas-2d",
    "image": "images/C-052.jpg",
-   "prompt": "用复古报纸连环漫画风格：黑色粗边框分格，网点印刷底纹，黄、红、青高饱和平涂，对白气泡和旁白框用手写字，关键动作配爆炸形拟声字和速度线，镜头在格子之间推进，最后拉远看到整页漫画。",
+   "prompt": "用黑白四格漫画讲一个短笑话。整页保留粗黑边框，人物和道具以黑白线条勾勒，明暗用网点表现。按对白逐格弹入，用集中线突出表情，只给汗滴、叹号和拟声字上色，结尾留出阅读时间。",
    "theme": "卡通与动漫",
    "media_fit": "原生",
    "media_family": "扁平栅格",
@@ -7179,7 +7179,7 @@
    "file": "styles/framework.md",
    "layer": "framework",
    "image": "images/C-198.jpg",
-   "prompt": "用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，在暗色渐变与细网格底上用 GSAP 编排大标题和斜向扫光。网页预览展开成播放器，画面里的元素随进度条分层运动，最后同时展示横竖版的排版效果，配科技发布会节奏电子音。",
+   "prompt": "用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，暗色渐变与细网格底上由 GSAP 时间轴编排大标题入场、斜向扫光掠过、三张关键指标卡片依次弹入，最后拉出巨型核心数字收尾，横竖屏自适应排版，配科技发布会节奏电子音。",
    "theme": "信息讲解与产品发布",
    "media_fit": "原生",
    "media_family": "暗色科技",
@@ -7337,7 +7337,7 @@
    "file": "styles/framework.md",
    "layer": "framework",
    "image": "images/C-202.jpg",
-   "prompt": "用「MoviePy 卡点字卡片头」风格：用 Pillow 画高对比度大字和几何色块，每秒按鼓点换一个关键词，分别让文字拼合、沿斜线入场、跟着低音缩放或拖出残影。用底部的分段进度条串起各镜，交由 MoviePy v2 对齐合成鼓点并导出 MP4。",
+   "prompt": "用「MoviePy 卡点字卡片头」风格：用 Pillow 批量绘制四张高对比度大字报卡点字卡与几何色块斜边，交由 MoviePy v2 编排按节拍切镜、缓动弹入、轻微推镜与底部全局进度条，并锁定合成电子鼓点时间轴直接导出 MP4。",
    "theme": "平面设计与动态排版",
    "media_fit": "原生",
    "media_family": "扁平栅格",
@@ -7733,6 +7733,150 @@
     {
      "label": "skia-python",
      "url": "https://kyamagu.github.io/skia-python/"
+    }
+   ]
+  },
+  {
+   "id": "C-212",
+   "class": "C",
+   "name": "彩色网点冒险漫画",
+   "file": "styles/canvas-2d.md",
+   "layer": "canvas-2d",
+   "image": "images/C-212.jpg",
+   "prompt": "用黄、红、青三色和粗墨线画四格冒险漫画。让同一个原创角色在不同格子里连续行动，铺上印刷网点和放射速度线，用对白气泡和爆炸形拟声字标出节拍，镜头逐格推进再拉回整页。",
+   "theme": "卡通与动漫",
+   "media_fit": "原生",
+   "media_family": "扁平栅格",
+   "content_type": "",
+   "materials": [],
+   "techniques": [],
+   "fit": "角色短剧、创意广告、漫画预告",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/C-212/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-212"
+   },
+   "pack": null,
+   "refs": []
+  },
+  {
+   "id": "C-213",
+   "class": "C",
+   "name": "芯片拆解与性能对照",
+   "file": "styles/canvas-2d.md",
+   "layer": "canvas-2d",
+   "image": "images/C-213.jpg",
+   "prompt": "用深色网格衬托多层悬浮芯片。镜头跟随各层依次合拢，切到同一任务下的两条分段进度条。让快慢两组数字分别走完，最后把速度差收束成一个发光的大数字。",
+   "theme": "信息讲解与产品发布",
+   "media_fit": "原生",
+   "media_family": "暗色科技",
+   "content_type": "",
+   "materials": [],
+   "techniques": [],
+   "fit": "硬件发布、性能对比、技术演示",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/C-213/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-213"
+   },
+   "pack": null,
+   "refs": []
+  },
+  {
+   "id": "C-214",
+   "class": "C",
+   "name": "HyperFrames 网页转场与双画幅",
+   "file": "styles/framework.md",
+   "layer": "framework",
+   "image": "images/C-214.jpg",
+   "prompt": "用「HyperFrames 网页转场与双画幅」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，在暗色渐变与细网格底上用 GSAP 编排大标题和斜向扫光。网页预览展开成播放器，画面里的元素随进度条分层运动，最后同时展示横竖版的排版效果，配科技发布会节奏电子音。",
+   "theme": "信息讲解与产品发布",
+   "media_fit": "原生",
+   "media_family": "暗色科技",
+   "content_type": "",
+   "materials": [],
+   "techniques": [],
+   "fit": "网页动效、设计工具演示、响应式布局",
+   "verified": [
+    "HyperFrames",
+    "HTML/CSS",
+    "SVG",
+    "GSAP",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HyperFrames",
+    "HTML/CSS",
+    "SVG",
+    "GSAP",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/C-214/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-214"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "HyperFrames",
+     "url": "https://github.com/heygen-com/hyperframes"
+    }
+   ]
+  },
+  {
+   "id": "C-215",
+   "class": "C",
+   "name": "MoviePy 动态大字海报",
+   "file": "styles/framework.md",
+   "layer": "framework",
+   "image": "images/C-215.jpg",
+   "prompt": "用「MoviePy 动态大字海报」风格：用 Pillow 画高对比度大字和几何色块，每秒按鼓点换一个关键词，分别让文字拼合、沿斜线入场、跟着低音缩放或拖出残影。用底部的分段进度条串起各镜，交由 MoviePy v2 对齐合成鼓点并导出 MP4。",
+   "theme": "平面设计与动态排版",
+   "media_fit": "原生",
+   "media_family": "扁平栅格",
+   "content_type": "",
+   "materials": [],
+   "techniques": [],
+   "fit": "活动开场、节拍快剪、动态排版",
+   "verified": [
+    "MoviePy",
+    "Pillow",
+    "NumPy",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "MoviePy",
+    "Pillow",
+    "NumPy",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/C-215/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-215"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "MoviePy",
+     "url": "https://github.com/Zulko/moviepy"
     }
    ]
   },

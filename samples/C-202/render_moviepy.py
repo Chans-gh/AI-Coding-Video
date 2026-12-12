@@ -1,165 +1,174 @@
 #!/usr/bin/env python3
-"""C-202 MoviePy 卡点字卡片头：每秒换一组字形运动，六段依次拼合、裁切、卡点、追随、切换画幅、落版。"""
-import math
+"""C-202 MoviePy 卡点字卡片头：保留四张左对齐标题卡、点阵、色条和斜边，每张 1.5 秒，MoviePy 让鼓点、时间码和进度条同步。"""
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import wave
-from functools import lru_cache
 from pathlib import Path
-
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from moviepy import AudioFileClip, VideoClip
+from moviepy import AudioFileClip, VideoClip, concatenate_videoclips
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "lib"))
+SAMPLES = HERE.parent
+sys.path.insert(0, str(SAMPLES / "lib"))
 import synth
 import sound as sound_mod
 
-DURATION, FPS = 6, 30
-MAC = Path("/System/Library/Fonts")
+FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+FONT_ZH = os.getenv("AICV_FONT_ZH", "/System/Library/Fonts/STHeiti Medium.ttc")
+FONT_MONO = os.getenv("AICV_FONT_MONO", "/System/Library/Fonts/Menlo.ttc")
 
 
-@lru_cache(None)
-def font(size, latin=False):
-    face = MAC / "Supplemental/Arial Bold.ttf" if latin else MAC / "Hiragino Sans GB.ttc"
-    options = [os.getenv("AICV_FONT_EN" if latin else "AICV_FONT_ZH"), face,
-               "DejaVuSans-Bold.ttf" if latin else "NotoSansCJK-Bold.ttc",
-               "arialbd.ttf" if latin else "msyhbd.ttc"]
-    for name in filter(None, options):
+def load_font(path, size):
+    options = ("DejaVuSansMono.ttf", "consola.ttf") if path == FONT_MONO else ("NotoSansCJK-Regular.ttc", "msyh.ttc")
+    for family in (path, *options):
         try:
-            return ImageFont.truetype(str(name), size, index=int(name == face and not latin))
+            return ImageFont.truetype(family, size)
         except OSError:
-            pass
-    raise RuntimeError("请用 AICV_FONT_ZH 和 AICV_FONT_EN 指定中文、英文字体。")
+            continue
+    raise RuntimeError("请使用 AICV_FONT_ZH 和 AICV_FONT_MONO 设置中文与等宽字体。")
 
 
-def ramp(t):
-    p = min(1., max(0., t))
-    return p * p * (3 - 2 * p)
+def make_card_clip(W: int, H: int, dur: float, spec: dict, idx: int, total: int):
+    sc = min(W, H) / 720.0
+    portrait = H > W
+    f_tag = load_font(FONT_MONO, int(18 * sc))
+    f_big = load_font(FONT_ZH, int((84 if not portrait else 74) * sc))
+    f_sub = load_font(FONT_ZH, int((26 if not portrait else 24) * sc))
+    f_foot = load_font(FONT_MONO, int(15 * sc))
+
+    bg_col = spec["bg"]
+    acc_col = spec["accent"]
+    headline = spec["headline"]
+    sub = spec["sub"]
+    tag = spec["tag"]
+
+    def make_frame(t):
+        u = max(0.0, min(1.0, t / max(dur, 1e-4)))
+        ease = 1.0 - (1.0 - min(1.0, u / 0.35)) ** 3
+        zoom = 1.0 + 0.06 * u
+
+        img = Image.new("RGB", (W, H), bg_col)
+        dr = ImageDraw.Draw(img)
+
+        # Geometric diagonal accent bars
+        bar_w = int(W * 0.28 * zoom)
+        dr.polygon([
+            (W - bar_w, 0), (W, 0), (W, H), (W - int(bar_w * 0.55), H)
+        ], fill=acc_col)
+
+        # Subtle dot matrix
+        step = int(42 * sc)
+        for gx in range(step, int(W * 0.72), step):
+            for gy in range(step, H, step):
+                dr.ellipse((gx - sc, gy - sc, gx + sc, gy + sc), fill=(255, 255, 255))
+
+        # Re-tint dots softly by blending with bg
+        base = Image.new("RGB", (W, H), bg_col)
+        img = Image.blend(base, img, 0.22)
+        dr = ImageDraw.Draw(img)
+
+        # Crisp accent stripe on left
+        pad = int((68 if not portrait else 52) * sc)
+        stripe_h = int((260 if not portrait else 320) * sc * ease)
+        cy = int(H * 0.48)
+        dr.rounded_rectangle(
+            (pad, cy - stripe_h // 2, pad + int(10 * sc), cy + stripe_h // 2),
+            radius=int(5 * sc),
+            fill=acc_col,
+        )
+
+        # Tag pill
+        tx = pad + int(34 * sc)
+        ty_tag = cy - int((115 if not portrait else 135) * sc) + int((1.0 - ease) * 28 * sc)
+        dr.rounded_rectangle(
+            (tx, ty_tag, tx + int(280 * sc), ty_tag + int(38 * sc)),
+            radius=int(8 * sc),
+            fill=acc_col,
+        )
+        dr.text((tx + int(14 * sc), ty_tag + int(8 * sc)), tag, font=f_tag, fill=(10, 14, 24))
+
+        # Big headline
+        ty_big = cy - int((58 if not portrait else 68) * sc) + int((1.0 - ease) * 40 * sc)
+        dr.text((tx, ty_big), headline, font=f_big, fill=(248, 250, 252))
+
+        # Subtitle
+        ty_sub = cy + int((58 if not portrait else 52) * sc) + int((1.0 - ease) * 22 * sc)
+        dr.text((tx, ty_sub), sub, font=f_sub, fill=(203, 213, 225))
+
+        # Bottom timeline progress bar
+        by = H - int(58 * sc)
+        bw = W - pad * 2
+        dr.rounded_rectangle((pad, by, pad + bw, by + int(8 * sc)), radius=4, fill=(30, 41, 59))
+        overall = (idx + u) / total
+        dr.rounded_rectangle((pad, by, pad + int(bw * overall), by + int(8 * sc)), radius=4, fill=acc_col)
+        dr.text((pad, by - int(26 * sc)), f"MOVIEPY v2 TIMELINE · CLIP {idx + 1}/{total} · t={idx * dur + t:.2f}s", font=f_foot, fill=(148, 163, 184))
+
+        return np.array(img)
+
+    return VideoClip(make_frame, duration=dur)
 
 
-INK, PAPER, LIME, LILAC, FIRE = "#161425", "#fff8e9", "#dcff38", "#c1afff", "#ff502a"
-SHOTS = [
-    ("代码", "CODE", INK, LIME), ("切镜", "CUT", PAPER, INK),
-    ("卡点", "BEAT", LIME, INK), ("跟拍", "TRACK", INK, LILAC),
-    ("横竖", "REFRAME", LILAC, INK), ("成片", "EXPORT", FIRE, PAPER)
-]
-
-
-def frame(t, portrait):
-    w, h = (1080, 1920) if portrait else (1920, 1080)
-    cx, cy = w//2, h//2
-    i = min(int(t), len(SHOTS)-1)
-    u = t-i
-    enter = 1-(1-min(1, u/.47))**4
-    pulse = (1-(u*2) % 1)**4
-    title, en, bg, ink = SHOTS[i]
-    img = Image.new("RGB", (w,h), bg)
-    d = ImageDraw.Draw(img)
-
-    def write(x, y, txt, sz, color=ink, latin=False, weight=0):
-        f = font(round(sz), latin)
-        x0, y0, x1, y1 = f.getbbox(txt)
-        d.text((round(x-(x0+x1)*.5), round(y-(y0+y1)*.5)), txt,
-               fill=color, font=f, stroke_width=weight, stroke_fill=color)
-
-    size = 342 if portrait else 368
-    if i == 0:
-        gap = 200+140*(1-enter)
-        for k, sign in enumerate((-1,1)):
-            write(cx+sign*gap, cy+sign*(220*(1-enter)-9*u), title[k], size, weight=8)
-            x = cx+sign*(456 if portrait else 610+80*(1-enter))
-            d.line([(x-sign*85, cy-275), (x,cy), (x-sign*85,cy+275)], LILAC, 21, joint="curve")
-        y = cy+291
-        d.rectangle((cx-242, y, cx+242, y+14), "#453a67")
-        d.rectangle((cx-242, y, cx-242+484*u, y+14), ink)
-    elif i == 1:
-        # 两个半平面沿斜线逆向滑入。
-        x = cx+60-110*u
-        d.polygon([(x-206, h), (x+206,0), (w,0), (w,h)], FIRE)
-        for k, sign in enumerate((-1,1)):
-            write(x+sign*243, cy+sign*(470*(1-enter)+21-41*u), title[k], size, PAPER if k else ink, weight=9)
-        d.line([(x-206,h), (x+206,0)], INK, 15)
-    elif i == 2:
-        for k in range(4):
-            r = int(296+((k+u*2)%4)*112)
-            d.ellipse((cx-r, cy-r, cx+r, cy+r), outline=INK, width=4 if k else 13)
-        for k in range(-15,16):
-            x = cx+k*46
-            a = 10+(32+114*pulse)*abs(math.sin(k*.71-8*u))
-            d.rounded_rectangle((x-12, cy-a, x+12, cy+a), 9, fill=FIRE)
-        bw = 431+42*pulse
-        d.rectangle((cx-bw,cy-226,cx+bw,cy+226), INK)
-        write(cx,cy, title, size+32*pulse, LIME, weight=6)
-    elif i == 3:
-        vx, vy = (120,490) if portrait else (510,101)
-        for n in range(5,-1,-1):
-            v = 1.6*ramp((u-.036*n)*1.1)-.8
-            x, y = cx+vx*v, cy+vy*math.sin(v*2.2)
-            color = [LILAC,"#8575d6","#6652af","#503c8a","#3d2e66","#292248"][n]
-            write(x, y, title, size, color, weight=8)
-        d.ellipse((x-20,y-273,x+20,y-233), fill=LIME)
-    elif i == 4:
-        if portrait:
-            centers = [(cx, cy-344), (cx, cy+283)]
-        else:
-            centers = [(cx-365,cy), (cx+501,cy)]
-        for k, (x, y) in enumerate(centers):
-            a, b = [(420,236), (190,338)][k]
-            y += (1-2*k)*556*(1-enter)
-            d.rounded_rectangle((x-a,y-b,x+a,y+b),20,fill=INK if not k else PAPER)
-            write(x, y-29, title[k], 265+20*u, LIME if not k else INK, weight=6)
-            write(x, y+153, ["16 : 9", "9 : 16"][k], 47, PAPER if not k else INK, True)
-    else:
-        for k in range(24):
-            a = k*math.pi/12+u*.52
-            r = 463+70*pulse
-            end = r+(88 if k%2 else 166)
-            d.line((cx+r*math.cos(a), cy+r*math.sin(a), cx+end*math.cos(a), cy+end*math.sin(a)), INK, 11)
-        write(cx, cy, title, size*(.55+.45*enter)+18*u, weight=8)
-        write(cx, cy+290, "MP4", 83, INK, True)
-
-    # 各镜共用六段进度线。留出上下边界，换场时仍能读清序号。
-    for x, s, length in [(166,"MOVIEPY",274),(w-158, f"{i+1:02d} / 06",244)]:
-        d.rectangle((x-length/2,48,x+length/2,116), bg)
-        write(x, 82, s, 42, ink, True)
-    d.rectangle((cx-168,h-194,cx+168,h-102),bg)
-    write(cx,h-147,en,51,ink,True)
-    for j in range(6):
-        a = 57+j*(w-96)/6
-        b = a+(w-96)/6-18
-        d.rectangle((a,h-74,b,h-60),outline=ink,width=3)
-        progress = min(1,max(0,t-j))
-        if progress:
-            d.rectangle((a,h-74,a+progress*(b-a),h-60), ink)
-    return img
-
-
-def render_ar(ar):
+def render_ar(ar: str, dur: float = 6.0, fps: int = 30):
     portrait = ar == "9x16"
-    with tempfile.TemporaryDirectory(prefix="c202_") as td:
-        mix = synth.Mix(DURATION, seed=202)
-        sound_mod.score(mix)
+    W, H = (1080, 1920) if portrait else (1920, 1080)
+
+    cards = [
+        {"tag": "01 · PYTHON CODE", "headline": "写代码做视频", "sub": "MoviePy + Pillow + NumPy 纯代码管线", "bg": (10, 15, 30), "accent": (56, 189, 248)},
+        {"tag": "02 · ZERO BROWSER", "headline": "零浏览器依赖", "sub": "服务器 / Docker 容器直接批量渲染", "bg": (18, 12, 34), "accent": (192, 132, 252)},
+        {"tag": "03 · BEAT SYNCED", "headline": "节拍精准卡点", "sub": "按时间轴自动切镜、缩放入场与转场", "bg": (10, 24, 24), "accent": (52, 211, 153)},
+        {"tag": "04 · SHIP MP4", "headline": "一键自动化出片", "sub": "横竖屏同源脚本 · 确定性可复现", "bg": (24, 15, 14), "accent": (251, 191, 36)},
+    ]
+
+    with tempfile.TemporaryDirectory(prefix=f"c202_{ar}_") as td:
+        m = synth.Mix(dur, seed=202)
+        sound_mod.score(m)
         wav = Path(td) / "audio.wav"
-        with wave.open(str(wav), "wb") as stream:
-            stream.setnchannels(2)
-            stream.setsampwidth(2)
-            stream.setframerate(synth.SR)
-            stream.writeframes((np.clip(mix.master(), -1., 1.) * 32767).astype("<i2").tobytes())
-        out = HERE / f"C-202-{ar}.mp4"
-        with VideoClip(lambda t: np.asarray(frame(t, portrait)), duration=DURATION) as clip, AudioFileClip(str(wav)) as audio:
-            clip.with_audio(audio).write_videofile(
-                str(out), fps=FPS, codec="libx264", audio_codec="aac", audio_bitrate="192k",
-                temp_audiofile=str(Path(td) / "temp_audio.m4a"), logger=None,
-                ffmpeg_params=["-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-map_metadata", "-1"])
-        poster = frame(2.6, portrait)
-        poster.thumbnail((1280, 1280), Image.Resampling.LANCZOS)
-        poster.save(out.with_suffix(".jpg"), quality=92)
-        print(f"OK C-202 {ar}  {out.stat().st_size / 1e6:.2f} MB", flush=True)
+        pcm = (np.clip(m.master(), -1.0, 1.0) * 32767).astype("<i2")
+        with wave.open(str(wav), "wb") as wf:
+            wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(synth.SR)
+            wf.writeframes(pcm.tobytes())
+
+        clips = [make_card_clip(W, H, dur / len(cards), spec, i, len(cards)) for i, spec in enumerate(cards)]
+        final = concatenate_videoclips(clips, method="compose")
+        audio = AudioFileClip(str(wav))
+        final = final.with_audio(audio)
+
+        raw_mp4 = Path(td) / "moviepy_raw.mp4"
+        final.write_videofile(
+            str(raw_mp4),
+            fps=fps,
+            codec="libx264",
+            audio_codec="aac",
+            temp_audiofile=str(Path(td) / "temp_audio.m4a"),
+            audio_bitrate="192k",
+            ffmpeg_params=["-crf", "18", "-pix_fmt", "yuv420p"],
+            logger=None,
+        )
+        final.close()
+        audio.close()
+
+        # Strip metadata cleanly via ffmpeg
+        out_mp4 = HERE / f"C-202-{ar}.mp4"
+        subprocess.run([
+            FFMPEG, "-y", "-i", str(raw_mp4),
+            "-c", "copy", "-bsf:v", "filter_units=remove_types=6", "-map_metadata", "-1", "-movflags", "+faststart",
+            str(out_mp4),
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        out_jpg = HERE / f"C-202-{ar}.jpg"
+        subprocess.run([
+            FFMPEG, "-y", "-ss", "3.85", "-i", str(out_mp4),
+            "-vf", "scale=1280:720" if not portrait else "scale=720:1280",
+            "-frames:v", "1", "-q:v", "3", "-map_metadata", "-1",
+            str(out_jpg),
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print(f"OK C-202 {ar}: {out_mp4.stat().st_size / 1024:.1f} KB")
 
 
 if __name__ == "__main__":
-    for aspect in ("16x9", "9x16"):
-        render_ar(aspect)
+    render_ar("16x9")
+    render_ar("9x16")

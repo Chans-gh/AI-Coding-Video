@@ -1,4 +1,4 @@
-# Canvas 2D（88 种）
+# Canvas 2D（90 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [技术标签](../tags.md)
 
@@ -406,7 +406,7 @@
 ![连环漫画 / 漫画分格](../images/C-052.jpg)
 
 ```text
-用复古报纸连环漫画风格：黑色粗边框分格，网点印刷底纹，黄、红、青高饱和平涂，对白气泡和旁白框用手写字，关键动作配爆炸形拟声字和速度线，镜头在格子之间推进，最后拉远看到整页漫画。
+用黑白四格漫画讲一个短笑话。整页保留粗黑边框，人物和道具以黑白线条勾勒，明暗用网点表现。按对白逐格弹入，用集中线突出表情，只给汗滴、叹号和拟声字上色，结尾留出阅读时间。
 ```
 
 - 题材：卡通与动漫
@@ -1575,3 +1575,37 @@
 - 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-194/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-194)
 - 技术（建议）：Canvas 2D · WebGL
+
+<a id="C-212"></a>
+
+## C-212 彩色网点冒险漫画
+
+![彩色网点冒险漫画](../images/C-212.jpg)
+
+```text
+用黄、红、青三色和粗墨线画四格冒险漫画。让同一个原创角色在不同格子里连续行动，铺上印刷网点和放射速度线，用对白气泡和爆炸形拟声字标出节拍，镜头逐格推进再拉回整页。
+```
+
+- 题材：卡通与动漫
+- 素材兼容：原生（扁平栅格）
+- 适合：角色短剧、创意广告、漫画预告
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/C-212/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-212)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+
+<a id="C-213"></a>
+
+## C-213 芯片拆解与性能对照
+
+![芯片拆解与性能对照](../images/C-213.jpg)
+
+```text
+用深色网格衬托多层悬浮芯片。镜头跟随各层依次合拢，切到同一任务下的两条分段进度条。让快慢两组数字分别走完，最后把速度差收束成一个发光的大数字。
+```
+
+- 题材：信息讲解与产品发布
+- 素材兼容：原生（暗色科技）
+- 适合：硬件发布、性能对比、技术演示
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/C-213/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-213)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg

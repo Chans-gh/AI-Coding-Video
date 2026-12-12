@@ -1,6 +1,6 @@
 {
   "en_name": "HyperFrames HTML composition launch",
-  "en_how": "A browser preview becomes a player. GSAP moves the sun, birds and four SVG ridges along a scrubber, then the same composition reflows into landscape and portrait outputs side by side or stacked. Both videos render with HyperFrames CLI.",
+  "en_how": "The original blue and violet title, diagonal glint and three metric cards retain their layout. The cards arrive on separate beats and the 10× finale holds for reading. Rendered from an HTML composition with GSAP and HyperFrames CLI.",
   "tech": [
     "HyperFrames",
     "HTML/CSS",

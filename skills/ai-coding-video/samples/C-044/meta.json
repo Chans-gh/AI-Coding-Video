@@ -1,10 +1,9 @@
 {
   "en_name": "Dark tech keynote",
-  "en_how": "An exploded chip snaps together. A ten-segment chart compares 30 fps and 300 fps for a 300-frame render. The bars collapse into a luminous 10× headline.",
+  "en_how": "A soft sweep crosses the original Render Queue window. Seven violet bars rise on separate notes before the large gradient figure counts up to 10× and holds alongside the caption.",
   "tech": [
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
-  ],
-  "multi_shot": true
+  ]
 }
