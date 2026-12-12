@@ -1,42 +1,93 @@
-// C-009 白板讲解：字和框按笔顺逐笔写出（按长度裁出折线的一部分），悬浮的马克笔跟着笔尖走，最后镜头拉远看整块板
-// 由 opus40 的同名场景改写，横屏重新构图。
+// C-009 白板讲解：笔尖沿手绘轮廓和字迹逐段移动，四幅简笔画串起一句话成片的流程，末秒停在完整板书。
 scene({
-  id: 'C-009', name: '白板讲解', dur: 3, still: 2.9,
-  fonts: ["84px 'Ma Shan Zheng'"],
-  text: '视频是怎么做出来的？一句提示词AI写代码逐帧渲染成片',
-  draw(ctx, t) {
-    ctx.fillStyle = '#CFC8BE'; ctx.fillRect(0, 0, W, H);
-    const pull = eInOutCubic(inv(2.4, 2.95, t)), kL = LAND ? .8 : 1, sc = lerp(1.15, .8, pull) * kL, cx = 540, cy = lerp(760, 790, pull), AX = W / 2, AY = LAND ? H / 2 : 790;
-    ctx.save(); ctx.translate(AX, AY); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
-    // frame + board
-    ctx.fillStyle = '#A9ADB3'; rr(ctx, 20, 280, 1040, 1020, 16); ctx.fill(); ctx.fillStyle = '#FAFAF8'; ctx.fillRect(44, 304, 992, 972);
-    const sh = ctx.createLinearGradient(44, 304, 1036, 1276); sh.addColorStop(.3, 'rgba(255,255,255,0)'); sh.addColorStop(.42, 'rgba(210,220,230,.35)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(44, 304, 992, 972);
-    ctx.fillStyle = '#8E9298'; ctx.fillRect(20, 1296, 1040, 30);
-    [['#E74C3C', 120], ['#3B82F6', 200], ['#111', 280]].forEach(([c, x]) => { ctx.fillStyle = c; rr(ctx, x, 1300, 70, 18, 8); ctx.fill(); });
-    ctx.fillStyle = '#444'; rr(ctx, 860, 1296, 130, 26, 6); ctx.fill();
-    [[80, 330, '#E74C3C'], [1000, 330, '#F5B400']].forEach(([x, y, c]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 18, 0, TAU); ctx.fill(); });
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    let tip = null, tipC = '#111';
-    const txt = (s, x, y, a, b, c, font) => { const p = inv(a, b, t); if (p <= 0) return; ctx.fillStyle = c; ctx.font = font; const e = textReveal(ctx, s, x, y, p); if (p < 1) { tip = [e, y - 16]; tipC = c; } };
-    const line = (pts, a, b, c, w = 7) => { const p = inv(a, b, t); ctx.strokeStyle = c; ctx.lineWidth = w; const e = drawPartial(ctx, pts, p); if (p > 0 && p < 1) { tip = e; tipC = c; } };
-    txt('视频是怎么做出来的？', 90, 420, 0, .55, '#111', "84px 'Ma Shan Zheng'");
-    line(linePts(90, 450, 780, 456, 30, 6, 2), .52, .62, '#E74C3C', 6);
-    const box = (x, y, w, h, label, a, c) => { line(rectPts(x, y, w, h, 5, a * 10), a, a + .3, c, 6); txt(label, x + 24, y + h / 2 + 18, a + .25, a + .45, c, "58px 'Ma Shan Zheng'"); };
-    box(90, 540, 380, 140, '一句提示词', .62, '#3B82F6');
-    line([[480, 610], [600, 610]], 1.0, 1.08, '#111'); line([[580, 592], [604, 610], [580, 628]], 1.08, 1.12, '#111');
-    box(610, 540, 380, 140, 'AI 写代码', 1.08, '#E74C3C');
-    line([[800, 690], [800, 800]], 1.45, 1.53, '#111'); line([[782, 780], [800, 804], [818, 780]], 1.53, 1.57, '#111');
-    box(610, 810, 380, 140, '逐帧渲染', 1.52, '#111');
-    line([[600, 880], [480, 880]], 1.9, 1.98, '#111'); line([[500, 862], [476, 880], [500, 898]], 1.98, 2.02, '#111');
-    box(90, 810, 380, 140, '  成片 ▶', 1.98, '#2EAA5C');
-    // star doodles
-    line(circlePts(350, 1080, 60, 30, 0, TAU, .3, 4), 2.25, 2.4, '#F5B400', 6);
-    ctx.restore();
-    if (tip && t < 2.9) {
-      const X = (tip[0] - cx) * sc + AX, Y = (tip[1] - cy) * sc + AY;
-      ctx.save(); ctx.translate(X, Y); ctx.rotate(-.65); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 12;
-      ctx.fillStyle = '#222'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(14, -10); ctx.lineTo(14, 10); ctx.fill();
-      ctx.fillStyle = '#EEE'; rr(ctx, 14, -16, 44, 32, 4); ctx.fill(); ctx.fillStyle = tipC; rr(ctx, 56, -18, 150, 36, 10); ctx.fill(); ctx.restore();
+  id:'C-009',name:'白板讲解',dur:5,still:4.6,
+  fonts:["108px 'Ma Shan Zheng'"],text:'一句话，怎么变成视频？提示词写代码逐帧渲染合成片每秒帧共秒',
+  draw(g,t) {
+    const u=SHORT/1080, w=W/u,h=H/u;
+    const green='#087c62', blue='#155aba', red='#d54939', black='#202b37', purple='#6d49ac';
+    const colors=[blue,purple,red,green], names=['一句提示词','写代码','逐帧渲染','合成视频'];
+    const end=smooth(3.32,4.04,t), zoom=1+(1-end)*(LAND?.135:.1);
+    const centers=LAND?[[302,469],[743,469],[1179,469],[1612,469]]:[[308,608],[762,608],[762,1136],[308,1136]];
+    const drift=(LAND?107:38)*(1-end)*Math.cos(Math.PI*smooth(.55,3.2,t));
+    g.save();g.scale(u,u);
+    g.fillStyle='#c2bdb2';g.fillRect(0,0,w,h);
+    g.translate(w/2+drift,h/2+(LAND?25:71)*(1-end));g.scale(zoom,zoom);g.translate(-w/2,-h/2);
+    const rect=(x,y,a,b,r,c)=>{rr(g,x,y,a,b,r);g.fillStyle=c;g.fill();};
+    const disk=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=c;g.fill();};
+    g.shadowColor='#37362d80';g.shadowBlur=16;g.shadowOffsetY=10;
+    rect(32,38,w-64,h-86,24,'#6a7278');g.shadowColor='transparent';
+    rect(35,39,w-70,h-92,23,'#cdd2d4');rect(48,53,w-96,h-121,15,'#69757b');
+    const shine=g.createLinearGradient(0,0,w,h);
+    for(const [k,c] of [[0,'#edf3f5'],[.32,'#ffffff'],[.33,'#f7fafb'],[.72,'#eff5f5'],[1,'#ffffff']])shine.addColorStop(k,c);
+    rect(52,58,w-104,h-131,12,shine);
+    for(const [x,y,col] of [[98,109,blue],[w-99,109,red],[w-161,109,'#ffb528']]){
+      disk(x+2,y+5,23,'#24374940');disk(x,y,22,col);disk(x-6,y-8,7,'#ffffff80');
     }
+    const tray=h-82;
+    rect(w/2-351,tray,702,26,7,'#949ea3');
+    for(let j=0;j<3;j++){
+      const x=w/2-319+j*156;
+      rect(x,tray-26,145,26,7,'#dfe3e4');rect(x+92,tray-26,53,26,7,colors[j]);
+      rect(x+8,tray-23,13,20,2,colors[j]);
+    }
+    rect(w/2+184,tray-50,136,50,7,'#344354');rect(w/2+187,tray-49,130,33,5,'#526374');
+    g.lineCap='round';g.lineJoin='round';
+    let tip=null;
+    const pen=(points,start,duration,c,width=8)=>{
+      const p=inv(start,start+duration,t);
+      g.strokeStyle=c;g.lineWidth=width;
+      const q=drawPartial(g,points,p);if(q&&p<1)tip=[...q,c];
+    };
+    const write=(label,x,y,size,c,start,dur)=>{
+      const p=inv(start,start+dur,t);
+      if(!p)return;
+      g.font=size+"px 'Ma Shan Zheng'";g.fillStyle=c;
+      const e=textReveal(g,label,x,y,p,'center');
+      if(p<1)tip=[e,y-size*(.34+.18*Math.sin(82*t)),c];
+    };
+    const hy=LAND?232:285;
+    write('一句话，怎么变成视频？',w/2,hy,LAND?108:77,black,.03,.52);
+    pen(linePts(w/2-205,hy+35,w/2+191,hy+29,35,4,49),.5,.16,red);
+    // 图标采用独立笔画，在统一的局部坐标内按弧长描出。
+    const circ=(x,y,r)=>circlePts(x,y,r,52,-1.3,TAU-1.23,.038,62);
+    const pictograms=[
+      [[[-126,-79],[127,-76],[124,53],[-27,55],[-76,96],[-68,54],[-126,52],[-126,-79]],
+       [[-76,-31],[79,-32]],[[-74,9],[15,10]]],
+      [rectPts(-119,-82,238,144,3,1),[[-119,62],[-148,88],[148,88],[118,62]],
+       [[-39,-42],[-75,-10],[-39,16]],[[16,-59],[-13,35]],[[47,-38],[77,-9],[47,17]]],
+      [[[-118,40],[-119,-98],[76,-100],[76,-75]],[[-94,67],[-95,-73],[101,-75],[102,-48]],
+       rectPts(-70,-49,196,140,3,53),[[-58,70],[-9,15],[30,54],[60,28],[118,75]],circ(77,-12,15)],
+      [circ(0,0,104),[[-31,-52],[55,-1],[-30,51],[-31,-52]],[[104,-88],[137,-120]],[[127,-53],[166,-69]]]
+    ];
+    for(let i=0;i<4;i++){
+      const start=.66+i*.7, [x,y]=centers[i], color=colors[i], paths=pictograms[i];
+      if(i){
+        const [ox,oy]=centers[i-1], dx=Math.sign(x-ox),dy=Math.sign(y-oy);
+        const ax=(x+ox)/2+dx*35,ay=(y+oy)/2+dy*87;
+        pen([[ax-73*dx,ay-73*dy],[ax,ay],[ax-23*dx+19*dy,ay-23*dy-19*dx],
+          [ax,ay],[ax-23*dx-19*dy,ay-23*dy+19*dx]],start-.11,.11,black,7);
+      }
+      paths.forEach((path,k)=>{
+        const slot=.39/paths.length;
+        pen(path.map(([a,b])=>[x+a,y+b]),start+slot*k,slot,color,8);
+      });
+      write(names[i],x,y+209,LAND?69:66,color,start+.38,.21);
+    }
+    const bottom=LAND?876:1553;
+    write('每秒 30 帧 × 5 秒 = 150 帧',w/2,bottom,LAND?69:62,black,3.46,.41);
+    pen(linePts(w/2+(LAND?204:180),bottom+25,w/2+(LAND?387:350),bottom+20,22,3,91),3.87,.16,green,7);
+    if(tip){
+      const [x,y,color]=tip;
+      g.save();g.translate(x,y);g.rotate(-.76+.05*Math.sin(t*12));
+      g.shadowColor='#0b172942';g.shadowOffsetY=12;g.shadowBlur=12;
+      rect(22,-19,208,38,10,'#e6e8e8');g.shadowColor='transparent';
+      penTip();
+      function penTip(){
+        g.fillStyle=color;g.fill(new Path2D('M0 0L28 -14L28 14Z'));
+        rect(22,-19,39,38,6,color);rect(188,-19,48,38,6,color);rect(69,-14,111,6,3,'white');
+      }
+      g.restore();
+    }
+    g.restore();
   }
 });

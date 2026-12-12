@@ -5,9 +5,9 @@ from synth import tick, beep, pad, hz
 
 def score(m):
     m.put(pad([hz(60), hz(67), hz(72)], m.dur, 1500, a=.4), 0, .16)
-    for k in range(18):
+    for k in range(30):
         m.put(tick(m, 1800), k / 6, .08, pan=-.2)
-    for d, f in [(.1, 880), (.6, 988), (1.1, 1175), (1.6, 1319)]:
+    for d, f in [(.12, 880), (1.14, 988), (2.16, 1175), (3.18, 1319)]:
         m.put(beep(f, .12), d + .1, .25)
     for k in range(8):
-        m.put(tick(m, 4000), 1.95 + k * .08, .2, pan=-.5 + k * .14)
+        m.put(tick(m, 4000), 3.55 + k * .093, .2, pan=-.5 + k * .14)
