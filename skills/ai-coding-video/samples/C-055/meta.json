@@ -1,11 +1,12 @@
 {
   "en_name": "HD-2D",
-  "en_how": "Hand-drawn pixel sprites stand like paper cutouts inside a full 3D miniature night scene: every lamp is a real point light casting shadows, exponential fog holds the distance back, and a tilt-shift blur over the three-quarter high angle makes the whole town read as a glowing toy model.",
+  "en_how": "A pixel traveler crosses a 3D lantern market. Animated nearest-neighbor sprites, contact shadows, tiled cobblestones, moving lights and a rising crystal are framed by a tracking shot and a high-angle pullback.",
   "tech": [
     "Three.js",
     "WebGL",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
-  ]
+  ],
+  "multi_shot": true
 }

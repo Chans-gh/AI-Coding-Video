@@ -1,14 +1,16 @@
-"""C-044 暗色发布会：开场一声重击，卡片进场后一道扫光的风声，
-柱子长起时一串上行的短音，数字跳到 10× 前用上升音铺垫，落定时再一声重击加长音。"""
-from synth import impact, whoosh, riser, beep, pad, drone, hz
+"""C-044 核心合拢、帧率阶梯、最后的十倍重音。"""
+from synth import pad, hz, kick, thud, riser, whoosh, tick, bell, pluck
 
 
 def score(m):
-    m.put(impact(m), 0, .7)
-    m.put(drone(hz(33), m.dur + .5, .2), 0, .1)
-    m.put(whoosh(m, 1.0, 1200, 5000), .3, .2, pan=-.4)                 # 扫光
-    for i, n in enumerate([60, 62, 64, 67, 69, 72, 74]):               # 柱子
-        m.put(beep(hz(n + 12), .07), .45 + i * .06, .18, pan=-.3 + i * .1)
-    m.put(riser(m, 1.0), .35, .35)
-    m.put(impact(m), 1.35, .8)                                          # 数字出现
-    m.put(pad([hz(45), hz(52), hz(57), hz(64)], m.dur - 1.3, 1200, a=.3), 1.35, .3)
+    m.put(pad([hz(38), hz(50), hz(57), hz(64)], m.dur, 1350), 0, .18)
+    m.put(riser(m, 1.2), 0, .12)
+    for t in [1.13, 1.63, 2.14, 3.15, 4.2]:
+        m.put(kick(m), t, .35)
+    for i in range(10):
+        m.put(tick(m, 1950+i*175), 2.24+.09*i, .18)
+        m.put(pluck(hz(60+i), .27), 2.24+.09*i, .083)
+    for t in [1.41, 3.7, 4.85]:
+        m.put(whoosh(m, .56), t, .21)
+    m.put(thud(m), 4.04, .46)
+    m.put(bell(hz(81), 1.9), 4.3, .14)

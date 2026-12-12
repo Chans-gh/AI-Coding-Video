@@ -1,107 +1,254 @@
-// C-134 盛期文艺复兴晕涂：原创的半身像（戴软帽的年轻人、四分之三侧、双手捧书，构成三角形），身后是一层比一层更蓝更淡的远山；脸、手的明暗全靠模糊滤镜叠出的软边（没有轮廓线），init 里画好彩色层、灰褐单色层、龟裂纹和底稿线；每帧按时间依次显出底稿 → 单色素描 → 色彩罩染 → 黄色旧光油和龟裂，镜头一直慢慢推近脸。
-// 风格提示词：用盛期文艺复兴晕涂风格：人物半身像按稳定的三角形构图，脸和手的明暗像烟雾一样一点点化开，看不到一条硬轮廓线，暗部是透明的暖褐色，背景远山一层比一层更蓝更淡（空气透视），整幅画蒙着一层发黄的旧光油和细密的龟裂纹，镜头极慢地推近，转场是画面像罩染一样一层层叠上来。
-// 题材：绘画流派 · 适合：艺术史与博物馆、人物故事开场、古典气质的品牌片
+// C-134 盛期文艺复兴晕涂：从炭笔底稿到褐色明暗，暖光逐渐罩上面颊。镜头掠过金线书脊与手指，再退回河谷前的完整肖像。
 scene({
-  id: 'C-134', name: '盛期文艺复兴晕涂', dur: 5, still: 4.6,
-  fonts: [],
+  id:'C-134', name:'盛期文艺复兴晕涂', dur:8, still:7.36,
   init() {
-    const u = SHORT / 1080;
-    // 构图：人物居中，脸在上三分之一；竖屏人物更大
-    const k = (LAND ? .95 : 1.25) * u, fx = W * .5, fy = LAND ? H * .34 : H * .32;
-    const P = (x, y) => [fx + x * k, fy + y * k];
-    const blur = (g, r) => { g.filter = r > 0 ? `blur(${r * k}px)` : 'none'; };
-    const ell = (g, x, y, rx, ry, c, rot = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(...P(x, y), rx * k, ry * k, rot, 0, TAU); g.fill(); };
-    const path = (g, pts, c) => { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...P(...p)) : g.moveTo(...P(...p))); g.closePath(); g.fill(); };
-    const color = mk(W, H), g = color.getContext('2d');
-    // 天空和远山：越远越蓝越淡
-    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#93A6A0'); sky.addColorStop(.45, '#D8D8C0'); sky.addColorStop(1, '#8A8A70');
-    g.fillStyle = sky; g.fillRect(0, 0, W, H);
-    const ridge = (base, amp, seed, c, b) => { blur(g, b); g.fillStyle = c; g.beginPath(); g.moveTo(0, H);
-      for (let x = 0; x <= W; x += 8) { const y = base - (Math.abs(noise1(x * .004 + seed) - .5) * 2 + Math.pow(noise1(x * .0016 + seed * 3), 2)) * amp; g.lineTo(x, y); }
-      g.lineTo(W, H); g.fill(); };
-    ridge(fy + 40 * k, 220 * k, 1, '#A9BCC4', 10); ridge(fy + 140 * k, 200 * k, 4, '#8AA2AC', 7); ridge(fy + 260 * k, 160 * k, 7, '#7A8A76', 5); ridge(fy + 380 * k, 120 * k, 9, '#6A6244', 4);
-    blur(g, 6); g.strokeStyle = 'rgba(226,222,196,.45)'; g.lineWidth = 14 * k; g.beginPath();                        // 蜿蜒的小河
-    for (let i = 0; i <= 40; i++) { const s = i / 40, x = W * (.08 + s * .3) + Math.sin(s * 9) * 60 * k, y = fy + (60 + s * 360) * k; i ? g.lineTo(x, y) : g.moveTo(x, y); g.lineWidth = (4 + s * 12) * k; }
-    g.stroke(); blur(g, 0);
-    // 衣服：深色的三角形，几道柔和的褶
-    blur(g, 10); path(g, [[-70, 150], [-300, 290], [-400, 380], [-500, 1400], [500, 1400], [400, 380], [300, 290], [70, 150]], '#3E1E14');
-    blur(g, 18); [[-250, 520, 40, 260, .25], [230, 540, 36, 260, -.2], [-60, 760, 30, 200, .05]].forEach(([x, y, rx, ry, r]) => ell(g, x, y, rx, ry, 'rgba(24,12,8,.6)', r));
-    [[-300, 380, 50, 90, .4]].forEach(([x, y, rx, ry, r]) => ell(g, x, y, rx, ry, 'rgba(120,60,40,.3)', r));                 // 左肩受光
-    blur(g, 9); path(g, [[-90, 200], [-40, 290], [40, 290], [90, 200], [120, 210], [60, 320], [-60, 320], [-120, 210]], 'rgba(24,14,10,.85)');   // 深色领口
-    blur(g, 3); g.strokeStyle = 'rgba(230,220,196,.8)'; g.lineWidth = 7 * k; g.beginPath(); g.moveTo(...P(-62, 200)); g.quadraticCurveTo(...P(0, 236), ...P(62, 200)); g.stroke();   // 白衬衣领边
-    // 头发、脖子、脸
-    blur(g, 9); ell(g, 6, -10, 150, 190, '#4A3220'); [[-128, 40], [-110, 100], [128, 30], [116, 96], [80, 140]].forEach(([x, y]) => ell(g, x, y, 34, 42, '#3E2A1A'));   // 短卷发
-    blur(g, 4); path(g, [[-55, 90], [-60, 230], [60, 230], [55, 90]], '#C49A72');
-    blur(g, 10); ell(g, 30, 190, 50, 50, 'rgba(90,60,40,.55)');
-    blur(g, 3); const sk = g.createRadialGradient(...P(-55, -45), 10 * k, ...P(-10, 0), 230 * k); sk.addColorStop(0, '#EED2AC'); sk.addColorStop(.5, '#D2AA80'); sk.addColorStop(1, '#8A6246');
-    g.fillStyle = sk; g.beginPath(); g.ellipse(...P(0, 0), 122 * k, 162 * k, .06, 0, TAU); g.fill();
-    blur(g, 22); ell(g, 92, 20, 56, 150, 'rgba(86,58,38,.6)');                                                     // 背光的半边脸
-    blur(g, 14); ell(g, -48, -22, 38, 22, 'rgba(120,80,52,.45)'); ell(g, 42, -22, 34, 22, 'rgba(110,72,48,.55)');  // 眼窝
-    ell(g, -60, 40, 34, 24, 'rgba(210,120,96,.18)'); ell(g, 50, 46, 26, 20, 'rgba(190,110,90,.14)');               // 脸颊
-    blur(g, 2.4); [[-48, -18, 1], [40, -18, .9]].forEach(([x, y, s]) => {                                          // 眼睛
-      ell(g, x, y, 20 * s, 7.5, 'rgba(220,206,180,.85)'); ell(g, x - 4, y, 8, 8, '#3A281A');
-      g.strokeStyle = 'rgba(60,40,26,.8)'; g.lineWidth = 3 * k; g.beginPath(); g.ellipse(...P(x, y + 2), 21 * s * k, 10 * k, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); });
-    blur(g, 3); g.strokeStyle = 'rgba(80,56,36,.35)'; g.lineWidth = 5 * k; [[-48, -46, 32], [42, -46, 28]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(...P(x, y + 14), r * k, 14 * k, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); });
-    blur(g, 7); g.strokeStyle = 'rgba(110,72,48,.5)'; g.lineWidth = 12 * k; g.beginPath(); g.moveTo(...P(4, -10)); g.quadraticCurveTo(...P(18, 30), ...P(14, 58)); g.stroke();   // 鼻侧
-    ell(g, 2, 64, 22, 8, 'rgba(100,66,44,.55)'); blur(g, 18); ell(g, -40, -90, 50, 26, 'rgba(250,230,200,.35)'); blur(g, 6); ell(g, -12, 30, 6, 26, 'rgba(250,228,200,.4)');
-    blur(g, 3); g.strokeStyle = 'rgba(110,60,46,.75)'; g.lineWidth = 4 * k; g.beginPath(); g.moveTo(...P(-32, 100)); g.quadraticCurveTo(...P(-6, 106), ...P(26, 98)); g.stroke();   // 嘴角微微上扬
-    blur(g, 5); ell(g, -4, 110, 22, 7, 'rgba(186,110,90,.35)'); ell(g, 0, 160, 50, 14, 'rgba(120,80,56,.25)');
-    // 软帽：压在头上、往右歪
-    blur(g, 6); ell(g, 10, -150, 175, 66, '#6A2A1E', -.12); ell(g, 30, -176, 130, 52, '#5A2218', -.12); blur(g, 14); ell(g, -60, -170, 60, 22, 'rgba(170,80,56,.5)', -.12); ell(g, 90, -140, 70, 24, 'rgba(20,8,6,.5)', -.12);
-    // 捧着的书和双手
-    blur(g, 6); path(g, [[-190, 560], [170, 520], [200, 640], [-160, 690]], '#2E3A2A'); blur(g, 4); path(g, [[-176, 548], [160, 510], [168, 526], [-170, 566]], '#D8CCA8');   // 绿皮书、书页边
-    blur(g, 5); const hd = g.createRadialGradient(...P(-120, 560), 10 * k, ...P(-60, 600), 160 * k); hd.addColorStop(0, '#E8C8A0'); hd.addColorStop(1, '#9A7050');
-    const finger = (x0, y0, a, len, w) => { g.lineCap = 'round'; g.lineWidth = w * k; g.beginPath(); g.moveTo(...P(x0, y0)); g.lineTo(...P(x0 + Math.cos(a) * len, y0 + Math.sin(a) * len)); g.stroke(); };
-    g.fillStyle = hd; g.strokeStyle = hd;
-    g.beginPath(); g.ellipse(...P(-150, 690), 60 * k, 40 * k, -.3, 0, TAU); g.fill();                                       // 左手在书下托着，手指从下沿弯上来
-    [[-190, 680], [-164, 690], [-138, 696], [-112, 698]].forEach(([x, y], i) => finger(x, y, -1.45 + i * .05, 44 - i * 4, 20));
-    g.beginPath(); g.ellipse(...P(150, 520), 62 * k, 40 * k, .35, 0, TAU); g.fill();                                        // 右手搭在书上，四指往左下伸
-    [[120, 520], [124, 544], [130, 566], [138, 586]].forEach(([x, y], i) => finger(x, y, 2.75 - i * .08, 80 - i * 8, 20)); finger(170, 500, 2.2, 50, 22);
-    blur(g, 6); g.strokeStyle = 'rgba(110,76,52,.4)'; g.lineWidth = 3 * k; [[120, 532], [126, 555], [133, 576]].forEach(([x, y]) => { g.beginPath(); g.moveTo(...P(x, y)); g.lineTo(...P(x - 70, y + 22)); g.stroke(); });
-    blur(g, 0);
-    // 灰褐单色层（素描阶段）
-    const grey = mk(W, H), gg = grey.getContext('2d'); gg.filter = 'grayscale(1) sepia(.7) contrast(1.1)'; gg.drawImage(color, 0, 0); gg.filter = 'none';
-    // 底稿线：轮廓的几笔
-    const sketch = [
-      Array.from({ length: 41 }, (_, i) => P(Math.cos(i / 40 * TAU) * 122, Math.sin(i / 40 * TAU) * 162)),
-      [P(-400, 380), P(-300, 290), P(-70, 150)], [P(400, 380), P(300, 290), P(70, 150)], [P(-400, 380), P(-500, 1400)], [P(400, 380), P(500, 1400)],
-      Array.from({ length: 31 }, (_, i) => P(10 + Math.cos(i / 30 * TAU) * 175, -150 + Math.sin(i / 30 * TAU) * 66)),
-      [P(-190, 560), P(170, 520), P(200, 640), P(-160, 690), P(-190, 560)],
-      [P(-68, -18), P(-28, -18)], [P(22, -18), P(58, -18)], [P(4, -10), P(14, 58), P(-4, 66)], [P(-32, 100), P(26, 98)],
-      [P(-W / k, 0), P(-150, 60), P(-220, 30)], [P(150, 40), P(260, 0), P(W / k, 60)],
-    ];
-    // 龟裂纹：许多会拐弯、分叉的细线
-    const crack = mk(W, H), cg = crack.getContext('2d'), R = mulberry32(134);
-    cg.lineCap = 'round';
-    const cell = 26 * u, nx = Math.ceil(W / cell) + 1, ny = Math.ceil(H / cell) + 1, pt = (i, j) => [(i + .5 + (hash2(i, j * 7 + 1) - .5) * .8) * cell, (j + .5 + (hash2(i * 3 + 5, j) - .5) * .8) * cell];
-    cg.strokeStyle = 'rgba(30,20,10,.3)'; cg.lineWidth = .7 * u; cg.beginPath();
-    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const a = pt(i, j);                                     // 每个点连右边和下边的点，随机断掉一些
-      if (R() < .75) { cg.moveTo(...a); cg.lineTo(...pt(i + 1, j)); } if (R() < .75) { cg.moveTo(...a); cg.lineTo(...pt(i, j + 1)); } }
-    cg.stroke();
-    return { u, k, fx, fy, color, grey, sketch, crack, ground: makePaper('#8A6A44', { seed: 134, grain: 14, fiber: .2, blot: 6 }) };
-  },
-  draw(ctx, t, s) {
-    const { u, k, fx, fy } = s;
-    // 镜头：慢慢推近脸
-    const z = 1 + .08 * eInOutCubic(t / 5), cx = fx, cy = fy + 60 * k;
-    ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
-    ctx.drawImage(s.ground, 0, 0, W, H);
-    // 底稿：红褐色的几笔
-    const sp = inv(.1, 1.2, t);
-    ctx.strokeStyle = 'rgba(70,36,20,.75)'; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    s.sketch.forEach((pts, i) => { const p = clamp(sp * s.sketch.length - i * .6); if (p > 0) drawPartial(ctx, pts, p); });
-    // 单色素描 → 色彩罩染
-    const ga = smooth(.9, 2.2, t), ca = smooth(2, 3.4, t);
-    if (ga > 0) { ctx.globalAlpha = ga; ctx.drawImage(s.grey, 0, 0); }
-    if (ca > 0) { ctx.globalAlpha = ca; ctx.drawImage(s.color, 0, 0); }
-    ctx.globalAlpha = 1;
-    // 旧光油：整体发黄、四角压暗；龟裂纹
-    const va = smooth(3.2, 4.4, t);
-    if (va > 0) {
-      ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(214,170,80,${.55 * va})`; ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = va * .55; ctx.drawImage(s.crack, 0, 0); ctx.globalAlpha = 1;
+    const width=2360, height=1500, k=1.25, R=mulberry32(134);
+    const painting=mk(width*k,height*k), p=painting.getContext('2d',{willReadFrequently:true});
+    p.scale(k,k); p.translate(width/2,150);
+    p.lineCap=p.lineJoin='round';
+    function ramp(gr,colors) {
+      colors.forEach((c,i)=>gr.addColorStop(i/(colors.length-1),c));
+      return gr;
     }
-    ctx.restore();
-    vignette(ctx, .25 + .35 * va);
+    const grad=(x,y,u,v,...colors)=>ramp(p.createLinearGradient(x,y,u,v),colors);
+    const rad=(x,y,r,...colors)=>ramp(p.createRadialGradient(x,y,0,x,y,r),colors);
+    function path(d,c) {p.fillStyle=c; p.fill(new Path2D(d));}
+    function line(d,c,w=1) {p.strokeStyle=c; p.lineWidth=w; p.stroke(new Path2D(d));}
+    function oval(x,y,w,h,c,a=0) {
+      p.fillStyle=c; p.beginPath(); p.ellipse(x,y,w,h,a,0,TAU); p.fill();
+    }
+    function wash(x,y,w,h,c,a=0) {
+      p.save(); p.translate(x,y); p.rotate(a); p.scale(w,h);
+      oval(0,0,1,1,rad(0,0,1,c,c.slice(0,7)+'00')); p.restore();
+    }
+    const clip=d=>{p.save(); p.clip(new Path2D(d));};
+
+    // 河谷：先画雾中的雪线，再画峭壁、村落和两岸的柏树。
+    p.fillStyle=grad(0,-160,0,910,'#426669','#9fb8ac','#f5d49d','#956843');
+    p.fillRect(-1180,-150,2360,1500);
+    for(let i=0;i<155;i++) {
+      const x=R()*2400-1200,y=R()*350;
+      wash(x,y,150+200*R(),7+16*R(),'#f9d79d46',-.05);
+    }
+    for(let j=0;j<6;j++) {
+      const col=['#adc1b8','#829d98','#627e7b','#485e54','#3c4935','#2a2c1e'][j];
+      let hill='M-1190 1400';
+      for(let x=-1190;x<=1190;x+=4){
+        const y=355+j*86-133*noise1(x*.004+j*21)-61*noise1(.02*x+j)+R()*6
+          +85*Math.cos((x+114*j)/144)-Math.max(0,Math.abs(x)-320)*.19;
+        hill+='L'+x+' '+y;
+      }
+      path(hill+'L1190 1400Z',grad(0,230+j*86,0,420+j*86,col,'#bcc5a4'));
+      if(j===2) {
+        path('M-1180 446 Q-740 411 -492 440T320 435L1050 600L-1180 699Z',
+          grad(0,433,0,600,'#dbc38f','#658582'));
+        for(let n=0;n<1000;n++) {
+          p.fillStyle='#ffedad4a';p.fillRect(R()*2300-1150,444+R()*140,3+R()*35,1+R());
+        }
+      }
+    }
+    path('M-635 533Q-187 516 -459 609T-240 751Q-675 675 -491 600T-635 533', '#c9b07a');
+    for(const x of [-880,-754,-713,-616,-582,464,635,675,733,900]){
+      const h=80+R()*184;
+      oval(x,678-h*.45,13,h*.66,grad(x-17,0,x+19,0,'#606234','#1b261a','#1c2016'),.028);
+      for(let j=0;j<170;j++) oval(x-13+R()*24,687-R()*h,1+R()*3,2+R()*6,'#15221746');
+    }
+    for(let i=0;i<1700;i++) wash(R()*2400-1200,620+R()*420,24,11,R()<.5?'#90a06944':'#181c1355');
+    p.fillStyle=grad(0,682,0,957,'#28281700','#53522f','#282617');
+    p.fillRect(-1180,682,2360,668);
+    p.fillStyle=grad(0,786,0,968,'#b99461','#4b3d28','#292215','#493122');
+    p.fillRect(-1180,786,2360,570);
+    for(let i=0;i<1200;i++) {
+      p.fillStyle=i%3?'#28160e26':'#ffca8229';
+      p.fillRect(R()*2300-1170,786+R()*370,R()*74,R()*3);
+    }
+    // 衣褶与翻领围出稳定的三角形。
+    const robe='M-140 510 Q-244 574 -351 612 C-481 654 -444 907 -572 1356H561Q460 977 407 734 Q390 633 299 603L132 506Z';
+    path(robe,grad(-432,610,380,874,'#2e191a','#792821','#371615','#49160e','#190e0d'));
+    clip(robe);
+    for(let j=0;j<16;j++) {
+      const x=-443+j*59;
+      wash(x,884,40+R()*46,322,'#130c0ce4',-x*.0009);
+      wash(x-25,742,32,194,'#b5512d70',-x*.0009);
+    }
+    p.restore();
+    path('M-60 426L-98 569Q-22 709 82 590L80 401Z',grad(-92,457,20,640,'#573124','#ad6642','#dfaa75'));
+    path('M-126 545Q-31 624 125 536L80 720H-78Z',grad(-80,540,101,628,'#a47752','#ffdfac','#95835e'));
+    for(let j=-90;j<99;j+=10)line('M'+j+' 593l-4 81','#563c2376',3);
+    for(let dir of [-1,1]) {
+      p.save();p.scale(dir,1);
+      path('M100 497Q188 521 244 584L88 863L-5 828Z',grad(48,610,211,657,'#140f10','#474436','#101918'));
+      line('M115 520 Q94 651 21 789','#cea04e88',5);
+      for(let j=0;j<18;j++) {
+        const x=122-j*4.9,y=551+12*j;
+        oval(x,y,4,7,grad(x-3,y-2,x+1,y+4,'#efc976','#774124'),.57);
+      }
+      p.restore();
+    }
+    // 软帽下的卷发与肩部衔接。
+    path('M-178 265 C-190 143 159 80 184 270Q230 487 167 567L53 509L-120 537 Q-230 504 -178 265','#211710');
+    function curl(x,y,rx,ry){
+      oval(x,y,rx,ry,rad(x-10,y-7,ry,'#553524','#261610','#150f0c'));
+      for(let j=0;j<11;j++){
+        p.strokeStyle=j%3?'#150c097b':'#c8864944';p.lineWidth=R()*2+.7;p.beginPath();
+        p.ellipse(x+R()*4,y+R()*5,rx*(.43+.6*R()),ry*(.61+.4*R()),-.42,2.14,4.68+R());p.stroke();
+      }
+    }
+    for(let i=0;i<31;i++) curl((i%2===0?-1:1)*(121+R()*61),253+R()*269,26+R()*22,32+R()*29);
+    const face='M-148 242C-175 289 -145 322 -157 357 Q-168 385 -143 426 L-120 485 Q-105 523 -74 537 Q-14 555 84 460 L142 370 Q163 271 73 190 Q-39 147 -148 242';
+    path(face,rad(-87,288,265,'#f9d899','#e6ab73','#a95836','#382315'));
+    clip(face);
+    wash(-103,283,130,71,'#ffe9badd');
+    wash(106,353,114,243,'#472216f5',.15);
+    wash(-31,444,75,97,'#ffda8da4',.32);
+    wash(8,403,79,64,'#d5483288');
+    wash(-143,396,53,65,'#bc482a85');
+    wash(-26,384,65,32,'#ffdaa2eb',-.28);
+    wash(-62,506,58,32,'#ffe0a6b9');
+    wash(-44,480,37,15,'#7c3629cb');
+    wash(53,476,90,33,'#59241699',-.79);
+    p.restore();
+    // 眼窝、上下眼睑、虹膜与一点窗光。
+    function eye(x,y,s) {
+      p.save();p.translate(x,y);p.scale(s,s);p.rotate(-.05);
+      wash(0,-9,62,41,'#562413e6');
+      wash(4,17,43,14,'#a15534aa');
+      wash(-3,12,39,8,'#ffcd89cc');
+      path('M-37 -18Q-5 -57 43 -24Q5 -43 -37 -18','#412419');
+      for(let i=0;i<27;i++) {
+        const a=i*2.7-32,b=-25-11*Math.sin(i*.125);
+        line('M'+a+' '+b+'l10 -3','#3823178c',1+R()*2);
+      }
+      const lid='M-32 2 Q-6 -21 33 -4 Q8 11 -15 7Z';
+      path(lid,grad(-20,-7,-14,9,'#624036','#f4d5ac','#be9168'));
+      clip(lid);
+      oval(-6,-2,13,13,rad(-7,1,14,'#1f1a10','#765632','#1b160f'));
+      oval(-7,-3,7,8,'#120e0c'); oval(-11,-5,2,1.8,'#fff6d7');p.restore();
+      path('M-32 3Q-6 -22 35 -5Q2 -27 -32 3','#2a170fde');
+      line('M-32 0Q-3 -31 33 -8','#71311aac',2);
+      line('M-22 11Q5 19 29 5','#873f294d',1.6);
+      p.restore();
+    }
+    eye(-122,346,.85);eye(-9,343,1.1);
+    // 鼻梁和口角用交叠色晕塑形。
+    wash(-57,376,27,54,'#8a3725d9',.19);
+    wash(-82,373,18,60,'#ffe2a9ee',.24);
+    path('M-77 349Q-81 377 -105 405Q-105 416 -82 419Q-61 419 -52 408Q-78 405 -77 349',grad(-99,375,-56,389,'#ffe2a7','#e7a26a','#a35232'));
+    wash(-86,419,35,13,'#873825cf');wash(-94,405,16,11,'#ffe0a2');
+    path('M-77 417 Q-62 402 -55 413 Q-62 410 -77 417','#5a281b');
+    wash(-66,435,11,17,'#93462d8c');
+    path('M-105 454Q-86 439 -75 446 Q-61 439 -44 447 L-23 447 Q-58 459 -105 454','#8e3928');
+    path('M-105 454Q-63 482 -23 447Q-62 458 -105 454',grad(-86,449,-86,467,'#af4a35','#e78764','#ac432d'));
+    line('M-104 454Q-82 452 -70 454Q-54 451 -24 447','#622617',2);
+    wash(-71,458,19,4,'#ffd7a4c4');
+    oval(110,369,29,53,grad(80,364,136,360,'#773622','#c57a4d','#51291a'),.32);
+    line('M103 373 Q142 305 121 374L99 400','#69331c',6);
+    for(let i=0;i<12;i++) curl(165+R()*26,303+R()*197,24+R()*18,34+R()*14);
+    for(let i=0;i<12;i++) curl(-114+R()*220,191+R()*29,30+R()*10,39+R()*9);
+    const hat='M-169 269Q-299 212 -223 148Q-124 96 14 84 Q261 73 250 191Q251 224 132 271C68 183 -88 187 -169 269';
+    path(hat,grad(-120,108,-100,249,'#231f1a','#433a2d','#121210','#272219'));
+    line('M-172 260Q-38 150 146 261','#6f522b',7);
+    line('M-174 254Q-37 143 148 255','#d8ac62a9',2);
+    oval(134,214,21,24,rad(126,200,29,'#ffe39c','#a36c31','#47230e'));
+    oval(134,214,13,16,rad(129,209,15,'#e69664','#962b1f','#391711'));
+    // 两侧袖口从下方收向书本，褶皱遮住腕根。
+    for(let i of [-1,1]) {
+      p.save();p.scale(i,1);
+      if(i===1)p.translate(-57,-36);
+      path('M357 843 Q457 858 494 1016 Q509 1101 415 1181 Q265 1193 242 1180 Q275 1101 332 997Z',
+        grad(333,995,487,1066,'#381a13','#79291c','#38140d','#1c0f0c'));
+      path('M319 913 Q369 828 432 884Q484 915 459 980Q434 1024 333 1059Z',
+        grad(340,881,414,1033,'#31251c','#171711','#705a35','#1a150f'));
+      line('M428 881Q512 977 350 1034','#cc99558c',6);
+      p.restore();
+    }
+    // 有金线压纹的合订本，双手从书脊和书口两侧托起。
+    p.save();p.rotate(-.126);
+    const paper='M-337 727L74 727L91 775L-360 775Z';
+    path(paper,grad(-62,717,-61,791,'#8c693b','#f9d999','#784e2a'));
+    for(let i=0;i<32;i++)line('M-340 '+(728+i)+'h418','#5c332638',R()*2);
+    path('M-363 754H91V1031H-363Z',grad(-346,789,106,945,'#191816','#30423b','#12211d'));
+    path('M-365 753Q-329 737 -298 758V1030Q-328 1020 -365 1034Z',grad(-366,0,-289,0,'#180e09','#703519','#32170c','#0d0f0b'));
+    for(let j=0;j<5;j++)line('M-364 '+(783+j*56)+'q21 -9 65 -2','#dda859a8',6);
+    for(let j of [0,6,17]) {
+      p.strokeStyle='#d6a356bb';p.lineWidth=j===6?1:2.4;
+      p.strokeRect(-282+j,773+j,352-2*j,237-2*j);
+    }
+    for(let i=0;i<14;i++) {
+      p.save();p.translate(-112,882);p.rotate(i*TAU/14);
+      line('M0 0Q-30 -51 0 -70Q26 -48 0 0','#e7b96baf',2);
+      p.restore();
+    }
+    p.restore();
+    function hand(x,y,sign) {
+      p.save();p.translate(x,y);p.scale(sign,1);
+      path('M-114 69C-95 36 -74 6 -45 -7Q-20 -21 34 16L68 90Q4 96 -61 132Q-116 111 -114 69Z',grad(-60,6,23,129,'#fcc988','#bc7543','#643017'));
+      for(let i=3;i>=0;i--) {
+        p.save();p.translate((i===0?-9:-12*i),i*26);p.rotate(.07+.044*i);
+        const d='M-66 17Q-57 -14 -11 -14Q16 -18 46 -12L78 -10Q124 -9 124 3Q124 13 105 16L41 14C21 19 -6 7 -44 34Z';
+        path(d,grad(0,-17,0,21,'#ae603c','#f6c88e','#bf7549','#60331c'));
+        oval(107,0,14,6,'#ecc08dc4');line('M51 -8l3 13M56 -10l2 11','#73321860',1.5);
+        if(i===2 && sign===-1)line('M27 -11l-2 23',grad(0,-13,0,14,'#9f622e','#ffda7a','#7b3717'),11);
+        wash(-43,11,45,23,'#cb8554dd',-.43);
+        p.restore();
+      }
+      wash(-70,55,56,69,'#cf8552da');
+      wash(-85,63,31,56,'#eda768b1',.58);
+      p.restore();
+    }
+    hand(-285,874,1);hand(231,829,-1);
+    // 把布纹与破碎的短笔触固定在画布上，移动镜头时纹理随画走。
+    const data=p.getImageData(0,0,painting.width,painting.height);
+    const a=data.data, src=a.slice(), stride=painting.width;
+    for(let y=2;y<painting.height-2;y++) {
+      for(let x=2;x<stride-2;x++) {
+        const pos=4*(y*stride+x);
+        const n=pos+4*(Math.round((R()-.5)*2.6)*stride+Math.round((R()-.5)*3.9));
+        const pigment=(R()-.5)*13+((x%3)+(y%3)-2)*1.5;
+        for(let c=0;c<3;c++) a[pos+c]=.48*src[pos+c]+.52*src[n+c]+pigment;
+      }
+    }
+    p.putImageData(data,0,0);
+    // 在同一套笔触上提取炭笔线和赭石底色，避免各阶段轮廓跳动。
+    function layer(sketch) {
+      const canvas=mk(painting.width,painting.height), ctx=canvas.getContext('2d');
+      const pix=ctx.createImageData(canvas.width,canvas.height), out=pix.data;
+      const luma=i=>.3*src[i]+.58*src[i+1]+.12*src[i+2];
+      for(let i=0;i<src.length;i+=4){
+        const v=luma(i);
+        const edge=Math.abs(v-luma(Math.min(src.length-4,i+4*stride+8)));
+        const b=sketch?166+.23*v-Math.min(144,edge*2.4):v;
+        const grain=(R()-.5)*12;
+        out[i]=b*1.12+grain;out[i+1]=b*.96+grain;out[i+2]=b*.76+grain;out[i+3]=255;
+      }
+      ctx.putImageData(pix,0,0);
+      return canvas;
+    }
+    const varnish=mk(width,height), v=varnish.getContext('2d');
+    v.fillStyle='#da8c1321';v.fillRect(0,0,width,height);
+    v.strokeStyle='#4827093d';v.lineWidth=.78;
+    for(let j=0;j<2800;j++){
+      let x=R()*width,y=R()*height;
+      const a=TAU*R();
+      v.beginPath();v.moveTo(x,y);
+      for(let i=0;i<9;i++){
+        x+=7*Math.sin(a)+9*R()-4.5;y+=7*Math.cos(a)+8*R()-4;v.lineTo(x,y);
+      }
+      v.stroke();
+    }
+    return {width,height,painting,sketch:layer(true),grisaille:layer(false),varnish};
+  },
+  draw(g,t,s) {
+    const full=LAND?.91:1.4;
+    const [x,y,z]=keyAt([[0,[0,552,full]],[1.03,[-8,542,full*1.044]],
+      [1.83,[-33,355,LAND?1.81:2.37]],[3.36,[-51,374,LAND?2.44:3.25]],
+      [4.28,[-62,846,LAND?1.89:1.953]],[5.55,[25,850,LAND?2.02:2.002]],
+      [6.47,[0,574,full]],[8,[0,555,full*1.037]]],t);
+    g.fillStyle="#24180f";g.fillRect(0,0,W,H);
+    g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-s.width/2-x,-150-y);
+    for(const [img,alpha] of [[s.sketch,1],[s.grisaille,smooth(.59,1.94,t)],[s.painting,smooth(2.15,4,t)],[s.varnish,smooth(5.35,6.73,t)]]) {
+      if(alpha){g.globalAlpha=alpha;g.drawImage(img,0,0,s.width,s.height);}
+    }
+    g.restore();vignette(g,.49,.3,'34,16,8');
   }
 });

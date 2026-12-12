@@ -1,9 +1,10 @@
 {
   "en_name": "Blueprint",
-  "en_how": "On a blue grid each part is a polyline traced by a glowing pen, followed by dimension lines, callouts and a revision stamp.",
+  "en_how": "A drafting light traces an observation satellite. Two solar wings open, the camera assembly slides out to expose internal modules, and the final dimensioned elevation receives a revision stamp. Portrait rotates the drawing while keeping labels upright.",
   "tech": [
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
-  ]
+  ],
+  "multi_shot": true
 }
