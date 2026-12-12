@@ -10,7 +10,7 @@ import { renderStill, renderFrames, selectComposition, openBrowser } from '@remo
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SAMPLES = path.resolve(HERE, '..');
@@ -22,14 +22,14 @@ const CHROME = fs.existsSync(CHROME0) ? CHROME0 : null;   // 本机没有这个 
 
 const scenePath = path.join(SAMPLES, sid, 'scene.jsx');
 const src = fs.readFileSync(scenePath, 'utf8');
-const num = (k, d) => { const m = src.match(new RegExp(`export const ${k}\\\\s*=\\\\s*([\\\\d.]+)`)); return m ? Number(m[1]) : d; };
+const num = (k, d) => { const m = src.match(new RegExp(`export const ${k}\\s*=\\s*([\\d.]+)`)); return m ? Number(m[1]) : d; };
 const dur = num('dur', 5), fps = num('fps', 30), still = num('still', dur * 0.7);
 
 // 打包用的入口：注册一个 Composition，画幅和时长从样片里取
 const entry = path.join(HERE, `.entry-${sid}-${ar}.jsx`);
 fs.writeFileSync(entry, `import React from 'react';
 import { registerRoot, Composition } from 'remotion';
-import { Scene } from ${JSON.stringify(pathToFileURL(scenePath).href.replace('file://', ''))};
+import { Scene } from ${JSON.stringify(scenePath)};
 registerRoot(() => (
   <Composition id="main" component={Scene} durationInFrames={${Math.round(dur * fps)}} fps={${fps}}
     width={${SIZE[0]}} height={${SIZE[1]}} defaultProps={{ ar: ${JSON.stringify(ar)} }} />

@@ -16,7 +16,7 @@
     python3 batch.py pack:demo-green --vs C-044 --ar 16x9 # 单帧左右对比图（左原样片、右改后），出到 out/vs-*.jpg，先拍板再做整片
 
 检查项（任一项不过就打 ✗ 和原因）：脚本报错、黑屏或白屏、画面不动、声音静音或削波、时长、体积。
-时长和体积：C 类 3–5 秒、视频流 4 MB 以内；T 类、G 类（带 assets/ 素材）8–15 秒、画质优先（默认 CRF 18），每个视频不超过 15 MB；风格包演示片 5–30 秒，
+时长和体积：C 类默认 3–5 秒，多镜头最长 8 秒，视频流每 5 秒 4 MB（不足 5 秒按 5 秒计）；T 类、G 类（带 assets/ 素材）8–15 秒、画质优先（默认 CRF 18），每个视频不超过 15 MB；风格包演示片 5–30 秒，
 完整演示片与 extended 加长案例样片 20–90 秒、每个视频不超过 80 MB。
 总览图：out/sheet.jpg（每行一个样片，横竖各 4 帧，最多 6 个样片一张；多的写 sheet-2.jpg …）。
 有 ✗ 时退出码为 1。
@@ -41,6 +41,20 @@ def audio_stats(x, raw):
     rms = float(np.sqrt(np.mean(x ** 2))) + 1e-12
     over = float(np.mean(np.abs(raw * 1.1) > 2.0))      # tanh(2) ≈ 0.96：这部分已被压平
     return 20 * np.log10(peak), 20 * np.log10(rms), over
+
+
+def duration_bounds(sid, ar):
+    """多镜头 C 类样片可延长到 8 秒，常规样片保留原检查。"""
+    if R.is_full(sid, ar):
+        return 20, 90
+    if sid.startswith("pack:"):
+        return 5, 30
+    if R.is_asset_class(sid):
+        return 8, 15
+    meta = R.where(sid) / "meta.json"
+    if sid.startswith("C-") and meta.is_file() and json.loads(meta.read_text(encoding="utf-8")).get("multi_shot") is True:
+        return 3, 8
+    return 3, 5
 
 
 def check_frames(grays, pairs):
@@ -110,8 +124,7 @@ def task(sid, ar, quick):
             log += p.log
             why += check_frames(grays, pairs)
             log.append(f"帧差（相隔 {GAP}s）：" + " ".join(f"{d:.2f}" for d in pairs[:: max(1, len(pairs) // 12)]))
-            lo, hi = ((20, 90) if R.is_full(sid, ar) else (5, 30) if sid.startswith("pack:")   # 风格包完整演示片、切换片段、带素材的样片更长
-                      else (8, 15) if R.is_asset_class(sid) else (3, 5))
+            lo, hi = duration_bounds(sid, ar)
             if not lo <= dur <= hi:
                 why.append(f"时长 {dur}s 不在 {lo}–{hi} 秒")
             snd = ""

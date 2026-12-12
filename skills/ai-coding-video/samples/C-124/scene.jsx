@@ -1,6 +1,4 @@
-// C-124 平板黑板马克笔：用 Remotion（React 组件 + useCurrentFrame）画一块数位黑板——
-// 纯黑底，3–6 px 圆头 SVG 单线笔画带轻微手抖，按说话的节奏一笔笔画出来（stroke-dashoffset 露出笔迹），
-// 一支数位笔尖始终跟着笔头，白蓝绿黄红五色各有固定含义，手写标签，红色实心箭头像图章一样盖下。
+// C-124 平板黑板马克笔：手写笔画出浏览器与服务器，推近看锁扣合，跟随密文到达，最后用红箭头标出 HTTPS 的作用。
 // 风格提示词：用平板黑板马克笔风格：纯黑数位画板，3–6 px 圆头单线笔画带轻微手抖，按说话的速度一笔笔画出来，一支数位笔尖始终跟着笔头，白、蓝、绿、黄、红五色各有固定含义，手写标签，红色实心箭头像图章一样盖下，每块板只长一张图，只配人声。
 // 题材：手绘与绘画 · 适合：技术原理、安全漏洞讲解、计算机科普
 //
@@ -11,9 +9,9 @@ import { useCurrentFrame, useVideoConfig, AbsoluteFill } from 'remotion';
 
 export const id = 'C-124';
 export const name = '平板黑板马克笔';
-export const dur = 5;
+export const dur = 7;
 export const fps = 30;
-export const still = 4.2;
+export const still = 6.4;
 
 const C = { ink: '#F2F2F2', blue: '#5AA9FF', green: '#5BD6A0', yellow: '#FFD24A', red: '#FF5B5B' };
 
@@ -63,74 +61,99 @@ function tipOf(list, t) {                                     // 笔尖：正在
   return null;
 }
 
-export const Scene = ({ ar }) => {
-  const frame = useCurrentFrame();
-  const { width: W, height: H } = useVideoConfig();
-  const t = frame / fps;
-  const land = W > H, u = Math.min(W, H) / 1080;
-  // 一块板只长一张图：浏览器 →（请求）→ 服务器，中间一把锁；最后红箭头盖在锁上
-  const L = land
-    ? { bx: W * .075, by: H * .33, sx: W * .585, sy: H * .33, bw: 460 * u, bh: 300 * u, title: [W * .5, H * .15] }
-    : { bx: W * .10, by: H * .26, sx: W * .10, sy: H * .60, bw: 540 * u, bh: 330 * u, title: [W * .5, H * .13] };
-  const S = [];                                                 // 笔画表：顺序就是说话的顺序
-  const add = (pts, t0, d, color = C.ink, w = 5 * u, fill, dash) => { const s = { pts, t0, d, color, w, fill, dash }; S.push(s); return s; };
-  // 1 标题下划线
-  add(wob([[L.title[0] - 280 * u, L.title[1] + 30 * u], [L.title[0] + 280 * u, L.title[1] + 26 * u]], 3, 3), .35, .35, C.ink, 6 * u);
-  // 2 浏览器框 + 窗口条
-  add(boxPts(L.bx, L.by, L.bw, L.bh, 11), .75, .55, C.blue, 5 * u);
-  add(wob([[L.bx, L.by + 46 * u], [L.bx + L.bw, L.by + 46 * u]], 17, 2), 1.3, .2, C.blue, 4 * u);
-  // 3 服务器框 + 两条机架线
-  add(boxPts(L.sx, L.sy, L.bw, L.bh, 23), 1.6, .5, C.green, 5 * u);
-  add(wob([[L.sx + 20 * u, L.sy + 80 * u], [L.sx + L.bw - 20 * u, L.sy + 80 * u]], 29, 2), 2.05, .18, C.green, 4 * u);
-  add(wob([[L.sx + 20 * u, L.sy + 140 * u], [L.sx + L.bw - 20 * u, L.sy + 140 * u]], 31, 2), 2.2, .18, C.green, 4 * u);
-  // 4 请求箭头（黄）：从浏览器到服务器
-  const a0 = land ? [L.bx + L.bw + 16 * u, L.by + L.bh * .45] : [L.bx + L.bw * .5, L.by + L.bh + 16 * u];
-  const a1 = land ? [L.sx - 16 * u, L.sy + L.bh * .45] : [L.sx + L.bw * .5, L.sy - 16 * u];
-  add(wob([a0, [(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2 - (land ? 36 : 0) * u], a1], 41, 3), 2.45, .4, C.yellow, 5 * u);
-  const ah = land ? [[a1[0] - 26 * u, a1[1] - 16 * u], a1, [a1[0] - 26 * u, a1[1] + 16 * u]] : [[a1[0] - 16 * u, a1[1] - 26 * u], a1, [a1[0] + 16 * u, a1[1] - 26 * u]];
-  add(wob(ah, 43, 2), 2.8, .14, C.yellow, 5 * u);
-  // 5 锁：挂在箭头中间
-  const mx = (a0[0] + a1[0]) / 2, my = (a0[1] + a1[1]) / 2 + (land ? 70 : 0) * u + (land ? 0 : 0);
-  add(boxPts(mx - 34 * u, my + 8 * u, 68 * u, 54 * u, 53), 3.0, .3, C.ink, 5 * u);
-  add(wob([[mx - 20 * u, my + 8 * u], [mx - 20 * u, my - 16 * u], [mx + 20 * u, my - 16 * u], [mx + 20 * u, my + 8 * u]], 57, 2), 3.25, .22, C.ink, 5 * u);
-  // 6 板底一句结论，带一条手画横线
-  const noteY = land ? H * .83 : H * .90;
-  add(wob([[W * .5 - 330 * u, noteY - 54 * u], [W * .5 + 330 * u, noteY - 58 * u]], 61, 3), 4.35, .3, C.ink, 4 * u);
-  // 7 红箭头像图章一样盖在锁上
-  const stampT = 3.9;
-  const stamp = Math.max(0, Math.min(1, (t - stampT) / .22));
-  const tip = tipOf(S, t);
-  const fontH = `${Math.round(40 * u)}px "Noto Sans SC", sans-serif`;
-  const label = (x, y, txt, color, t0, anchor = 'middle') => (t > t0 ?
-    <text x={x} y={y} fill={color} fontSize={36 * u} fontFamily='"Noto Sans SC", sans-serif' textAnchor={anchor}
-      opacity={Math.min(1, (t - t0) / .25)}>{txt}</text> : null);
+
+export const Scene = () => {
+  const t = useCurrentFrame() / fps;
+  const {width: W, height: H} = useVideoConfig();
+  const wide = W > H, mx = W / 2, my = H / 2;
+  const ease = (start, d) => {
+    const u = Math.min(1, Math.max(0, (t-start)/d));
+    return u*u*(3-2*u);
+  };
+  const bx = wide ? -604 : 0, by = wide ? 0 : -458;
+  const sx = -bx, sy = -by;
+  const S = [];
+  const add = (pts, t0, d, color, w=6) => S.push({pts,t0,d,color,w});
+  const {blue,green,yellow,red,ink} = C;
+  add(wob([[-265,-12],[0,-16],[263,-11]],33),.09,.23,ink);
+  add(boxPts(bx-208, by-130,416,260,1),.33,.41,blue);
+  add(wob([[bx-208,by-77],[bx+208,by-77]],21),.74,.13,blue);
+  for (let i=0;i<3;i++)
+    add(roundPts(bx-178+i*31,by-103,7,i+7,12),.88+i*.055,.05,blue,4);
+  add(boxPts(sx-208,sy-130,416,260,5),1.06,.37,green);
+  for (let j of [-1,1]) {
+    add(wob([[sx-185,sy+77*j],[sx+185,sy+77*j]],j+3),j<0?1.43:1.57,.13,green);
+    for (let i=0;i<3;i++) add(roundPts(sx+110+i*31,sy+103*j,6,61+i,12),1.71+i*.05,.05,green,4);
+  }
+  // 竖版改走纵向的线，将节点标签移到两侧。
+  const at = n => wide ? [n,0] : [0,n];
+  const arrow = (a,b,t0) => {
+    const [x,y]=at(b-24);
+    add(wob([at(a),at(b)],a),t0,.2,yellow);
+    add(wob([wide?[x,-17]:[-17,y],at(b),wide?[x,17]:[17,y]],b),t0+.2,.1,yellow);
+  };
+  arrow(wide?-362:-300,wide?-146:-157,1.87);
+  add(boxPts(-107,-45,214,161,4),2.24,.37,yellow,7);
+  const curve = Array.from({length:21},(_,i)=>[-63*Math.cos(i*Math.PI/20),-82-62*Math.sin(i*Math.PI/20)]);
+  add(wob([[-63,-45],...curve,[63,-45]],39,1.3),2.63,.31,yellow,9);
+  add(roundPts(0,17,18,59),2.95,.13,ink,9);
+  add([[0,37],[1,68]],3.08,.09,ink,11);
+  arrow(wide?146:154,wide?365:299,3.56);
+  const noteY=wide?401:786;
+  add(wob([[-337,noteY+34],[-20,noteY+26],[337,noteY+32]],18),5.08,.32,red);
+  add(wob([[222,noteY+55],[385,noteY+47]],56),5.41,.16,red,4);
+  const tip=tipOf(S,t);
+  const label=(x,y,msg,c,size,start=0)=>(
+    <text x={x} y={y} textAnchor="middle" fill={c} fontSize={size}
+      fontFamily='"Kaiti SC","STKaiti","KaiTi","Noto Sans SC",sans-serif' fontWeight="bold"
+      opacity={ease(start,.16)}>{msg}</text>
+  );
+  const detail=ease(1.95,.44)-ease(3.23,.42);
+  const zoom=1+(wide?1.20:.93)*detail+
+    (wide?.80:.19)*(ease(3.5,.32)-ease(4.64,.41))+.024*ease(5,2);
+  const follow=ease(3.5,.38)-ease(4.61,.42);
+  const lockX=wide?0:260, lockY=wide?-257:-83;
+  const stamp=ease(4.80,.25);
+  const transit=ease(3.81,.61);
+  const [dx,dy]=at((wide?149:160)+transit*(wide?224:134));
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0A0A0A' }}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-        <rect width={W} height={H} fill="#0A0A0A" />
-        {/* 板上极淡的网格，像数位板 */}
-        {Array.from({ length: Math.ceil(W / (80 * u)) }, (_, k) => <line key={'v' + k} x1={k * 80 * u} y1={0} x2={k * 80 * u} y2={H} stroke="#ffffff" strokeOpacity={.035} />)}
-        {Array.from({ length: Math.ceil(H / (80 * u)) }, (_, k) => <line key={'h' + k} x1={0} y1={k * 80 * u} x2={W} y2={k * 80 * u} stroke="#ffffff" strokeOpacity={.035} />)}
-        <text x={L.title[0]} y={L.title[1]} fill={C.ink} fontSize={76 * u} fontFamily='"Noto Sans SC", sans-serif' textAnchor="middle"
-          opacity={Math.min(1, t / .3)}>请求为什么要加锁</text>
-        {S.map((s, i) => <Stroke key={i} {...s} t={t} />)}
-        {label(L.bx + L.bw / 2, L.by - 22 * u, '浏览器', C.blue, 1.35)}
-        {label(L.sx + L.bw / 2, L.sy - 22 * u, '服务器', C.green, 2.25)}
-        {label(mx + (land ? 0 : 120 * u), my + 104 * u, '明文会被看见', C.yellow, 3.45)}
-        {stamp > 0 && (
-          <g transform={`translate(${mx},${my + 34 * u}) scale(${1.6 - .6 * stamp}) rotate(-12)`} opacity={stamp}>
-            <path d={`M${-120 * u},0 L${30 * u},0 M${30 * u},${-26 * u} L${80 * u},0 L${30 * u},${26 * u} Z`} fill={C.red} stroke={C.red} strokeWidth={10 * u} strokeLinejoin="round" />
+    <AbsoluteFill style={{backgroundColor:'#08090b'}}>
+      <svg width={W} height={H}>
+        <defs><pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+          <path d="M72 0H0V72" fill="none" stroke="#fff" strokeOpacity=".07" strokeWidth="2"/>
+        </pattern></defs>
+        <rect width={W} height={H} fill="url(#grid)" />
+        <g transform={'translate('+mx+' '+my+') scale('+zoom+') translate('+(-sx*.54*follow)+' '+(-sy*.5*follow-(wide?32:0)*detail)+')'}>
+          <g opacity={1-ease(1.85,.16)+ease(4.96,.19)}>
+            {label(0,wide?-352:-747,'请求为什么要加锁？',ink,92,-.12)}
+            <g transform={'translate(0 '+(wide?-307:-696)+')'}><Stroke {...S[0]} t={t}/></g>
           </g>
-        )}
-        {label(mx + (land ? 150 * u : 0), my + 34 * u - 50 * u, '上 HTTPS', C.red, 4.15, land ? 'start' : 'middle')}
-        {label(W * .5, noteY, '没有锁就是明信片，加了锁才是信封', C.ink, 4.6)}
-        {/* 笔尖：始终跟着正在画的那一笔 */}
-        {tip && (
-          <g transform={`translate(${tip[0]},${tip[1]})`}>
-            <path d={`M0,0 L${16 * u},${30 * u} L${34 * u},${96 * u} L${46 * u},${84 * u} Z`} fill="#D9D9D9" opacity={.9} />
-            <circle r={5 * u} fill="#fff" />
+          {S.slice(1).map((s,i)=><Stroke key={i} {...s} t={t}/>)}
+          <g opacity={1-ease(1.93,.21)+ease(4.88,.19)}>
+            {label(bx+(wide?0:-336),by+(wide?-179:12),'浏览器',blue,66,.42)}
+            {label(bx,by+59,'你好',ink,87,.84)}
           </g>
-        )}
+          <g opacity={1-ease(1.93,.21)+ease(3.5,.22)}>
+            {label(sx+(wide?0:336),sy+(wide?-179:12),'服务器',green,66,1.09)}
+            {label(sx,sy+30,'你好',ink,87,4.35)}
+          </g>
+          {wide ? label(0,202,'传输加密',yellow,63,2.63) :
+            <>{label(-194,-21,'传输',yellow,54,2.63)}{label(-194,42,'加密',yellow,54,2.69)}</>}
+          {t>3.8 && t<4.47 && <g transform={'translate('+dx+' '+dy+')'} opacity={1-ease(4.32,.15)}>
+            <rect x="-86" y="-37" width="172" height="74" rx="11" fill={yellow}/>
+            <text y="16" textAnchor="middle" fontFamily="monospace" fontSize="53" fontWeight="bold">#7%&amp;</text>
+          </g>}
+          {stamp>0 && <g transform={'translate('+lockX+' '+lockY+') scale('+(1.55-.55*stamp)+')'} opacity={stamp}>
+            {label(wide?164:0,wide?41:0,'HTTPS',red,74,4.54)}
+            <path transform={wide?'translate(32 44) rotate(128)':'translate(-24 41) rotate(157)'}
+              d="M-14 -10H60V-31L114 0L60 31V10H-14Z" fill={red}/>
+          </g>}
+          {label(0,noteY,'传输途中看不到明文',ink,83,4.9)}
+          {tip && <g transform={'translate('+tip[0]+' '+(tip[1]+(t<.33?(wide?-307:-696):0))+')'}>
+            <path d="M0 0L15 42L56 106L77 89L35 25Z" fill="#d6d8dc"/>
+            <circle r="6" fill="white"/>
+          </g>}
+        </g>
       </svg>
     </AbsoluteFill>
   );

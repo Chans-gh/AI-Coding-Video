@@ -1,13 +1,15 @@
-"""C-198 HyperFrames 编排发布片：科技发布会节奏——低频铺底、卡片入场咔哒、扫光嗖声与核心数字重击钟声"""
-from synth import pad, kick, tick, whoosh, impact, bell, hz
+"""C-198 网页进入时间轴，双画幅依次就位。"""
+from synth import pad, kick, tick, whoosh, bell, pluck, hz
 
 
 def score(m):
-    m.put(pad([hz(48), hz(55), hz(62)], 4.5, cutoff=1300), 0.0, .24)
-    m.put(kick(m), 0.2, .3)
-    m.put(whoosh(m, 0.7, 300, 3200), 0.3, .22)
-    for t_c in (1.15, 1.45, 1.75):
-        m.put(tick(m, 2400), t_c, .22)
-    m.put(whoosh(m, 0.8, 420, 3800), 2.55, .24)
-    m.put(impact(m), 2.9, .34)
-    m.put(bell(hz(74), 1.6), 2.95, .2)
+    m.put(pad([hz(48), hz(55), hz(62)], m.dur, cutoff=1300), 0, .19)
+    for k in range(14):
+        m.put(kick(m), .08+.5*k, .26 if k % 2 == 0 else .15)
+        m.put(tick(m, 2450), .33+.5*k, .08)
+    for i, note in enumerate([60, 62, 67, 74, 72, 67, 64, 62]):
+        m.put(pluck(hz(note), .6), 1.73+i*.33, .18, pan=-.5+i*.14)
+    m.put(whoosh(m, .6, 300, 3200), .69, .21)
+    m.put(whoosh(m, .59, 320, 2400), 4.18, .17)
+    for t, note in [(4.81, 72), (5.06, 79), (5.56, 84)]:
+        m.put(bell(hz(note), 1.42), t, .17)

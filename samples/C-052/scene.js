@@ -1,71 +1,131 @@
-// C-052 连环漫画：四格依次弹出，网点用错位圆点阵铺、集中线从中心放射、对白气泡带尾巴，
-// 拟声字加粗黑描边、斜切变形、落下时抖几下。由 opus40 的同名场景改写，横屏改成两行两列。
-function toneFill(ctx, x, y, w, h, step = 12, r = 3, col = '#111') { ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = col; for (let yy = y; yy < y + h; yy += step) for (let xx = x + ((yy - y) / step % 2) * step / 2; xx < x + w; xx += step) { ctx.beginPath(); ctx.arc(xx, yy, r, 0, TAU); ctx.fill(); } ctx.restore(); }
-function bubble(ctx, x, y, w, h, tx, ty, txt, size = 42) {
-  ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, w, h, 0, 0, TAU); ctx.moveTo(x - 20, y + h * .8); ctx.lineTo(tx, ty); ctx.lineTo(x + 20, y + h * .85);
-  ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#111'; ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, y, w - 3, h - 3, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#111'; ctx.font = `900 ${size}px 'Noto Sans SC'`; ctx.textAlign = 'center'; ctx.fillText(txt, x, y + size * .36); ctx.restore();
-}
+// C-052 连环漫画：四个镜头共用一只橘猫，输入提示词、举爪、敲键、飞上月球，最后拉回整页漫画。
 scene({
-  id: 'C-052', name: '连环漫画 / 漫画分格', dur: 3, still: 2.4,
-  fonts: ["900 40px 'Noto Sans SC'", "40px 'Bangers'"],
-  text: '只写了一句提示词……咦？！！砰40种画风',
-  draw(ctx, t, s, f) {
-    ctx.fillStyle = '#FAFAF7'; ctx.fillRect(0, 0, W, H);
-    // 整页从头到尾极慢地推近一点，分格之间不会完全静止
-    const push = 1 + .03 * t / 3; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(push, push); ctx.translate(-W / 2, -H / 2);
-    // 构图：竖屏四格竖排、拉高到铺满画面；横屏排成两行两列，第一、四格里按竖屏坐标画的内容平移到新格子中间
-    const PP = [[60, 320, 960, 290], [60, 630, 450, 380], [530, 630, 490, 380], [60, 1030, 960, 210]];
-    const panels = LAND ? [[60, 60, 1100, 470], [1180, 60, 680, 470], [60, 550, 700, 470], [780, 550, 1080, 470]]
-                         : [[60, 160, 960, 460], [60, 650, 450, 600], [530, 650, 490, 600], [60, 1280, 960, 480]];
-    panels.forEach(([x, y, w, h]) => { ctx.lineWidth = 6; ctx.strokeStyle = '#111'; ctx.strokeRect(x, y, w, h); });
-    const show = (i, fn, abs) => {
-      const a = inv(i * .6, i * .6 + .15, t); if (a <= 0) return; const [x, y, w, h] = panels[i]; const sc = lerp(1.12, 1, eOutCubic(a));
-      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(sc, sc); ctx.translate(-x - w / 2, -y - h / 2);
-      ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h);
-      if (abs) { const [px, py, pw, ph] = PP[i]; ctx.translate(x + w / 2 - px - pw / 2, y + h / 2 - py - ph / 2); fn(px - (w - pw) / 2, py - (h - ph) / 2, w, h); } else fn(x, y, w, h);
-      ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = '#111'; ctx.strokeRect(x, y, w, h);
-    };
-    // P1 — at the desk
-    show(0, (x, y, w, h) => {
-      toneFill(ctx, x, y, w, h, 14, 2.6, '#bbb');
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.ellipse(300, 520, 80, 90, 0, 0, TAU); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.moveTo(210, 500); for (let k = 0; k < 7; k++) ctx.lineTo(220 + k * 26, 420 - (k % 2) * 40); ctx.lineTo(390, 490); ctx.quadraticCurveTo(300, 450, 210, 500); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(340, 525, 8, 14, 0, 0, TAU); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(220, 610); ctx.lineTo(380, 610); ctx.lineTo(420, 640); ctx.lineTo(180, 640); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(480, 600); ctx.lineTo(560, 420); ctx.lineTo(760, 420); ctx.lineTo(700, 600); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#111'; ctx.fillRect(450, 598, 330, 12);
-      bubble(ctx, 760, 395, 220, 60, 620, 450, '只写了一句提示词……', 36);
-    }, true);
-    // P2 — shocked eyes, speed lines
-    show(1, (x, y, w, h) => {
-      ctx.strokeStyle = '#111'; ctx.lineWidth = 3; const c = [x + w / 2, y + h / 2];
-      for (let k = 0; k < 70; k++) { const a = k / 70 * TAU + hash1(k) * .05; ctx.beginPath(); ctx.moveTo(c[0] + Math.cos(a) * 150, c[1] + Math.sin(a) * 120); ctx.lineTo(c[0] + Math.cos(a) * 500, c[1] + Math.sin(a) * 500); ctx.stroke(); }
-      [-95, 95].forEach(dx => {
-        ctx.save(); ctx.translate(c[0] + dx, c[1] + 10); ctx.fillStyle = '#fff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, 0, 70, 82, 0, 0, TAU); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(0, 6, 22 + Math.sin(t * 40) * 2, 26, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-8, -4, 8, 0, TAU); ctx.fill();
-        ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-60, -110); ctx.lineTo(60, -100 - dx * .1); ctx.stroke(); ctx.restore();
-      });
-      ctx.fillStyle = '#9ED8F5'; ctx.strokeStyle = '#111'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + w - 90, y + 80); ctx.quadraticCurveTo(x + w - 60, y + 140, x + w - 90, y + 150); ctx.quadraticCurveTo(x + w - 120, y + 140, x + w - 90, y + 80); ctx.fill(); ctx.stroke();
-      bubble(ctx, x + 110, y + 300, 80, 46, x + 170, y + 250, '咦？', 44);
-    });
-    // P3 — screen burst
-    show(2, (x, y, w, h) => {
-      toneFill(ctx, x, y, w, h, 10, 3.4, '#222'); const c = [x + w / 2, y + h / 2 + 10];
-      ctx.fillStyle = '#fff'; ctx.beginPath(); for (let k = 0; k < 32; k++) { const a = k / 32 * TAU, r = k % 2 ? 110 : 250 + hash1(k) * 60; ctx.lineTo(c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r * .8); } ctx.closePath(); ctx.fill();
-      ctx.lineWidth = 6; ctx.strokeStyle = '#111'; ctx.stroke();
-      ctx.save(); ctx.translate(c[0], c[1] + 30); ctx.rotate(-.1); ctx.font = "150px 'Bangers'"; ctx.textAlign = 'center'; ctx.lineWidth = 12; ctx.strokeStyle = '#111'; ctx.strokeText('!!', 0, 0); ctx.fillStyle = '#FFD400'; ctx.fillText('!!', 0, 0); ctx.restore();
-    });
-    // P4 — SFX
-    show(3, (x, y, w, h) => {
-      ctx.strokeStyle = '#111'; ctx.lineWidth = 4; for (let k = 0; k < 40; k++) { const yy = y + hash1(k) * h; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + 200 + hash1(k + 9) * 300, yy); ctx.stroke(); }
-      const p = eOutBack(inv(1.8, 2.05, t), 3), sh = t > 2.05 && t < 2.35 ? Math.sin(t * 90) * 8 : 0;
-      ctx.save(); ctx.translate(360 + sh, y + h / 2 + 50); ctx.rotate(-.12); ctx.scale(p, p); ctx.transform(1, 0, -.2, 1, 0, 0);
-      ctx.font = "900 190px 'Noto Sans SC'"; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 22; ctx.strokeStyle = '#111'; ctx.strokeText('砰！', 0, 0); ctx.fillStyle = '#FF3B3B'; ctx.fillText('砰！', 0, 0); ctx.restore();
-      if (t > 2.3) bubble(ctx, 800, y + h / 2, 190, 70, 640, y + h / 2 + 20, '40 种画风？！', 48);
-    }, true);
-    ctx.restore();
+  id:'C-052', name:'连环漫画 / 漫画分格', dur:8,still:7.46,
+  fonts:["900 64px 'Noto Sans SC'","88px 'Ma Shan Zheng'"],text:'画个飞行员！选我就这只喵？啪发射去月球！',
+  init(){
+    const plate=mk(24,24),c=plate.getContext('2d');c.fillStyle='#18182a55';
+    for(const a of [0,12]){c.beginPath();c.arc(a+5,a+5,3.5,0,TAU);c.fill();}
+    return {plate};
+  },
+  draw(g,t,{plate}){
+    const ink='#171528',paper='#fff9ea',red='#f34b35',fur='#ffac36',aqua='#73d5d9',gold='#ffdf49';
+    const R=mulberry32(52),dots=g.createPattern(plate,'repeat');
+    g.save();g.scale(SHORT/1080,SHORT/1080);g.lineWidth=7;g.lineJoin=g.lineCap='round';
+    function form(path,fill,b=ink,n=7){
+      const p=new Path2D(path);if(fill){g.fillStyle=fill;g.fill(p);}
+      if(b){g.strokeStyle=b;g.lineWidth=n;g.stroke(p);}
+    }
+    function oval(x,y,r,d,col,c=ink,n=7){
+      g.beginPath();g.ellipse(x,y,r,d,0,0,TAU);g.fillStyle=col;g.fill();
+      if(c){g.strokeStyle=c;g.lineWidth=n;g.stroke();}
+    }
+    function words(s,x,y,n,c,o=0,b=ink){
+      g.font="900 "+n+"px 'Noto Sans SC'";g.textAlign='center';
+      if(o){g.lineWidth=o;g.strokeStyle=b;g.strokeText(s,x,y);}
+      g.fillStyle=c;g.fillText(s,x,y);
+    }
+    function talk(x,y,txt,dir,age){
+      if(age<0)return;
+      const k=eOutBack(inv(0,.24,age)),a=txt.length*28+41;
+      g.save();g.translate(x,y);g.scale(k,k);
+      oval(0,0,a,71,paper);
+      form('M-22 60 L'+dir+' 103 L25 60',paper);
+      words(txt,0,18,49,ink);g.restore();
+    }
+    function cat(x,y,sz,angle,open,helm=false){
+      g.save();g.translate(x,y);g.scale(sz,sz);g.rotate(angle);
+      if(helm){oval(0,-5,191,185,'#dffaff');oval(0,-5,169,163,'#35506b');}
+      form('M-131 -20 L-125 -134 Q-115 -147 -51 -91 Q3 -104 55 -93 L119 -145 Q131 -146 135 -26 C199 166 -195 166 -131 -20Z',fur);
+      form('M-107 -63 L-107 -104 L-73 -80Z M82 -80 L112 -109 L111 -58Z','#fa715d',null);
+      form('M-42 -95L-22 -60L-13 -96L6 -51L18 -96L31 -64L48 -93',ink,null);
+      oval(0,55,96,44,paper,null);
+      for(const s of [-1,1]){
+        oval(s*59,-9,37,42,paper);
+        oval(s*56,-4,17,21+7*open,ink,null);
+        oval(s*57-6,-14,7,7,paper,null);
+        for(let j=0;j<3;j++)form('M'+(s*106)+' '+(30+j*13)+'l'+(s*54)+' '+(j*14-9),null,ink,5);
+      }
+      form('M-12 28 Q0 21 12 28 L0 37Z',ink);
+      if(open>.32)oval(0,58,21,9+13*open,red,ink,5);
+      else form('M-28 46 Q-10 65 0 40 Q10 65 28 46',null,ink,5);
+      if(helm){
+        for(const s of [-1,1])oval(s*171,18,22,59,red);
+        form('M-147 -99 Q-117 -169 -55 -166',null,'white',13);
+        form('M-144 127 Q-5 185 144 124 L146 158 Q0 210 -145 158Z',red);
+      }
+      g.restore();
+    }
+    function rays(x,y,inner,n,col){
+      g.save();g.translate(x,y);g.fillStyle=col;
+      for(let j=0;j<n;j++){
+        g.rotate(TAU/n);g.beginPath();g.moveTo(inner*(.81+R()*.37),0);g.lineTo(1100,-2);
+        g.lineTo(1100,4+R()*31);g.fill();
+      }g.restore();
+    }
+    const begin=[0,1.57,3.07,4.52],last=smooth(6.02,6.91,t);
+    const w=LAND?1920:1080,h=LAND?1080:1920;
+    const centers=LAND?[[501,303],[1419,303],[501,777],[1419,777]]:[[540,276],[540,732],[540,1188],[540,1644]];
+    let focus=[0,0];
+    for(const [i,start] of begin.entries())if(t>=start)focus=centers[i];
+    g.fillStyle=paper;g.fillRect(0,0,w,h);
+    if(!LAND){
+      const y=keyAt([[0,801],[1.4,801],[1.9,848],[2.83,848],[3.39,1059],[4.44,1059],[4.96,1119]],t);
+      focus=[540,y];
+    }
+    const punch=.035*Math.sin(36*t)*Math.exp(-Math.abs(3.36-t)*6);
+    const zoom=lerp(LAND?2.12:1.14,LAND?1:.96,last)+punch;
+    g.translate(w/2,h/2);g.scale(zoom,zoom);
+    g.translate(-lerp(focus[0],w/2,last),-lerp(focus[1],h/2,last));
+    for(let j=0;j<4;j++){
+      const age=t-begin[j],p=smooth(0,.36,age);
+      g.save();g.translate(centers[j][0]-440,centers[j][1]-216);
+      g.beginPath();g.rect(0,0,880,432);g.clip();
+      g.fillStyle=[aqua,gold,red,'#2857a2'][j];g.fillRect(0,0,880,432);
+      g.fillStyle=dots;g.fillRect(0,0,880,432);
+      if(age<0){
+        rays(440,216,87,70,'#141a304b');words('0'+(j+1),440,276,169,paper,14);
+      }else if(j===0){
+        form('M0 349L880 336V432H0Z',gold);
+        oval(237,336,135,134,fur);
+        cat(232,210+13*Math.cos(t*4),1.04,-.14+.15*p,0);
+        form('M346 371H686L763 171H486L430 342H346Z',ink);
+        form('M458 341L502 191H736L674 341Z','#dfe8eb');
+        words('✦',593,284,64,ink);
+        oval(348,338-19*Math.abs(Math.sin(12*t)),58,33,fur);
+        talk(598,88,'画个飞行员！',-119,age-.2);
+      }else if(j===1){
+        rays(294,223,197,72,ink);
+        cat(305,264,1.37+.22*p,.16-.19*p,p);
+        oval(573,361-147*p,58,112,fur);
+        oval(573,322-147*p,69,59,fur);oval(573,331-147*p,35,26,'#ff7057',null);
+        talk(689,84,'选我！',-80,age-.21);
+      }else if(j===2){
+        rays(486,239,115,65,ink);rays(417,222,107,34,gold);
+        form('M262 314H629V404H262Z',ink);
+        form('M264 259 H627 V360 H264Z',paper);
+        words('ENTER',443,337,58,ink);
+        const press=smooth(0,.17,age)-smooth(.28,.61,age);
+        oval(453,16+press*117,125,157,fur);
+        for(let i=0;i<3;i++)oval(363+i*89,114+press*105,55,66,fur);
+        g.save();g.translate(180,191);g.rotate(-.27);words('啪！',0,29,132,gold,21);g.restore();
+      }else{
+        for(let i=0;i<48;i++){
+          const x=(R()*970+970-((age*142)%970))%970,y=R()*440;
+          oval(x,y,1+R()*5,3,paper,null);
+        }
+        oval(837,362,156,156,'#ffe6aa');oval(784,316,43,25,'#eda964',null);
+        oval(865,395,36,22,'#eda964',null);
+        const y=276+17*Math.sin(t*4);
+        g.save();g.translate(314-98*(1-p),y);g.rotate(.19);
+        form('M-180 98L-425 38L-310 103L-399 175L-155 148Z',gold,red,14);
+        form('M-220 62 L-285 -29L-130 22 Q130 -5 299 92 Q200 188 -205 169Z',red);
+        cat(2,-84,.79,.02,1,true);
+        form('M-188 60Q105 38 293 94Q168 180 -159 158Z',paper);
+        words('09',29,137,64,red);g.restore();
+        talk(660,103,'去月球！',-132,age+.02);
+      }
+      g.strokeStyle=ink;g.lineWidth=16;g.strokeRect(0,0,880,432);g.restore();
+    }
+    g.restore();
   }
 });

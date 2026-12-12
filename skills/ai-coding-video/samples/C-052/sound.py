@@ -1,20 +1,17 @@
-"""C-052 连环漫画：每格弹出时一声短促的“嗖”加闷响，“咦？”一声上扬的啵嘤，
-第三格的爆炸是重响，“砰！”是最重的一下，最后气泡一声轻点。"""
-from synth import whoosh, thud, impact, kick, pluck, hz, tt
-import numpy as np
-
-
-def boing(d=.3, f0=300, f1=900):
-    t = tt(d)
-    f = f0 + (f1 - f0) * t / d
-    return np.sin(2 * np.pi * np.cumsum(f) / 44100) * np.exp(-t / .15)
+"""C-052 四格漫画。键盘、举爪、敲击、出发与落版分别卡点。"""
+from synth import pluck, hz, tick, woodblock, whoosh, bell, thud, kick, hat
 
 
 def score(m):
-    for i in range(4):
-        m.put(whoosh(m, .15, 1000, 4000), i * .6, .2)
-        m.put(thud(m, .25), i * .6 + .05, .35)
-    m.put(boing(), .75, .3)
-    m.put(impact(m), 1.25, .4)
-    m.put(impact(m), 1.85, .6); m.put(kick(m), 1.85, .5)
-    m.put(pluck(hz(84), .2), 2.32, .3)
+    for i in range(21):
+        t = i*.375
+        m.put(pluck(hz([60, 67, 72, 76, 74, 69, 67][i%7]), .32), t, .21)
+        m.put(kick(m) if i%2==0 else hat(m), t, .18 if i%2==0 else .09)
+    for i in range(6):
+        m.put(tick(m, 2000), .21+i*.123, .23)
+    for t in [1.56, 3.08, 4.52, 6.75]:
+        m.put(whoosh(m, .33), t-.14, .26)
+        m.put(woodblock(800), t, .33)
+    m.put(thud(m), 3.18, .49)
+    m.put(whoosh(m, 1.7, 240, 3200), 4.55, .35)
+    m.put(bell(hz(84), 1.25), 6.88, .21)

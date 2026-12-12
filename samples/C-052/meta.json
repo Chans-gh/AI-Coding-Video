@@ -1,9 +1,10 @@
 {
   "en_name": "Comic panels",
-  "en_how": "Four panels pop in with screentone dots, speed lines and speech balloons; the sound effect lettering is outlined, sheared and shaken.",
+  "en_how": "Four inked panels follow an original cat from the keyboard into a cockpit. Halftones, impact lettering, speed lines and timed bubbles frame each cut, followed by a pullback to the complete comic.",
   "tech": [
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
-  ]
+  ],
+  "multi_shot": true
 }
