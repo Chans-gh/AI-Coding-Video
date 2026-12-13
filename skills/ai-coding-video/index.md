@@ -15,7 +15,7 @@
 ## 风格目录
 
 <!-- catalog:start -->
-共 303 种（纯代码 215 种，公共领域素材 41 种，AI 生成素材 47 种），其中 303 种已有样片。点名字跳到条目。
+共 304 种（纯代码 215 种，公共领域素材 42 种，AI 生成素材 47 种），其中 304 种已有样片。点名字跳到条目。
 
 | 题材 | 风格 |
 |---|---|
@@ -49,11 +49,11 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 企业培训和课件 | [T-014 讲义转片](styles/footage.md#T-014)（照片、数据） · [T-037 研究报告与制度文档转视频](styles/footage.md#T-037)（照片、数据） · [T-039 企业岗位 SOP 操作与纠错培训](styles/footage.md#T-039)（录屏、数据） · [T-041 PPT/PDF 课程转视频](styles/footage.md#T-041)（照片、数据） | [G-017 情景安全演练](styles/generated.md#G-017)（生图、语音合成） · [G-046 实拍岗位操作培训](styles/generated.md#G-046)（生视频、数据） |
 | 游戏和电竞 | [T-020 对局复盘](styles/footage.md#T-020)（三维模型、数据） | [G-014 虚构电竞集锦](styles/generated.md#G-014)（生视频） |
 | 播客和访谈可视化 | [T-016 访谈金句竖屏](styles/footage.md#T-016)（录像、数据） · [T-040 长访谈多主题切片短视频](styles/footage.md#T-040)（录像、数据） | [G-018 双人播客声波](styles/generated.md#G-018)（生图、语音合成） · [G-041 双人多机位专业访谈](styles/generated.md#G-041)（生视频） |
-| 年度回顾和数据总结 | [T-015 年度数据回顾](styles/footage.md#T-015)（数据、照片） · [T-029 企业经营汇报](styles/footage.md#T-029)（数据） · [T-032 多图表数据更新复验](styles/footage.md#T-032)（数据） · [T-036 个性化年度报告批量生成](styles/footage.md#T-036)（数据） | [G-019 十二月插画回顾](styles/generated.md#G-019)（生图、语音合成） · [G-045 活动现场回顾](styles/generated.md#G-045)（生视频、数据） |
+| 年度回顾和数据总结 | [T-015 年度数据回顾](styles/footage.md#T-015)（数据、照片） · [T-029 企业经营汇报](styles/footage.md#T-029)（数据） · [T-032 多图表数据更新复验](styles/footage.md#T-032)（数据） · [T-036 个性化年度报告批量生成](styles/footage.md#T-036)（数据） · [T-042 插画式个人年度手记](styles/footage.md#T-042)（数据） | [G-019 十二月插画回顾](styles/generated.md#G-019)（生图、语音合成） · [G-045 活动现场回顾](styles/generated.md#G-045)（生视频、数据） |
 | 美食 | [T-019 营养成分对比](styles/footage.md#T-019)（照片、数据） | [G-013 食谱动效卡](styles/generated.md#G-013)（生图、语音合成） · [G-022 玻璃水果 ASMR 切割](styles/generated.md#G-022)（生图、生视频） |
 | 健康和运动指导 | [T-017 体操骨骼示范](styles/footage.md#T-017)（录像、数据） · [T-022 文字穿插主体景深](styles/footage.md#T-022)（录像、数据） | [G-020 拉伸跟练](styles/generated.md#G-020)（生图、生视频、语音合成） |
 
-按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（90） · [WebGL / 着色器 / Three.js](styles/webgl.md)（50） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（41） · [G 类：AI 生成素材](styles/generated.md)（47）
+按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（90） · [WebGL / 着色器 / Three.js](styles/webgl.md)（50） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（42） · [G 类：AI 生成素材](styles/generated.md)（47）
 <!-- catalog:end -->
 
 ## 按题材选风格

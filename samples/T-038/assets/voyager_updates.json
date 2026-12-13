@@ -4,7 +4,7 @@
  "source_url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/",
  "v1_initial": {
   "date": "2023-11-14",
-  "tag": "v1.0 初报",
+  "tag": "v1.0 故障记录",
   "headline": "旅行者一号回传重复二进制乱码，科学遥测中断",
   "status": "故障原因未明，地面无法解读工程健康状态",
   "risk": "若飞行数据子系统（FDS）永久失效，任务或提前终止"
@@ -12,12 +12,12 @@
  "v2_correction": {
   "date": "2024-04-20",
   "tag": "v2.0 更正与进展",
-  "headline": "JPL 定位 3% 损坏存储芯片并重编代码，工程遥测恢复可读",
+  "headline": "拆分并迁移代码后，飞船重新发回可读的工程数据",
   "diff_rows": [
    {
     "field": "故障根因",
-    "old": "未知通信中断",
-    "new": "FDS 单块 3% 内存芯片损坏"
+    "old": "有无线电信号，数据无法解读",
+    "new": "飞行数据子系统约 3% 的内存损坏"
    },
    {
     "field": "处理方案",
@@ -27,9 +27,151 @@
    {
     "field": "最终结果",
     "old": "科学数据中断",
-    "new": "2024-06-13 四台科学仪器全部恢复回传"
+    "new": "2024-06-13 JPL 通报四台仪器均已恢复科学数据回传"
    }
   ],
-  "edit_log": "改片记录：替换镜 2 状态卡，保留 v1 初报时间轴并叠加官方更正依据"
- }
+  "edit_log": "保留初报，分别记录工程遥测和科学数据恢复。"
+ },
+ "references": {
+  "march": {
+   "title": "收到指令、解码内存与通信延迟",
+   "url": "https://science.nasa.gov/blogs/voyager/2024/03/15/nasa-engineers-make-progress-toward-understanding-voyager-1-issue/"
+  },
+  "damage": {
+   "title": "约 3% 的飞行数据子系统内存损坏",
+   "url": "https://science.nasa.gov/blogs/voyager/2024/04/04/engineers-pinpoint-cause-of-voyager-1-issue-are-working-on-solution/"
+  },
+  "engineering": {
+   "title": "故障日期、分段迁移和工程遥测恢复",
+   "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/"
+  },
+  "science": {
+   "title": "五月先恢复两台、六月通报四台恢复",
+   "url": "https://www.jpl.nasa.gov/news/voyager-1-returning-science-data-from-all-four-instruments/"
+  }
+ },
+ "shots": [
+  {
+   "date": "2023.11 — 2024.06",
+   "title": "旅行者一号",
+   "emphasis": "为什么发回乱码？",
+   "stage": "深空通信追踪",
+   "note": "七个月的深空追踪",
+   "credit": "JPL · 2024.04.22",
+   "at": 0.0,
+   "source": "engineering",
+   "frame": 0,
+   "end_frame": 39
+  },
+  {
+   "date": "2023.11.14",
+   "title": "飞船听得见",
+   "emphasis": "地面却读不懂",
+   "stage": "故障出现",
+   "note": "指令能执行，回传却是乱码。",
+   "credit": "JPL · 2024.04.22",
+   "at": 1.3,
+   "source": "engineering",
+   "frame": 39,
+   "end_frame": 90
+  },
+  {
+   "date": "2024.03.01 → 03.03",
+   "title": "一次通信，要等多久？",
+   "emphasis": "≈ 45 h",
+   "stage": "地面测试",
+   "note": "当时距地球超过 240 亿公里",
+   "credit": "NASA · 2024.03.15",
+   "at": 3.0,
+   "source": "march",
+   "frame": 90,
+   "end_frame": 153
+  },
+  {
+   "date": "2024.03.10",
+   "title": "解码异常信号",
+   "emphasis": "读出整份内存",
+   "stage": "解码突破",
+   "note": "与旧记录比对，寻找代码差异。",
+   "credit": "NASA · 2024.03.15",
+   "at": 5.1,
+   "source": "march",
+   "frame": 153,
+   "end_frame": 204
+  },
+  {
+   "date": "2024.04.04",
+   "title": "约 3% 的内存",
+   "emphasis": "发生损坏",
+   "stage": "故障定位",
+   "note": "这台计算机负责打包数据。",
+   "credit": "NASA · 2024.04.04",
+   "at": 6.8,
+   "source": "damage",
+   "frame": 204,
+   "end_frame": 255
+  },
+  {
+   "date": "2024.04.18",
+   "title": "代码拆成几段",
+   "emphasis": "绕开坏区",
+   "stage": "发送修复指令",
+   "note": "整段代码放不进任何一处空闲区。",
+   "credit": "JPL · 2024.04.22",
+   "at": 8.5,
+   "source": "engineering",
+   "frame": 255,
+   "end_frame": 327
+  },
+  {
+   "date": "2024.04.20",
+   "title": "五个月后",
+   "emphasis": "工程遥测恢复",
+   "stage": "收到回信",
+   "note": "地面能再次检查飞船状态。",
+   "credit": "JPL · 2024.04.22",
+   "at": 10.9,
+   "source": "engineering",
+   "frame": 327,
+   "end_frame": 381
+  },
+  {
+   "date": "2024.05.19",
+   "title": "四台仪器中",
+   "emphasis": "两台先恢复",
+   "stage": "启动科学回传",
+   "note": "另两台仍需调试。",
+   "credit": "JPL · 2024.06.13",
+   "at": 12.7,
+   "source": "science",
+   "frame": 381,
+   "end_frame": 432
+  },
+  {
+   "date": "2024.06.13",
+   "title": "四台仪器",
+   "emphasis": "全部恢复回传",
+   "stage": "官方通报",
+   "note": "磁场、粒子和等离子体波再度可测。",
+   "credit": "JPL · 2024.06.13",
+   "at": 14.4,
+   "source": "science",
+   "frame": 432,
+   "end_frame": 494
+  },
+  {
+   "date": "2023.11 — 2024.06",
+   "title": "更正",
+   "emphasis": "迁移代码，绕开坏区",
+   "stage": "编辑记录",
+   "note": "保留初报，分两次记录数据恢复。",
+   "credit": "NASA  /  JPL",
+   "at": 16.466666666666665,
+   "source": "engineering",
+   "frame": 494,
+   "correction": "原稿旁白误称芯片修复。实为调整代码，绕开损坏的内存区域。",
+   "end_frame": 600
+  }
+ ],
+ "diagram_note": "波形、航线、排布和仪器次序为叙事示意。六月日期为 JPL 通报时间。"
 }

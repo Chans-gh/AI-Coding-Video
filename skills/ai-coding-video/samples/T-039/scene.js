@@ -6,7 +6,7 @@ scene({
   dur: 15,
   still: 10.2,
   dom: true,
-  fonts: ['Noto Sans SC', 'JetBrains Mono'],
+  fonts: ['700 24px "Noto Sans SC"', '700 24px "JetBrains Mono"'],
 
   async init() {
     const sc = SHORT / 1080;
@@ -112,7 +112,7 @@ scene({
     }, scrCard, '● LIVE SCREEN RECORDING');
     const dangerStamp = el('div', {
       style: {
-        position: 'absolute', left: '50%', top: '16%', transform: 'translateX(-50%) scale(1.6)',
+        position: 'absolute', left: '50%', top: '60%', transform: 'translateX(-50%) scale(1.6)',
         padding: `${10 * sc}px ${22 * sc}px`, borderRadius: `${10 * sc}px`,
         background: 'rgba(220,38,38,0.94)', color: '#fff', fontSize: `${(LAND ? 22 : 19) * sc}px`, fontWeight: '900',
         boxShadow: '0 12px 36px rgba(220,38,38,0.55)', opacity: '0', whiteSpace: 'nowrap',
@@ -126,25 +126,25 @@ scene({
         display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: `${10 * sc}px`,
       },
     }, sLive);
-    const stepList = el('div', { style: { display: 'flex', flexDirection: 'column', gap: `${8 * sc}px` } }, sideBox);
+    const stepList = el('div', { style: { display: 'flex', flexDirection: 'column', flex: '1', gap: `${14 * sc}px` } }, sideBox);
     const stepCards = sop.steps.map(st => {
       const c = el('div', {
         style: {
-          padding: `${9 * sc}px ${12 * sc}px`, borderRadius: `${10 * sc}px`,
+          flex: '1', padding: `${9 * sc}px ${18 * sc}px`, borderRadius: `${10 * sc}px`,
           background: 'rgba(15,23,42,0.82)', border: '1.5px solid rgba(148,163,184,0.22)',
           display: 'flex', alignItems: 'center', gap: `${10 * sc}px`,
         },
       }, stepList);
       const b = el('div', {
         style: {
-          width: `${28 * sc}px`, height: `${28 * sc}px`, borderRadius: `${7 * sc}px`,
+          width: `${42 * sc}px`, height: `${42 * sc}px`, borderRadius: `${7 * sc}px`,
           background: '#1e293b', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', flexShrink: '0',
+          fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, fontWeight: '900', flexShrink: '0',
         },
       }, c, st.n);
       const tx = el('div', {}, c);
-      el('div', { style: { fontSize: `${15 * sc}px`, fontWeight: '800' } }, tx, st.name);
-      el('div', { style: { fontSize: `${11 * sc}px`, color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace' } }, tx, st.check);
+      el('div', { style: { fontSize: `${(LAND ? 24 : 28) * sc}px`, fontWeight: '800' } }, tx, st.name);
+      el('div', { style: { fontSize: `${(LAND ? 17 : 20) * sc}px`, color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace' } }, tx, st.check);
       return { c, b };
     });
 
@@ -152,10 +152,10 @@ scene({
     const monBox = el('div', {
       style: { padding: `${10 * sc}px ${12 * sc}px`, borderRadius: `${12 * sc}px`, background: '#060a14', border: '1px solid #1e293b' },
     }, sideBox);
-    const monH = el('div', { style: { display: 'flex', justifyContent: 'space-between', fontFamily: '"JetBrains Mono", monospace', fontSize: `${11 * sc}px`, marginBottom: `${4 * sc}px` } }, monBox);
+    const monH = el('div', { style: { display: 'flex', justifyContent: 'space-between', fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, marginBottom: `${4 * sc}px` } }, monBox);
     el('span', { style: { color: '#94a3b8' } }, monH, 'PROD 5XX ERROR MONITOR');
     const monVal = el('span', { style: { color: '#34d399', fontWeight: '900' } }, monH, '0.01% OK');
-    const monSvg = el('svg:svg', { viewBox: '0 0 320 68', style: { width: '100%', height: `${54 * sc}px`, display: 'block' } }, monBox);
+    const monSvg = el('svg:svg', { viewBox: '0 0 320 68', style: { width: '100%', height: `${106 * sc}px`, display: 'block' } }, monBox);
     const monPath = el('svg:path', { d: 'M 0 56 L 320 56', fill: 'none', stroke: '#10b981', 'stroke-width': '3' }, monSvg);
 
     // ==================== 镜 5 (12.0-15.0s)：全屏红绿双栏复盘 + JSON 一键重渲 ====================
@@ -222,42 +222,39 @@ scene({
     }
 
     if (pLive > 0.01 && p5 < 0.99) {
-      // 将 10s 真实录屏精确映射：2.2-6.0s 步1-2 | 6.0-8.6s 步3-4 | 8.6-12.0s 违规 --force
-      const vt = t < 6.0 ? 0.8 + ((t - 2.2) / 3.8) * 3.4 : (t < 8.6 ? 4.2 + ((t - 6.0) / 2.6) * 3.2 : 7.8 + ((t - 8.6) / 3.4) * 2.1);
+      // 录屏在源帧 28、77、132、191、246 切状态。每段从对应关键帧开始，
+      // 末尾最多读到下一段前一帧，使切换、勾选、告警同帧发生。
+      const cuts = [[2, 0], [2.8, 28], [4.2, 77], [6, 132], [7.4, 191], [8.6, 246], [12.25, 299]];
+      const i = cuts.findLastIndex(([at]) => at <= t);
+      const [begin, first] = cuts[i], [end, next] = cuts[i + 1];
+      const progress = clamp((t - begin) / (end - begin), 0, 1);
+      const vt = (Math.min(next - 1, first + progress * (next - first)) + 0.25) / 30;
       const f = await videoAt(s.vid, Math.max(0, vt), { mode: 'clamp' });
       s.vctx.clearRect(0, 0, 960, 540);
       s.vctx.drawImage(f, 0, 0, 960, 540);
 
-      // 动态局部微距运镜：镜2聚焦左上命令区，镜3聚焦底部指标，镜4全屏红框震荡聚焦违规告警
-      if (t < 6.0) {
-        const z = 1.12 + clamp((t - 2.2) / 3.8, 0, 1) * 0.16;
-        s.vcan.style.transformOrigin = '58% 36%';
-        s.vcan.style.transform = `scale(${z.toFixed(3)})`;
-      } else if (t < 8.6) {
-        const z = 1.16 + clamp((t - 6.0) / 2.6, 0, 1) * 0.18;
-        s.vcan.style.transformOrigin = '64% 80%';
-        s.vcan.style.transform = `scale(${z.toFixed(3)})`;
-      } else {
-        const z = 1.04 + 0.06 * Math.sin((t - 8.6) * 2.2);
-        s.vcan.style.transformOrigin = '50% 50%';
-        s.vcan.style.transform = `scale(${z.toFixed(3)})`;
-      }
+      // 运镜始终在卡片内，镜头缓慢靠近，从不裁切录屏两侧。
+      const sweep = t < 8.6 ? (t - 2) / 6.6 : (t - 8.6) / 3.65;
+      s.vcan.style.transform = `scale(${(0.94 + 0.06 * sweep).toFixed(5)})`;
 
       const isErr = t >= 8.6;
       s.scrCard.style.borderColor = isErr ? '#f43f5e' : '#38bdf8';
-      s.recTag.textContent = isErr ? '⚠ VIOLATION · 502 DRIFT SPIKE' : (t < 6.0 ? '● STEP 01-02 · DIFF CHECK' : '● STEP 03-04 · CANARY OK');
+      s.recTag.textContent = isErr ? '错误示范 · 502 告警' : (t < 6.0 ? '● STEP 01-02 · DIFF CHECK' : '● STEP 03-04 · CANARY OK');
       s.recTag.style.background = isErr ? 'rgba(244,63,94,0.28)' : 'rgba(16,185,129,0.24)';
       s.recTag.style.borderColor = isErr ? '#f43f5e' : '#10b981';
       s.recTag.style.color = isErr ? '#fda4af' : '#6ee7b7';
 
-      const dp = eOutCubic(clamp((t - 8.75) / 0.35, 0, 1));
+      const dp = eOutCubic(clamp((t - 8.6) / 0.35, 0, 1));
       s.dangerStamp.style.opacity = String(dp);
       s.dangerStamp.style.transform = `translateX(-50%) scale(${(1.4 - dp * 0.4).toFixed(3)})`;
 
       s.stepCards.forEach((scard, idx) => {
-        const done = t >= (2.8 + idx * 1.4);
+        const done = !isErr && i > idx;
+        const current = !isErr && i === idx + 1;
         scard.c.style.borderColor = done ? '#10b981' : 'rgba(148,163,184,0.22)';
-        scard.c.style.background = done ? 'rgba(16,185,129,0.14)' : 'rgba(15,23,42,0.82)';
+        scard.c.style.background = current
+          ? `linear-gradient(to right, rgba(16,185,129,0.42) ${progress * 100}%, rgba(16,185,129,0.14) ${progress * 100}%)`
+          : done ? 'rgba(16,185,129,0.14)' : 'rgba(15,23,42,0.82)';
         scard.b.style.background = done ? '#10b981' : '#1e293b';
         scard.b.style.color = done ? '#052e16' : '#94a3b8';
         scard.b.textContent = done ? '✓' : `0${idx + 1}`;
@@ -272,7 +269,7 @@ scene({
       }
       s.monPath.setAttribute('d', md);
       s.monPath.setAttribute('stroke', isErr ? '#f43f5e' : '#10b981');
-      s.monVal.textContent = isErr ? '4.82% ALERT!' : '0.01% OK';
+      s.monVal.textContent = isErr ? '4.82% ALERT!' : i < 3 ? '待灰度验证' : '0.01% OK';
       s.monVal.style.color = isErr ? '#fb7185' : '#34d399';
     }
 
@@ -282,7 +279,9 @@ scene({
     s.shotPill.style.background = bi === 3 ? '#f43f5e' : '#10b981';
     s.shotPill.style.color = bi === 3 ? '#fff' : '#052e16';
 
-    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.3) || s.voLines[s.voLines.length - 1];
+    // 空档隐藏字幕，按绝对时间定位，包含跳播及逆向抽帧。
+    const cur = s.voLines.find(l => t >= l.t0 && t < l.t1);
+    s.capBar.style.visibility = cur ? 'visible' : 'hidden';
     s.capBar.textContent = cur ? cur.text : '';
   },
 });

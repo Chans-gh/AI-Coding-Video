@@ -1,277 +1,354 @@
-// T-038 新闻更正与持续事件追踪（5 镜高密度版）：
-// 镜1 (0-2.6s) 深空突发快讯（旅行者一号 SVG 飞船发回乱码数据包）→ 镜2 (2.6-5.2s) v1 初报档案与遥测乱码波形 → 镜3 (5.2-7.6s) 红色 UPDATED 重击盖章 + 3 节点官方时间轴 → 镜4 (7.6-12.0s) FDS 3% 损坏芯片重映射动画 + 三行新旧事实 Diff 表 → 镜5 (12.0-15.0s) 新闻更正透明审计卡
+// 旅行者一号事件时间轴。保留初报，用十个镜头追踪解码、故障定位、代码迁移和两类数据恢复。
 scene({
-  id: 'T-038',
-  name: '新闻更正与持续事件追踪',
-  dur: 15,
-  still: 9.8,
-  dom: true,
-  fonts: ['Noto Sans SC', 'Noto Serif SC', 'JetBrains Mono'],
-
-  async init() {
-    const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const data = JSON.parse(await loadText('voyager_updates.json'));
-    const vo = A.items.find(it => it.kind === '旁白') || {};
-    const voAt = Number(vo.at || 0.35);
-    const voLines = (vo.lines || []).map(l => ({ t0: voAt + l.t0, t1: voAt + l.t1, text: l.text }));
-
-    STAGE.innerHTML = '';
-    STAGE.style.background = '#f4f1ea';
-    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
-    STAGE.style.color = '#0f172a';
-    STAGE.style.overflow = 'hidden';
-
-    const padX = (LAND ? 52 : 32) * sc;
-
-    // 报刊顶部通栏
-    const mast = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 22 : 40) * sc}px`,
-        paddingBottom: `${10 * sc}px`, borderBottom: `${3 * sc}px solid #0f172a`,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', zIndex: '30',
-      },
-    });
-    const mLeft = el('div', {}, mast);
-    const mSub = el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, fontWeight: '900', color: '#dc2626', letterSpacing: '0.1em' } }, mLeft, 'SHOT 01 · BREAKING TELEMETRY ALERT');
-    el('div', { style: { fontFamily: '"Noto Serif SC", serif', fontSize: `${(LAND ? 28 : 24) * sc}px`, fontWeight: '900', marginTop: `${2 * sc}px` } }, mLeft, data.event);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, color: '#475569', fontWeight: '800' } }, mast, 'VERIFIED: NASA JPL');
-
-    const stage = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${(LAND ? 104 : 150) * sc}px`, bottom: `${(LAND ? 120 : 196) * sc}px`,
-        overflow: 'hidden',
-      },
-    });
-
-    // ==================== 镜 1 (0-2.6s)：深空突发快讯 + 旅行者一号 SVG 信号图 ====================
-    const s1 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${18 * sc}px`,
-        background: 'radial-gradient(circle at 72% 45%, #1e293b 0%, #090e1a 70%)', color: '#f8fafc',
-        padding: `${(LAND ? 28 : 20) * sc}px`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-      },
-    }, stage);
-    const s1Top = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, s1);
-    el('div', { style: { padding: `${5 * sc}px ${12 * sc}px`, borderRadius: `${6 * sc}px`, background: '#dc2626', color: '#fff', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, s1Top, '2023-11-14 · v1.0 初报');
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, color: '#fda4af' } }, s1Top, 'DISTANCE: 24.4 BILLION KM · LIGHT-TIME 22.5H');
-
-    const spSvg = el('svg:svg', { viewBox: '0 0 960 300', style: { width: '100%', flex: '1', minHeight: '0' } }, s1);
-    // 地球深空网接收站（左）
-    el('svg:circle', { cx: '110', cy: '150', r: '46', fill: '#1d4ed8', stroke: '#60a5fa', 'stroke-width': '3' }, spSvg);
-    el('svg:text', { x: '110', y: '156', fill: '#fff', 'font-size': '17', 'font-weight': '900', 'text-anchor': 'middle' }, spSvg, 'EARTH DSN');
-    // 旅行者一号高增益天线简图（右）
-    const voyG = el('svg:g', { transform: 'translate(810,150)' }, spSvg);
-    el('svg:ellipse', { cx: '0', cy: '0', rx: '22', ry: '52', fill: '#e2e8f0', stroke: '#94a3b8', 'stroke-width': '3' }, voyG);
-    el('svg:line', { x1: '0', y1: '0', x2: '-42', y2: '0', stroke: '#fbbf24', 'stroke-width': '4' }, voyG);
-    el('svg:line', { x1: '18', y1: '-26', x2: '82', y2: '-68', stroke: '#cbd5e1', 'stroke-width': '2.5' }, voyG);
-    el('svg:text', { x: '0', y: '82', fill: '#fde68a', 'font-size': '15', 'font-weight': '800', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, voyG, 'VOYAGER 1');
-    // 传输中的乱码二进制包
-    const pktTexts = Array.from({ length: 5 }, (_, i) => el('svg:text', {
-      x: String(220 + i * 115), y: '146', fill: '#fb7185', 'font-size': '18',
-      'font-family': 'JetBrains Mono', 'font-weight': '900', 'text-anchor': 'middle',
-    }, spSvg, i % 2 === 0 ? '01011011' : 'ERR#FDS'));
-    el('svg:line', { x1: '175', y1: '166', x2: '750', y2: '166', stroke: 'rgba(244,63,94,0.55)', 'stroke-width': '2', 'stroke-dasharray': '8 8' }, spSvg);
-    el('div', { style: { fontSize: `${(LAND ? 26 : 21) * sc}px`, fontWeight: '900' } }, s1, '突发：46 岁旅行者一号回传重复二进制乱码，科学遥测中断');
-
-    // ==================== 镜 2 & 镜 3 (2.6-7.6s)：v1 初报卡 + 红色重击印章 + 3 节点时间轴 ====================
-    const s23 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column',
-        justifyContent: 'space-between', gap: `${16 * sc}px`, opacity: '0',
-      },
-    }, stage);
-    const v1Card = el('div', {
-      style: {
-        position: 'relative', flex: '1', borderRadius: `${16 * sc}px`, background: '#ffffff',
-        border: '1.5px solid #cbd5e1', padding: `${(LAND ? 24 : 18) * sc}px`,
-        boxShadow: `0 ${14 * sc}px ${40 * sc}px rgba(15,23,42,0.09)`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', overflow: 'hidden',
-      },
-    }, s23);
-    const v1Row = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, v1Card);
-    el('div', { style: { padding: `${4 * sc}px ${12 * sc}px`, borderRadius: `${6 * sc}px`, background: '#0f172a', color: '#fff', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '800' } }, v1Row, 'v1.0 初报档案 · 2023-11-14');
-    const v1St = el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', color: '#dc2626' } }, v1Row, 'STATUS: UNREADABLE');
-    const v1H = el('div', { style: { fontFamily: '"Noto Serif SC", serif', fontSize: `${(LAND ? 30 : 24) * sc}px`, fontWeight: '900', color: '#0f172a' } }, v1Card, data.v1_initial.headline);
-    el('div', { style: { fontSize: `${16 * sc}px`, color: '#475569' } }, v1Card, `初报研判：${data.v1_initial.status}；${data.v1_initial.risk}。`);
-    const wSvg = el('svg:svg', { viewBox: '0 0 800 72', style: { width: '100%', height: `${64 * sc}px`, background: '#0f172a', borderRadius: `${10 * sc}px` } }, v1Card);
-    const wPath = el('svg:path', { d: 'M 0 36 L 800 36', fill: 'none', stroke: '#f43f5e', 'stroke-width': '3' }, wSvg);
-    const stamp = el('div', {
-      style: {
-        position: 'absolute', right: `${28 * sc}px`, top: `${48 * sc}px`,
-        padding: `${10 * sc}px ${20 * sc}px`, borderRadius: `${8 * sc}px`,
-        border: `${4 * sc}px solid #dc2626`, color: '#dc2626', background: 'rgba(255,255,255,0.94)',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 24 : 20) * sc}px`, fontWeight: '900',
-        transform: 'rotate(-10deg) scale(2.2)', opacity: '0',
-      },
-    }, v1Card, 'UPDATED · 官方已更正');
-
-    // 底部 3 节点官方进展时间轴（镜 3 5.2s 滑入）
-    const tlStrip = el('div', {
-      style: {
-        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px`, opacity: '0',
-      },
-    }, s23);
-    [
-      { d: '2023-11-14', t: '初报：遥测乱码', c: '#f43f5e' },
-      { d: '2024-04-20', t: '更正：定位 3% 芯片并恢复工程遥测', c: '#f59e0b' },
-      { d: '2024-06-13', t: '终报：四台科学仪器全部恢复回传', c: '#10b981' },
-    ].forEach(nd => {
-      const b = el('div', { style: { padding: `${12 * sc}px ${14 * sc}px`, borderRadius: `${12 * sc}px`, background: '#0f172a', color: '#fff', borderTop: `4px solid ${nd.c}` } }, tlStrip);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', color: nd.c } }, b, nd.d);
-      el('div', { style: { fontSize: `${15 * sc}px`, fontWeight: '800', marginTop: `${4 * sc}px` } }, b, nd.t);
-    });
-
-    // ==================== 镜 4 (7.6-12.0s)：FDS 芯片 3% 重映射示意 + 三行事实 Diff 表 ====================
-    const s4 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', display: 'grid',
-        gridTemplateColumns: LAND ? '0.86fr 1.14fr' : '1fr', gridTemplateRows: LAND ? '1fr' : '0.85fr 1.15fr',
-        gap: `${18 * sc}px`, opacity: '0',
-      },
-    }, stage);
-    // 左：FDS 内存芯片阵 SVG（红色 3% 损坏区 -> 动态箭头重映射到绿色可用单元）
-    const chipCard = el('div', {
-      style: {
-        borderRadius: `${16 * sc}px`, background: '#0f172a', color: '#f8fafc', padding: `${(LAND ? 22 : 16) * sc}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-      },
-    }, s4);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, color: '#38bdf8', fontWeight: '800' } }, chipCard, 'NASA JPL ROOT CAUSE · FDS 内存重映射');
-    const chipSvg = el('svg:svg', { viewBox: '0 0 360 220', style: { width: '100%', flex: '1', minHeight: '0' } }, chipCard);
-    const chipCells = [];
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 8; c++) {
-        const idx = r * 8 + c;
-        const bad = idx === 9; // 1/32 ≈ 3% 损坏芯片
-        const target = idx === 21 || idx === 22;
-        const rect = el('svg:rect', {
-          x: String(22 + c * 40), y: String(18 + r * 44), width: '32', height: '32', rx: '6',
-          fill: bad ? '#dc2626' : '#1e293b', stroke: bad ? '#fca5a5' : '#334155', 'stroke-width': '1.5',
-        }, chipSvg);
-        chipCells.push({ rect, bad, target });
-      }
+  id:'T-038',name:'新闻更正与持续事件追踪',dur:20,still:.85,
+  fonts:["900 80px 'Noto Serif SC'","900 60px 'Noto Sans SC'","700 26px 'JetBrains Mono'"],
+  text:'旅行者一号从乱码到恢复工程遥测科学仪器恢复回传初报进展更新档案故障原因',
+  async init(){
+    const raw=JSON.parse(await loadText('voyager_updates.json'));
+    const A=await loadAssets();
+    const {shots}=raw;
+    const stars=mk(W,H),g=stars.getContext('2d'),random=mulberry32(1977);
+    const sky=g.createRadialGradient(W*.68,H*.3,1,W*.7,H*.43,H*1.07);
+    sky.addColorStop(0,'#182d4a');sky.addColorStop(.64,'#080f21');sky.addColorStop(1,'#030812');
+    g.fillStyle=sky;g.fillRect(0,0,W,H);
+    for(let j=0;j<1980;j++){
+      const r=.24+Math.pow(random(),5)*1.58;
+      g.fillStyle='rgba(220,240,255,'+(.22+.56*random())+')';
+      g.beginPath();g.arc(random()*W,random()*H,r,0,TAU);g.fill();
     }
-    const remapArc = el('svg:path', { d: 'M 78 78 Q 160 155 238 122', fill: 'none', stroke: '#34d399', 'stroke-width': '4', 'stroke-dasharray': '220', 'stroke-dashoffset': '220', 'stroke-linecap': 'round' }, chipSvg);
-    el('div', { style: { fontSize: `${13 * sc}px`, color: '#cbd5e1' } }, chipCard, '红格为损坏 3% 存储区，JPL 拆分代码重映射至绿色健康扇区');
-
-    // 右：三行新旧事实 Diff 表
-    const diffPanel = el('div', {
-      style: {
-        borderRadius: `${16 * sc}px`, background: '#ffffff', border: '1.5px solid #cbd5e1',
-        padding: `${(LAND ? 22 : 16) * sc}px`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-      },
-    }, s4);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, color: '#059669', fontWeight: '900' } }, diffPanel, 'SOURCE-TO-SOURCE FACT DIFF · 新旧口径逐项核对');
-    const dRows = data.v2_correction.diff_rows.map(r => {
-      const box = el('div', { style: { padding: `${11 * sc}px ${14 * sc}px`, borderRadius: `${10 * sc}px`, background: '#f8fafc', border: '1px solid #e2e8f0' } }, diffPanel);
-      el('div', { style: { fontSize: `${12 * sc}px`, fontWeight: '900', color: '#2563eb', fontFamily: '"JetBrains Mono", monospace' } }, box, r.field);
-      const ln = el('div', { style: { display: 'flex', gap: `${10 * sc}px`, alignItems: 'center', marginTop: `${4 * sc}px`, fontSize: `${(LAND ? 16 : 15) * sc}px`, flexWrap: 'wrap' } }, box);
-      el('span', { style: { color: '#dc2626', textDecoration: 'line-through', fontWeight: '700' } }, ln, r.old);
-      el('span', { style: { color: '#d97706', fontWeight: '900' } }, ln, '→');
-      el('span', { style: { color: '#059669', fontWeight: '900' } }, ln, r.new);
-      return box;
-    });
-
-    // ==================== 镜 5 (12.0-15.0s)：新闻更正透明审计卡 ====================
-    const s5 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${18 * sc}px`,
-        background: '#0f172a', color: '#f8fafc', padding: `${(LAND ? 30 : 20) * sc}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', opacity: '0', zIndex: '18',
-      },
-    }, stage);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#34d399', fontWeight: '800' } }, s5, 'EDITORIAL TRANSPARENCY · 负责任的更正与改片留痕');
-    const aGrid = el('div', { style: { display: 'grid', gridTemplateColumns: LAND ? 'repeat(3, 1fr)' : '1fr', gap: `${14 * sc}px` } }, s5);
-    [
-      ['① 保留初报快照', '不静默删改旧闻，清楚标注 2023-11-14 v1 初报口径与时间'],
-      ['② 绑定官方来源', '依据 NASA JPL 2024-04-20 与 06-13 两轮官方通稿更新事实'],
-      ['③ 留存改片日志', '同步替换镜 2 状态卡与结论总结，全链路变更可核验复查'],
-    ].forEach(([h, d]) => {
-      const c = el('div', { style: { padding: `${16 * sc}px`, borderRadius: `${12 * sc}px`, background: 'rgba(30,41,59,0.85)', border: '1px solid rgba(52,211,153,0.35)' } }, aGrid);
-      el('div', { style: { fontSize: `${19 * sc}px`, fontWeight: '900', color: '#6ee7b7' } }, c, h);
-      el('div', { style: { fontSize: `${14 * sc}px`, color: '#cbd5e1', marginTop: `${6 * sc}px`, lineHeight: '1.5' } }, c, d);
-    });
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, color: '#94a3b8' } }, s5, 'REF: jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/');
-
-    // 底部字幕
-    const capBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 22 : 48) * sc}px`,
-        padding: `${13 * sc}px ${22 * sc}px`, borderRadius: `${14 * sc}px`,
-        background: '#0f172a', color: '#f8fafc',
-        fontSize: `${(LAND ? 25 : 26) * sc}px`, fontWeight: '800', textAlign: 'center', zIndex: '30',
-      },
-    });
-
-    this.ctx = { mSub, s1, pktTexts, s23, v1St, v1H, wPath, stamp, tlStrip, s4, chipCells, remapArc, dRows, s5, capBar, voLines };
+    return {A,shots,stars};
   },
-
-  async draw(ctx, t) {
-    const s = this.ctx;
-    const labels = ['SHOT 01 · BREAKING v1.0', 'SHOT 02 · INITIAL ARCHIVE', 'SHOT 03 · OFFICIAL UPDATE STAMP', 'SHOT 04 · FDS REMAP & FACT DIFF', 'SHOT 05 · CORRECTION AUDIT TRAIL'];
-    const bi = t < 2.6 ? 0 : t < 5.2 ? 1 : t < 7.6 ? 2 : t < 12.0 ? 3 : 4;
-    s.mSub.textContent = labels[bi];
-
-    const p2 = eInOutCubic(clamp((t - 2.4) / 0.4, 0, 1));
-    const p4 = eInOutCubic(clamp((t - 7.4) / 0.45, 0, 1));
-    const p5 = eInOutCubic(clamp((t - 11.8) / 0.45, 0, 1));
-
-    s.s1.style.opacity = String(1 - p2);
-    s.s1.style.transform = `scale(${(1.0 + t * 0.015).toFixed(4)})`;
-    s.s23.style.opacity = String(p2 * (1 - p4));
-    s.s4.style.opacity = String(p4 * (1 - p5));
-    s.s4.style.transform = `scale(${(0.98 + p4 * 0.02 + Math.max(0, t - 7.6) * 0.006).toFixed(4)})`;
-    s.s5.style.opacity = String(p5);
-    s.s5.style.transform = `scale(${(0.96 + p5 * 0.04 + Math.max(0, t - 12.0) * 0.008).toFixed(4)})`;
-
-    // 镜 1 数据包左移动画
-    if (t < 2.9) {
-      s.pktTexts.forEach((pt, i) => {
-        const x = 740 - ((t * 210 + i * 115) % 560);
-        pt.setAttribute('x', x.toFixed(1));
-      });
+  draw(c,t,{A,shots,stars},f){
+    const save=(x,y,scale=1,rot=0)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(scale,scale)};
+    const text=(val,x,y,size,color,weight=700,family='Noto Sans SC',align='left',max=W)=>{
+      c.textAlign=align;c.textBaseline='middle';c.font=weight+' '+size+'px "'+family+'", "Noto Sans SC"';
+      c.fillStyle=color;c.fillText(val,x,y,max);
+    };
+    const box=(x,y,w,h,r,col)=>{c.fillStyle=col;rr(c,x,y,w,h,r);c.fill()};
+    const dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+    const line=(x,y,u,v,col,b=2)=>{c.strokeStyle=col;c.lineWidth=b;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()};
+    const gradient=(x,y,u,v,...stops)=>{
+      const g=c.createLinearGradient(x,y,u,v);stops.forEach((col,i)=>g.addColorStop(i/(stops.length-1),col));return g;
+    };
+    const mono='JetBrains Mono',serif='Noto Serif SC';
+    const white='#fff7ea',muted='#bdcfe4',red='#ff6049',mint='#67e8d0',gold='#fcca7f';
+    const page=shots.findLastIndex(s=>s.frame<=f),shot=shots[page],u=(f-shot.frame)/30;
+    const col=page<2?red:page<6?gold:mint;
+    const ease=(a,b)=>smooth(a,b,u);
+    const x=LAND?92:68;
+    c.drawImage(stars,-t*2,-t,W+64,H+36);
+    function strokeArc(rx,ry,start,end,color,lw){
+      c.strokeStyle=color;c.lineWidth=lw;c.beginPath();c.ellipse(0,0,rx,ry,0,start,end);c.stroke();
     }
-
-    // 镜 2 & 3 波形 + 红色盖章 + 时间轴
-    if (p2 > 0.01 && p4 < 0.99) {
-      const upd = t >= 5.2;
-      let d = '';
-      for (let x = 0; x <= 800; x += 16) {
-        const y = upd ? 36 + Math.sin(x * 0.04 - t * 7) * 20 : 36 + (Math.sin(x * 0.35 + t * 18) > 0 ? 22 : -22);
-        d += (x === 0 ? `M ${x} ${y.toFixed(1)}` : ` L ${x} ${y.toFixed(1)}`);
+    // 低角度弧光与星际传输的同心波。
+    const glow=c.createRadialGradient(W*.11,H*(LAND?1.70:1.734),H*.35,W*.11,H*(LAND?1.70:1.69),H*1.22);
+    glow.addColorStop(0,'#000716');glow.addColorStop(.49,'#122849');glow.addColorStop(.513,'#377399');
+    glow.addColorStop(.518,'#98e0fd');glow.addColorStop(.522,'#457bbe85');glow.addColorStop(.71,'#1d498400');
+    c.fillStyle=glow;c.fillRect(0,0,W,H);
+    c.fillStyle=gradient(0,H-(LAND?300:318),0,H,'#06112200','#061122c9');c.fillRect(0,0,W,H);
+    function voyager(xx,yy,scale){
+      save(xx,yy,scale,-.28+.06*Math.sin(t*.44));
+      // 金色多边形仪器舱、桁架与太阳传感器。
+      const metal=gradient(0,-43,0,70,'#fff5dc','#c3802c','#f7cc66','#5d311e');
+      const steel=gradient(0,-120,15,122,'#f5f3ef','#6f899e','#27394e','#b3cbda');
+      const truss=(rot,len,d)=>{
+        save(36,50,1,rot);line(0,-d,len,-3,'#afbdcc',4);line(0,d,len,3,'#acbacf',4);
+        for(let j=0;j<15;j++)line(j*len/15,(j%2?1:-1)*(d*(15-j)/15+3),(j+1)*len/15,(j%2?-1:1)*(d*(14-j)/15+3),'#d0dfeb',2.8);
+        box(len-12,-19,29,40,2,metal);c.restore();
+      };
+      truss(.76,478,23);truss(2.52,451,20);
+      line(45,68,140,430,'#d7bd90',4);line(-17,120,104,391,'#94a8b9',2);
+      save(74,72,1,.2);box(-95,-99,190,186,26,metal);
+      for(let j=0;j<8;j++){box(-88+j*23,-81,17,151,4,j%2?'#513e22':'#91601e');line(-84+j*23,-75,-84+j*23,63,'#ffe3a9',2)}
+      box(-75,60,146,25,6,steel);c.restore();
+      save(282,293,1,.73);box(-70,-27,150,54,4,metal);
+      for(let j=0;j<18;j++)box(-67+j*8,-37,5,74,1,j%2?'#c6b99a':'#4f505a');c.restore();
+      // 抛物面天线的背面、轮缘、分瓣与焦点支架。
+      save(0,-47,1,-.47);
+      const dome=new Path2D('M-278 0 Q-241 172 9 173 Q235 170 278 0 Z');
+      c.fillStyle=gradient(-211,10,202,163,'#bac8d2','#333d4d','#050d1e','#849bb0');c.fill(dome);
+      for(let j=-8;j<=8;j++)line(275*Math.sin(j/8*1.44),0,j*8,160,'#8999a871',2);
+      const dish=c.createRadialGradient(-57,-13,2,0,-12,280);
+      dish.addColorStop(0,'#677994');dish.addColorStop(.51,'#d3dbe0');dish.addColorStop(1,'#fff5d9');
+      c.beginPath();c.ellipse(0,0,279,130,0,0,TAU);c.fillStyle=dish;c.fill();
+      strokeArc(279,130,0,TAU,'#f7f3e6',6);
+      for(let j=0;j<40;j++)line(0,24,277*Math.sin(j*TAU/40),128*Math.cos(j*TAU/40),'#435a7544',1.8);
+      for(let j=1;j<5;j++)strokeArc(55*j,25*j,0,TAU,'#7d889e66',1.6);
+      dot(0,16,47,'#253654');dot(0,16,33,metal);
+      for(const a of [[-219,-57],[216,-51],[-102,113],[94,113]]){
+        line(a[0],a[1],-22,-204,'#1f2939',8);line(a[0]+2,a[1],-20,-204,'#fbf5dc',3);
       }
-      s.wPath.setAttribute('d', d);
-      s.wPath.setAttribute('stroke', upd ? '#34d399' : '#f43f5e');
-
-      const sp = eOutCubic(clamp((t - 5.15) / 0.35, 0, 1));
-      s.stamp.style.opacity = String(sp);
-      s.stamp.style.transform = `rotate(-10deg) scale(${(2.1 - sp * 1.1).toFixed(3)})`;
-      s.v1H.style.textDecoration = sp > 0.4 ? 'line-through' : 'none';
-      s.v1H.style.opacity = String(1 - sp * 0.4);
-      s.v1St.textContent = sp > 0.4 ? 'SUPERSEDED BY v2.0' : 'STATUS: UNREADABLE';
-      s.tlStrip.style.opacity = String(eOutCubic(clamp((t - 5.4) / 0.5, 0, 1)));
+      box(-43,-245,43,74,8,metal);line(-53,-194,6,-194,'#2d3852',7);dot(-21,-246,7,mint);
+      c.restore();c.restore();
     }
-
-    // 镜 4 芯片重映射 + Diff 逐行亮起
-    if (p4 > 0.01 && p5 < 0.99) {
-      const rp = eOutCubic(clamp((t - 8.0) / 1.1, 0, 1));
-      s.remapArc.setAttribute('stroke-dashoffset', ((1 - rp) * 220).toFixed(1));
-      s.chipCells.forEach(c => {
-        if (c.target) {
-          c.rect.setAttribute('fill', rp > 0.55 ? '#10b981' : '#1e293b');
-          c.rect.setAttribute('stroke', rp > 0.55 ? '#6ee7b7' : '#334155');
+    const figX=LAND?1373:540,figY=LAND?466:573;
+    const paper=(v,px,py,size,color=white,fam='Noto Sans SC',max=800)=>text(v,px,py,size,color,700,fam,'center',max);
+    const diagonal=(x1,y1,x2,y2,color,w=3)=>{
+      line(x1,y1,x2,y2,color,w);
+      save(x2,y2,1,Math.atan2(y2-y1,x2-x1));line(-17,-9,0,0,color,w);line(0,0,-17,9,color,w);c.restore();
+    };
+    function orbit(r,weight=1){
+      for(let j=0;j<4;j++){
+        const h=(t*.16+j/4)%1;
+        save(0,0);c.globalAlpha*=(1-h)*.6;
+        strokeArc(r*(.62+.69*h),r*(.62+.69*h),0,TAU,col,weight);c.restore();
+      }
+    }
+    function scope(x,y,w,h,good,tint,phase=0){
+      c.beginPath();
+      for(let j=0;j<=w;j+=3){
+        const z=j/w,a=z*32-t*6+phase;
+        const v=good?(.6*Math.sin(a)+.25*Math.sin(a*2.3)+.15*Math.cos(a*.35)):
+          (Math.floor((j+t*89)/26)%5<2?-.83:.7)+.11*Math.sin(a*6);
+        c.lineTo(x+j,y+v*h);
+      }
+      c.strokeStyle=tint;c.lineWidth=3.5;c.stroke();
+    }
+    function earth(x,y,r){
+      const theta=.32*t;
+      save(x,y,r/120);
+      c.shadowColor='#5dccff95';c.shadowBlur=37;dot(0,0,122,'#467c9e');c.shadowBlur=0;
+      const g=c.createRadialGradient(-65,-13,20,0,0,119);
+      g.addColorStop(0,'#5083ac');g.addColorStop(.5,'#215078');g.addColorStop(.94,'#10253b');g.addColorStop(1,'#a2deff');
+      dot(0,0,120,g);c.clip();
+      for(let i=0;i<11;i++){
+        const a=theta+i*Math.PI/11;
+        strokeArc(Math.max(1,117*Math.abs(Math.sin(a))),119,-Math.PI/2,Math.PI/2,'#b8efff60',1.9);
+      }
+      for(let i=-4;i<=4;i++)line(-120,i*25,120,i*25,'#b9efff52',1.6);
+      for(let j=0;j<150;j++){
+        const a=j*2.287+theta,l=Math.sin(j*31.16)*1.32;
+        if(Math.cos(a)<0)continue;
+        dot(114*Math.sin(a)*Math.cos(l),114*Math.sin(l),1.2+j%3,'#7ccceb8f');
+      }
+      const night=gradient(-99,0,110,0,'#040d21cd','#09172a61','#bee8ff36');
+      dot(0,0,121,night);c.restore();
+    }
+    function stamp(xx,yy,k) {
+      save(xx,yy,k,-.13);box(-101,-46,202,92,7,'#c33020');rr(c,-91,-37,182,74,2);
+      c.strokeStyle='#ffdbba';c.lineWidth=3;c.stroke();
+      paper('更新',0,-2,55,white,serif);c.restore();
+    }
+    function firstReport(){
+      // 地面抛物面接收站，焦点与支撑杆共同旋转。
+      save(-80,-11,1.03,.34+.06*Math.sin(2*t));
+      for(let k=1;k<5;k++)strokeArc(75*k,63*k,Math.PI*1.09,Math.PI*1.91,'#84cdf856',2);
+      for(let i=0;i<6;i++){
+        const p=(i/6+t*.73)%1;
+        line(-228+i*88,-269+228*p,-228+i*88,-225+228*p,'#fe9476a1',4);
+      }
+      const shell=new Path2D('M-253 -18 Q-5 319 253 -18 Q0 64 -253 -18 Z');
+      c.fillStyle=gradient(-251,30,253,0,'#31476b','#dce9ed','#7486a6','#27354c');c.fill(shell);
+      for(let j=-9;j<=9;j++)line(24.7*j,15-j*j*.37,0,149,'#172f4c77',2);
+      line(-251,-17,0,-124,white,5);line(247,-17,0,-124,white,5);
+      line(0,-123,0,17,white,7);box(-26,-140,52,37,5,gold);dot(0,-142,8,red);
+      c.restore();
+      for(let i=-1;i<=1;i+=2){line(-126,120,-124+i*92,248,'#7690ae',23);line(-127,119,-122+i*78,248,'#d6dfeb',5)}
+      box(-255,231,250,26,8,'#99b4cc');box(-284,257,306,21,5,'#40577a');
+      save(212,93);
+      box(-147,-106,309,214,18,'#111d33ef');
+      paper('接收信号',5,-70,29,muted);
+      scope(-117,-7,244,27,false,red);
+      paper('数据不可读',7,65,32,red);c.restore();
+    }
+    function delay(){
+      // 地球与飞船之间的同一次往返。位置为示意，单程用时取当时的测量值。
+      const p=clamp((u-.045)/1.88);
+      const extent=LAND?633:344,leg=LAND?476:259;
+      save(W/2,LAND?493:898);
+      earth(-extent,0,LAND?130:106);voyager(extent,-14,LAND?.448:.307);
+      for(const sign of [-1,1]){
+        const q=clamp(2*p-(sign<0?0:1));
+        const path=r=>[sign*leg*(1-2*r),sign*((LAND?66:112)+(LAND?88:138)*Math.sin(r*Math.PI))];
+        for(let j=1;j<=100;j++)line(...path((j-1)/100),...path(j/100),j/100<=q?gold:'#5d7594',3.5);
+        diagonal(...path(.44),...path(.51),gold,5);
+        if(q>0&&q<1){
+          dot(...path(q),29,'#ffd79548');dot(...path(q),11,white);
         }
-      });
-      s.dRows.forEach((row, i) => {
-        const dp = eOutCubic(clamp((t - (8.1 + i * 0.85)) / 0.45, 0, 1));
-        row.style.opacity = String(dp);
-        row.style.transform = `translateX(${((1 - dp) * 18).toFixed(1)}px)`;
-      });
+        paper(sign<0?'发送指令   22.5 h':'收到回信   22.5 h',0,sign*(LAND?196:320),LAND?32:39,gold,mono);
+      }
+      paper('地球',-extent,LAND?190:178,34,white);
+      paper('旅行者一号',extent,LAND?209:178,33,white);
+      paper('03.01',-extent,LAND?240:232,29,muted,mono);
+      paper('03.03',extent,LAND?254:232,29,muted,mono);
+      paper('≈ 45 h',0,-6,LAND?124:103,white,mono);
+      c.restore();
+      paper(shot.date,W/2,LAND?184:281,LAND?29:36,gold,mono);
+      paper('一次通信，要等多久？',W/2,LAND?244:402,LAND?54:80,white,serif,1024);
+      paper('当时距地球超过 240 亿公里',W/2,LAND?762:1423,LAND?33:42,white);
     }
-
-    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.3) || s.voLines[s.voLines.length - 1];
-    s.capBar.textContent = cur ? cur.text : '';
+    function readout(){
+      const scan=ease(.055,1.28);
+      save(0,-18,1,-.035);
+      box(-368,-265,738,524,28,'#0d1b31');
+      for(let i=0;i<14;i++)line(-345,i*34-229,345,i*34-229,'#c2deff1e');
+      paper('FDS    /    飞行数据子系统',0,-214,33,gold,mono);
+      scope(-319,-127,637,32,false,red);
+      for(let row=0;row<6;row++){
+        for(let j=0;j<14;j++){
+          const active=j<scan*14;
+          const val=(j*71+row*13+row*j*37+(active?0:Math.floor(t*13)))%256;
+          text(active?val.toString(16).toUpperCase().padStart(2,'0'):'01',-308+j*47.4,-34+row*44,29,active?mint:'#ec796aa1',600,mono,'center');
+        }
+      }
+      const px=-335+scan*670;
+      line(px,-71,px,216,gold,5);
+      box(px-39,-73,39,291,0,gradient(px-39,0,px,0,'#ffdd7700','#ffdd775c'));
+      c.restore();
+      paper('内存读数示意',0,296,27,muted);
+    }
+    function chip(){
+      // 100 个格子表达受损比例，不代表芯片的物理布局。
+      save(-65,0,1+.034*ease(0,2.6),-.07);
+      for(let j=-6;j<=6;j++){
+        for(const s of [-1,1]){
+          line(j*36,s*255,j*36,s*300,'#bc935f',13);
+          line(s*255,j*36,s*300,j*36,'#bc935f',13);
+        }
+      }
+      box(-266,-266,532,532,29,'#58627c');box(-259,-259,518,518,22,'#122036');
+      for(let j=0;j<100;j++){
+        const x=(j%10-4.5)*45,y=(Math.floor(j/10)-4.5)*45;
+        const i=j-35,hot=i>=0&&i<3&&u>.19+.12*i;
+        if(hot){c.shadowBlur=26;c.shadowColor=red}
+        box(x-19,y-19,38,38,6,hot?red:gradient(x,y-16,x,y+16,'#477697','#23415a'));c.shadowBlur=0;
+        if(hot){line(x-10,y-10,x+10,y+10,white,3);line(x-10,y+10,x+10,y-10,white,3)}
+      }
+      c.restore();
+      if(u>.46){
+        line(48,-79,223,-145,red,3);dot(48,-79,7,white);
+        box(162,-232,239,146,15,'#88271e');
+        paper('约 3%',282,-181,58,white,mono);paper('内存受损',282,-119,27,white);
+      }
+      paper('FDS     /     内存占比示意',0,342,28,muted,mono);
+    }
+    function relocate(){
+      const letters=['A','B','C'],colors=[gold,mint,'#a0b9ff'];
+      paper('原有代码',0,-278,32,muted);
+      box(-239,-226,478,110,13,'#421f29');
+      for(let i=0;i<14;i++)line(-211+31*i,-128,-188+31*i,-215,'#ee6c492e',13);
+      for(let r=0;r<3;r++){
+        for(let j=0;j<5;j++){
+          const nx=(j-2)*149,ny=30+r*95,spot=j===[0,3,1][r];
+          box(nx-68,ny-39,136,78,9,spot?'#163544':'#28415c');
+          if(!spot)for(let i=0;i<3;i++)line(nx-43,ny-16+i*16,nx+13+12*i,ny-16+i*16,'#62839d',4);
+        }
+      }
+      for(let j=0;j<3;j++){
+        const q=ease(.12+j*.38,.78+j*.38),sx=(j-1)*151,ex=[-298,149,-149][j],ey=30+j*95;
+        const x=lerp(sx,ex,q),y=lerp(-171,ey,q);
+        line(sx,-171,sx,-66,colors[j]+'a1',2);
+        line(sx,-66,ex,-66,colors[j]+'a1',2);
+        line(ex,-66,ex,ey,colors[j]+'a1',2);
+        box(x-67,y-38,134,76,10,colors[j]);
+        paper(letters[j],x,y-1,42,'#0f2236',mono);
+      }
+      if(u>1.57)paper('坏区停用',0,-171,33,'#ffb1a3');
+      paper(u<1.57?'拆分后移入空闲区':'同步更新代码地址',0,324,30,mint);
+    }    function incoming(){
+      save(-128,-40);orbit(251,2);voyager(0,0,.70);c.restore();
+      save(151,81,1,-.022);
+      c.shadowColor='#000a';c.shadowBlur=45;
+      box(-191,-209,404,429,21,'#0a1e33f2');c.shadowBlur=0;
+      paper('地面接收记录',12,-151,36,white,serif);
+      scope(-152,-60,315,34,true,mint,2);
+      line(-151,6,162,6,'#6e8eac65',2);
+      for(let j=0;j<2;j++){
+        const y=69+j*82,k= j===0&&u>.13;
+        dot(-148,y,9,k?mint:'#92a9c1');
+        paper(j?'科学数据':'工程遥测',-62,y,29,white);
+        paper(k?'已读出':'待恢复',109,y,29,k?mint:muted);
+      }
+      c.restore();
+    }
+    function science(all){
+      // 四行只表示回传通道的数量，不映射具体仪器的恢复先后。
+      const on=all?4:2;
+      for(let j=0;j<4;j++){
+        const y=j*133-193,k=j<on;
+        const color=k?[mint,'#92cdff',gold,'#9eecae'][j]:'#627284';
+        box(-365,y-52,730,104,18,'#0e2139db');
+        dot(-315,y,13,color);
+        if(k)dot(-315,y,19+Math.sin(3*t+j)*4,color+'45');
+        if(k)scope(-262,y,437,26,true,color,j*5);
+        else line(-262,y,175,y,color,2);
+        paper(k?'回传中':'调试中',270,y,32,color);
+      }
+      paper('科学数据通道示意',all?-131:0,305,27,muted);
+    }
+    function archive(){
+      const items=[
+        [shots[1].date,'初报','遥测乱码',red],
+        [shots[6].date,'进展','工程数据可读',gold],
+        [shots[8].date,'更新','四台仪器均回传',mint],
+      ];
+      for(let j=0;j<3;j++){
+        const q=ease(.03+.46*j,.29+.46*j);
+        save(0,-200+j*190+27*(1-q));c.globalAlpha*=.32+.68*q;
+        const [date,tag,label,tint]=items[j];
+        box(-375,-79,751,157,14,'#0c1e35e6');box(-375,-79,9,157,4,tint);
+        text(date,-319,-32,32,tint,700,mono);
+        text('0'+(j+1)+'  /  '+tag,326,-30,25,muted,700,mono,'right');
+        text(label,-322,30,44,white,900,serif);
+        c.restore();
+      }
+    }
+    // 每个分镜都有独立的主画面。用同一时间尺贯穿十个镜头。
+    const enter=ease(0,.16);
+    save(figX+26*(1-enter),figY,(LAND?1:1.09)*(.96+.04*enter));
+    if(page===0){orbit(340,2);voyager(0,-78,(LAND?.95:.86)+u*.080)}
+    if(page===1)firstReport();
+    if(page===3)readout();
+    if(page===4)chip();
+    if(page===5)relocate();
+    if(page===6)incoming();
+    if(page===7||page===8)science(page===8);
+    if(page===9)archive();
+    c.restore();
+    if(page===2)delay();
+    const tx=LAND?91:69,ty=LAND?214:1042,tw=LAND?814:942;
+    save(tx,ty+(1-enter)*13);
+    if(page!==2)text(shot.date,0,0,34,col,700,mono);
+    if(page===9){
+      text('原稿用词',0,106,33,red);
+      text('芯片已修复',176,102,54,'#e0bbb9',900,serif);
+      const cross=ease(.05,.34);
+      line(167,112,167+(.65+.35*cross)*280,112-cross*14,red,8);
+      text('更正',0,227,34,mint);
+      text('迁移代码，绕开坏区',0,332,LAND?83:91,mint,900,serif,'left',tw);
+      text('保留初报，分两次记录数据恢复。',0,465,LAND?36:42,white);
+    }else if(page!==2){
+      text(shot.title,-3,124,LAND?95:104,white,900,serif,'left',tw);
+      text(shot.emphasis,-4,254,LAND?94:106,page===0?white:col,900,serif,'left',tw);
+      text(shot.note,0,386,LAND?36:42,muted,500,'Noto Sans SC','left',tw);
+    }
+    if(page===0||page===1)scope(0,497,tw-14,29,false,red);
+    if(page>=3&&page<=8){
+      const legend=['','', '射电信号往返','飞行数据子系统    /    FDS','工程数据    +    科学数据',
+              '分段迁移    /    重新寻址','状态确认    /    科学数据待恢复','已恢复    2 / 4','已恢复    4 / 4'][page];
+      line(1,493,55,493,col,5);text(legend,82,493,32,col,700,'Noto Sans SC','left',tw-100);
+    }
+    c.restore();
+    if(page===8&&t>14.51){
+      const h=smooth(14.51,14.65,t);
+      if(h>0)stamp(LAND?1603:815,LAND?746:896,h*(1+.25*Math.sin(h*Math.PI)));
+    }
+    const rail=LAND?830:1654;
+    box(x,55,73,43,4,red);paper('追踪',x+36,75,28,white);
+    text('深空通信   /   VOYAGER 1',x+98,77,28,muted,700,mono);
+    text('NASA   /   JPL',W-x,77,26,white,700,mono,'right');
+    line(x,125,W-x,125,'#bbd6ff3b',1.5);
+    const span=(W-2*x+10)/shots.length;
+    for(let j=0;j<10;j++){
+      const left=x+j*span,d=(shots[j+1]?.frame??600)-shots[j].frame;
+      box(left,rail,span-10,7,3,'#425774');
+      const k=clamp((f-shots[j].frame+1)/d);
+      if(k>0)box(left,rail,(span-10)*k,7,3,j<2?red:j<6?gold:mint);
+    }
+    text(('0'+(page+1)).slice(-2)+' / 10',x,rail+67,32,col,700,mono);
+    text(shot.stage,x+189,rail+65,LAND?38:36,white,900);
+    text(shot.credit,W-x,rail+66,LAND?29:25,muted,700,mono,'right');
+    const cue=cueAt(A,t);
+    if(cue)caption(c,cue.text,{y:H-(LAND?46:68),size:LAND?40:45,maxW:W-95,bg:'#030710e0'});
   },
 });

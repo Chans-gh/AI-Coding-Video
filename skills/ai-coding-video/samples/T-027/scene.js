@@ -32,16 +32,17 @@ scene({
     D.scene.add(sun);
     D.scene.add(new T.HemisphereLight('#9ED0F0', '#181410', 0.72));
 
-    // 1. 构建外太空 3D 地球与中美洲海岸线（开场 0-2.6s 俯冲用）
+    // 1. 构建外太空 3D 地球与中美洲海岸线（开场 0-1.95s 俯冲用）
     const globeGrp = new T.Group();
-    const globeTexCv = mk(1024, 512), gt = globeTexCv.getContext('2d');
+    const globeTexCv = mk(4096, 2048), gt = globeTexCv.getContext('2d');
+    gt.scale(4, 4);
     gt.fillStyle = '#091B29'; gt.fillRect(0, 0, 1024, 512);
     // 经纬线网格
     gt.strokeStyle = 'rgba(130,190,225,0.16)'; gt.lineWidth = 1;
     for (let x = 0; x <= 1024; x += 64) { gt.beginPath(); gt.moveTo(x, 0); gt.lineTo(x, 512); gt.stroke(); }
     for (let y = 0; y <= 512; y += 64) { gt.beginPath(); gt.moveTo(0, y); gt.lineTo(1024, y); gt.stroke(); }
     // 把真实中美洲海岸线画在地球贴图对应经纬度区
-    gt.strokeStyle = '#7AC6D8'; gt.lineWidth = 2.4;
+    gt.strokeStyle = '#7AC6D8'; gt.lineWidth = 1.3;
     for (const ln of coast.lines) {
       gt.beginPath();
       ln.forEach(([lo, la], i) => {
@@ -54,11 +55,11 @@ scene({
     globeTex.colorSpace = T.SRGBColorSpace;
     const globeMesh = new T.Mesh(
       new T.SphereGeometry(3.2, 48, 36),
-      new T.MeshStandardMaterial({ map: globeTex, roughness: 0.78, metalness: 0.05 })
+      new T.MeshBasicMaterial({ map: globeTex, toneMapped: false })
     );
     globeGrp.add(globeMesh);
     // 巴拿马亮点呼吸脉冲坐标标记
-    const latR = (9.1 * Math.PI) / 180, lonR = (-79.75 * Math.PI) / 180;
+    const latR = (9.1 * Math.PI) / 180, lonR = ((-79.75 + 180) * Math.PI) / 180;
     const pMarker = new T.Mesh(
       new T.SphereGeometry(0.06, 16, 16),
       new T.MeshBasicMaterial({ color: '#FFA63D' })
@@ -158,21 +159,25 @@ scene({
     const routePts = route.waypoints.map(w => new T.Vector3(...toWorld(w.lon, w.lat, w.elev_m * 3.5 + 14)));
     const curve = new T.CatmullRomCurve3(routePts);
     const casingTube = new T.Mesh(
-      new T.TubeGeometry(curve, 96, 0.085, 8, false),
-      new T.MeshBasicMaterial({ color: '#14110E' })
+      new T.TubeGeometry(curve, 96, 0.074, 8, false),
+      new T.MeshBasicMaterial({ color: '#14110E', side: T.BackSide, depthTest: false })
     );
     mapGrp.add(casingTube);
     const glowTube = new T.Mesh(
-      new T.TubeGeometry(curve, 96, 0.046, 8, false),
-      new T.MeshBasicMaterial({ color: '#FFA63D' })
+      new T.TubeGeometry(curve, 96, 0.05, 8, false),
+      new T.MeshBasicMaterial({ color: '#ffb84d', toneMapped: false, depthTest: false })
     );
+    // 航线是地图标记，按描边、主线、航点顺序叠加，避免被地形或暗色管壁吞掉。
+    casingTube.renderOrder = 1;
+    glowTube.renderOrder = 2;
     mapGrp.add(glowTube);
 
     // 沿航线移动的亮白船只/流光头部标记
     const headDot = new T.Mesh(
       new T.SphereGeometry(0.11, 16, 16),
-      new T.MeshBasicMaterial({ color: '#FFF3D1' })
+      new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false, depthTest: false })
     );
+    headDot.renderOrder = 3;
     mapGrp.add(headDot);
 
     // 三级船闸水位 3D 数据柱（层叠圆片柱：Gatun 26m / Pedro Miguel 16.5m / Miraflores 8m）
@@ -198,55 +203,56 @@ scene({
 
     D.scene.add(mapGrp);
 
-    return { A, D, T, globeGrp, mapGrp, curve, headDot, pillars, route, toWorld, satImg };
+    return { A, D, T, globeGrp, mapGrp, routePts, curve, headDot, pillars, route, toWorld, satImg };
   },
 
   draw(ctx, t, s) {
     const u = SHORT / 1080;
-    const { D, T, globeGrp, mapGrp, curve, headDot, pillars, route, toWorld } = s;
+    const { D, T, globeGrp, mapGrp, routePts, curve, headDot, pillars, route, toWorld } = s;
 
     // 4 段连续运镜（太空地球俯冲 → 低空沿运河推进 → 侧斜切面抬升水阶柱 → 高空收束）
-    const diveP = smooth(0.0, 2.7, t);
-    globeGrp.visible = t < 2.8;
-    mapGrp.visible = t >= 1.7;
+    const diveP = smooth(0.0, 1.95, t);
+    globeGrp.visible = t < 1.95;
+    mapGrp.visible = !globeGrp.visible;
 
-    if (t < 2.8) {
+    if (globeGrp.visible) {
       // 让地球巴拿马坐标正对相机并俯冲逼近
-      globeGrp.rotation.y = lerp(0.55, 0.19, diveP);
-      globeGrp.rotation.x = lerp(-0.22, -0.15, diveP);
+      globeGrp.rotation.y = lerp(-0.48, -0.178, diveP);
+      globeGrp.rotation.x = lerp(-0.08, 0.09, diveP);
       const dist = lerp(9.2, 3.65, eInCubic(diveP));
       D.camera.position.set(0, lerp(0.8, 0.25, diveP), dist);
       D.camera.lookAt(0, 0, 0);
     }
 
-    if (t >= 1.7) {
-      const mt = t - 1.7;
-      // 相机位置 & 焦点关键帧
-      const camPos = keyAt([
-        [0.0, [0, 12.5, 8.8]],
-        [1.1, [-2.4, 5.8, 4.6]],
-        [3.8, [1.2, 3.6, 4.1]],
-        [6.1, [5.6, 2.5, 4.8]],   // 停在库莱布拉与太平洋侧看水阶立体剖面 (still=7.8s -> mt=6.1s!)
-        [8.9, [4.8, 3.8, 5.8]],
-        [11.8, [0.4, 8.2, 9.2]],
-      ], mt);
-      const camLook = keyAt([
-        [0.0, [0, 0, 0]],
-        [1.1, [-1.4, 0.2, -1.2]],
-        [3.8, [0.2, 0.25, 0.2]],
-        [6.1, [1.1, 0.45, 0.6]],
-        [8.9, [0.6, 0.35, 0.3]],
-        [11.8, [0, 0.1, 0]],
-      ], mt);
-      D.camera.position.set(...camPos);
-      D.camera.lookAt(...camLook);
+    if (mapGrp.visible) {
+      // 横版从侧上方看水阶，竖版沿纵轴布置航道，保留跨洋两端。
+      const pos = keyAt(LAND ? [
+        [1.95, [-1, 12, 9]], [3.9, [-4, 5.7, 4.8]], [7.8, [-5, 3.8, 3.5]],
+        [10.5, [-4.2, 4.8, 5.3]], [13.5, [-2.4, 8.6, 6.8]],
+      ] : [
+        [1.95, [2.5, 13, 9]], [3.9, [2.7, 7.6, 5.3]], [7.8, [2.2, 6, 6]],
+        [10.5, [2.6, 7.4, 6.4]], [13.5, [2.5, 9.4, 6.8]],
+      ], t);
+      const cam = D.camera;
+      cam.position.set(...pos);
+      cam.lookAt(0.48, 0.12, -0.35);
+      cam.updateMatrixWorld();
+      // 从相机空间计算后退距离，给字幕、标题和剖面卡留出边距。
+      const tan = Math.tan(cam.fov * Math.PI / 360);
+      const fit = routePts.concat(pillars.map(p => p.pos)).map(point => {
+        const v = point.clone().applyMatrix4(cam.matrixWorldInverse);
+        const w = Math.abs(v.x) / (tan * cam.aspect * (LAND ? 0.82 : 0.75));
+        const h = Math.abs(v.y) / (tan * (v.y > 0 ? 0.53 : 0.65));
+        return Math.max(w, h) + v.z;
+      });
+      cam.translateZ(Math.max(0, ...fit));
     }
 
     // 发光流光点沿 82 公里运河前行（2.6 - 8.2s）
     const travelP = clamp(inv(2.5, 8.5, t));
     const hp = curve.getPointAt(travelP);
     headDot.position.copy(hp);
-    headDot.visible = t >= 2.2;
+    headDot.visible = mapGrp.visible;
 
     // 3D 水阶标柱按节奏逐级拔地而起（6.4 - 9.8s）
     pillars.forEach((p, i) => {
@@ -261,9 +267,9 @@ scene({
     ctx.fillStyle = '#07131D'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(D.canvas, 0, 0, W, H);
 
-    // 太空到地图的大气散射过渡光（1.7 - 2.8s）与 STS-62 真实轨道卫星底片小窗
-    if (t < 2.6) {
-      const cardA = inv(0.2, 0.55, t) * (1 - inv(2.1, 2.6, t));
+    // 太空到地图的大气散射过渡光（1.76 - 2.14s）与 STS-62 真实轨道卫星底片小窗
+    if (globeGrp.visible) {
+      const cardA = inv(0.2, 0.55, t) * (1 - inv(1.55, 1.95, t));
       const iw = (LAND ? 280 : 240) * u, ih = iw * (s.satImg.height / s.satImg.width);
       const ix = W - iw - 44 * u, iy = LAND ? 44 * u : 175 * u;
       ctx.save(); ctx.globalAlpha = cardA;
@@ -275,8 +281,8 @@ scene({
       ctx.fillText('NASA STS-62 PANAMA', ix, iy + ih + 8 * u);
       ctx.restore();
     }
-    if (t >= 1.7 && t < 2.8) {
-      const a = Math.sin(inv(1.7, 2.8, t) * Math.PI) * 0.38;
+    if (t >= 1.76 && t < 2.14) {
+      const a = Math.sin(inv(1.76, 2.14, t) * Math.PI) * 0.52;
       ctx.fillStyle = `rgba(180,225,255,${a})`;
       ctx.fillRect(0, 0, W, H);
     }
@@ -292,25 +298,42 @@ scene({
     if (t >= 2.7) {
       const alpha = inv(2.7, 3.3, t);
       ctx.save(); ctx.globalAlpha = alpha;
-      const shownIds = [0, 1, 2, 3, 6];
-      shownIds.forEach(idx => {
-        const wp = route.waypoints[idx];
-        const pt = proj(new s.T.Vector3(...toWorld(wp.lon, wp.lat, wp.elev_m * 3.5 + 40)));
-        if (!pt) return;
-        const [sx, sy] = pt;
-        if (sy < 160 * u || sy > H - 150 * u) return;
-        const upY = clamp(sy - 42 * u, 155 * u, H - 165 * u);
-        ctx.strokeStyle = '#F6EEE0'; ctx.lineWidth = 2 * u;
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 18 * u, upY); ctx.lineTo(sx + 44 * u, upY); ctx.stroke();
-        ctx.fillStyle = '#FFA63D'; ctx.beginPath(); ctx.arc(sx, sy, 6 * u, 0, TAU); ctx.fill();
-        ctx.fillStyle = 'rgba(11,22,34,0.82)';
-        const lbl = wp.name;
-        ctx.font = `700 ${24 * u}px 'Noto Sans SC'`;
-        const lw = ctx.measureText(lbl).width + 22 * u;
-        rr(ctx, sx + 44 * u, upY - 19 * u, lw, 38 * u, 6 * u); ctx.fill();
-        ctx.fillStyle = '#F6EEE0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(lbl, sx + 55 * u, upY);
+      const occupied = [];
+      ctx.font = `700 ${(LAND ? 25 : 28) * u}px 'Noto Sans SC'`;
+      const anchors = routePts.map(proj);
+      [0, 6, 2, 3, 1].forEach(idx => {
+        const [sx, sy] = anchors[idx];
+        const lbl = route.waypoints[idx].name;
+        const lw = ctx.measureText(lbl).width + 28 * u, lh = 46 * u;
+        const prefer = [0, 3].includes(idx) ? 1 : -1;
+        const margin = 36 * u;
+        // 先排两端。地名可左右换边并纵向错开，整块文字框参与碰撞检测。
+        for (const offset of [-76, 76, -138, 138, -200, 200]) {
+          for (const dir of [prefer, -prefer]) {
+            const x = clamp(sx + dir * 62 * u - (dir < 0 ? lw : 0), margin, W - margin - lw);
+            const y = sy + offset * u;
+            if (y < (LAND ? 160 : 208) * u || y > H - (LAND ? 166 : 244) * u) continue;
+            if (t >= 6 && t < 11.6 && x + lw > W - (LAND ? 540 : 600) * u && y < (LAND ? 310 : 430) * u) continue;
+            if (occupied.some(b => b.x < x + lw + 8*u && b.x + b.w + 8*u > x && Math.abs(y - b.y) < lh + 10*u)) continue;
+            if (anchors.some(([ax, ay]) => ax > x - 18*u && ax < x + lw + 18*u && Math.abs(ay - y) < lh)) continue;
+            occupied.push({ x, y, w: lw });
+            const end = clamp(sx, x, x + lw);
+            ctx.strokeStyle = '#F6EEE0'; ctx.lineWidth = 2 * u;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo((sx + end) / 2, y); ctx.lineTo(end, y); ctx.stroke();
+            ctx.fillStyle = 'rgba(11,22,34,0.92)';
+            rr(ctx, x, y - lh / 2, lw, lh, 8 * u); ctx.fill();
+            ctx.fillStyle = '#F6EEE0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(lbl, x + 14 * u, y);
+            return;
+          }
+        }
       });
+      const head = proj(hp);
+      if (head) {
+        ctx.beginPath(); ctx.arc(...head, 10 * u, 0, TAU);
+        ctx.fillStyle = '#fff'; ctx.fill();
+        ctx.strokeStyle = '#ad5e12'; ctx.lineWidth = 3 * u; ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -351,7 +374,7 @@ scene({
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('巴拿马运河 · 82 公里跨洋水阶', 44 * u, (LAND ? 40 : 64) * u);
     ctx.fillStyle = '#BCDBE6'; ctx.font = `700 ${20 * u}px 'JetBrains Mono'`;
-    ctx.fillText('RELIEF ×4.5 · AWS SRTM DEM · NATURAL EARTH', 44 * u, (LAND ? 92 : 118) * u);
+    ctx.fillText('AWS SRTM DEM · NATURAL EARTH', 44 * u, (LAND ? 92 : 118) * u);
     ctx.restore();
 
     const c = cueAt(s.A, t);

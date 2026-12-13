@@ -1,10 +1,10 @@
 {
- "en_name": "Research report and policy doc to video",
- "en_how": "3D editorial paper camera traversing a real two-page open research brief (p.1 key finding highlight, p.2 Table 3-1 evidence), demonstrating live revision sync (v1.0 -28% to v1.1 -34%) and explicit scope limitations.",
- "tech": [
-  "HTML/CSS",
-  "SVG",
-  "Playwright",
-  "ffmpeg"
- ]
+  "en_name": "Research report and policy doc to video",
+  "en_how": "An animated two-page report highlights supporting text, magnifies the source cells for the change from 28% to 34%, and links the revised figure to its scope and limitations.",
+  "tech": [
+    "HTML/CSS",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+  ]
 }

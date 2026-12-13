@@ -1,5 +1,12 @@
 {
   "en_name": "3D mechanical cutaway explainer",
-  "en_how": "Procedural multi-part reciprocating piston pump glTF exported from Blender 5.3 and rendered in Three.js with studio PBR lighting: transitions from clay wireframe to metallic cutaway housing, runs real slider-crank kinematics driving piston, check-valve balls, and fluid particles, with 3D-projected screen-space callout leader lines.",
-  "tech": ["WebGL", "Three.js", "Blender", "Canvas 2D", "Playwright", "ffmpeg"]
+  "en_how": "A Blender piston pump rendered in Three.js with metal flanges, a cutaway chamber, valve motion and projected flow arrows. The position curve and the running distance from top dead center use the same slider-crank geometry.",
+  "tech": [
+    "WebGL",
+    "Three.js",
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+  ]
 }

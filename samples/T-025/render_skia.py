@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """T-025 曲线变速卡点混剪：基于 NASA 国际空间站 720p 地球轨道实拍，NumPy 积分非线性速度曲线（0.35x 慢放 → 4.2x 极速冲刺 → 急停）并做多帧加权运动模糊与踩拍微缩放，Skia 实时叠加 Speed Ramp 速度曲线 HUD。"""
 import math
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,7 @@ sys.path.insert(0, str(SAMPLES / "lib"))
 import synth
 import sound as sound_mod
 
-FFMPEG = str(Path.home() / ".local/bin/ffmpeg")
+FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 
 
 def load_tf(paths, fallback="Helvetica"):
@@ -30,7 +31,7 @@ def load_tf(paths, fallback="Helvetica"):
 def decode_all_frames(path: Path, w: int, h: int):
     cmd = [
         FFMPEG, "-i", str(path),
-        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}",
+        "-vf", f"fps=30,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-"
     ]
     raw = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)
@@ -42,10 +43,22 @@ def decode_all_frames(path: Path, w: int, h: int):
 def speed_at(t: float) -> float:
     """Smooth speed-ramp curve with three dramatic beat-synced surges (0.35x -> 4.2x -> 0.35x)."""
     base = 0.35
-    surge1 = 3.85 * math.exp(-((t - 2.0) / 0.42) ** 2)
-    surge2 = 3.95 * math.exp(-((t - 4.6) / 0.42) ** 2)
-    surge3 = 3.70 * math.exp(-((t - 7.0) / 0.40) ** 2)
+    surge1 = 3.85 * math.exp(-((t - 2.0) / 0.24) ** 2)
+    surge2 = 3.95 * math.exp(-((t - 4.6) / 0.24) ** 2)
+    surge3 = 3.70 * math.exp(-((t - 7.0) / 0.23) ** 2)
     return base + surge1 + surge2 + surge3
+
+
+def timeline(count, n_src, fps):
+    # 采样位置用源帧作单位。保留两端余量，整条曲线不再被归一化缩放。
+    steps = np.array([speed_at(i / fps) * 30 / fps for i in range(count - 1)])
+    positions = np.r_[0., np.cumsum(steps)]
+    slack = n_src - 1 - positions[-1]
+    if slack < 0:
+        raise ValueError("素材不足以容纳当前倍速曲线")
+    positions += slack / 2
+    speeds = np.diff(positions) * fps / 30
+    return positions, np.r_[speeds, speeds[-1]]
 
 
 def render_ar(ar: str, dur: float = 8.5, fps: int = 30):
@@ -57,19 +70,35 @@ def render_ar(ar: str, dur: float = 8.5, fps: int = 30):
     tf_zh = load_tf(["/System/Library/Fonts/STHeiti Medium.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc"])
     tf_mono = load_tf(["/System/Library/Fonts/Menlo.ttc", "/System/Library/Fonts/Courier.ttc"])
 
-    f_title = skia.Font(tf_zh, 22 * sc)
-    f_mono = skia.Font(tf_mono, 14 * sc)
-    f_spd = skia.Font(tf_mono, 28 * sc)
+    tf_display = load_tf(["/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                          "/System/Library/Fonts/Supplemental/Impact.ttf"])
 
+    def paint(col, stroke=0):
+        p = skia.Paint(Color=skia.Color(*col), AntiAlias=True)
+        if stroke:
+            p.setStyle(skia.Paint.kStroke_Style)
+            p.setStrokeWidth(stroke)
+        return p
+
+    def label(value, x, y, font, size, color, bold=False, align=0):
+        f = skia.Font(font, size)
+        f.setEmbolden(bold)
+        canvas.drawString(value, x - f.measureText(value) * align, y, f, paint(color))
+
+    def line(x1, y1, x2, y2, color, width=1):
+        canvas.drawLine(x1, y1, x2, y2, paint(color, width))
+
+    def shade(x1, y1, x2, y2, color1, color2):
+        p = skia.Paint()
+        p.setShader(skia.GradientShader.MakeLinear(
+            [(x1, y1), (x2, y2)], [skia.Color(*color1), skia.Color(*color2)]))
+        canvas.drawRect(skia.Rect.MakeWH(W, H), p)
+
+    cream, hot, ice = (255, 250, 241), (255, 115, 34), (147, 233, 255)
     src_frames = decode_all_frames(HERE / "assets/orbit.mp4", W, H)
     n_src = len(src_frames)
 
-    # Pre-integrate speed curve to map output time -> source frame index
-    dt = 1.0 / fps
-    speeds = [speed_at(i * dt) for i in range(n_frames)]
-    cum = np.cumsum([s * dt for s in speeds])
-    # Normalize cum so we traverse ~92% of the source clip smoothly
-    src_positions = (cum / cum[-1]) * (n_src - 6)
+    src_positions, speeds = timeline(n_frames, n_src, fps)
 
     surface = skia.Surface(W, H)
     canvas = surface.getCanvas()
@@ -90,7 +119,9 @@ def render_ar(ar: str, dur: float = 8.5, fps: int = 30):
             FFMPEG, "-y", "-f", "rawvideo", "-vcodec", "rawvideo",
             "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
             "-i", str(wav), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
-            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", str(out_mp4),
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+            "-bsf:v", "filter_units=remove_types=6", "-map_metadata", "-1", "-fflags", "+bitexact",
+            "-flags:a", "+bitexact", "-metadata:s:v:0", "encoder=", "-metadata:s:a:0", "encoder=", str(out_mp4),
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
 
@@ -98,106 +129,113 @@ def render_ar(ar: str, dur: float = 8.5, fps: int = 30):
             t = fi / fps
             spd = speeds[fi]
             pos = src_positions[fi]
-            idx0 = int(pos)
-            frac = pos - idx0
-
-            # Multi-frame shutter motion blur when speed > 1.2x
-            if spd > 1.2:
-                k_blur = min(4, int(spd))
-                acc = np.zeros((H, W, 4), dtype=np.float32)
-                wsum = 0.0
-                for d in range(-k_blur, k_blur + 1):
-                    j = max(0, min(n_src - 1, idx0 + d))
-                    wt = 1.0 / (1.0 + abs(d) * 0.6)
-                    acc += src_frames[j].astype(np.float32) * wt
-                    wsum += wt
-                blended = np.clip(acc / wsum, 0, 255).astype(np.uint8)
-            else:
-                j0 = max(0, min(n_src - 1, idx0))
-                j1 = max(0, min(n_src - 1, idx0 + 1))
-                blended = np.clip(
-                    src_frames[j0].astype(np.float32) * (1.0 - frac) + src_frames[j1].astype(np.float32) * frac,
-                    0, 255
-                ).astype(np.uint8)
+            # 在分数帧位置两侧对称曝光，模糊的时间中心与 HUD 对应同一时刻。
+            radius = min(4, int(spd)) if spd > 1.2 else 0
+            acc = np.zeros((H, W, 4), dtype=np.float32)
+            wsum = 0.0
+            for offset in range(-radius, radius + 1):
+                sample = np.clip(pos + offset, 0, n_src - 1)
+                j = int(sample)
+                frac = sample - j
+                weight = 1.0 / (1.0 + abs(offset) * 0.6)
+                acc += src_frames[j] * np.float32((1 - frac) * weight)
+                if frac:
+                    acc += src_frames[j + 1] * np.float32(frac * weight)
+                wsum += weight
+            blended = np.clip(np.rint(acc / wsum), 0, 255).astype(np.uint8)
 
             img_bg = skia.Image.fromarray(blended, colorType=skia.kRGBA_8888_ColorType)
 
-            # Punch-in zoom + subtle brightness flash on speed peaks
-            surge_norm = max(0.0, (spd - 0.4) / 3.9)
-            zoom = 1.0 + surge_norm * 0.11
-
+            # 以实际速率驱动镜头。近地弧线向画面中段倾斜，变速峰值向前推进。
+            power = max(0, (spd-.35)/3.95)
+            beat = 0 if t<3.3 else 1 if t<5.8 else 2
+            tilt = 1 if beat!=1 else -1
+            kick = math.exp(-((t-(2,4.6,7)[beat])/.39)**2)
+            zoom = 1.025 + power*.18 + kick*.115
+            canvas.clear(skia.ColorBLACK)
             canvas.save()
-            canvas.translate(W / 2.0, H / 2.0)
+            canvas.translate(W*.5, H*.5 + kick*H*.045)
+            canvas.rotate(tilt*kick*4.8)
             canvas.scale(zoom, zoom)
-            canvas.translate(-W / 2.0, -H / 2.0)
-            canvas.drawImage(img_bg, 0, 0)
+            canvas.translate(-W*.5, -H*.5)
+            canvas.drawImage(img_bg, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear))
             canvas.restore()
-
-            # Beat impact subtle flash
-            if surge_norm > 0.78:
-                flash_a = int((surge_norm - 0.78) / 0.22 * 48)
-                canvas.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=skia.Color(255, 255, 255, flash_a)))
-
-            # Top badge
-            pad = 36 * sc
-            canvas.drawRoundRect(skia.Rect.MakeXYWH(pad, pad, 290 * sc, 36 * sc), 18 * sc, 18 * sc, skia.Paint(Color=skia.Color(9, 14, 24, 190)))
-            canvas.drawString("SPEED RAMP · TIME REMAP", pad + 16 * sc, pad + 23 * sc, f_mono, skia.Paint(Color=skia.Color(56, 189, 248)))
-            canvas.drawString("NASA 空间站轨道曲线变速卡点", pad, pad + 64 * sc, f_title, skia.Paint(Color=skia.Color(248, 250, 252)))
-
-            # Bottom Speed Ramp Curve HUD
-            hud_h = 116 * sc
-            hud_y = H - pad - hud_h
-            hud_w = W - pad * 2
-            hud_rect = skia.Rect.MakeXYWH(pad, hud_y, hud_w, hud_h)
-            canvas.drawRoundRect(hud_rect, 14 * sc, 14 * sc, skia.Paint(Color=skia.Color(9, 14, 24, 212)))
-            canvas.drawRoundRect(hud_rect, 14 * sc, 14 * sc, skia.Paint(Color=skia.Color(148, 163, 184, 70), Style=skia.Paint.kStroke_Style, StrokeWidth=1.2 * sc))
-
-            # Curve plot area inside HUD
-            cl = pad + 22 * sc
-            cr = pad + hud_w - (170 if not portrait else 150) * sc
-            ct = hud_y + 22 * sc
-            cb = hud_y + hud_h - 22 * sc
-
-            # Baseline 1.0x guide
-            y_1x = cb - (1.0 / 4.6) * (cb - ct)
-            canvas.drawLine(cl, y_1x, cr, y_1x, skia.Paint(Color=skia.Color(71, 85, 105, 160), StrokeWidth=1.0))
-
-            # Full speed curve
-            curve = skia.Path()
-            for i in range(n_frames):
-                px = cl + (i / (n_frames - 1)) * (cr - cl)
-                py = cb - (speeds[i] / 4.6) * (cb - ct)
-                if i == 0:
-                    curve.moveTo(px, py)
-                else:
-                    curve.lineTo(px, py)
-            canvas.drawPath(curve, skia.Paint(Color=skia.Color(56, 189, 248, 120), Style=skia.Paint.kStroke_Style, StrokeWidth=2.0 * sc, AntiAlias=True))
-
-            # Played portion in bright amber/cyan
-            played = skia.Path()
-            for i in range(fi + 1):
-                px = cl + (i / (n_frames - 1)) * (cr - cl)
-                py = cb - (speeds[i] / 4.6) * (cb - ct)
-                if i == 0:
-                    played.moveTo(px, py)
-                else:
-                    played.lineTo(px, py)
-            cur_col = skia.Color(251, 146, 60) if spd > 1.6 else skia.Color(56, 189, 248)
-            canvas.drawPath(played, skia.Paint(Color=cur_col, Style=skia.Paint.kStroke_Style, StrokeWidth=3.0 * sc, AntiAlias=True))
-
-            # Playhead dot
-            cur_x = cl + (fi / (n_frames - 1)) * (cr - cl)
-            cur_y = cb - (spd / 4.6) * (cb - ct)
-            canvas.drawLine(cur_x, ct, cur_x, cb, skia.Paint(Color=skia.Color(248, 250, 252, 110), StrokeWidth=1.2 * sc))
-            canvas.drawCircle(cur_x, cur_y, 6.0 * sc, skia.Paint(Color=cur_col, AntiAlias=True))
-
-            # Right-side speed readout
-            rx = cr + 20 * sc
-            canvas.drawString("SPEED", rx, hud_y + 38 * sc, f_mono, skia.Paint(Color=skia.Color(148, 163, 184)))
-            canvas.drawString(f"{spd:.2f}x", rx, hud_y + 74 * sc, f_spd, skia.Paint(Color=cur_col))
-            mode = "RAMP SURGE" if spd > 1.6 else "SLOW-MO"
-            canvas.drawString(mode, rx, hud_y + 98 * sc, f_mono, skia.Paint(Color=skia.Color(203, 213, 225)))
-
+            shade(0, H*.16, 0, H*.51, (8, 13, 25, 237), (8, 11, 25, 0))
+            shade(0, H*.51, 0, H*.94, (3, 11, 22, 0), (3, 10, 21, 255))
+            # 边缘速度线按采样位置运动。让地表中心保持清晰。
+            for i in range(142):
+                a = 2*math.pi*(i*.61803398 % 1)
+                r = (i*.5789 + pos*.013)%1
+                u, v = math.cos(a)*W*.5, math.sin(a)*H*.55
+                x, y = W*.5+u*(.62+.63*r), H*.5+v*(.62+.63*r)
+                scale = .0016 + power*(.034+.21*((i*3)%11)/11)
+                color = hot if i%9==0 else cream
+                line(x, y, x+u*scale, y+v*scale, (*color, int(79*power)+12), 1+i%4*.38)
+            # 大字与取样步长一致。三次峰值采用不同的斜切方向。
+            left, base = (42, 282) if portrait else (53, 198)
+            label("NASA   /   ISS", left, 54, tf_mono, 22, cream, True)
+            label("轨道变速", W-left, 54, tf_zh, 26, cream, True, 1)
+            color = tuple(int(a+(b-a)*min(1,power*2)) for a,b in zip(cream,hot))
+            canvas.save()
+            canvas.translate(left-1, base+power*11)
+            canvas.skew(-.075-.156*power, 0)
+            fs = (248 if portrait else 166) + 22*power
+            num = f"{spd:.2f}"
+            f = skia.Font(tf_display, fs)
+            f.setEmbolden(True)
+            if power>.1:
+                for j in range(1,5):
+                    label(num, -j*9*power, 0, tf_display, fs, (*hot,int(23*power)), True)
+            label(num, 0, 0, tf_display, fs, color, True)
+            label("×", f.measureText(num)+4, -fs*.055, tf_zh, fs*.54, hot, True)
+            canvas.restore()
+            # 动态读数条逐格对应 0 到 4.3 倍范围。
+            gx, gy, gw = (left, 376, W-left*2) if portrait else (W-425, 129, 368)
+            for j in range(43):
+                x = gx+j*gw/43
+                h = (43 if j%5==0 else 26) + power*15
+                line(x, gy, x+9, gy-h, hot if j<round(spd*10) else (*ice, 112), 7 if portrait else 4)
+            if portrait:
+                shade(0, 357, 0, 467, (4, 11, 25, 42), (4, 11, 25, 0))
+            label(f"0{beat+1} / 03", gx, gy+48, tf_mono, 24, cream, True)
+            label("快放" if spd>=1 else "慢放", gx+gw, gy+48, tf_zh, 28, cream, True, 1)
+            # 横向底片按输出时间均匀分格，从原片对应的不同位置取图。
+            strip_y = H-(155 if portrait else 109)
+            tile_count = 6 if portrait else 12
+            tw = (W-left*2)/tile_count
+            th = 77 if portrait else 61
+            canvas.drawRect(skia.Rect.MakeXYWH(0, strip_y-12, W, H-strip_y+12), paint((3, 9, 19, 215)))
+            for j in range(tile_count):
+                fno = round((j+.5)*(n_frames-1)/tile_count)
+                snap = skia.Image.fromarray(src_frames[round(src_positions[fno])],
+                                             colorType=skia.kRGBA_8888_ColorType)
+                a = min(W/(tw-4), H/th)
+                src = skia.Rect.MakeXYWH(.5*(W-a*(tw-4)), .52*(H-a*th), a*(tw-4), a*th)
+                dst = skia.Rect.MakeXYWH(left+j*tw+2, strip_y, tw-4, th)
+                canvas.drawImageRect(snap, src, dst, skia.SamplingOptions(skia.FilterMode.kLinear))
+                if not j <= tile_count*fi/n_frames < j+1:
+                    canvas.drawRect(dst, paint((5, 11, 23, 116)))
+            # 速率曲线、播放指针与底片共用同一条时间轴。
+            span = (W-left*2)/(n_frames-1)
+            cb = strip_y-31
+            factor = (126 if portrait else 90)/4.3
+            for j in range(1, n_frames):
+                xx = left+span*j
+                line(xx-span, cb-speeds[j-1]*factor, xx, cb-speeds[j]*factor,
+                     hot if j<=fi else (*cream, 201), 4 if portrait else 3.5)
+            for n, fno in enumerate((60, 138, 210)):
+                x = left+span*fno
+                y = cb-speeds[fno]*factor
+                label(f"{speeds[fno]:.2f}x", x, y-21, tf_mono, 22, hot if fi>=fno else cream, True, .5)
+                canvas.drawCircle(x, y, 5.3, paint(cream))
+            xx = left+span*fi
+            yy = cb-spd*factor
+            line(xx, yy, xx, strip_y+th+7, hot, 4)
+            canvas.drawCircle(xx, yy, 11, paint(hot))
+            canvas.drawCircle(xx, yy, 5, paint(cream))
+            for j in range(51):
+                xx = left+(W-2*left)*j/50
+                line(xx, strip_y+th+11, xx, strip_y+th+(25 if j%5==0 else 17), (*ice, 142), 2)
             img = surface.makeImageSnapshot()
             proc.stdin.write(img.tobytes())
 
