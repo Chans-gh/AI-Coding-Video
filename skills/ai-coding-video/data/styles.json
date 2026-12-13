@@ -1,5 +1,5 @@
 {
- "count": 304,
+ "count": 306,
  "styles": [
   {
    "id": "C-001",
@@ -11703,6 +11703,100 @@
    "render_code": {
     "path": "samples/T-042/",
     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-042"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-043",
+   "class": "T",
+   "name": "黑板跟谱",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-043.jpg",
+   "prompt": "用「黑板跟谱」做一段能跟着弹唱的音乐短片。按录音标出小节、和弦、各声部的音高与时值，把每个字对到旋律起音。让五线谱在墨绿黑板上匀速左移，经过固定的金色竖线时，音符、歌词和对应琴键一同亮起。前奏只写钢琴双谱表，主旋律与低音进来时再展开对应的谱行，尾声收回双谱表。用粉笔线画一只随乐句起伏的纸船，横屏把曲名、当前和弦和拍点留在左侧，竖屏移到谱面上方。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "音乐 MV",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "节拍对齐剪辑",
+    "剪辑与字幕"
+   ],
+   "fit": "歌曲跟唱、钢琴跟练、乐队分谱示范、编曲教学",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-043/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-043"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "Emotional piano loop",
+     "url": "https://opengameart.org/content/emotional-piano-loop"
+    },
+    {
+     "label": "Happy Lullaby",
+     "url": "https://opengameart.org/content/happy-lullaby-song17"
+    }
+   ]
+  },
+  {
+   "id": "T-044",
+   "class": "T",
+   "name": "户型图转室内漫游",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-044.jpg",
+   "prompt": "用一张平面图做室内设计效果片。把墙线、开口与阳台的尺寸记成坐标，按同一比例重绘平面和搭建三维户型。让线稿逐步显出材质与家具，镜头从俯视图进入客厅，沿餐桌、书桌和床头展示木作与采光，最后回到灯光亮起的客厅。保留原图的入户方向、相邻关系和窗位，横竖版分别取景。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "建筑与室内设计",
+   "materials": [
+    "数据",
+    "三维模型",
+    "录像"
+   ],
+   "techniques": [
+    "数据可视化",
+    "分层视差与投影",
+    "节拍对齐剪辑"
+   ],
+   "fit": "户型方案展示、室内设计提案、精装样板间漫游",
+   "verified": [
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Blender",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-044/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-044"
    },
    "pack": null,
    "refs": [
