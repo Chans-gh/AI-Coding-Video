@@ -1,48 +1,100 @@
-// C-046 UI 形变循环：一个圆角矩形用临界阻尼弹簧在按钮、进度卡、视频卡三种尺寸之间形变，
-// 内容层交叉淡入淡出，鼠标点两下，最后一帧和第一帧完全一样可以无缝循环。由 opus40 的同名场景改写，横屏重新构图。
-function spring(x) { const w = 13; x = Math.max(0, x); return 1 - (1 + w * x) * Math.exp(-w * x); }
+// C-046 UI 形变循环：黑色胶囊展开为素材盘，日落和星夜依次落入双段时间轴，进度条拉开播放器，预览完再收成原按钮。
+// 由 opus40 的同名场景改写。
+function spring(x) { x=Math.max(x,0)*14;return 1-(1+x)*Math.exp(-x); }
 scene({
-  id: 'C-046', name: 'UI 形变循环', dur: 3, still: 2.4,
-  fonts: ["700 40px 'Noto Sans SC'", "700 40px 'JetBrains Mono'"],
-  text: '生成视频渲染中完成·00:03',
-  draw(ctx, t) {
-    ctx.fillStyle = '#E9E6E1'; ctx.fillRect(0, 0, W, H);
-    const S = [[360, 116, 58], [680, 230, 40], [680, 520, 40], [360, 116, 58]], ts = [.55, 1.35, 2.2];
-    let cur = S[0]; let k = 0;
-    for (let i = 0; i < 3; i++) { const e = spring(t - ts[i]); if (t >= ts[i]) { cur = S[i].map((v, j) => lerp(cur[j], S[i + 1][j], e)); k = i + 1; } }
-    // 构图：竖屏沿用原版；横屏控件和鼠标轨迹整体移到画面中心
-    const [dx, dy] = LAND ? [W / 2 - 540, H / 2 - 760] : [0, 160];
-    const [w, h, r] = cur, cx = 540 + dx, cy = 760 + dy;
-    const press = (tc) => 1 - .04 * Math.exp(-Math.pow((t - tc) / .06, 2));
-    const pr = press(.5) * press(2.05);
-    ctx.save(); ctx.translate(cx, cy); ctx.scale(pr, pr);
-    ctx.shadowColor = 'rgba(40,30,20,.18)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
-    const dark = t < .55 || t > 2.2; const mix = t < .55 ? 1 : t > 2.2 ? spring(t - 2.2) : 1 - spring(t - .55);
-    ctx.fillStyle = `rgb(${lerp(255, 28, mix)},${lerp(255, 28, mix)},${lerp(255, 30, mix)})`; rr(ctx, -w / 2, -h / 2, w, h, r); ctx.fill(); ctx.shadowColor = 'transparent';
-    ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, r); ctx.clip();
-    // content layers crossfade
-    const aBtn = mix, aProg = t > .55 && t < 1.6 ? clamp((t - .7) / .2) * (1 - clamp((t - 1.35) / .15)) : 0, aVid = t > 1.35 && t < 2.35 ? clamp((t - 1.5) / .2) * (1 - clamp((t - 2.2) / .12)) : 0;
-    ctx.textAlign = 'center';
-    if (aBtn > .02) { ctx.globalAlpha = aBtn; ctx.fillStyle = '#fff'; ctx.font = "700 42px 'Noto Sans SC'"; ctx.fillText('生成视频', 0, 15); }
-    if (aProg > .02) {
-      ctx.globalAlpha = aProg; ctx.fillStyle = '#1C1C1E'; ctx.textAlign = 'left'; ctx.font = "700 34px 'Noto Sans SC'"; const pc = Math.round(clamp((t - .7) / .6) * 100);
-      ctx.fillText('渲染中', -290, -30); ctx.textAlign = 'right'; ctx.font = "700 34px 'JetBrains Mono'"; ctx.fillText(pc + '%', 290, -30);
-      ctx.fillStyle = '#E4E1DC'; rr(ctx, -290, 20, 580, 18, 9); ctx.fill(); ctx.fillStyle = '#1C1C1E'; rr(ctx, -290, 20, 580 * pc / 100, 18, 9); ctx.fill();
+  id:'C-046',name:'UI 形变循环',dur: 6.5,still: 4.26,
+  fonts:["700 40px 'Noto Sans SC'", "700 40px 'JetBrains Mono'"],
+  text:'生成视频分镜日落星夜渲染中完成',
+  draw(g,t) {
+    const ink='#1C1C1E', fog='#E9E6E1', z=LAND?1.56:1.32;
+    g.fillStyle=fog;g.fillRect(0,0,W,H);
+    g.save();g.translate(W/2,H/2);g.scale(z,z);
+    const round=(x,y,w,h,r,c)=>{g.fillStyle=c;rr(g,x,y,w,h,r);g.fill()};
+    const disk=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+    const label=(s,x,y,sz,color=ink,align='left')=>{
+      g.font="700 "+sz+"px 'Noto Sans SC'";g.fillStyle=color;g.textAlign=align;g.fillText(s,x,y);
+    };
+    // 每张源图和成片共用同一份风景绘制逻辑。
+    function shot(n,x,y,w,h,r,u){
+      g.save();rr(g,x,y,w,h,r);g.clip();g.translate(x,y);g.scale(w/680,h/420);
+      const sky=g.createLinearGradient(0,0,0,420);
+      (n?['#171c48','#534382','#9e72a2']:['#495582','#F28A67','#ffda8c']).forEach((c,i)=>sky.addColorStop(i*.5,c));
+      g.fillStyle=sky;g.fillRect(0,0,680,420);
+      if(n){
+        for(let i=0;i<57;i++)disk(hash1(3*i)*680,hash1(i+424)*255,1.4+hash1(i+15)*2,'#fff6d4');
+        disk(150+70*u,149-60*u,53,'#fff4c2');
+        for(let i=0;i<4;i++){
+          g.fillStyle=i%2?'#d2b8cf':'#ebcadc';
+          g.fillRect((412+i*178-190*u)%718,102+i*37,90+i*14,5);
+        }
+      }else disk(440+72*u,126+130*u,62,'#fff3cb');
+      for(let j=0;j<3;j++){
+        g.beginPath();g.moveTo(-30,427);
+        for(let i=-1;i<=21;i++){
+          const h=148+103*hash1(336*j+i+15)+j*65;
+          g.lineTo(i*54-u*(j+1)*42,h);
+        }
+        g.lineTo(720,427);g.fillStyle=['#684476','#353567','#1F2440'][j];g.fill();
+      }
+      if(n)for(let i=0;i<18;i++){
+        const x=i*42-50*u, y=386-54*hash1(i+90);
+        g.fillStyle='#101a33';g.beginPath();g.moveTo(x,y-44);g.lineTo(x+25,434);g.lineTo(x-23,434);g.fill();
+      }
+      g.restore();
     }
-    if (aVid > .02) {
-      ctx.globalAlpha = aVid; const g = ctx.createLinearGradient(0, -260, 0, 180); g.addColorStop(0, '#2B3A67'); g.addColorStop(.6, '#E8836B'); g.addColorStop(1, '#F6C27A'); ctx.fillStyle = g; ctx.fillRect(-340, -260, 680, 420);
-      ctx.fillStyle = 'rgba(255,245,220,.9)'; ctx.beginPath(); ctx.arc(120, 20, 60, 0, TAU); ctx.fill(); ctx.fillStyle = '#1F2440'; ctx.beginPath(); ctx.moveTo(-340, 160); ctx.lineTo(-120, 0); ctx.lineTo(60, 160); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.arc(0, -40, 56, 0, TAU); ctx.fill(); ctx.fillStyle = '#1C1C1E'; ctx.beginPath(); ctx.moveTo(-14, -66); ctx.lineTo(26, -40); ctx.lineTo(-14, -14); ctx.fill();
-      ctx.fillStyle = '#1C1C1E'; ctx.textAlign = 'left'; ctx.font = "700 32px 'Noto Sans SC'"; ctx.fillText('完成 · 00:03', -300, 225);
+    const times=[.44,2.4,3.35,5.8], shapes=[[360,116,58],[680,488,43],[680,204,36],[680,520,40],[360,116,58]];
+    let [w,h,r]=shapes[0];
+    times.forEach((at,i)=>{
+      const p=spring(t-at);
+      [w,h,r]=[w,h,r].map((v,j)=>v+(shapes[i+1][j]-shapes[i][j])*p);
+    });
+    const mix=1-spring(t-.44)+spring(t-5.8);
+    const clicks=[.44,1.12,1.81,3.96], press=Math.min(...clicks.map(at=>1-.035*Math.exp(-(((t-at)/.065)**2))));
+    g.save();g.scale(press,press);
+    g.shadowColor='#281e1433';g.shadowBlur=44;g.shadowOffsetY=18;
+    round(-w/2,-h/2,w,h,r,'rgb('+(255-227*mix)+','+(255-227*mix)+','+(255-225*mix)+')');g.shadowColor='transparent';
+    rr(g,-w/2,-h/2,w,h,r);g.clip();
+    g.globalAlpha=mix; label('生成视频',0,15,42,'white','center');
+    if(t>.48&&t<2.64){
+      g.globalAlpha=smooth(.48,.8,t)*(1-smooth(2.4,2.64,t));
+      label('分镜',-298,-168,33);label((t<1.12?'0':t<1.81?'1':'2')+' / 2',294,-168,25,'#746f6c','right');
+      for(let n=0;n<2;n++){
+        const x=n?12:-300;
+        shot(n,x,-134,288,172,20,0);
+        label(n?'星夜':'日落',x+18,15,26,'white');
+        round(x,85,288,114,15,'#eeeae6');
+        const a=1.12+.69*n,u=eOutBack(inv(a,a+.44,t));
+        if(t>a){
+          shot(n,x+u*6,-134+225*u,288-12*u,172-70*u,16,0);
+          disk(x+251,-96,21,'#fff');g.lineWidth=4;g.strokeStyle=ink;
+          g.beginPath();g.moveTo(x+241,-96);g.lineTo(x+249,-88);g.lineTo(x+262,-103);g.stroke();
+        }
+      }
     }
-    ctx.restore(); ctx.restore();
-    // cursor path (start == end)
-    const keys = [[0, 860, 1120], [.45, 600, 790], [1.4, 640, 800], [1.95, 548, 740], [2.4, 600, 800], [3, 860, 1120]].map(([k, x, y]) => [k, x + dx, y + dy]);
-    let px = keys[0][1], py = keys[0][2];
-    for (let i = 0; i < keys.length - 1; i++) { const [t0, x0, y0] = keys[i], [t1, x1, y1] = keys[i + 1]; if (t >= t0 && t <= t1) { const e = eInOutCubic((t - t0) / (t1 - t0)); px = lerp(x0, x1, e); py = lerp(y0, y1, e); } }
-    [.5, 2.05].forEach(tc => { const d = t - tc; if (d > 0 && d < .4) { ctx.strokeStyle = `rgba(28,28,30,${.35 * (1 - d / .4)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, py, 20 + d * 120, 0, TAU); ctx.stroke(); } });
-    ctx.save(); ctx.translate(px, py); ctx.scale(1.6, 1.6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 30); ctx.lineTo(8, 23); ctx.lineTo(14, 36); ctx.lineTo(19, 34); ctx.lineTo(13, 21); ctx.lineTo(23, 21); ctx.closePath();
-    ctx.fillStyle = '#111'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-    ctx.textAlign = 'left';
+    if(t>2.41&&t<3.59){
+      const p=inv(2.52,3.31,t);
+      g.globalAlpha=smooth(2.41,2.67,t)*(1-smooth(3.35,3.56,t));
+      label('渲染中',-290,-17,34); label(Math.round(p*100)+'%',290,-17,36,ink,'right');
+      round(-290,20,580,18,9,fog);round(-290,20,580*p,18,9,ink);
+    }
+    if(t>3.42){
+      g.globalAlpha=smooth(3.42,3.71,t)*(1-smooth(5.8,6.03,t));
+      const p=inv(3.96,5.75,t),n=p>=.5?1:0;
+      shot(n,-340,-260,680,420,0,2*p-n);
+      round(-340,152,680*p,8,2,'#ed8965');
+      label('完成',-298,225,33);label(n?'02  /  星夜':'01  /  日落',296,225,27,ink,'right');
+      g.globalAlpha*=1-smooth(3.96,4.12,t);
+      disk(0,-45,55,'#fffffff2');g.fillStyle=ink;g.fill(new Path2D('M-14 -71L26 -45L-14 -19Z'));
+    }
+    g.restore();
+    const path=[[0,249,235],[.41,32,12],[.54,32,12],[1.08,-141,-37],[1.22,-141,-37],[1.76,164,-37],[1.93,164,-37],[2.4,262,148],[3.45,262,148],[3.92,1,-36],[4.09,1,-36],[4.6,249,235],[6.5,249,235]];
+    const k=Math.max(1,path.findIndex(a=>a[0]>=t)),a=path[k-1],b=path[k],u=smooth(a[0],b[0],t);
+    g.translate(lerp(a[1],b[1],u),lerp(a[2],b[2],u));
+    for(const at of clicks)if(t>=at&&t<at+.28){
+      g.strokeStyle='rgba(28,28,30,'+(.58-2*(t-at))+')';g.lineWidth=3;g.beginPath();g.arc(0,0,16+125*(t-at),0,TAU);g.stroke();
+    }
+    const arrow=new Path2D('M0 0V39L11 29L18 46L25 43L17 27H31Z');
+    g.fillStyle=ink;g.fill(arrow);g.lineWidth=2;g.strokeStyle='#fff';g.stroke(arrow);
+    g.restore();
   }
 });
