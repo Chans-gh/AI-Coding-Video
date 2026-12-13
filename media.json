@@ -2703,13 +2703,13 @@
   },
   "T-009-16x9.mp4": {
    "path": "samples/T-009/T-009-16x9.mp4",
-   "bytes": 2685357,
-   "sha256": "54bdfdd5a3dfd8d874f5ea189ec349822ef9fe6c1085280cb8b1cc0ca0e8eaae"
+   "bytes": 6668811,
+   "sha256": "385c750f253564ddb7eb167825766bc0ec1923753544c34fa19627c7b9dae367"
   },
   "T-009-9x16.mp4": {
    "path": "samples/T-009/T-009-9x16.mp4",
-   "bytes": 1904976,
-   "sha256": "dbfdcb36e5c8737d017bd3a74fe547cad4902125d11b0a2d777be45fef4826d4"
+   "bytes": 6193719,
+   "sha256": "effd46004b7376247be788b4d15dfdf77e1ec5023ac90de74ab162ef4393e4ae"
   },
   "T-010-16x9.mp4": {
    "path": "samples/T-010/T-010-16x9.mp4",
@@ -2843,13 +2843,13 @@
   },
   "T-023-16x9.mp4": {
    "path": "samples/T-023/T-023-16x9.mp4",
-   "bytes": 2027007,
-   "sha256": "112dcf8a54569f9c281028e38388d30367785435172f23976bd537652788b44e"
+   "bytes": 2213387,
+   "sha256": "6da9642329486c28ab58b4e251252faf52904be585c84261832460f45b49efeb"
   },
   "T-023-9x16.mp4": {
    "path": "samples/T-023/T-023-9x16.mp4",
-   "bytes": 2325631,
-   "sha256": "5605efe4905e059a1712a86a8da6e473de0e7886076d41796e1bd93a84a5d31a"
+   "bytes": 2193058,
+   "sha256": "aa71055f079c21ffb00e1cf200c8d0d3356b035d474521af38e982b05fe5c29a"
   },
   "T-024-16x9.mp4": {
    "path": "samples/T-024/T-024-16x9.mp4",
@@ -2863,13 +2863,13 @@
   },
   "T-025-16x9.mp4": {
    "path": "samples/T-025/T-025-16x9.mp4",
-   "bytes": 2653026,
-   "sha256": "e41d169c339fa3ff21a31682770f60db06ea60fdabdaebd8f92067d7b8d21dbf"
+   "bytes": 2427461,
+   "sha256": "f24e05d4b81362d367a78e8487fc6975418685473128aacb8c7d6a9a17e00e4c"
   },
   "T-025-9x16.mp4": {
    "path": "samples/T-025/T-025-9x16.mp4",
-   "bytes": 2596015,
-   "sha256": "e44cb5659c1f44b45fc061c699fbee7897c994a4e1b9934793abc64c080966d4"
+   "bytes": 2523086,
+   "sha256": "d8e417d3ededa57f9b7f0c2d9c312a637edc14723acf224e0c0b8e517c417dbf"
   },
   "T-026-16x9.mp4": {
    "path": "samples/T-026/T-026-16x9.mp4",
@@ -2883,13 +2883,13 @@
   },
   "T-027-16x9.mp4": {
    "path": "samples/T-027/T-027-16x9.mp4",
-   "bytes": 3170304,
-   "sha256": "85ea91f36b4b8394f9b504b4f2827e14da812e435addeb0992c61302bd8ef9f2"
+   "bytes": 5084824,
+   "sha256": "03ca5cd728cf1f028a7bc8bae6f5f626153b2b6bebd5cbd42ca95ad539c89065"
   },
   "T-027-9x16.mp4": {
    "path": "samples/T-027/T-027-9x16.mp4",
-   "bytes": 2735024,
-   "sha256": "3ae3711151b5c9d30af9d913bd8b324dd9cf450644194735c8f32b1984f3ef43"
+   "bytes": 3889775,
+   "sha256": "89aa4c3683c34989b9d4def6044369b1160f04d5a0751b40988a17b0b0bdd901"
   },
   "T-028-16x9.mp4": {
    "path": "samples/T-028/T-028-16x9.mp4",
@@ -2913,13 +2913,13 @@
   },
   "T-030-16x9.mp4": {
    "path": "samples/T-030/T-030-16x9.mp4",
-   "bytes": 2761892,
-   "sha256": "9a90fed4a3c7bdf7bf4b7e950299af3d766cb9135e0654fd9be41fcd4475b35d"
+   "bytes": 6436367,
+   "sha256": "19f563db43fdf07f7ec061bd3e5f28310b9e56431ec437b6c664ef2657b3c2d2"
   },
   "T-030-9x16.mp4": {
    "path": "samples/T-030/T-030-9x16.mp4",
-   "bytes": 2550538,
-   "sha256": "aa5b91caade22f123ab740b2ab3796e10de971464ffaae6d4a4393fbd0aaab61"
+   "bytes": 7096326,
+   "sha256": "e69fc50c467578b354aebdf98638abafb6fc6fca7927cbaad23f1ea261aff06d"
   },
   "T-031-16x9.mp4": {
    "path": "samples/T-031/T-031-16x9.mp4",
@@ -2953,13 +2953,13 @@
   },
   "T-034-16x9.mp4": {
    "path": "samples/T-034/T-034-16x9.mp4",
-   "bytes": 3680159,
-   "sha256": "5b8c928db8ea056b916b843d20b76419bbc8551ef9302b5e164842cb6fd2a3d4"
+   "bytes": 4549552,
+   "sha256": "6026c1a54fbf2ebdb18bba95dd46a4b6fbd8c438d61f82bf45e8687de976e19e"
   },
   "T-034-9x16.mp4": {
    "path": "samples/T-034/T-034-9x16.mp4",
-   "bytes": 3754710,
-   "sha256": "8bffedf20d9213fd4a10e7e09ac58b40752db7fb118c0f3ce60adf8175eb8cf9"
+   "bytes": 4979948,
+   "sha256": "400104808c70ddce5be4ffe275232549ea42e122e1ca5f820da8c70b42890570"
   },
   "T-035-16x9.mp4": {
    "path": "samples/T-035/T-035-16x9.mp4",
@@ -2983,33 +2983,33 @@
   },
   "T-037-16x9.mp4": {
    "path": "samples/T-037/T-037-16x9.mp4",
-   "bytes": 4635926,
-   "sha256": "065cb4e156a6a0c6928241e4ffe937d6b3ec682c998ae2b018653caf99a0f42d"
+   "bytes": 5443138,
+   "sha256": "092c4b832026f367a38fdbe8a0888238df8cc1d8cd15371d59a8990783801331"
   },
   "T-037-9x16.mp4": {
    "path": "samples/T-037/T-037-9x16.mp4",
-   "bytes": 5077062,
-   "sha256": "b97c22ad0a5c32612b51dc966028c87fbcba790b0882384f095723a111090e46"
+   "bytes": 5756862,
+   "sha256": "78c1584e3e1837346d12ac2d9c54f9ae43381d246b74654903c0bc0fa9a34713"
   },
   "T-038-16x9.mp4": {
    "path": "samples/T-038/T-038-16x9.mp4",
-   "bytes": 1356110,
-   "sha256": "2fc00fe9c1ca4d85da3a2d90b5450de08e90fea0fa532b94d0ebccc3b040a956"
+   "bytes": 6617118,
+   "sha256": "6b21a8170bf52757b02c24c6f88c4231ac7307694ce466d66a4839c96352db58"
   },
   "T-038-9x16.mp4": {
    "path": "samples/T-038/T-038-9x16.mp4",
-   "bytes": 1352327,
-   "sha256": "789f307d5bb5d368c8726f714edaad9805143d5461c99be5b367ef96ebbbc036"
+   "bytes": 6805434,
+   "sha256": "f071bd58a975004c409affb662b9fbe9075b3d2da3e5b4f8e4f1015995040494"
   },
   "T-039-16x9.mp4": {
    "path": "samples/T-039/T-039-16x9.mp4",
-   "bytes": 1872756,
-   "sha256": "b317f7df1745522b140c2e07efd2f7c859190a5831b76859e158911fe00b8e5a"
+   "bytes": 3436714,
+   "sha256": "1045cb87c5b46242ef6b07f6c4734b307b64cb24c6274919dc4d5e1e1bbb01fc"
   },
   "T-039-9x16.mp4": {
    "path": "samples/T-039/T-039-9x16.mp4",
-   "bytes": 1771757,
-   "sha256": "b25f13626741cba43979624d853c3b9f6f4a6e83c107ba6553ee29f2db7091f8"
+   "bytes": 3219109,
+   "sha256": "921108191ee09ee304b241030d42669a17bf4b9ea7b0d685f6d7f4ea388ebe52"
   },
   "T-040-16x9.mp4": {
    "path": "samples/T-040/T-040-16x9.mp4",
@@ -3030,6 +3030,16 @@
    "path": "samples/T-041/T-041-9x16.mp4",
    "bytes": 14839303,
    "sha256": "12900efb4e1a6f75dc72bf1883bed6ddd4e20c87d65c3872aeddac337ef755de"
+  },
+  "T-042-16x9.mp4": {
+   "path": "samples/T-042/T-042-16x9.mp4",
+   "bytes": 5800075,
+   "sha256": "c7da49dcdedc2a2f1a5e7c68b8dc3e50cb6d24150d0c3a5db3dd5b699632c77e"
+  },
+  "T-042-9x16.mp4": {
+   "path": "samples/T-042/T-042-9x16.mp4",
+   "bytes": 6235135,
+   "sha256": "db1a593e9feaba02ccb57844df4f4520e23c99094519e8c6fba0adc2007bf6f6"
   },
   "case-course-first-video-mid.mp4": {
    "path": "cases/course-first-video/media/course-first-video-mid.mp4",
