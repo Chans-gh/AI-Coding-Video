@@ -2,7 +2,7 @@
 
     python3 tools/assets.py T-001            # 补齐缺的素材（已有的不动），最后打每份的体积和合计
     python3 tools/assets.py T-001 --only assets/vo.mp3 --force   # 重做某一份
-    python3 tools/assets.py T-001 --check    # 不下载、不生成：只查文件在不在、元数据是否干净、合计是否超过 10 MB
+    python3 tools/assets.py T-001 --check    # 不下载、不生成：只查文件在不在、元数据是否干净、合计是否超过对应上限（样片 20 MB、extended 样片 80 MB、风格包 10 MB）
     python3 tools/assets.py T-001 --subs     # 不再调语音合成：用 out/gen/ 里存的逐字时间重排字幕行（改了断句规则或 show 之后）
     python3 tools/assets.py pack:news-brief  # 风格包演示片的素材（packs/<名字>/demo/assets.json）
     python3 tools/assets.py --usage          # 本机调用生成服务的次数（记在 out/gen/usage.jsonl，不进仓库）
@@ -51,7 +51,9 @@ import gen
 SAMPLES = Path(__file__).resolve().parent.parent
 OUT = SAMPLES / "out"
 DL = OUT / "dl"
-LIMIT = 10_000_000
+PACK_LIMIT = 10_000_000
+SAMPLE_LIMIT = 20_000_000
+EXTENDED_LIMIT = 80_000_000
 UA = "AI-Coding-Video-sample-builder/0.1 (https://github.com/Chans-gh/AI-Coding-Video)"
 IMG, VID, AUD = {".jpg", ".jpeg", ".png", ".webp"}, {".mp4", ".webm"}, {".mp3", ".ogg", ".wav", ".m4a"}
 SVG = ".svg"
@@ -483,8 +485,18 @@ def where(sid):
     return SAMPLES.parent / "packs" / sid[5:] / "demo" if sid.startswith("pack:") else SAMPLES / sid
 
 
+def asset_limit(sid):
+    if sid.startswith("pack:"):
+        return PACK_LIMIT
+    meta = where(sid) / "meta.json"
+    if meta.is_file() and json.loads(meta.read_text(encoding="utf-8")).get("extended"):
+        return EXTENDED_LIMIT
+    return SAMPLE_LIMIT
+
+
 def build(sid, only=None, force=False, check=False):
     d = where(sid)
+    limit = asset_limit(sid)
     af = d / "assets.json"
     if not af.exists():
         print(f"✗ {sid}：没有 assets.json"); return False
@@ -541,8 +553,8 @@ def build(sid, only=None, force=False, check=False):
         ok &= not bad
     if changed:
         af.write_text(json.dumps(A, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    over = total > LIMIT
-    print(f"{'✗' if over else '✓'} {sid} 素材合计 {total / 1e6:.2f} MB" + ("（超过 10 MB）" if over else "")
+    over = total > limit
+    print(f"{'✗' if over else '✓'} {sid} 素材合计 {total / 1e6:.2f} MB" + (f"（超过 {limit // 1_000_000} MB）" if over else "")
           + (f"；{len(skipped)} 份要生成的没配置服务，先跳过" if skipped else ""))
     return ok and not over
 
