@@ -1,10 +1,19 @@
-"""T-039 企业岗位 SOP 操作与纠错培训：职场男声旁白 + CC0 底乐 + 步骤勾选与错误告警提示音"""
+"""原有旁白与 CC0 配乐，按步骤与告警时间放置 CC0 音效。"""
 from pathlib import Path
-from synth import assets, bell, impact, tick
+from synth import assets, load, fade
+
 
 def score(m):
-    assets(m, Path(__file__).parent, music=0.18, duck=0.48, voice=0.96)
-    for k in range(4):
-        m.put(tick(m, 2300), 1.8 + k * 1.5, 0.10)
-    m.put(impact(m), 8.2, 0.20)
-    m.put(bell(987.77, 0.7), 11.8, 0.12)
+    here = Path(__file__).parent
+    a = assets(m, here, music=0.11)
+    vo = next(it for it in a["items"] if it["kind"] == "旁白")
+    # 在原声停顿处剪接，cuts 每项为源起点、片段长度、成片起点（秒）。
+    for ss, length, at in vo["cuts"]:
+        x = load(here / vo["file"], ss, length)
+        m.put(fade(x, .01, .025), at, .96)
+    tick = load(here / "assets/sfx_tick.mp3")
+    for ts in (2.8, 4.2, 6.0, 7.4, 8.6):
+        m.put(tick, ts, 0.15)
+    swish = load(here / "assets/sfx_swish.mp3")
+    for ts in (12.0,):
+        m.put(swish, ts, 0.18)
