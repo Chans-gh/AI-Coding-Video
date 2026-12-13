@@ -1,5 +1,4 @@
-"""C-054 16-bit 像素 RPG：野外是方波主旋律加三角感的低音，带一份延迟的回声；对话框每打一个字“哔”一下，
-碰到存档点一串上行琶音；转场一阵下扫；战斗换成更急的低音，光标移动“嘀”，砍击是噪声，胜利一段小号式短号角。"""
+"""C-054 过桥、星石、遭遇、回合魔法和升级号角。"""
 from synth import square, beep, whoosh, impact, hz, SR
 import numpy as np
 
@@ -18,7 +17,7 @@ def score(m):
         if k % 2 == 0:
             m.put(beep(1800, .025), .5 + k * .055, .05, pan=.1)
     for k, n in enumerate([72, 76, 79, 84, 88]):
-        m.put(square(hz(n), .15, dec=7), 1.55 + k * .05, .07)
+        m.put(square(hz(n), .15, dec=7), 1.2 + k * .05, .07)
     m.put(whoosh(m, .4, 3000, 200), 2.45, .3)
     bass = [45, 45, 52, 45, 48, 48, 55, 48]
     for k in range(8):
@@ -28,5 +27,11 @@ def score(m):
     m.put(beep(1600, .06), 2.8 + .62, .12)
     m.put(m.noise(.12) * np.exp(-np.arange(int(.12 * SR)) / SR * 30), 2.8 + .9, .4)
     m.put(impact(m), 2.8 + .95, .25)
+    for k in range(5):
+        m.put(beep(1200+k*160, .09), 4.82+k*.13, .06)
     for k, n in enumerate([67, 67, 67, 72, 76, 79]):
-        echo(m, square(hz(n), .2 if k < 5 else .5, dec=4), 4.55 + k * .07, .08)
+        echo(m, square(hz(n), .2 if k < 5 else .5, dec=4), 4.82 + k * .12, .08)
+
+    for k, n in enumerate([60, 67, 72, 79, 76, 84, 79, 84]):
+        m.put(square(hz(n), .32, dec=6), 5.8 + k * .18, .09)
+    m.put(beep(2080, .12), 6.44, .14)

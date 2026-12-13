@@ -1,4 +1,4 @@
-// C-116 夜间博物馆特展：Three.js 搭一间近乎全黑的暖炭色展厅，三座高低不一的展柱（高度就是数据）上各放一颗缓缓自转的低多边形宝石，柱顶上方吊着写年份的吊牌、旁边立米色展签；全场只有一盏琥珀色聚光灯（SpotLight 带阴影），光柱是一个开口圆锥配竖向渐隐的透明贴图、里面飘着按时间漂移的尘粒；聚光灯按时间表在展品间移动，移动时先暗下、带一点左右“寻找”的晃动再落定，镜头跟着平移；底部讲解字条在 Canvas 2D 上逐字打出。
+// C-116 夜间博物馆特展：三束暖色追光依次扫过宝石，冷色侧逆光托住暗部，展签和年份在换灯时仍能读清。
 // 风格提示词：用夜间博物馆特展风格：近乎全黑的暖炭色展厅，每个镜头只有一束从顶上垂下的琥珀色聚光，光柱里浮着细尘，照亮基座上缓缓自转的低多边形宝石，旁边是米色展签和底部逐字打出的讲解字条，数字做成吊牌和高低不一的展柱，光束暗下再“寻找”下一件展品。
 // 题材：3D 与实时图形 · 适合：产品回顾、历史沿革、成果展示
 const EX = [
@@ -7,7 +7,7 @@ const EX = [
   { col: '#4F7FF0', geo: 'dod', no: '№ 03', cn: '光芒', en: 'BRILLIANCE', yr: '2025', h: 1.95, cap: '2025 年，它被一百万人看见。' },
 ];
 const XS = [-4.6, 0, 4.6];
-const MOVES = [[1.35, 1.95], [3.05, 3.65]]; // 聚光灯移动（sound.py 用同一组数）
+const MOVES = [[1.7, 2.34], [3.92, 4.56]]; // 聚光灯移动（sound.py 用同一组数）
 function spot(t) {
   // 返回 [位置 x, 亮度, 当前展品]
   let x = XS[0], lum = 1, cur = 0;
@@ -18,14 +18,16 @@ function spot(t) {
   return [x, lum * smooth(0, .35, t), cur];
 }
 scene({
-  id: 'C-116', name: '夜间博物馆特展', dur: 5, still: 4.4, libs: ['three'],
+  id: 'C-116', name: '夜间博物馆特展', dur: 6.5, still: 3.22, libs: ['three'],
   fonts: ["700 40px 'Noto Serif SC'", "80px 'Bebas Neue'", "40px 'Noto Serif SC'"],
   init() {
     const D = three3d({ shadows: true, exposure: 1.1, fov: LAND ? 34 : 52 });
     const T = D.THREE, sc = D.scene;
     sc.background = new T.Color('#0E0B09'); sc.fog = new T.Fog('#0E0B09', 12, 30);
     sc.environment = studioEnv(D, { top: '#2A1E14', mid: '#120D09', floor: '#0B0806', bottom: '#050403', bars: [[.3, .05, .9, '#FFC88A'], [.75, .04, .5, '#FFE0B8']] });
-    sc.add(new T.AmbientLight('#3A2A1E', .35));
+    sc.add(new T.AmbientLight('#60534c', .62));
+    const rim=new T.DirectionalLight('#9abfff',1.1);
+    rim.position.set(-3,4,-6); sc.add(rim);
     const sp = new T.SpotLight('#FFB45A', 160, 20, .3, .45, 1.6); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0005;
     sc.add(sp, sp.target);
     const floor = new T.Mesh(new T.PlaneGeometry(60, 30), new T.MeshStandardMaterial({ color: '#2A211B', roughness: .55 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
@@ -37,18 +39,21 @@ scene({
       const ped = new T.Mesh(new T.BoxGeometry(1.3, e.h, 1.3), new T.MeshStandardMaterial({ color: '#D9CDB8', roughness: .6 })); ped.position.set(x, e.h / 2, 0); ped.castShadow = ped.receiveShadow = true; sc.add(ped);
       const cap = new T.Mesh(new T.BoxGeometry(1.45, .08, 1.45), new T.MeshStandardMaterial({ color: '#B8A88E', roughness: .4, metalness: .3 })); cap.position.set(x, e.h + .04, 0); sc.add(cap);
       const geo = e.geo === 'oct' ? new T.OctahedronGeometry(.48, 0) : e.geo === 'ico' ? new T.IcosahedronGeometry(.46, 0) : new T.DodecahedronGeometry(.46, 0);
-      const gem = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: e.col, roughness: .08, metalness: .05, clearcoat: 1, flatShading: true, envMapIntensity: 2.2, emissive: e.col, emissiveIntensity: .08 }));
+      const gem = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: e.col, roughness: .08, metalness: .05, clearcoat: 1, flatShading: true, envMapIntensity: 2.2, emissive: e.col, emissiveIntensity: .25 }));
       if (e.geo === 'oct') gem.scale.set(.85, 1.25, .85);
       gem.position.set(x, e.h + .65, 0); gem.castShadow = true; sc.add(gem); gems.push(gem);
+      const edge=new T.LineSegments(new T.EdgesGeometry(geo),
+        new T.LineBasicMaterial({color:'#ffe6cd',transparent:true,opacity:.32}));
+      gem.add(edge);
       // 吊牌
       const tagT = txt(512, 256, (g, w, h) => { g.fillStyle = '#E8DCC4'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8A7558'; g.lineWidth = 8; g.strokeRect(12, 12, w - 24, h - 24); g.fillStyle = '#2A1E14'; g.font = "150px 'Bebas Neue'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.yr, w / 2, h / 2 + 10); });
       const tag = new T.Group(); tag.position.set(x, 4.6, .1); sc.add(tag);
-      const card = new T.Mesh(new T.PlaneGeometry(1.1, .55), new T.MeshStandardMaterial({ map: tagT, roughness: .8 })); card.position.y = -.6; card.castShadow = true; tag.add(card);
+      const card = new T.Mesh(new T.PlaneGeometry(1.1, .55), new T.MeshStandardMaterial({ map: tagT, emissiveMap: tagT, emissive: 0xffffff, emissiveIntensity: .45, roughness: .8 })); card.position.y = -.6; card.castShadow = true; tag.add(card);
       const str = new T.Mesh(new T.CylinderGeometry(.006, .006, 4, 4), new T.MeshBasicMaterial({ color: '#5A4A3A' })); str.position.y = 1.7; tag.add(str);
       // 展签
-      const labT = txt(512, 340, (g, w, h) => { g.fillStyle = '#E3D6BC'; g.fillRect(0, 0, w, h); g.fillStyle = '#6A5640'; g.font = "40px 'Bebas Neue'"; g.fillText(e.no, 36, 66); g.fillStyle = '#2A1E14'; g.font = "700 84px 'Noto Serif SC'"; g.fillText(e.cn, 36, 170); g.fillStyle = '#6A5640'; g.font = "44px 'Bebas Neue'"; g.fillText(e.en + ' · ' + e.yr, 36, 236); g.fillRect(36, 270, 120, 4); });
-      const lab = new T.Mesh(new T.PlaneGeometry(.8, .53), new T.MeshStandardMaterial({ map: labT, roughness: .85 })); lab.position.set(x + 1.15, .95, .55); lab.rotation.set(-.5, -.25, 0); sc.add(lab);
-      const post = new T.Mesh(new T.CylinderGeometry(.03, .03, .85, 8), new T.MeshStandardMaterial({ color: '#3A3028', metalness: .6, roughness: .4 })); post.position.set(x + 1.15, .43, .45); sc.add(post);
+      const labT = txt(512, 340, (g, w, h) => { g.fillStyle = '#E3D6BC'; g.fillRect(0, 0, w, h); g.fillStyle = '#6A5640'; g.font = "40px 'Bebas Neue'"; g.fillText(e.no, 36, 66); g.fillStyle = '#2A1E14'; g.font = "700 96px 'Noto Serif SC'"; g.fillText(e.cn, 36, 170); g.fillStyle = '#6A5640'; g.font = "44px 'Bebas Neue'"; g.fillText(e.en + ' · ' + e.yr, 36, 236); g.fillRect(36, 270, 120, 4); });
+      const lab = new T.Mesh(new T.PlaneGeometry(1.1, .73), new T.MeshStandardMaterial({ map: labT, emissiveMap: labT, emissive: 0xffffff, emissiveIntensity: .65, roughness: .85 })); lab.position.set(x + 1.32, .95, .55); lab.rotation.set(-.18, -.13, 0); sc.add(lab);
+      const post = new T.Mesh(new T.CylinderGeometry(.03, .03, .85, 8), new T.MeshStandardMaterial({ color: '#3A3028', metalness: .6, roughness: .4 })); post.position.set(x + 1.32, .43, .45); sc.add(post);
       gems[i].userData = { tag };
     });
     // 光柱
@@ -74,10 +79,10 @@ scene({
     s.dust.geometry.attributes.position.needsUpdate = true; s.dust.material.opacity = .9 * lum;
     s.gems.forEach((g, i) => { g.rotation.y = t * .6 + i; g.rotation.x = .15 * Math.sin(t * .8 + i); g.userData.tag.rotation.z = .04 * Math.sin(t * 1.6 + i * 2); });
     const camX = x * .92;
-    if (LAND) { cam.position.set(camX + .6, 2.6, 10.2); cam.lookAt(camX + .25, 2.35, 0); }
-    else { cam.position.set(camX + .3, 2.8, 9.5); cam.lookAt(camX + .2, 2.4, 0); }
+    if (LAND) { cam.position.set(camX + .6, 2.6, 9.64); cam.lookAt(camX + .25, 2.35, 0); }
+    else { cam.position.set(camX + .3, 2.8, 8.18); cam.lookAt(camX + .34, 2.4, 0); }
     D.render(); ctx.drawImage(D.canvas, 0, 0, W, H);
-    vignette(ctx, .55);
+    vignette(ctx, .38);
     // 底部讲解字条
     const u = SHORT / 1080, idx = cur >= 0 ? cur : -1;
     if (idx >= 0) {

@@ -11,9 +11,11 @@ def boing(d=.35, f0=260, f1=620):
 
 
 def score(m):
-    beat = 60 / 160
-    for k in range(4):                                                    # 两拍一跳
-        m.put(boing(), k * 2 * beat + .05, .35)
-        m.put(thud(m, .25), (k + 1) * 2 * beat - .02, .45)
-    for k, n in enumerate([72, 76, 79, 76, 74, 77, 81, 77]):
-        m.put(pluck(hz(n), .25, bright=2500), k * beat + beat / 2, .15, pan=.4)
+    for k, (up, down) in enumerate([(1.58, 2.25), (2.5, 3.24), (5.33, 6.05)]):
+        m.put(boing(.43, 260, 590 + 80*k), up, .3)
+        m.put(thud(m, .35), down, .39)
+    for at in [.58, .8, .98, 1.1, 3.51, 3.72, 3.85]:
+        m.put(boing(.11, 340, 640), at, .21)
+    m.put(boing(.46, 510, 1170), 4.04, .24)
+    for k, n in enumerate([72,76,79,76,74,77,81,77,72,76,79,84,79]):
+        m.put(pluck(hz(n), .35, bright=2500), k*.5+.04, .17, pan=.4)

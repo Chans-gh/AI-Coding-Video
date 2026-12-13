@@ -1,9 +1,8 @@
-// C-061 1920 年代默片：先在一块小画布上画好画面（灰阶街景、踩香蕉皮滑倒的绅士、字幕卡），每秒 16 格抖动，
-// 叠上泛黄、颗粒、划痕、尘点、暗角和亮度闪烁，再放进红丝绒幕布中间的银幕。由 opus40 的同名场景改写，横屏重新构图。
+// C-061 1920 年代默片：绅士踩上香蕉皮，皮鞋特写切回飞帽的全景，字幕问帽子去了哪儿，路灯戴上礼帽眨眼致意。
 scene({
-  id: 'C-061', name: '1920 年代默片', dur: 3, still: 2.4,
+  id: 'C-061', name: '1920 年代默片', dur: 6.5, still: 5.7,
   fonts: ["900 40px 'Noto Serif SC'", "700 40px 'Noto Serif SC'"],
-  text: '片刻之后……他再也不碰香蕉了',
+  text: '我的帽子呢？',
   init() { return { scr: mk(880, 660) }; },
   draw(ctx, t, s, f) {
     const fr = Math.floor(t * 16), tt = fr / 16;
@@ -12,27 +11,89 @@ scene({
     const sw = 880, sh = 660, g = s.scr.getContext('2d');
     const P = LAND ? { k: 1.15, sx: (W - 880 * 1.15) / 2, sy: 225, vy: 60, cw: 300, cb: H } : { k: 1, sx: 100, sy: 580, vy: 420, cw: 150, cb: 1380 };
     g.save(); g.translate((hash1(fr) - .5) * 6, (hash1(fr + 50) - .5) * 6);
-    if (t < 1.7) {
+    const hat=(x,y,scale,a)=>{
+      g.save();g.translate(x,y);g.rotate(a);g.scale(scale,scale);
+      g.fillStyle='#141210';g.fillRect(-33,-3,66,7);
+      g.beginPath();g.ellipse(0,-2,23,24,0,Math.PI,TAU);g.fill();
+      g.fillStyle='#696157';g.fillRect(-22,-10,44,5);g.restore();
+    };
+    if(tt>=1&&tt<1.6875){
+      // 切到低机位，脚尖进画后才触到果皮。
+      g.fillStyle='#B2AC9C';g.fillRect(-10,-10,910,690);
+      g.fillStyle='#585347';g.fillRect(0,431,880,241);
+      g.strokeStyle='#403C35';g.lineWidth=6;
+      for(let x=-100;x<1100;x+=214){g.beginPath();g.moveTo(x,431);g.lineTo(x*1.9-440,668);g.stroke()}
+      g.fillStyle='#FDF1D0';
+      g.fill(new Path2D('M530 448 Q482 392 535 347 L558 359 Q509 409 592 435 Q688 404 773 456 L691 477 Q610 449 576 456 Q511 508 404 482Z'));
+      g.save();const u=inv(1,1.63,tt);
+      g.translate(lerp(-260,389,u),446-114*Math.sin(u*Math.PI));g.rotate(-.34*Math.sin(Math.PI*u));
+      g.fillStyle='#151413';g.fillRect(-92,-520,191,396);g.fillRect(-74,-156,125,105);
+      g.fill(new Path2D('M-84 -154H62 Q81 -84 182 -93 Q302 -102 293 -5 L-91 -5Z'));
+      g.fillStyle='#494639';g.fillRect(-90,-27,382,10);
+      g.strokeStyle='#D7CDB5';g.lineWidth=8;
+      for(let i=0;i<4;i++){g.beginPath();g.moveTo(60+i*18,-121+9*i);g.lineTo(38+i*20,-88+6*i);g.stroke()}
+      g.restore();
+    }else if(tt>=4.43){
+      // 问号后的反打。路灯从远处地标变成戴帽的喜剧搭档。
+      const u=inv(4.45,5.19,tt), blink=tt>=5.67&&tt<5.88;
+      g.fillStyle='#aaa496';g.fillRect(-10,-10,910,690);
+      for(let i=0;i<11;i++){
+        const y=365+Math.floor(154*hash1(i+19));
+        g.fillStyle='#706b62';g.fillRect(i*86-12,y,82,320);
+        g.fillStyle='#d0c5ae';for(let j=0;j<5;j++)g.fillRect(i*86+6,y+15+44*j,26,26);
+      }
+      g.save();g.translate(440,392);g.rotate(.14*Math.sin(Math.PI*inv(5.2,5.67,tt)));
+      g.fillStyle='#171512';g.fillRect(-22,82,44,322);
+      g.fill(new Path2D('M-149 -97H149L103 111H-103Z'));
+      g.fillStyle='#fff2cc';g.fill(new Path2D('M-127 -80H127L86 89H-86Z'));
+      g.fillStyle='#25231F';
+      for(const x of [-50,50]){
+        g.beginPath();g.ellipse(x,-17,11,blink&&x>0?2:23,0,0,TAU);g.fill();
+      }
+      g.strokeStyle='#25231F';g.lineWidth=10;g.beginPath();g.arc(0,11,37,.3,Math.PI-.3);g.stroke();
+      hat(0,-96-422*(1-u)+Math.sin(inv(5.19,5.55,tt)*Math.PI)*-37,5.5,(1-u)*TAU-.05);
+      if(blink)for(let i=-1;i<=1;i++){
+        g.beginPath();g.moveTo(151,-15+27*i);g.lineTo(217,-15+53*i);g.stroke();
+      }
+      g.restore();
+      // 片尾虹膜收向眨眼的位置。
+      if(tt>=5.97){
+        g.fillStyle='#191815';g.beginPath();g.rect(0,0,880,660);
+        g.arc(490,366,lerp(706,74,smooth(5.97,6.49,tt)),0,TAU,true);g.fill('evenodd');
+      }
+    }else if (tt < 3.12) {
       const sk = g.createLinearGradient(0, 0, 0, sh); sk.addColorStop(0, '#D8D2C4'); sk.addColorStop(1, '#A8A294'); g.fillStyle = sk; g.fillRect(-10, -10, sw + 20, sh + 20);
       g.fillStyle = '#6E6A60'; [[40, 180, 140, 330], [200, 120, 120, 390], [340, 220, 160, 290], [560, 150, 130, 360], [700, 200, 170, 310]].forEach(([x, y, w, h]) => { g.fillRect(x, y, w, h); g.fillStyle = '#8E8A80'; for (let yy = y + 20; yy < y + h - 40; yy += 50) for (let xx = x + 16; xx < x + w - 20; xx += 36) g.fillRect(xx, yy, 18, 26); g.fillStyle = '#6E6A60'; });
       g.fillStyle = '#4A463E'; g.fillRect(0, 510, sw, 150);
       g.fillStyle = '#2A2824'; g.fillRect(700, 250, 10, 270); g.beginPath(); g.moveTo(680, 250); g.lineTo(730, 250); g.lineTo(720, 225); g.lineTo(690, 225); g.fill();
       // banana peel
-      g.fillStyle = '#E8E2D0'; g.beginPath(); g.ellipse(520, 530, 26, 8, 0, 0, TAU); g.fill();
+      g.fillStyle = '#E8E2D0'; g.beginPath(); g.ellipse(520,530,30,8,0,0,TAU);g.fill();
+      g.strokeStyle='#eee6d4';g.lineWidth=9;g.beginPath();g.moveTo(520,530);g.quadraticCurveTo(498,510,508,496);g.stroke();
       // the gentleman
-      const slip = eOutCubic(inv(1.1, 1.35, tt)), mx = Math.min(lerp(120, 560, tt / 1.1), 520 + slip * 60);
-      g.save(); g.translate(mx, 520 - slip * 60 + Math.abs(Math.sin(tt * 12)) * 6 * (1 - slip)); g.rotate(-slip * 1.9); g.fillStyle = '#141210'; g.strokeStyle = '#141210'; g.lineCap = 'round';
-      const lg = Math.sin(tt * 12) * .5 * (1 - slip);
+      const slip=eOutCubic(inv(1.63,2,tt)), sit=smooth(2.43,2.95,tt);
+      const mx=lerp(104,520,inv(0,1.63,tt))+76*slip;
+      g.save(); g.translate(mx,520-slip*18+sit*46-60*Math.sin(Math.PI*slip)+Math.abs(Math.sin(tt*12))*6*(1-slip));
+      g.rotate(-slip*1.65+sit*.47); g.fillStyle='#141210';g.strokeStyle='#141210';g.lineCap='round';
+      const lg=Math.sin(tt*12)*.5*(1-slip)+.24*slip;
       g.lineWidth = 14; g.beginPath(); g.moveTo(0, -80); g.lineTo(Math.sin(lg) * 70, 0); g.moveTo(0, -80); g.lineTo(-Math.sin(lg) * 70, 0); g.stroke();
       g.beginPath(); g.moveTo(-26, -200); g.lineTo(26, -200); g.lineTo(34, -70); g.lineTo(-34, -70); g.closePath(); g.fill();
-      g.fillStyle = '#E4DED0'; g.beginPath(); g.arc(0, -226, 24, 0, TAU); g.fill(); g.fillStyle = '#141210'; g.fillRect(-30, -252, 60, 8); g.beginPath(); g.ellipse(0, -258, 22, 16, 0, Math.PI, TAU); g.fill();
+      g.fillStyle = '#E4DED0'; g.beginPath(); g.arc(0, -226, 24, 0, TAU); g.fill(); g.fillStyle = '#141210'; g.beginPath();g.ellipse(12,-230,3,(tt>=3.06&&tt<3.21)?1:5,0,0,TAU);g.fill();
+      g.fillRect(4,-216,15,4);
+      if(!slip)hat(0,-250,1,0);
       g.lineWidth = 6; g.beginPath(); g.moveTo(24, -150); g.lineTo(60, -40 + slip * -80); g.stroke(); g.restore();
-      if (slip > .3) { g.fillStyle = '#141210'; for (let k = 0; k < 3; k++) g.fillRect(560 + k * 30 - 30, 400 - k * 20, 6, 30); }
+      if(slip){
+        const u=inv(1.65,2.85,tt);
+        hat(521+191*u,264-441*u,1+u*1.2,u*TAU*1.4);
+      }
+      if (slip > .3 && tt<2.45) { g.fillStyle = '#141210'; for (let k = 0; k < 3; k++) g.fillRect(560 + k * 30 - 30, 400 - k * 20, 6, 30); }
     } else {
       g.fillStyle = '#0B0A09'; g.fillRect(-10, -10, sw + 20, sh + 20); g.strokeStyle = '#E8E0CC'; g.lineWidth = 4; g.strokeRect(40, 40, sw - 80, sh - 80); g.lineWidth = 1.5; g.strokeRect(56, 56, sw - 112, sh - 112);
       [[40, 40], [sw - 40, 40], [40, sh - 40], [sw - 40, sh - 40]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 18, 0, TAU); g.stroke(); });
-      g.fillStyle = '#EDE6D2'; g.textAlign = 'center'; g.font = "900 84px 'Noto Serif SC'"; g.fillText('片刻之后……', sw / 2, sh / 2 + 10);
-      g.font = "700 36px 'Noto Serif SC'"; g.fillText('— 他再也不碰香蕉了 —', sw / 2, sh / 2 + 90); g.textAlign = 'left';
+      g.fillStyle = '#EDE6D2'; g.textAlign = 'center'; g.font = "900 84px 'Noto Serif SC'"; g.fillText('我的帽子呢？', sw/2, sh/2+39);
+      g.strokeStyle='#f9efd8';g.lineWidth=3;g.strokeRect(379,135,122,78);
+      g.fillStyle='#e8e0cc';g.fillRect(402,174,76,8);g.beginPath();
+      g.ellipse(440,171,26,23,0,Math.PI,TAU);g.fill();
+      g.textAlign='left';
     }
     g.restore();
     g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#EADBB8'; g.fillRect(0, 0, sw, sh); g.restore();
