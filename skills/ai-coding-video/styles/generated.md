@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（47 种）
+# G 类：AI 生成素材（48 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -899,3 +899,22 @@
 - 样片代码：[samples/G-047/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-047)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-048"></a>
+
+## G-048 聊天对话式短剧
+
+![聊天对话式短剧](../images/G-048.jpg)
+
+```text
+用「聊天对话式短剧」拍一段 20 秒的父女重逢故事《爸，你回头》。生成同一座车站的五张剧情照，保持父亲的红围巾、女儿的米色围巾和蓝调暮色一致。女儿问爸爸有没有来接站，爸爸说正在家看《新闻联播》。让取景框锁住提着橘子的背影，快门一响，照片缩进对话框。女儿问「那你咋上电视了？」爸爸的输入提示亮起又消失。等女儿发出「爸，你回头」，再放大照片，切到笑脸和拥抱。横版把气泡放在人物右侧，竖版放在下方。让钢琴在转身前停顿，保留车站的环境声。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图
+- 技术类型：生图加代码动画 · 角色一致性 · 分镜到成片编排
+- 适合：亲情微短剧、聊天记录叙事、照片揭晓的反转故事
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-048/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-048)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[《爸，你回头》分镜与对白](https://github.com/Chans-gh/AI-Coding-Video/blob/main/samples/G-048/story.json)
