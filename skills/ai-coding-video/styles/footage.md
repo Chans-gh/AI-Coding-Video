@@ -686,7 +686,7 @@
 - 素材：数据
 - 技术类型：数据可视化 · 批注与前后对比
 - 适合：App 用户年度盘点批量出片、学习/运动个人成长回顾、团队成员个性化年终卡
-- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-036/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-036)
 - 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
@@ -743,7 +743,7 @@
 - 素材：录屏 · 数据
 - 技术类型：录屏增强 · 批注与前后对比
 - 适合：企业新员工岗位培训、研发/运维标准操作流程（SOP）宣导、合规与纠错演练
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-039/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-039)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

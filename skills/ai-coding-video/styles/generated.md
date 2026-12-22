@@ -705,7 +705,7 @@
 - 素材：生图 · 语音合成
 - 技术类型：分镜到成片编排 · 语音合成驱动
 - 适合：峰会/工作坊会前预热与会后复盘、社区活动双阶段宣传、品牌线下沙龙回顾
-- 技术（已验证）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/G-037/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-037)
 - 技术（建议）：HTML/CSS · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

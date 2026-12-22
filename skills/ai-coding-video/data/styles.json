@@ -9488,7 +9488,6 @@
    ],
    "fit": "峰会/工作坊会前预热与会后复盘、社区活动双阶段宣传、品牌线下沙龙回顾",
    "verified": [
-    "HTML/CSS",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
@@ -11571,8 +11570,7 @@
    ],
    "fit": "App 用户年度盘点批量出片、学习/运动个人成长回顾、团队成员个性化年终卡",
    "verified": [
-    "HTML/CSS",
-    "SVG",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
@@ -11703,9 +11701,7 @@
    ],
    "fit": "企业新员工岗位培训、研发/运维标准操作流程（SOP）宣导、合规与纠错演练",
    "verified": [
-    "HTML/CSS",
     "Canvas 2D",
-    "SVG",
     "Playwright",
     "ffmpeg"
    ],
