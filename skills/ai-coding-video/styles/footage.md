@@ -394,17 +394,17 @@
 ![环绕实景重建](../images/T-021.jpg)
 
 ```text
-用「环绕实景重建」：把 CC0 大理石半身像放在庭院基座上，用 Blender 沿环绕轨道渲染 36 张多视角照片和一段 30fps 环绕镜头并导出精确相机位姿；同一套位姿先在原片上投影地面标定圆环、基座轮廓和 3D 空间 AR 标注卡片，再用 Brush 从 36 视角训练出 3D 高斯点云；中段一道青金色竖向扫光把实景录像切进 Three.js 实时渲染的 3D 高斯点云和 36 机位视锥环；后段脱离原拍摄轨道，自由拉升俯拍漫游全场景，最后压暗落版并保留出处署名。
+用「环绕实景重建」：绕着一件雕塑或建筑平稳拍一圈（样片用 CC0 大理石半身像渲染的 8 秒环绕镜头），用相邻画面两两做双目匹配，多个角度都认可的点才留下，融合成约九十万个带颜色和法线的点。成片先放原视频，跟踪点一个个亮起；镜头退出画面，拍摄时的每一帧立在当时的机位上围成一圈；点从这些画面里飞出来，落成雕像，计数同步上涨；再贴近看清每一个点，最后从视频没拍过的低角度升起来。
 ```
 
 - 内容类型：旅行和城市
-- 素材：录像 · 照片 · 数据
+- 素材：录像 · 数据
 - 技术类型：实景三维重建 · 相机反求与 AR 叠加
 - 适合：城市地标与博物馆文物展示、文旅空间巡礼、建筑与展陈 AR 导览、3DGS 技术演示
-- 技术（已验证）：Blender · Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：Blender · OpenCV · SciPy · Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-021/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-021)
-- 技术（建议）：Blender · Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
-- 参考：[Poly Haven：Marble Bust 01](https://polyhaven.com/a/marble_bust_01) · [Brush (3D Gaussian Splatting)](https://github.com/ArthurBrussee/brush)
+- 技术（建议）：Blender · OpenCV · SciPy · Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 参考：[Poly Haven：Marble Bust 01](https://polyhaven.com/a/marble_bust_01)
 
 <a id="T-022"></a>
 
@@ -679,14 +679,14 @@
 ![个性化年度报告批量生成](../images/T-036.jpg)
 
 ```text
-用「个性化年度报告批量生成」：由同一套参数化视频模板驱动两组明确标明的匿名模拟个人年度行为数据（晨光读者 vs 代码夜行者），实时切换 52 周×7 天热力图格、核心指标卡、峰值月份与专属成就徽章，直观演示「1 套代码模板 → N 份差异化个人年报」的批量出片管线，并标注匿名脱敏与隐私不落库边界。
+用「个性化年度报告批量生成」：同一套参数化视频模板接两份虚构的个人年度数据（晨光读者和代码夜行者），开场用整屏的大数字报出全年最亮眼的一项；52 周×7 天的热力格铺满画面一格格点亮，峰值月份放大跳出，专属成就徽章盖章落下；随后数据一换，配色、热力图、数字和徽章整套跟着换成另一个人的年报；结尾多份年报并排铺开，说明一套模板能批量出 N 份。每一屏只讲一个数字，字要大到手机上一眼看清。
 ```
 
 - 内容类型：年度回顾和数据总结
 - 素材：数据
 - 技术类型：数据可视化 · 批注与前后对比
 - 适合：App 用户年度盘点批量出片、学习/运动个人成长回顾、团队成员个性化年终卡
-- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-036/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-036)
 - 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
@@ -736,14 +736,14 @@
 ![企业岗位 SOP 操作与纠错培训](../images/T-039.jpg)
 
 ```text
-用「企业岗位 SOP 操作与纠错培训」：以真实可核验的「生产配置发布前四步灰度核查」为例，搭配 Playwright 真实录制的内部发布控制台操作画面与结构化步骤清单；先按步拆解拉取快照、Diff 校验、5% 灰度与回滚基线，随后以红绿双栏直观对照「跳过校验直接全量推送」的典型错误示范与标准合规动作，标注 SOP v2.4 可按配置一键重渲。
+用「企业岗位 SOP 操作与纠错培训」：讲「改生产配置，先过 4 道闸」。开场用安全黄整屏大字立规矩；中段把 Playwright 真实录下的发布控制台放成大窗，每做完一步就亮起步骤号和绿色检查条，画面下方一只配置箱子同步通过一道闸门：拉取快照、Diff 校验、5% 灰度、回滚基线；接着转成红色，演示跳过校验直接全量推送的后果，箱子撞闸、错误率飙升、盖上「禁止直接推送」；最后红绿两栏对照错误做法和标准动作。
 ```
 
 - 内容类型：企业培训和课件
 - 素材：录屏 · 数据
 - 技术类型：录屏增强 · 批注与前后对比
 - 适合：企业新员工岗位培训、研发/运维标准操作流程（SOP）宣导、合规与纠错演练
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-039/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-039)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

@@ -301,6 +301,7 @@ def encode(p, sid, ar, log):
     """逐帧渲染并编码成带声音的 mp4，返回 (每帧 jpeg 的回调结果列表, 视频流字节数)。"""
     OUT.mkdir(exist_ok=True)
     silent = OUT / f"{stem(sid)}-{ar}-silent.mp4"
+    (OUT / f"{stem(sid)}-{ar}-first.mp4").unlink(missing_ok=True)
     full = is_full(sid, ar)
     limit = (FULL_MAX_FILE - 2_000_000 if full else MAX_BYTES_TG if is_asset_class(sid)
              else MAX_BYTES * max(1, p.dur / 5))  # 风格包演示片与 extended 案例样片上限放宽，保证高画质
@@ -313,14 +314,18 @@ def encode(p, sid, ar, log):
     for b in frames:
         enc.stdin.write(b)
     enc.stdin.close(); enc.wait()
-    for crf in (20, 22, 24, 26, 28):              # 画质优先：仅超过高上限时才渐进微调重编，不为体积压糊画面
+    first = OUT / f"{stem(sid)}-{ar}-first.mp4"   # 每一档都从第一次编码的片子重编，不在压过的片子上再压
+    for crf in (20, 22, 24, 26, 28, 29, 30):      # 画质优先：仅超过高上限时才渐进微调重编，不为体积压糊画面
         if silent.stat().st_size <= limit:
             break
         log.append(f"视频 {silent.stat().st_size / 1e6:.2f} MB 超过上限，用 crf {crf} 重编")
         tmp = OUT / f"{stem(sid)}-{ar}-crf.mp4"
-        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(silent), "-c:v", "libx264", "-preset", "slow",
+        if not first.exists():
+            silent.replace(first)
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(first), "-c:v", "libx264", "-preset", "slower",
                         "-crf", str(crf), "-pix_fmt", "yuv420p", str(tmp)], check=True)
         tmp.replace(silent)
+    first.unlink(missing_ok=True)
     vbytes = silent.stat().st_size
     wav, _, _ = make_sound(sid, p.dur, f"-{ar}", ar)
     abr = "192k" if hq else "128k"

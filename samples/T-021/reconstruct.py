@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """T-021 环绕实景重建：用 Blender 5.3 渲染 CC0 雕塑环绕镜头 + 导出相机位姿，
-再用 Brush (3D Gaussian Splatting) 训练真实高斯点云并打包进 assets/。
+再由 dense.py 从这段镜头重建出彩色点云，写进 assets/cloud.bin。
 
 运行方式：
     python3 samples/T-021/reconstruct.py
@@ -9,7 +9,6 @@ import json
 import math
 import os
 import shutil
-import struct
 import subprocess
 import sys
 import urllib.request
@@ -19,7 +18,6 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
 BUILD = Path("/tmp/t021_build")
 BLENDER = "/Applications/Blender.app/Contents/MacOS/blender"
-BRUSH = str(Path.home() / ".local/bin/brush")
 FFMPEG = str(Path.home() / ".local/bin/ffmpeg")
 
 POLYHAVEN_FILES_API = "https://api.polyhaven.com/files/marble_bust_01"
@@ -34,9 +32,7 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 model_path, out_dir = argv[0], argv[1]
-train_dir = os.path.join(out_dir, "train")
 video_dir = os.path.join(out_dir, "video_frames")
-os.makedirs(os.path.join(train_dir, "images"), exist_ok=True)
 os.makedirs(video_dir, exist_ok=True)
 
 # Clean scene
@@ -208,51 +204,7 @@ def set_cam_orbit(az_rad, elev_rad, radius):
     cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
     bpy.context.view_layer.update()
 
-# 1. Render 36 multi-view training images (24 eye-level + 12 elevated) for Brush 3DGS
-TW, TH = 640, 360
-scene.render.resolution_x = TW
-scene.render.resolution_y = TH
-scene.render.resolution_percentage = 100
-scene.render.image_settings.file_format = "PNG"
-
-fl_x = (cam_data.lens / cam_data.sensor_width) * TW
-fl_y = fl_x
-camera_angle_x = 2.0 * math.atan(TW / (2.0 * fl_x))
-
-train_frames = []
-train_poses_export = []
-idx = 0
-for ring_i, (n_views, elev_deg, rad) in enumerate([(24, 14.0, 2.35), (12, 36.0, 2.45)]):
-    for j in range(n_views):
-        az = (j / n_views) * 2.0 * math.pi + (ring_i * math.pi / n_views)
-        set_cam_orbit(az, math.radians(elev_deg), rad)
-        fname = f"images/frame_{idx:03d}.png"
-        scene.render.filepath = os.path.join(train_dir, fname)
-        bpy.ops.render.render(write_still=True)
-        mat = [list(row) for row in cam.matrix_world]
-        train_frames.append({"file_path": fname, "transform_matrix": mat})
-        train_poses_export.append({
-            "pos": [round(cam.location.x, 4), round(cam.location.y, 4), round(cam.location.z, 4)],
-            "az": round(az, 4),
-            "elev": round(math.radians(elev_deg), 4),
-            "r": rad,
-        })
-        idx += 1
-
-transforms = {
-    "camera_angle_x": camera_angle_x,
-    "fl_x": fl_x,
-    "fl_y": fl_y,
-    "cx": TW * 0.5,
-    "cy": TH * 0.5,
-    "w": TW,
-    "h": TH,
-    "frames": train_frames,
-}
-with open(os.path.join(train_dir, "transforms.json"), "w") as f:
-    json.dump(transforms, f, indent=2)
-
-# 2. Render smooth 8-second (240 frames @ 30fps) 1280x720 orbit video
+# Render smooth 8-second (240 frames @ 30fps) 1280x720 orbit video
 VW, VH = 1280, 720
 N_VID = 240
 scene.render.resolution_x = VW
@@ -276,7 +228,7 @@ for f_i in range(N_VID):
         round(cam.location.z, 5),
     ])
 
-# Export exact cameras.json for Three.js AR projection & splat alignment
+# Export exact cameras.json for Three.js AR projection & dense reconstruction
 cam_export = {
     "w": VW,
     "h": VH,
@@ -285,7 +237,6 @@ cam_export = {
     "fps": 30,
     "frames": N_VID,
     "target": [TARGET.x, TARGET.y, TARGET.z],
-    "train_cameras": train_poses_export,
     "orbit_positions": video_poses,
     "anchors": [
         {"id": "crown", "label": "雕像冠顶", "sub": "Z = 1.37 m", "pos": [0.0, 0.0, 1.37]},
@@ -297,7 +248,7 @@ cam_export = {
 with open(os.path.join(out_dir, "cameras.json"), "w") as f:
     json.dump(cam_export, f, ensure_ascii=False, separators=(",", ":"))
 
-print("BLENDER_DONE", idx, N_VID)
+print("BLENDER_DONE", N_VID)
 '''
 
 
@@ -355,106 +306,6 @@ def encode_orbit_video():
         ], check=True)
 
 
-def run_brush_3dgs():
-    splat_dir = BUILD / "splat_out"
-    tmp_dir = BUILD / "tmp"
-    home_dir = BUILD / "home"
-    splat_dir.mkdir(parents=True, exist_ok=True)
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    (home_dir / "Library/Caches/cubecl/autotune").mkdir(parents=True, exist_ok=True)
-    env = os.environ.copy()
-    env["TMPDIR"] = str(tmp_dir)
-    env["HOME"] = str(home_dir)
-    cmd = [
-        BRUSH,
-        str(BUILD / "train"),
-        "--total-steps", "4000",
-        "--max-splats", "45000",
-        "--sh-degree", "0",
-        "--export-every", "4000",
-        "--export-path", str(splat_dir),
-        "--export-name", "scene_{iter}.ply",
-        "--seed", "42",
-    ]
-    (BUILD / "target/cubecl").mkdir(parents=True, exist_ok=True)
-    print("Training 3D Gaussian Splatting with Brush on Apple Silicon Metal...")
-    subprocess.run(cmd, check=True, env=env, cwd=str(BUILD))
-    ply = splat_dir / "scene_4000.ply"
-    if not ply.exists():
-        plys = sorted(splat_dir.glob("*.ply"))
-        if not plys:
-            raise RuntimeError("Brush did not export a .ply file")
-        ply = plys[-1]
-    return ply
-
-
-def pack_ply_to_bin(ply_path: Path, out_bin: Path, max_splats: int = 42000):
-    """Parse binary little-endian 3DGS PLY from Brush and pack compact splats.bin.
-    Format: uint32 count, followed by count records of:
-        float32 x, y, z (Blender coords), float32 radius, uint8 r, g, b, a (20 bytes/splat).
-    """
-    with open(ply_path, "rb") as f:
-        header_lines = []
-        while True:
-            line = f.readline().decode("ascii").strip()
-            header_lines.append(line)
-            if line == "end_header":
-                break
-        n_verts = 0
-        props = []
-        for l in header_lines:
-            if l.startswith("element vertex "):
-                n_verts = int(l.split()[-1])
-            elif l.startswith("property "):
-                parts = l.split()
-                props.append((parts[1], parts[2]))
-        type_map = {"float": "f", "double": "d", "uchar": "B", "int": "i", "uint": "I"}
-        fmt = "<" + "".join(type_map[t] for t, _ in props)
-        stride = struct.calcsize(fmt)
-        names = [n for _, n in props]
-        ix, iy, iz = names.index("x"), names.index("y"), names.index("z")
-        ir, ig, ib = names.index("f_dc_0"), names.index("f_dc_1"), names.index("f_dc_2")
-        iop = names.index("opacity")
-        is0, is1, is2 = names.index("scale_0"), names.index("scale_1"), names.index("scale_2")
-
-        SH_C0 = 0.28209479177387814
-        raw = f.read(n_verts * stride)
-
-    kept = []
-    for i in range(n_verts):
-        v = struct.unpack_from(fmt, raw, i * stride)
-        x, y, z = v[ix], v[iy], v[iz]
-        # Keep scene region around bust, pedestal, and courtyard
-        if abs(x) > 3.2 or abs(y) > 3.2 or z < -0.25 or z > 2.4:
-            continue
-        op_raw = v[iop]
-        alpha = 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, op_raw))))
-        if alpha < 0.08:
-            continue
-        s = (math.exp(max(-10.0, min(2.0, v[is0]))) +
-             math.exp(max(-10.0, min(2.0, v[is1]))) +
-             math.exp(max(-10.0, min(2.0, v[is2])))) / 3.0
-        radius = max(0.004, min(0.09, s * 2.1))
-        r = int(max(0.0, min(1.0, 0.5 + SH_C0 * v[ir])) * 255)
-        g = int(max(0.0, min(1.0, 0.5 + SH_C0 * v[ig])) * 255)
-        b = int(max(0.0, min(1.0, 0.5 + SH_C0 * v[ib])) * 255)
-        a = int(max(0.0, min(1.0, alpha)) * 255)
-        # Prioritize bust/pedestal splats and higher opacity
-        dist2 = x * x + y * y + (z - 0.82) ** 2
-        score = alpha / (0.3 + dist2 * 0.4)
-        kept.append((score, x, y, z, radius, r, g, b, a))
-
-    kept.sort(key=lambda item: item[0], reverse=True)
-    kept = kept[:max_splats]
-
-    with open(out_bin, "wb") as out:
-        out.write(struct.pack("<I", len(kept)))
-        for _, x, y, z, radius, r, g, b, a in kept:
-            out.write(struct.pack("<ffffBBBB", x, y, z, radius, r, g, b, a))
-
-    print(f"Packed {len(kept)} / {n_verts} Gaussians -> {out_bin} ({out_bin.stat().st_size / 1024:.1f} KB)")
-
-
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(parents=True, exist_ok=True)
@@ -462,8 +313,7 @@ def main():
     run_blender(model_gltf)
     encode_orbit_video()
     shutil.copy2(BUILD / "cameras.json", ASSETS / "cameras.json")
-    ply = run_brush_3dgs()
-    pack_ply_to_bin(ply, ASSETS / "splats.bin")
+    subprocess.run([sys.executable, str(HERE / "dense.py")], check=True)   # 从环绕镜头重建彩色点云
 
     # Copy CC0 music track from T-015 if not already present
     music_dst = ASSETS / "music.mp3"

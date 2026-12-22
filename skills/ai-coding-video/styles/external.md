@@ -13,12 +13,12 @@
 ![Blender 程序化场景](../images/C-071.jpg)
 
 ```text
-用 Blender 程序化建模风格：用 Python 脚本从零搭建场景、不用任何预制资产，夜景湖面倒影、远山和烟花，先出灰模和镜头预览再上材质和灯光，另外录一段从灰模到成片的建造延时。
+用 Blender 程序化建模风格：用 Python 脚本从零搭建场景、不用任何预制资产。先看灰模搭建延时：远山从地里长起，石台、柱子、斗拱、瓦顶一件件落位，镜头绕到正面；再像渲染器出图那样，一个个渲染块从中间铺开，灰模变成月夜湖心亭，灯笼亮起、水面映着灯火；最后烟花接连升空，每炸开一朵都照亮屋瓦、山体和湖面，切到贴水的近景仰看收尾。月光、灯笼、烟花各渲一层，合成时按时间加起来。
 ```
 
 - 题材：3D 与实时图形
 - 素材兼容：闭环
 - 适合：建筑、城堡、机械
-- 技术（已验证）：Blender · ffmpeg
+- 技术（已验证）：Blender · NumPy · OpenCV · ffmpeg
 - 样片代码：[samples/C-071/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-071)
-- 技术（建议）：Blender · ffmpeg
+- 技术（建议）：Blender · NumPy · OpenCV · ffmpeg

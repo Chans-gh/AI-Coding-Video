@@ -1,287 +1,36 @@
-// T-039 企业岗位 SOP 操作与纠错培训（5 镜高密度版）：
-// 镜1 (0-2.2s) 全屏任务简报 + 四步门禁拓扑 → 镜2 (2.2-6.0s) 录屏微距 1.38× 聚焦步骤 1-2（快照+Diff白名单）→ 镜3 (6.0-8.6s) 灰度指标仪表放大 + 实时延迟曲线 → 镜4 (8.6-12.0s) 全屏红闪高危违规示范（--force 引发 502 4.82%）→ 镜5 (12.0-15.0s) 红绿正反双栏复盘 + JSON 一键重渲
+// T-039 企业岗位 SOP 操作与纠错培训：把四步核查画成四道道闸，一个装着配置的箱子从左走到右，过一关抬一道杆。上面放真实录屏（自有控制台页面），只取按钮和命令输出那一块，字放到看得清；鼠标按录下的轨迹重画，点击时刻和旁白念到的步骤对齐。违规那段箱子直接撞穿道闸，最后两种做法并排看错误率。配色用工厂里的安全黄、停止红、通行绿。
+const STEP039 = [2.5, 3.55, 4.43, 5.66, 6.98];     // 旁白念到每一步的时刻（第 5 个是违规）；sound.py 同表
 scene({
-  id: 'T-039',
-  name: '企业岗位 SOP 操作与纠错培训',
-  dur: 15,
-  still: 10.2,
-  dom: true,
-  fonts: ['700 24px "Noto Sans SC"', '700 24px "JetBrains Mono"'],
-
+  id: 'T-039', name: '企业岗位 SOP 操作与纠错培训', dur: 10, still: 4.95,
+  text: '✓一与业两个于产企位低作做先全内到刻动单取只同名和回在场培大字存安完对就屏岗已常平并应底度开录快念报拉排接推操改放旁时是有来校核档止正步段每法滚灰点照率生白的直禁种秒稳第米纠红绪置能节表规训误走跳轨过违退送通道都配里量错闸随验骤黄，？',   // 预载用到的字，不然第一次画到时会先用后备字体
+  fonts: ["900 200px 'Noto Sans SC'", "700 60px 'Noto Sans SC'", "400 400px 'Bebas Neue'", "700 40px 'JetBrains Mono'"],
   async init() {
-    const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const [sopTxt, vid] = await Promise.all([
-      loadText('sop_steps.json'),
-      loadVideo('sop_console.mp4'),
-    ]);
-    const sop = JSON.parse(sopTxt);
-    const vo = A.items.find(it => it.kind === '旁白') || {};
-    const voAt = Number(vo.at || 0.35);
-    const voLines = (vo.lines || []).map(l => ({ t0: voAt + l.t0, t1: voAt + l.t1, text: l.text }));
-
-    STAGE.innerHTML = '';
-    STAGE.style.background = 'radial-gradient(circle at 18% 15%, #162442 0%, #090e1a 56%, #050811 100%)';
-    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
-    STAGE.style.color = '#f8fafc';
-    STAGE.style.overflow = 'hidden';
-
-    const padX = (LAND ? 50 : 32) * sc;
-    const topBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 24 : 42) * sc}px`,
-        display: 'flex', flexDirection: LAND ? 'row' : 'column',
-        justifyContent: 'space-between', alignItems: LAND ? 'center' : 'flex-start',
-        gap: `${8 * sc}px`, zIndex: '30',
-      },
-    });
-    const tl = el('div', { style: { display: 'flex', alignItems: 'center', gap: `${10 * sc}px` } }, topBar);
-    const shotPill = el('div', {
-      style: {
-        padding: `${5 * sc}px ${12 * sc}px`, borderRadius: `${7 * sc}px`,
-        background: '#10b981', color: '#052e16', fontFamily: '"JetBrains Mono", monospace',
-        fontSize: `${13 * sc}px`, fontWeight: '900',
-      },
-    }, tl, 'SOP-OPS-204 · v2.4');
-    el('div', { style: { fontSize: `${(LAND ? 23 : 21) * sc}px`, fontWeight: '900' } }, tl, sop.title);
-    el('div', {
-      style: {
-        padding: `${5 * sc}px ${12 * sc}px`, borderRadius: '999px',
-        background: 'rgba(56,189,248,0.14)', border: '1px solid rgba(56,189,248,0.4)',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, color: '#7dd3fc', fontWeight: '800',
-      },
-    }, topBar, 'CONFIG-DRIVEN SOP');
-
-    const stage = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${(LAND ? 88 : 148) * sc}px`, bottom: `${(LAND ? 120 : 196) * sc}px`,
-        overflow: 'hidden',
-      },
-    });
-
-    // ==================== 镜 1 (0-2.2s)：任务简报 + 四步门禁拓扑开场 ====================
-    const s1 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${20 * sc}px`,
-        background: 'linear-gradient(155deg, rgba(16,25,46,0.96), rgba(8,12,24,0.98))',
-        border: '1.5px solid rgba(16,185,129,0.45)', padding: `${(LAND ? 32 : 20) * sc}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', zIndex: '15',
-      },
-    }, stage);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#34d399', fontWeight: '800' } }, s1, 'ENTERPRISE TRAINING · FOUR-GATE PRODUCTION RELEASE SOP');
-    el('div', { style: { fontSize: `${(LAND ? 40 : 32) * sc}px`, fontWeight: '900', lineHeight: '1.25' } }, s1, '生产配置变更 4 步灰度核查标准流程');
-    const gateRow = el('div', {
-      style: { display: 'grid', gridTemplateColumns: LAND ? 'repeat(4, 1fr)' : 'repeat(2, 1fr)', gap: `${14 * sc}px` },
-    }, s1);
-    const gateCards = sop.steps.map(st => {
-      const b = el('div', {
-        style: { padding: `${16 * sc}px`, borderRadius: `${14 * sc}px`, background: 'rgba(15,23,42,0.9)', border: '1.5px solid rgba(56,189,248,0.35)' },
-      }, gateRow);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, b, `GATE ${st.n}`);
-      el('div', { style: { fontSize: `${19 * sc}px`, fontWeight: '900', marginTop: `${6 * sc}px` } }, b, st.name);
-      el('div', { style: { fontSize: `${12 * sc}px`, color: '#94a3b8', marginTop: `${6 * sc}px`, fontFamily: '"JetBrains Mono", monospace' } }, b, st.check);
-      return b;
-    });
-    el('div', { style: { fontSize: `${14 * sc}px`, color: '#cbd5e1' } }, s1, '接下来进入真实 ReleaseGate 控制台录屏逐项实操 + 高危违规反例警示');
-
-    // ==================== 镜 2 / 镜 3 / 镜 4 (2.2-12.0s)：录屏微距推镜 + 动态右侧辅助卡 ====================
-    const sLive = el('div', {
-      style: {
-        position: 'absolute', inset: '0', display: 'grid',
-        gridTemplateColumns: LAND ? '1.3fr 0.7fr' : '1fr', gridTemplateRows: LAND ? '1fr' : '1.05fr 0.95fr',
-        gap: `${18 * sc}px`, opacity: '0',
-      },
-    }, stage);
-    const scrCard = el('div', {
-      style: {
-        position: 'relative', borderRadius: `${18 * sc}px`, overflow: 'hidden',
-        background: '#070b14', border: '2px solid rgba(56,189,248,0.45)',
-        boxShadow: `0 ${24 * sc}px ${64 * sc}px rgba(0,0,0,0.6)`,
-      },
-    }, sLive);
-    const vcan = el('canvas', { width: '960', height: '540', style: { width: '100%', height: '100%', objectFit: 'contain', background: '#0a0f1d', display: 'block' } }, scrCard);
-    const vctx = vcan.getContext('2d');
-    const recTag = el('div', {
-      style: {
-        position: 'absolute', right: `${14 * sc}px`, top: `${14 * sc}px`,
-        padding: `${5 * sc}px ${12 * sc}px`, borderRadius: '999px',
-        background: 'rgba(16,185,129,0.22)', border: '1px solid #10b981',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${12 * sc}px`, fontWeight: '900', color: '#6ee7b7',
-      },
-    }, scrCard, '● LIVE SCREEN RECORDING');
-    const dangerStamp = el('div', {
-      style: {
-        position: 'absolute', left: '50%', top: '60%', transform: 'translateX(-50%) scale(1.6)',
-        padding: `${10 * sc}px ${22 * sc}px`, borderRadius: `${10 * sc}px`,
-        background: 'rgba(220,38,38,0.94)', color: '#fff', fontSize: `${(LAND ? 22 : 19) * sc}px`, fontWeight: '900',
-        boxShadow: '0 12px 36px rgba(220,38,38,0.55)', opacity: '0', whiteSpace: 'nowrap',
-      },
-    }, scrCard, '⚠ 高危违规：跳过 Diff 直接 --force 推送');
-
-    const sideBox = el('div', {
-      style: {
-        borderRadius: `${18 * sc}px`, background: 'linear-gradient(160deg, rgba(16,25,46,0.96), rgba(8,12,24,0.98))',
-        border: '1.5px solid rgba(148,163,184,0.26)', padding: `${(LAND ? 20 : 14) * sc}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: `${10 * sc}px`,
-      },
-    }, sLive);
-    const stepList = el('div', { style: { display: 'flex', flexDirection: 'column', flex: '1', gap: `${14 * sc}px` } }, sideBox);
-    const stepCards = sop.steps.map(st => {
-      const c = el('div', {
-        style: {
-          flex: '1', padding: `${9 * sc}px ${18 * sc}px`, borderRadius: `${10 * sc}px`,
-          background: 'rgba(15,23,42,0.82)', border: '1.5px solid rgba(148,163,184,0.22)',
-          display: 'flex', alignItems: 'center', gap: `${10 * sc}px`,
-        },
-      }, stepList);
-      const b = el('div', {
-        style: {
-          width: `${42 * sc}px`, height: `${42 * sc}px`, borderRadius: `${7 * sc}px`,
-          background: '#1e293b', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, fontWeight: '900', flexShrink: '0',
-        },
-      }, c, st.n);
-      const tx = el('div', {}, c);
-      el('div', { style: { fontSize: `${(LAND ? 24 : 28) * sc}px`, fontWeight: '800' } }, tx, st.name);
-      el('div', { style: { fontSize: `${(LAND ? 17 : 20) * sc}px`, color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace' } }, tx, st.check);
-      return { c, b };
-    });
-
-    // 右下实时 5XX 错误率监控曲线 SVG（正常 0.01% 绿线 -> 镜 4 飙升至 4.82% 红峰！）
-    const monBox = el('div', {
-      style: { padding: `${10 * sc}px ${12 * sc}px`, borderRadius: `${12 * sc}px`, background: '#060a14', border: '1px solid #1e293b' },
-    }, sideBox);
-    const monH = el('div', { style: { display: 'flex', justifyContent: 'space-between', fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, marginBottom: `${4 * sc}px` } }, monBox);
-    el('span', { style: { color: '#94a3b8' } }, monH, 'PROD 5XX ERROR MONITOR');
-    const monVal = el('span', { style: { color: '#34d399', fontWeight: '900' } }, monH, '0.01% OK');
-    const monSvg = el('svg:svg', { viewBox: '0 0 320 68', style: { width: '100%', height: `${106 * sc}px`, display: 'block' } }, monBox);
-    const monPath = el('svg:path', { d: 'M 0 56 L 320 56', fill: 'none', stroke: '#10b981', 'stroke-width': '3' }, monSvg);
-
-    // ==================== 镜 5 (12.0-15.0s)：全屏红绿双栏复盘 + JSON 一键重渲 ====================
-    const s5 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', display: 'grid',
-        gridTemplateColumns: LAND ? '1fr 1fr' : '1fr', gridTemplateRows: LAND ? '1fr auto' : '1fr 1fr auto',
-        gap: `${18 * sc}px`, opacity: '0', zIndex: '18',
-      },
-    }, stage);
-    const wCard = el('div', {
-      style: { borderRadius: `${18 * sc}px`, background: 'linear-gradient(155deg, rgba(127,29,29,0.45), rgba(15,23,42,0.96))', border: '2px solid #f43f5e', padding: `${(LAND ? 26 : 18) * sc}px`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' },
-    }, s5);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#fda4af' } }, wCard, '✗ ANTI-PATTERN · 严禁违规操作');
-    el('div', { style: { fontSize: `${(LAND ? 26 : 22) * sc}px`, fontWeight: '900' } }, wCard, sop.wrong_case.action);
-    el('div', { style: { fontSize: `${16 * sc}px`, color: '#fecdd3', lineHeight: '1.5' } }, wCard, `直接后果：${sop.wrong_case.result}`);
-
-    const rCard = el('div', {
-      style: { borderRadius: `${18 * sc}px`, background: 'linear-gradient(155deg, rgba(6,78,59,0.5), rgba(15,23,42,0.96))', border: '2px solid #10b981', padding: `${(LAND ? 26 : 18) * sc}px`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' },
-    }, s5);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#6ee7b7' } }, rCard, '✓ STANDARD SOP · 合规标准动作');
-    el('div', { style: { fontSize: `${(LAND ? 26 : 22) * sc}px`, fontWeight: '900' } }, rCard, sop.right_case.action);
-    el('div', { style: { fontSize: `${16 * sc}px`, color: '#a7f3d0', lineHeight: '1.5' } }, rCard, `验证结果：${sop.right_case.result}`);
-
-    const foot5 = el('div', {
-      style: {
-        gridColumn: LAND ? 'span 2' : 'span 1', padding: `${12 * sc}px ${20 * sc}px`, borderRadius: `${12 * sc}px`,
-        background: 'rgba(15,23,42,0.92)', border: '1px solid rgba(56,189,248,0.4)',
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: `${14 * sc}px`, color: '#bae6fd', fontWeight: '700',
-      },
-    }, s5);
-    el('span', {}, foot5, '⚙ 制度或命令变更时，仅更新 sop_steps.json 即可一键重渲全员培训视频');
-    el('span', { style: { fontFamily: '"JetBrains Mono", monospace', color: '#34d399' } }, foot5, 'SOP-OPS-204 v2.4');
-
-    const capBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 22 : 48) * sc}px`,
-        padding: `${13 * sc}px ${22 * sc}px`, borderRadius: `${14 * sc}px`,
-        background: 'rgba(9,14,28,0.92)', border: '1px solid rgba(148,163,184,0.28)',
-        fontSize: `${(LAND ? 25 : 26) * sc}px`, fontWeight: '800', textAlign: 'center', color: '#f8fafc', zIndex: '30',
-      },
-    });
-
-    this.ctx = { shotPill, s1, gateCards, sLive, scrCard, vcan, vctx, vid, recTag, dangerStamp, stepCards, monVal, monPath, s5, capBar, voLines };
+    const [A, sop, vid] = await Promise.all([loadAssets(), loadText('sop_steps.json').then(JSON.parse), loadVideo('sop_console.mp4')]); const cur = A.items.find(i => i.kind === '录屏').cursor, off = cur[cur.length - 1][0] - vid.dur, C = cur.map(q => [q[0] - off, q[1], q[2], q[3]]);
+    return { sop, vid, C, clicks: C.filter(q => q[3]).map(q => q[0]) };
   },
-
-  async draw(ctx, t) {
-    const s = this.ctx;
-    const pLive = eInOutCubic(clamp((t - 2.0) / 0.45, 0, 1));
-    const p5 = eInOutCubic(clamp((t - 11.8) / 0.45, 0, 1));
-
-    s.s1.style.opacity = String(1 - pLive);
-    s.s1.style.transform = `scale(${(1.0 + t * 0.014).toFixed(4)})`;
-    s.sLive.style.opacity = String(pLive * (1 - p5));
-    s.s5.style.opacity = String(p5);
-    s.s5.style.transform = `scale(${(0.96 + p5 * 0.04 + Math.max(0, t - 12.0) * 0.008).toFixed(4)})`;
-
-    if (t < 2.5) {
-      s.gateCards.forEach((c, i) => {
-        const gp = eOutCubic(clamp((t - (0.25 + i * 0.28)) / 0.4, 0, 1));
-        c.style.opacity = String(gp);
-        c.style.transform = `translateY(${((1 - gp) * 16).toFixed(1)}px)`;
-      });
-    }
-
-    if (pLive > 0.01 && p5 < 0.99) {
-      // 录屏在源帧 28、77、132、191、246 切状态。每段从对应关键帧开始，
-      // 末尾最多读到下一段前一帧，使切换、勾选、告警同帧发生。
-      const cuts = [[2, 0], [2.8, 28], [4.2, 77], [6, 132], [7.4, 191], [8.6, 246], [12.25, 299]];
-      const i = cuts.findLastIndex(([at]) => at <= t);
-      const [begin, first] = cuts[i], [end, next] = cuts[i + 1];
-      const progress = clamp((t - begin) / (end - begin), 0, 1);
-      const vt = (Math.min(next - 1, first + progress * (next - first)) + 0.25) / 30;
-      const f = await videoAt(s.vid, Math.max(0, vt), { mode: 'clamp' });
-      s.vctx.clearRect(0, 0, 960, 540);
-      s.vctx.drawImage(f, 0, 0, 960, 540);
-
-      // 运镜始终在卡片内，镜头缓慢靠近，从不裁切录屏两侧。
-      const sweep = t < 8.6 ? (t - 2) / 6.6 : (t - 8.6) / 3.65;
-      s.vcan.style.transform = `scale(${(0.94 + 0.06 * sweep).toFixed(5)})`;
-
-      const isErr = t >= 8.6;
-      s.scrCard.style.borderColor = isErr ? '#f43f5e' : '#38bdf8';
-      s.recTag.textContent = isErr ? '错误示范 · 502 告警' : (t < 6.0 ? '● STEP 01-02 · DIFF CHECK' : '● STEP 03-04 · CANARY OK');
-      s.recTag.style.background = isErr ? 'rgba(244,63,94,0.28)' : 'rgba(16,185,129,0.24)';
-      s.recTag.style.borderColor = isErr ? '#f43f5e' : '#10b981';
-      s.recTag.style.color = isErr ? '#fda4af' : '#6ee7b7';
-
-      const dp = eOutCubic(clamp((t - 8.6) / 0.35, 0, 1));
-      s.dangerStamp.style.opacity = String(dp);
-      s.dangerStamp.style.transform = `translateX(-50%) scale(${(1.4 - dp * 0.4).toFixed(3)})`;
-
-      s.stepCards.forEach((scard, idx) => {
-        const done = !isErr && i > idx;
-        const current = !isErr && i === idx + 1;
-        scard.c.style.borderColor = done ? '#10b981' : 'rgba(148,163,184,0.22)';
-        scard.c.style.background = current
-          ? `linear-gradient(to right, rgba(16,185,129,0.42) ${progress * 100}%, rgba(16,185,129,0.14) ${progress * 100}%)`
-          : done ? 'rgba(16,185,129,0.14)' : 'rgba(15,23,42,0.82)';
-        scard.b.style.background = done ? '#10b981' : '#1e293b';
-        scard.b.style.color = done ? '#052e16' : '#94a3b8';
-        scard.b.textContent = done ? '✓' : `0${idx + 1}`;
-      });
-
-      // 动态 5XX 错误率曲线
-      let md = '';
-      for (let x = 0; x <= 320; x += 10) {
-        const spike = isErr && x > 180 ? Math.min(48, (x - 180) * 0.45) * (0.85 + 0.15 * Math.sin(t * 14 + x)) : 0;
-        const y = 58 - spike - 2.5 * Math.abs(Math.sin(x * 0.08 + t * 4));
-        md += (x === 0 ? `M ${x} ${y.toFixed(1)}` : ` L ${x} ${y.toFixed(1)}`);
-      }
-      s.monPath.setAttribute('d', md);
-      s.monPath.setAttribute('stroke', isErr ? '#f43f5e' : '#10b981');
-      s.monVal.textContent = isErr ? '4.82% ALERT!' : i < 3 ? '待灰度验证' : '0.01% OK';
-      s.monVal.style.color = isErr ? '#fb7185' : '#34d399';
-    }
-
-    const pills = ['SHOT 01 · 四步拓扑', 'SHOT 02 · 快照与校验', 'SHOT 03 · 5% 灰度监测', 'SHOT 04 · 高危违规警示', 'SHOT 05 · 正反对照'];
-    const bi = t < 2.2 ? 0 : t < 6.0 ? 1 : t < 8.6 ? 2 : t < 12.0 ? 3 : 4;
-    s.shotPill.textContent = pills[bi];
-    s.shotPill.style.background = bi === 3 ? '#f43f5e' : '#10b981';
-    s.shotPill.style.color = bi === 3 ? '#fff' : '#052e16';
-
-    // 空档隐藏字幕，按绝对时间定位，包含跳播及逆向抽帧。
-    const cur = s.voLines.find(l => t >= l.t0 && t < l.t1);
-    s.capBar.style.visibility = cur ? 'visible' : 'hidden';
-    s.capBar.textContent = cur ? cur.text : '';
-  },
+  async draw(ctx, t, s) {
+    const u = SHORT / 1080, Y = '#FFC914', K = '#15171A', G = '#12A05F', R = '#E5322D', PAPER = '#FFF8E3', SC = "'Noto Sans SC'", S5 = STEP039, bad = t >= S5[4] - .06, end = t >= 8.95, X = (f, c, str, x, y, al = 'left', bl = 'alphabetic') => { ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.textBaseline = bl; ctx.fillText(str, x, y); };
+    const haz = (x, y, w, h, sp, c1, c2, mv = 0) => { ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = c1; ctx.fillRect(x, y, w, h); ctx.fillStyle = c2; for (let i = -2; i < w / sp + 3; i++) { const q = x + i * sp + (mv % sp); ctx.beginPath(); ctx.moveTo(q, y + h); ctx.lineTo(q + sp / 2, y + h); ctx.lineTo(q + sp / 2 + h, y); ctx.lineTo(q + h, y); ctx.fill(); } ctx.restore(); };
+    const panic = clamp((t - S5[4]) / .18), shake = bad && !end ? Math.exp(-(t - S5[4] - .55 > 0 ? t - S5[4] - .55 : 9) * 6) * 16 * u : 0; ctx.save(); if (shake > .3) ctx.translate((hash1(Math.floor(t * 30)) - .5) * shake, (hash1(Math.floor(t * 30) + 9) - .5) * shake);
+    // 底：开场安全黄，操作段米白，违规段红
+    ctx.fillStyle = t < 2.2 ? Y : PAPER; ctx.fillRect(-40, -40, W + 80, H + 80); const wipe = eInOutCubic(clamp((t - 2.0) / .4)); if (t >= 2.0 && t < 2.45) { ctx.fillStyle = Y; ctx.fillRect(-40, -40, W + 80, H + 80); ctx.fillStyle = PAPER; ctx.fillRect(-40, H * (1 - wipe), W + 80, H * wipe + 80); } if (bad) { ctx.fillStyle = R; ctx.beginPath(); ctx.arc(W * (LAND ? .2 : .3), H * .6, Math.hypot(W, H) * eOutCubic(panic), 0, TAU); ctx.fill(); }
+    // 轨道和道闸
+    const x0 = LAND ? 90 * u : 40 * u, x1 = W - x0, ty = LAND ? H - 92 * u : H - 190 * u, gx = i => x0 + (x1 - x0) * (.17 + i * .22), sc1 = (LAND ? 1 : .74) * u; const track = () => { ctx.fillStyle = K; ctx.fillRect(-40, ty, W + 80, 14 * u); haz(-40, ty + 14 * u, W + 80, 40 * u, 64 * u, bad ? '#fff' : Y, K, 0);
+      const goal = i => gx(i) - 120 * sc1; let bx, by = 0, rot = 0; if (!bad) { const st = [-1, .5, 0, 1, 2, 3, 4]; void st; bx = lerp(-160 * u, goal(0), eOutCubic(clamp((t - .5) / 1.1))); for (let i = 0; i < 4; i++) { const k = eInOutCubic(clamp((t - S5[i] - .42) / .42)); if (k > 0) bx = lerp(goal(i), i < 3 ? goal(i + 1) : x1 + 40 * u, k); } const nxt = S5.findIndex(q => t < q + .84); const mv = t > .5 && t < 1.6 ? 1 : S5.slice(0, 4).some(q => t > q + .42 && t < q + .84) ? 1 : 0; by = -Math.abs(Math.sin(t * 22)) * 5 * u * mv; rot = mv * .05; void nxt; } else { const k = clamp((t - S5[4] - .3) / .75); bx = lerp(-200 * u, x1 + 300 * u, k * k * .6 + k * .4); by = -Math.abs(Math.sin(k * 15)) * 34 * u; rot = k * 2.2; }
+      for (let i = 0; i < 4; i++) { const x = gx(i), H1 = 184 * sc1, hitT = S5[4] + .3 + (() => { const target = (x - 60 * u + 200 * u) / (x1 + 500 * u); return .75 * (-.4 + Math.sqrt(.16 + 2.4 * target)) / 1.2; })(), pass = !bad && t > S5[i] + .3, op = pass ? eOutBack(clamp((t - S5[i] - .3) / .22), 1.6) : 0, br = bad && t > hitT ? t - hitT : 0; ctx.fillStyle = K; ctx.fillRect(x - 15 * sc1, ty - H1, 30 * sc1, H1); ctx.fillRect(x - 34 * sc1, ty - 18 * sc1, 68 * sc1, 18 * sc1); ctx.save(); ctx.translate(x - 40 * u * Math.min(br * 3, 0), ty - H1 * .62); const arm = 142 * sc1; if (br > 0) { for (const p of [0, 1, 2]) { ctx.save(); const a = br * (3 + p * 2.4), vx = (420 + p * 230) * u, vy = (-760 - hash1(i * 3 + p) * 500) * u; ctx.translate(p * arm / 3 - 40 * u + vx * br, vy * br + 1900 * u * br * br); ctx.rotate(a); haz(-arm / 6, -13 * sc1, arm / 3, 26 * sc1, 46 * sc1, '#fff', K); ctx.restore(); } } else { ctx.rotate(Math.PI + op * 1.42); ctx.scale(1, -1); haz(0, -14 * sc1, arm, 28 * sc1, 46 * sc1, '#fff', pass ? G : R); ctx.strokeStyle = K; ctx.lineWidth = 5 * sc1; ctx.strokeRect(0, -14 * sc1, arm, 28 * sc1); } ctx.restore(); ctx.fillStyle = pass ? G : bad ? '#fff' : K; ctx.beginPath(); ctx.arc(x, ty - H1 - 26 * sc1, 42 * sc1, 0, TAU); ctx.fill(); ctx.strokeStyle = PAPER; ctx.lineWidth = 6 * sc1; ctx.stroke(); if (pass) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 11 * sc1; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x - 17 * sc1, ty - H1 - 25 * sc1); ctx.lineTo(x - 4 * sc1, ty - H1 - 11 * sc1); ctx.lineTo(x + 19 * sc1, ty - H1 - 40 * sc1); ctx.stroke(); } else X(`400 ${58 * sc1}px 'Bebas Neue'`, bad ? R : Y, String(i + 1), x, ty - H1 - 22 * sc1, 'center', 'middle'); }
+      const b = 128 * sc1; ctx.save(); ctx.translate(bx, ty - b / 2 + by); ctx.rotate(rot); ctx.fillStyle = bad ? '#FFD9C9' : '#D98F45'; rr(ctx, -b / 2, -b / 2, b, b, 10 * sc1); ctx.fill(); ctx.strokeStyle = K; ctx.lineWidth = 7 * sc1; ctx.stroke(); ctx.fillStyle = bad ? '#fff' : '#F6DDB4'; ctx.fillRect(-b * .12, -b / 2 + 4 * sc1, b * .24, b - 8 * sc1); X(`700 ${40 * sc1}px 'JetBrains Mono'`, K, 'cfg', 0, 6 * sc1, 'center', 'middle'); ctx.restore(); };
+    if (t < 2.45) { // 开场大字
+      ctx.save(); ctx.globalAlpha = 1 - smooth(2.05, 2.3, t); const p1 = eOutExpo(clamp((t - .05) / .5)), p2 = eOutExpo(clamp((t - .3) / .5)), z = (LAND ? 168 : 164) * u, lx = LAND ? 96 * u : 50 * u, y = LAND ? 330 * u : 680 * u; haz(0, 0, W, (LAND ? 54 : 70) * u, 110 * u, Y, K, t * 60 * u); X(`700 ${(LAND ? 46 : 46) * u}px 'JetBrains Mono'`, K, `${s.sop.sop_id}  ${s.sop.version}`, lx, y - z * 1.15); ctx.save(); ctx.translate((1 - p1) * -W * .6, 0); X(`900 ${z}px ${SC}`, K, '改生产配置，', lx, y); ctx.restore(); ctx.save(); ctx.translate((1 - p2) * -W * .8, 0); X(`900 ${z}px ${SC}`, K, '先过', lx, y + z * 1.28); const w = ctx.measureText('先过').width; const pp = 1 + .16 * Math.exp(-Math.max(0, t - .62) * 7) * Math.cos((t - .62) * 24) * (t > .62 ? 1 : 0); X(`400 ${z * 1.72 * pp}px 'Bebas Neue'`, R, '4', lx + w + z * .2, y + z * 1.36); X(`900 ${z}px ${SC}`, K, '道闸', lx + w + z * 1.08, y + z * 1.28); ctx.restore(); ctx.restore(); track(); }
+    else if (!end) { // 录屏 + 步骤
+      let n = 0; while (n < 4 && t >= S5[n + 1] - (n === 3 ? .06 : .3)) n++; const click = s.clicks[n], vt = clamp(click + (t - S5[n]) * (t < S5[n] ? 1 : 1), 0, s.vid.dur - .05); await s.vid.at(Math.max(.3, vt)); const inn = eOutExpo(clamp((t - 2.15) / .5));
+      const wx = LAND ? 84 * u : 40 * u, wy = LAND ? 70 * u : 150 * u, ww = LAND ? 1120 * u : 1000 * u, bar = 0, rg = [24, n === 4 ? lerp(112, 344, eInOutCubic(clamp((t - S5[4] + .25) / .3))) : 112, 1290, 726], wh = ww * rg[3] / rg[2]; ctx.save(); ctx.translate(0, (1 - inn) * H * .9); ctx.fillStyle = 'rgba(21,23,26,.9)'; rr(ctx, wx + 14 * u, wy + 16 * u, ww, wh + bar, 26 * u); ctx.fill(); ctx.save(); rr(ctx, wx, wy, ww, wh, 26 * u); ctx.clip(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(s.vid.el, rg[0], rg[1], rg[2], rg[3], wx, wy, ww, wh); ctx.restore(); ctx.strokeStyle = K; ctx.lineWidth = 8 * u; rr(ctx, wx, wy, ww, wh, 26 * u); ctx.stroke();
+      const cu = (() => { let i = 0; while (i < s.C.length - 2 && s.C[i + 1][0] < vt) i++; const a = s.C[i], b = s.C[i + 1], k = clamp((vt - a[0]) / Math.max(1e-3, b[0] - a[0])); return [lerp(a[1], b[1], k) * 1920, lerp(a[2], b[2], k) * 1080]; })(), sx = wx + (cu[0] - rg[0]) / rg[2] * ww + 90 * u, syy = wy + (cu[1] - rg[1]) / rg[3] * wh + 26 * u, dc = vt - click; if (dc > 0 && dc < .45) { ctx.strokeStyle = n === 4 ? '#fff' : K; ctx.globalAlpha = 1 - dc / .45; ctx.lineWidth = 9 * u; ctx.beginPath(); ctx.arc(sx, syy, (18 + dc * 190) * u, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; } ctx.save(); ctx.translate(sx, syy); const cs = 2.7 * u * (Math.abs(dc) < .08 ? .84 : 1); ctx.scale(cs, cs); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 21); ctx.lineTo(5.2, 16.4); ctx.lineTo(8.6, 24); ctx.lineTo(12.4, 22.4); ctx.lineTo(9, 15); ctx.lineTo(16, 15); ctx.closePath(); ctx.fillStyle = K; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); ctx.restore();
+      if (n < 4) { const NM = ['拉取快照', '核对白名单', '5% 灰度', '回滚就绪'], CK = ['校验通过，已存档', '改动都在名单里', '错误率只有 0.01%', '8 秒内能退回来'], k = eOutExpo(clamp((t - S5[n] + .26) / .4)), kk = eOutBack(clamp((t - S5[n] - .3) / .3), 1.6), lx = LAND ? 1270 * u : 60 * u, ly = LAND ? 70 * u : 800 * u; ctx.save(); ctx.globalAlpha = k; ctx.translate(LAND ? 0 : (1 - k) * 160 * u, LAND ? (1 - k) * 120 * u : 0); if (LAND) { X(`400 ${420 * u}px 'Bebas Neue'`, K, String(n + 1), lx - 8 * u, ly + 318 * u); X(`400 ${120 * u}px 'Bebas Neue'`, '#B9AE8E', '/ 4', lx + 190 * u, ly + 318 * u); X(`900 ${(n === 1 ? 104 : 118) * u}px ${SC}`, K, NM[n], lx, ly + 480 * u); } else { X(`400 ${430 * u}px 'Bebas Neue'`, K, String(n + 1), lx - 6 * u, ly + 380 * u); X(`900 ${128 * u}px ${SC}`, K, NM[n], lx + 236 * u, ly + 250 * u); X(`400 ${110 * u}px 'Bebas Neue'`, '#B9AE8E', '/ 4', lx + 240 * u, ly + 380 * u); } ctx.restore(); if (kk > 0) { const bw = (LAND ? 566 : 960) * u, bh = (LAND ? 112 : 150) * u, bx = lx, by = LAND ? ly + 536 * u : ly + 450 * u; ctx.save(); ctx.translate(bx + bw / 2, by + bh / 2); ctx.scale(kk, kk); ctx.fillStyle = G; rr(ctx, -bw / 2, -bh / 2, bw, bh, 22 * u); ctx.fill(); const fz = (LAND ? 50 : 72) * u; X(`900 ${fz}px ${SC}`, '#fff', '✓', -bw / 2 + 28 * u, 3 * u, 'left', 'middle'); X(`900 ${fz}px ${SC}`, '#fff', CK[n], -bw / 2 + 28 * u + fz * 1.12, 3 * u, 'left', 'middle'); ctx.restore(); } }
+      else { const lx = LAND ? 1262 * u : 60 * u, ly = LAND ? 66 * u : 800 * u, k = eOutExpo(clamp((t - S5[4]) / .3)), e = clamp((t - S5[4] - .45) / .75), er = 4.82 * eOutCubic(e); ctx.save(); ctx.globalAlpha = k; X(`900 ${(LAND ? 92 : 128) * u}px ${SC}`, '#fff', '跳过校验？', lx, ly + (LAND ? 100 : 130) * u); if (e > 0) { const pp = 1 + .2 * Math.exp(-(t - S5[4] - .5) * 9); X(`400 ${(LAND ? 300 : 430) * u * (t > S5[4] + .5 ? pp : 1)}px 'Bebas Neue'`, '#fff', er.toFixed(2) + '%', lx - 6 * u, ly + (LAND ? 420 : 560) * u); X(`700 ${(LAND ? 47 : 66) * u}px ${SC}`, '#FFE3DE', '错误率，正常应低于 0.05%', lx, ly + (LAND ? 512 : 670) * u, 'left'); } ctx.restore(); const sk = clamp((t - 7.95) / .14); if (sk > 0) { const q = LAND ? [wx + ww * .52, wy + wh * .5] : [W * .5, wy + wh * .5]; ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(-.12); const z = lerp(2.6, 1, sk * sk); ctx.scale(z, z); ctx.globalAlpha = sk; const bw = 860 * u, bh = 220 * u; ctx.fillStyle = R; rr(ctx, -bw / 2, -bh / 2, bw, bh, 24 * u); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 12 * u; rr(ctx, -bw / 2 + 14 * u, -bh / 2 + 14 * u, bw - 28 * u, bh - 28 * u, 14 * u); ctx.stroke(); X(`900 ${126 * u}px ${SC}`, '#fff', '禁止直接推送', 0, 6 * u, 'center', 'middle'); ctx.restore(); } }
+      track(); }
+    else { // 两种做法并排
+      const k = eOutExpo(clamp((t - 8.95) / .4)), pane = (i, col, ttl, val, sub, ok) => { const w = LAND ? W / 2 : W, h = LAND ? H : H / 2, x = LAND ? i * w : 0, y = LAND ? 0 : i * h; ctx.save(); ctx.translate(LAND ? 0 : (i ? 1 : -1) * (1 - k) * W, LAND ? (i ? 1 : -1) * (1 - k) * H : 0); ctx.fillStyle = col; ctx.fillRect(x - 2, y - 2, w + 4, h + 4); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); const px = x + (LAND ? 84 : 64) * u, py = y + (LAND ? 90 : 70) * u, r = 62 * u; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + r, py + r, r, 0, TAU); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 18 * u; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); if (ok) { ctx.moveTo(px + r * .55, py + r); ctx.lineTo(px + r * .88, py + r * 1.34); ctx.lineTo(px + r * 1.48, py + r * .66); } else { ctx.moveTo(px + r * .62, py + r * .62); ctx.lineTo(px + r * 1.38, py + r * 1.38); ctx.moveTo(px + r * 1.38, py + r * .62); ctx.lineTo(px + r * .62, py + r * 1.38); } ctx.stroke(); X(`900 ${108 * u}px ${SC}`, '#fff', ttl, px + r * 2 + 34 * u, py + r + 6 * u, 'left', 'middle'); X(`400 ${(LAND ? 430 : 330) * u}px 'Bebas Neue'`, '#fff', val, px - 6 * u, py + (LAND ? 545 : 470) * u); X(`900 ${60 * u}px ${SC}`, '#fff', sub, px, py + (LAND ? 650 : 562) * u);
+        const gy = y + h - (LAND ? 80 : 60) * u, gh = (LAND ? 190 : 215) * u, gw = w - (px - x) * 2, q = clamp((t - 9.12) / .55); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 6 * u; ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px + gw, gy); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 16 * u; ctx.beginPath(); for (let j = 0; j <= 80 * q; j++) { const v = j / 80, val1 = ok ? .06 + .03 * noise1(j * .4) : .05 + smooth(.42, .72, v) * (.8 + .12 * noise1(j * .5)); ctx.lineTo(px + gw * v, gy - gh * val1 - 8 * u); } ctx.stroke(); ctx.restore(); }; pane(0, R, '跳过校验', '4.82%', '48 个节点同时报 502', false); pane(1, G, '走完 4 步', '0.01%', '平稳放量，随时能退', true); }
+    ctx.restore();
+  }
 });

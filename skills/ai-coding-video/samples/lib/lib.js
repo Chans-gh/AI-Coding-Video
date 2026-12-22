@@ -653,6 +653,121 @@ function studioEnv(D, o = {}) {
   return env;
 }
 
+// 三维后期：把 three3d 的画面先渲进浮点缓冲，再做环境光遮蔽（缝隙和接触处变暗）、景深、泛光、调色、ACES 色调映射。init 里建一次，draw 里用返回的 render(每帧参数) 代替 D.render()。
+// o：{ao 遮蔽强度 0–1（默认 .8）, aoR 遮蔽半径（世界单位，默认 .4）, aoFar 多远之后不再遮蔽, dof 景深最大模糊（像素，按 1080 短边，默认 0 关）, focus 对焦距离, range 清晰范围, bloom 泛光强度, thr 泛光阈值, exposure, sat 饱和度, contrast, tint [r,g,b] 乘色, lift [r,g,b] 暗部加色, vig 暗角, ca 色散（像素）, samples 抗锯齿（默认 4）}
+function post3d(D, o = {}) {
+  const T = D.THREE, R = D.renderer, w = D.canvas.width, h = D.canvas.height, q = Math.min(w, h) / 1080;
+  const base = Object.assign({ ao: .8, aoR: .4, aoFar: 60, dof: 0, focus: 8, range: 2, bloom: .25, thr: 1, exposure: 1, sat: 1, contrast: 1, tint: [1, 1, 1], lift: [0, 0, 0], vig: .2, ca: 0 }, o);
+  const RT = (a, b, x = {}) => new T.WebGLRenderTarget(Math.max(1, Math.round(a)), Math.max(1, Math.round(b)), Object.assign({ type: T.HalfFloatType, depthBuffer: false }, x));
+  const main = RT(w, h, { depthBuffer: true, samples: o.samples ?? 4 });
+  main.depthTexture = new T.DepthTexture(w, h, T.UnsignedIntType);
+  const aoT = RT(w / 2, h / 2), aoB = RT(w / 2, h / 2), b1 = RT(w / 4, h / 4), b2 = RT(w / 4, h / 4), c1 = RT(w / 16, h / 16), c2 = RT(w / 16, h / 16), dofT = RT(w, h);
+  const cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene();
+  quad.frustumCulled = false; qs.add(quad);
+  const head = `precision highp float; varying vec2 v; uniform vec2 px; uniform sampler2D A, B, C, Z, E; uniform mat4 iP; uniform float near, far;
+    vec3 vpos(vec2 u) { vec4 p = iP * vec4(vec3(u, texture2D(Z, u).r) * 2. - 1., 1.); return p.xyz / p.w; }`;
+  const mat = (body, u = {}) => new T.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false,
+    uniforms: Object.assign({ px: { value: new T.Vector2() }, A: { value: null }, B: { value: null }, C: { value: null }, E: { value: null }, Z: { value: main.depthTexture }, iP: { value: new T.Matrix4() }, near: { value: 1 }, far: { value: 1 } }, u),
+    vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: head + body });
+  const U = (...k) => Object.fromEntries(k.map(n => [n, { value: 0 }]));
+  const mAO = mat(`uniform float rad, scr, aoFar, ort;
+    void main() { float d = texture2D(Z, v).r; if (d >= 1.) { gl_FragColor = vec4(1.); return; }
+      vec3 p = vpos(v), pr = vpos(v + vec2(px.x, 0.)), pl = vpos(v - vec2(px.x, 0.)), pu = vpos(v + vec2(0., px.y)), pd = vpos(v - vec2(0., px.y));
+      vec3 dx = abs(pr.z - p.z) < abs(p.z - pl.z) ? pr - p : p - pl, dy = abs(pu.z - p.z) < abs(p.z - pd.z) ? pu - p : p - pd;
+      vec3 n = normalize(cross(dx, dy)); float a0 = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2831853, occ = 0.;
+      float sr = min(rad * scr / mix(-p.z, 1., ort), .22);
+      for (int i = 0; i < 16; i++) { float k = (float(i) + .5) / 16., a = a0 + float(i) * 2.399963; vec2 o = vec2(cos(a) * px.x / px.y, sin(a)) * sr * k;
+        vec3 q = vpos(v + o) - p; float l = length(q); occ += max(0., dot(n, q / (l + 1e-4)) - .06) * smoothstep(rad * 1.6, rad * .3, l); }
+      float a = clamp(1. - occ / 16. * 2.6, 0., 1.); gl_FragColor = vec4(vec3(mix(a, 1., smoothstep(aoFar * .5, aoFar, -p.z))), 1.); }`, U('rad', 'scr', 'aoFar', 'ort'));
+  const mAB = mat(`void main() { float z = vpos(v).z, s = 0., w = 0.; for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec2 u = v + vec2(float(x), float(y)) * px;
+      float k = exp(-abs(vpos(u).z - z) / (abs(z) * .02 + .01)); s += texture2D(A, u).r * k; w += k; } gl_FragColor = vec4(vec3(s / w), 1.); }`);
+  const mBr = mat(`uniform float thr; void main() { vec3 c = vec3(0.); for (int i = 0; i < 4; i++) c += min(texture2D(A, v + (vec2(float(i % 2), float(i / 2)) - .5) * px * .5).rgb, vec3(24.));
+      c /= 4.; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(thr, thr * 1.6 + .01, l), 1.); }`, U('thr'));
+  const mBl = mat(`uniform vec2 dir; void main() { vec3 c = vec3(0.); float w = 0.; for (int i = -7; i <= 7; i++) { float k = exp(-float(i * i) / 18.); c += texture2D(A, v + dir * px * float(i)).rgb * k; w += k; } gl_FragColor = vec4(c / w, 1.); }`, { dir: { value: new T.Vector2() } });
+  const mDf = mat(`uniform float dof, focus, range, ao; float coc(float z) { return clamp((abs(z - focus) - range * .5) / max(range, .001), 0., 1.) * dof; }
+    vec3 S(vec2 u) { return texture2D(A, u).rgb * mix(1., texture2D(B, u).r, ao); }
+    void main() { if (dof <= 0.) { gl_FragColor = vec4(S(v), 1.); return; } float z0 = -vpos(v).z, c0 = coc(z0); vec3 s = min(S(v), vec3(16.)); float w = 1., a0 = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.28;
+      for (int i = 0; i < 44; i++) { float r = sqrt((float(i) + .5) / 44.) * dof, a = a0 + float(i) * 2.399963; vec2 u = v + vec2(cos(a), sin(a)) * r * px; float z = -vpos(u).z, c = coc(z); if (z > z0 + .05) c = min(c, c0);
+        float k = smoothstep(r - 1.5, r + .5, c); vec3 t = min(S(u), vec3(16.)); s += t * k; w += k; } gl_FragColor = vec4(s / w, 1.); }`, U('dof', 'focus', 'range', 'ao'));
+  const mOut = mat(`uniform float bloom, exposure, sat, contrast, vig, ca; uniform vec3 tint, lift;
+    vec3 aces(vec3 c) { c *= exposure / .6; mat3 I = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777), O = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602);
+      c = I * c; c = (c * (c + .0245786) - .000090537) / (c * (.983729 * c + .432951) + .238081); return clamp(O * c, 0., 1.); }
+    void main() { vec2 d = (v - .5) * ca * px * 2.; vec3 c = ca > 0. ? vec3(texture2D(A, v + d).r, texture2D(A, v).g, texture2D(A, v - d).b) : texture2D(A, v).rgb;
+      c += bloom * (texture2D(B, v).rgb * .55 + texture2D(C, v).rgb * .75); c = aces(c * tint); c = mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c));
+      c = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, sat); c = (c - .5) * contrast + .5 + lift * (1. - c); c *= 1. - vig * smoothstep(.35, .95, length((v - .5) * vec2(1.15, 1.15)) * 1.25);
+      gl_FragColor = vec4(c + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255., 1.); }`, Object.assign(U('bloom', 'exposure', 'sat', 'contrast', 'vig', 'ca'), { tint: { value: new T.Vector3() }, lift: { value: new T.Vector3() } }));
+  const pass = (m, to, x = {}, A, B, C) => { const u = m.uniforms, W0 = to ? to.width : w, H0 = to ? to.height : h; u.px.value.set(1 / W0, 1 / H0); u.A.value = A || null; u.B.value = B || null; u.C.value = C || null;
+    u.iP.value.copy(D.camera.projectionMatrixInverse); for (const k in x) Array.isArray(x[k]) ? u[k].value.fromArray(x[k]) : u[k].value = x[k]; quad.material = m; R.setRenderTarget(to); R.render(qs, cam); };
+  return { main, render(x = {}) {
+    const p = Object.assign({}, base, x), tm = R.toneMapping, sh = R.shadowMap.autoUpdate;
+    R.toneMapping = T.NoToneMapping; R.setRenderTarget(main); R.clear(); R.render(D.scene, D.camera); R.shadowMap.autoUpdate = false;
+    pass(mAO, aoT, { rad: p.aoR, scr: .5 * D.camera.projectionMatrix.elements[5], aoFar: p.aoFar, ort: D.camera.isOrthographicCamera ? 1 : 0 }); pass(mAB, aoB, {}, aoT.texture);
+    pass(mDf, dofT, { dof: p.dof * q, focus: p.focus, range: p.range, ao: p.ao }, main.texture, aoB.texture);
+    pass(mBr, b1, { thr: p.thr }, dofT.texture); pass(mBl, b2, { dir: [1, 0] }, b1.texture); pass(mBl, b1, { dir: [0, 1] }, b2.texture);
+    pass(mBl, c1, { dir: [.5, 0] }, b1.texture); pass(mBl, c2, { dir: [0, 1] }, c1.texture); pass(mBl, c1, { dir: [1, 0] }, c2.texture);
+    pass(mOut, null, { bloom: p.bloom, exposure: p.exposure, sat: p.sat, contrast: p.contrast, vig: p.vig, ca: p.ca * q, tint: p.tint, lift: p.lift }, dofT.texture, b1.texture, c1.texture);
+    R.toneMapping = tm; R.shadowMap.autoUpdate = sh;
+  } };
+}
+
+// 平面倒影：把 y = o.y 这块水平面做成会反射整个场景的水面或湿地面。返回 {mesh, mat, update(t)}，每帧先 update(t) 再出片。
+// o：{y 高度, w, d 大小, x, z 中心, mat MeshStandardMaterial 的参数, k0 正对时的反射率（默认 .06）, gain 倒影亮度（默认 1）, blur 纵向拉花（屏幕比例，默认 0）, warp GLSL：由世界坐标 vec2 p 和时间 T 给出 vec2 扰动（默认小波浪）, mask GLSL：由 vec2 p 给出 0–1 哪里反光, res 倒影分辨率比例（默认 .5）}
+function mirror3d(D, o = {}) {
+  const T = D.THREE, R = D.renderer, y = o.y || 0, rt = new T.WebGLRenderTarget(Math.round(D.canvas.width * (o.res || .5)), Math.round(D.canvas.height * (o.res || .5)), { type: T.HalfFloatType, samples: 2 });
+  const U = { tRef: { value: rt.texture }, mRef: { value: new T.Matrix4() }, uT: { value: 0 }, uK: { value: o.k0 ?? .06 }, uG: { value: o.gain ?? 1 } };
+  const mat = new T.MeshStandardMaterial(Object.assign({ color: '#234', roughness: .3 }, o.mat || {}));
+  mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 mRef; varying vec4 vRef; varying vec3 vWp;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 wpR = modelMatrix * vec4(transformed, 1.); vWp = wpR.xyz; vRef = mRef * wpR;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+      uniform sampler2D tRef; uniform float uT, uK, uG; varying vec4 vRef; varying vec3 vWp;
+      float rH(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float rN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(rH(i), rH(i + vec2(1., 0.)), f.x), mix(rH(i + vec2(0., 1.)), rH(i + vec2(1., 1.)), f.x), f.y); }
+      vec2 rWarp(vec2 p, float T) { ${o.warp || 'return (vec2(rN(p * 1.3 + vec2(T * .5, 0.)), rN(p * 1.3 + vec2(7., T * .6))) - .5) * .03;'} }
+      float rMask(vec2 p) { ${o.mask || 'return 1.;'} }`).replace('#include <opaque_fragment>', `
+      { vec2 w = rWarp(vWp.xz, uT), ru = vRef.xy / vRef.w + w; vec3 rc = vec3(0.); float rw = 0.; ${o.blur ? `for (int i = -5; i <= 5; i++) { float k = exp(-float(i * i) / 9.); rc += min(texture2D(tRef, clamp(ru + vec2(0., float(i) * ${(o.blur / 5).toFixed(5)}), .002, .998)).rgb, vec3(12.)) * k; rw += k; }` : 'rc = texture2D(tRef, clamp(ru, .002, .998)).rgb; rw = 1.;'}
+        float cs = abs(normalize(cameraPosition - vWp).y), fr = (uK + (1. - uK) * pow(1. - cs, 4.)) * rMask(vWp.xz); outgoingLight = mix(outgoingLight, rc / rw * uG, clamp(fr, 0., 1.)); }
+      #include <opaque_fragment>`); };
+  const mesh = new T.Mesh(new T.PlaneGeometry(o.w || 60, o.d || 60).rotateX(-Math.PI / 2), mat); mesh.position.set(o.x || 0, y, o.z || 0); mesh.receiveShadow = true; D.scene.add(mesh);
+  const vc = new T.PerspectiveCamera(), clip = [new T.Plane(new T.Vector3(0, 1, 0), -y + .001)], q = new T.Vector3(), f = new T.Vector3(), up = new T.Vector3();
+  return { mesh, mat, U, update(t) {
+    const c = D.camera; c.updateMatrixWorld(); U.uT.value = t; q.setFromMatrixPosition(c.matrixWorld); f.set(0, 0, -1).transformDirection(c.matrixWorld); up.set(0, 1, 0).transformDirection(c.matrixWorld);
+    vc.position.set(q.x, 2 * y - q.y, q.z); vc.up.set(up.x, -up.y, up.z).negate(); vc.lookAt(q.x + f.x, 2 * y - q.y - f.y, q.z + f.z); vc.updateMatrixWorld(); vc.projectionMatrix.copy(c.projectionMatrix); vc.projectionMatrixInverse.copy(c.projectionMatrixInverse);
+    U.mRef.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
+    const tm = R.toneMapping, pc = R.clippingPlanes; mesh.visible = false; R.toneMapping = T.NoToneMapping; R.clippingPlanes = clip; R.setRenderTarget(rt); R.clear(); R.render(D.scene, vc); R.setRenderTarget(null); R.clippingPlanes = pc; R.toneMapping = tm; mesh.visible = true;
+  } };
+}
+
+// 圆角盒子：宽 w、高 h、深 d，圆角半径 r（棱边有高光，不像积木原型），seg 是圆角段数
+function rboxGeo(w, h, d, r = .05, seg = 3) {
+  const T = THREE, g = new T.BoxGeometry(w, h, d, seg * 2 + 1, seg * 2 + 1, seg * 2 + 1), p = g.attributes.position, n = g.attributes.normal, v = new T.Vector3(), c = new T.Vector3();
+  r = Math.min(r, w / 2, h / 2, d / 2); const S = [w, h, d];
+  for (let i = 0; i < p.count; i++) {
+    const a = [p.getX(i), p.getY(i), p.getZ(i)].map((x, k) => { const m = Math.round((x / S[k] + .5) * (seg * 2 + 1)), H = S[k] / 2, u = m <= seg ? -H + r * (1 - Math.cos(m / seg * Math.PI / 2)) * 1 : H - r * (1 - Math.cos((seg * 2 + 1 - m) / seg * Math.PI / 2)); return u; });
+    v.fromArray(a); c.set(clamp(a[0], -w / 2 + r, w / 2 - r), clamp(a[1], -h / 2 + r, h / 2 - r), clamp(a[2], -d / 2 + r, d / 2 - r)); v.sub(c);
+    if (v.lengthSq() > 1e-10) { v.normalize(); n.setXYZ(i, v.x, v.y, v.z); v.multiplyScalar(r); }
+    p.setXYZ(i, c.x + v.x, c.y + v.y, c.z + v.z);
+  }
+  const uv = g.attributes.uv, nf = p.count / 6;   // UV 跟着最终位置走，贴图才不会被圆角网格拉变形
+  for (let i = 0; i < p.count; i++) { const f = Math.floor(i / nf), x = p.getX(i) / w, y = p.getY(i) / h, z = p.getZ(i) / d; uv.setXY(i, .5 + [-z, z, x, x, x, -x][f], .5 + [y, y, -z, z, y, y][f]); }
+  return g;
+}
+
+// 画布贴图：fn(g, w, h) 在画布上画，返回 Three.js 贴图。o：{rx, ry 重复次数, srgb 颜色贴图 true（默认）、粗糙度和凹凸贴图写 false}
+function texFrom(w, h, fn, o = {}) {
+  const T = THREE, cv = mk(w, h); fn(cv.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(o.rx || 1, o.ry || 1); t.anisotropy = 8;
+  if (o.srgb !== false) t.colorSpace = T.SRGBColorSpace;
+  return t;
+}
+
+// 双骨 IK：根 a 到目标 b（Vector3），两段长 l1、l2，pole 是关节朝哪边弯（方向）。返回 {j 关节位置, e 末端位置}，够不到时伸直
+function ik2(a, b, l1, l2, pole) {
+  const d = b.clone().sub(a), L = clamp(d.length(), Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3); d.normalize();
+  const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), y = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+  const n = pole.clone().addScaledVector(d, -pole.dot(d)).normalize();
+  return { j: a.clone().addScaledVector(d, x).addScaledVector(n, y), e: a.clone().addScaledVector(d, L) };
+}
+
 // cannon-es：固定步长把物理推到 t 秒（每帧都从 0 重推，所以每帧只由 t 决定，结果可重复）。world 是 CANNON.World，step 是步长（默认 1/120 秒），bodies 推完就是 t 时刻的位置
 function physicsAt(world, t, step = 1 / 120) {
   const n = Math.round(t / step);

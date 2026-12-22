@@ -11,49 +11,22 @@
    "credit": "三维模型 Poly Haven（CC0）"
   },
   {
-   "file": "assets/view_01.jpg",
-   "kind": "照片",
-   "title": "多视角重建训练帧 #000（Blender 环绕渲染）",
-   "source": "https://polyhaven.com/a/marble_bust_01",
-   "license": "CC0 1.0",
-   "author": "Rico Cilliers / Poly Haven（由 reconstruct.py 渲染）",
-   "credit": "三维模型 Poly Haven（CC0）"
-  },
-  {
-   "file": "assets/view_02.jpg",
-   "kind": "照片",
-   "title": "多视角重建训练帧 #012（Blender 环绕渲染）",
-   "source": "https://polyhaven.com/a/marble_bust_01",
-   "license": "CC0 1.0",
-   "author": "Rico Cilliers / Poly Haven（由 reconstruct.py 渲染）",
-   "credit": "三维模型 Poly Haven（CC0）"
-  },
-  {
-   "file": "assets/view_03.jpg",
-   "kind": "照片",
-   "title": "多视角重建训练帧 #028（Blender 环绕渲染）",
-   "source": "https://polyhaven.com/a/marble_bust_01",
-   "license": "CC0 1.0",
-   "author": "Rico Cilliers / Poly Haven（由 reconstruct.py 渲染）",
-   "credit": "三维模型 Poly Haven（CC0）"
-  },
-  {
    "file": "assets/cameras.json",
    "kind": "数据",
-   "title": "36 个训练相机位姿、240 帧环绕轨迹与 AR 空间锚点（由 reconstruct.py 导出）",
+   "title": "环绕镜头 240 帧的相机位姿与空间锚点（由 reconstruct.py 导出）",
    "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-021",
    "license": "MIT（本仓库由 reconstruct.py 生成）",
    "author": "AI-Coding-Video",
-   "credit": "相机位姿与高斯点云由 Blender + Brush 生成"
+   "credit": "相机位姿由本仓库脚本生成"
   },
   {
-   "file": "assets/splats.bin",
+   "file": "assets/cloud.bin",
    "kind": "数据",
-   "title": "Brush v0.3.0 训练导出的 3D 高斯点云数据（由 36 张环绕视角重建）",
-   "source": "https://github.com/ArthurBrussee/brush",
-   "license": "CC0 1.0（基于 CC0 模型由 reconstruct.py 重建）",
-   "author": "AI-Coding-Video / Brush",
-   "credit": "3DGS 重建 Brush（Apache-2.0）"
+   "title": "彩色点云（约 90 万点，由 dense.py 从 orbit.mp4 逐帧双目匹配重建）",
+   "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-021",
+   "license": "CC0 1.0（基于 CC0 模型重建）",
+   "author": "AI-Coding-Video",
+   "credit": "点云由本仓库 dense.py 重建"
   },
   {
    "file": "assets/music.mp3",

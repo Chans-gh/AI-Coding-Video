@@ -1,13 +1,16 @@
-"""G-028 实景转粘土定格微缩重绘：童话木琴拨弦铺底、扫光变身音与轻快定格节拍"""
-from synth import pad, tick, pluck, bell, hz
+"""G-028：CC0 玩具感配乐；粘土一团团贴上去是密集的轻点，铺满时一声闷响，掀回照片一阵风声。时刻同 scene.js 的 G028。"""
+from pathlib import Path
+from synth import assets, load
 
 
 def score(m):
-    m.put(pad([hz(48), hz(52), hz(55)], m.dur, cutoff=1050), 0.0, .18)
-    m.put(bell(hz(76), 0.9), 1.50, .20)
-    melody = [72, 76, 79, 84, 79, 76, 74, 79, 76, 72]
-    for i, n in enumerate(melody):
-        t = 3.05 + i * 0.52
-        if t < m.dur - 0.2:
-            m.put(pluck(hz(n), 0.26), t, .19)
-            m.put(tick(m, 2100), t, .10)
+    here = Path(__file__).parent
+    assets(m, here, music=.62)
+    tick, swish, slam = (load(here / f"assets/sfx_{n}.mp3") for n in ("tick", "swish", "slam"))
+    m.put(tick, .2, .3)
+    for i in range(16):
+        m.put(tick, 1.58 + i / 12, .12 + .012 * i, -.7 + (i * 7 % 15) / 10)
+    m.put(slam, 3.05, .4)
+    for t in (4.05, 6.05, 8.3, 8.45):
+        m.put(tick, t, .26)
+    m.put(swish, 7.72, .4)

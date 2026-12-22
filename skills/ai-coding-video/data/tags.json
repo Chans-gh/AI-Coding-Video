@@ -99,7 +99,9 @@
     "Strudel": "pipeline",
     "NumPy": "library",
     "Pillow": "library",
-    "Skia": "library"
+    "Skia": "library",
+    "OpenCV": "library",
+    "SciPy": "library"
   },
   "files": {
     "canvas-2d": {
