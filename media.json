@@ -2151,6 +2151,36 @@
    "bytes": 1201673,
    "sha256": "aca72c02e87d09b68ab1ec256f04e03c7aba00844122ea6f7d2e570cc3ea8192"
   },
+  "C-216-16x9.mp4": {
+   "path": "samples/C-216/C-216-16x9.mp4",
+   "bytes": 7151377,
+   "sha256": "7e46b0607234175e5dea2d39e555270e9fafde34c480cd0d3abc20f388d5b2b4"
+  },
+  "C-216-9x16.mp4": {
+   "path": "samples/C-216/C-216-9x16.mp4",
+   "bytes": 6380450,
+   "sha256": "8fcc9dd97d3e3c171d3fe5ce53b985fd4adddcfa9680ff93a5f4dcfa284f5a37"
+  },
+  "C-217-16x9.mp4": {
+   "path": "samples/C-217/C-217-16x9.mp4",
+   "bytes": 8096496,
+   "sha256": "cf50896763cf1bb99e920fdd208f197ab73d8887dbead27fffbf95c26d351687"
+  },
+  "C-217-9x16.mp4": {
+   "path": "samples/C-217/C-217-9x16.mp4",
+   "bytes": 6417757,
+   "sha256": "38b8e15705bf1e16ffe34761885273220e16a53de48b5b97f40e8fac71bbed44"
+  },
+  "C-218-16x9.mp4": {
+   "path": "samples/C-218/C-218-16x9.mp4",
+   "bytes": 8085697,
+   "sha256": "144a85253c8b05d6b7ca9a3b59bd8008c4422aec6656f705d69bf37cbad07dca"
+  },
+  "C-218-9x16.mp4": {
+   "path": "samples/C-218/C-218-9x16.mp4",
+   "bytes": 6675858,
+   "sha256": "9819246a8c9dda78d1b3f0ed3bb4d4da8ce0ec7376e8640ca6b8a3fc92c44d3c"
+  },
   "G-001-16x9.mp4": {
    "path": "samples/G-001/G-001-16x9.mp4",
    "bytes": 3658548,
