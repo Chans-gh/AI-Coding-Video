@@ -98,6 +98,8 @@ Remotion 样片不走 `player.html`：`render.py` 认出目录里的 `scene.jsx`
 
 ## T 类、G 类样片
 
+先按[资产库调用规则](../asset-library/README.md)查已有素材。在本目录运行 `python3 tools/library.py find 关键词`。G 类可直接取图，也可在 `assets.json` 中按顺序指定多张生图参考。
+
 目录里比 C 类多两样：`assets/`（素材，画质优先不强压，常规合计不超过 20 MB、`meta.json` 声明 `"extended": true` 的加长高画质案例样片不超过 80 MB）和 `assets.json`（素材清单：每份的文件、种类、出处链接、许可，G 类另记模型名、参数和提示词；字段见 `tools/assets.py` 开头）。
 
 ```bash

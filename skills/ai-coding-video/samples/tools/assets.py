@@ -9,6 +9,7 @@
 
 assets.json 是 {"items": [...]}，每份素材一项：
   file      放在哪（相对样片目录，assets/ 下）
+  library   G 类直接取库图，如 prop/laptop#side。生成时用 references 数组按顺序引用 library:资产ID 或 assets/ 文件
   kind      素材种类：T 类 录像 / 录屏 / 照片 / 数据，G 类 生图（含语言模型写的 SVG）/ 生视频 / 语音合成（G 类的旁白记这个）；声音另记 旁白 / 原声 / 配乐 / 音效
   下载的（T 类素材、公开曲库的配乐音效）：source 出处页面、download 文件地址、license 许可、author 作者、credit 署名
   生成的（G 类素材、旁白）：model 模型名、prompt 提示词（语音写 text、voice 公开音色）、params 参数、ref 首帧图（相对样片目录）、last 尾帧图（首尾帧生视频，和 ref 一起写）
@@ -47,6 +48,7 @@ from pathlib import Path
 from PIL import Image
 
 import gen
+import library
 
 SAMPLES = Path(__file__).resolve().parent.parent
 OUT = SAMPLES / "out"
@@ -274,8 +276,8 @@ def dirty(f):
     """查进仓库的文件还有没有元数据：图片看 EXIF/ICC/文字块，音视频看容器和流的标签"""
     ext = f.suffix.lower()
     if ext in IMG:
-        im = Image.open(f)
-        keys = set(im.info) - {"jfif", "jfif_version", "jfif_unit", "jfif_density", "dpi", "progressive", "progression", "aspect"}
+        with Image.open(f) as im:
+            keys = set(im.info) - {"jfif", "jfif_version", "jfif_unit", "jfif_density", "dpi", "progressive", "progression", "aspect"}
         return sorted(keys)
     if ext in VID | AUD:
         d = json.loads(run(["ffprobe", "-v", "error", "-show_entries", "format_tags:stream_tags", "-of", "json", str(f)]))
@@ -299,19 +301,78 @@ def job_id(item):
     return re.sub(r"\W", "_", Path(item["file"]).stem)
 
 
+def image_references(sid, d, item):
+    """多图生图用有序 references。兼容旧清单的单 ref 和视频的 ref + last。"""
+    refs = item.get("references") or []
+    if not isinstance(refs, list) or not all(isinstance(r, str) for r in refs):
+        raise ValueError("references 应为图片路径数组")
+    if refs and (item.get("last") or Path(item["file"]).suffix.lower() in VID):
+        raise ValueError("视频首尾帧请用 ref 和 last，不能传多图 references")
+    if not refs and item.get("ref"):
+        refs = [item["ref"]]
+        if item.get("last"):
+            refs.append(item["last"])
+    paths, origins = [], []
+    for ref in refs:
+        if ref.startswith("library:"):
+            if not sid.startswith("G-") or Path(item["file"]).suffix.lower() in VID:
+                raise ValueError("库图只用于 G 类生图。视频请用单镜头关键帧")
+            path, origin, _ = library.resolve(ref[len("library:"):])
+            origins.append(origin)
+        else:
+            path = (d / ref).resolve()
+            if not path.is_relative_to((d / "assets").resolve()) or not path.is_file():
+                raise ValueError(f"参考图缺失或路径不在 assets/ 内 {ref}")
+        paths.append(str(path))
+    return paths, origins
+
+
 def gen_visual(sid, d, item):
     """生图 / 生视频；返回生成的原始文件（在 out/gen/<编号>/ 下，不进仓库）"""
     ext = Path(item["file"]).suffix.lower()
     kind = "video" if ext in VID else "svg" if ext == SVG else "image"
     job = {"model": item["model"], "prompt": item["prompt"], "params": item.get("params", {})}
-    if item.get("ref"):
-        job["refs"] = [str((d / item["ref"]).resolve())]
-        if item.get("last"):                                             # 首尾帧：refs 第 2 张是尾帧
-            job["refs"].append(str((d / item["last"]).resolve()))
+    refs, origins = image_references(sid, d, item)
+    if refs:
+        job["refs"] = refs
     res = gen.generate(kind, sid, job_id(item), job)
     if res is None:
         raise Skipped(gen.missing(kind))
+    if origins:
+        item["library_sources"] = origins
+    else:
+        item.pop("library_sources", None)
     return res[0]
+
+
+def from_library(sid, item, dest, d):
+    if not sid.startswith("G-") or dest.suffix.lower() not in IMG:
+        raise ValueError("本批库图供 G 类图片使用，不能当作实拍素材")
+    if not dest.resolve().is_relative_to((d / "assets").resolve()):
+        raise ValueError("库图只能写入样片 assets/ 目录")
+    if any(item.get(k) for k in ("download", "record", "references", "ref", "last")):
+        raise ValueError("直接取图的 library 不能与下载、录屏或生成参考图混用")
+    path, origin, card = library.resolve(item["library"])
+    prep(path, dest, item.get("prep", {}))
+    item.update(kind="生图", model="asset-library", prompt=card["prompt"],
+                library_sources=[origin], license=library.catalog()["usage"],
+                credit="资产库 · " + card["name"])
+
+
+def check_library_sources(item):
+    refs = item.get("references") or [item.get("ref", ""), item.get("last", "")]
+    keys = [r[len("library:"):] for r in refs if isinstance(r, str) and r.startswith("library:")]
+    if item.get("library"):
+        keys.insert(0, item["library"])
+    recorded = item.get("library_sources", [])
+    if keys != [s["id"] for s in recorded]:
+        raise ValueError("库图引用与已生成文件的来源不符，请核对文件名及引用，按需用 --only 和 --force 重做")
+    if keys and (library.ROOT / "catalog.json").is_file():
+        data = library.catalog()
+        for key, source in zip(keys, recorded):
+            entry, _, box = library.lookup(data, key)
+            if library.provenance(key, entry, box) != source:
+                raise ValueError(f"母版版本或裁切已变化 {key}，请核对后重做")
 
 
 def raw_video(sid, raws, of):
@@ -514,7 +575,10 @@ def build(sid, only=None, force=False, check=False):
             continue
         if not check and (force or not dest.exists()):
             try:
-                if it.get("model") and it.get("text"):
+                if it.get("library"):
+                    from_library(sid, it, dest, d)
+                    changed = True
+                elif it.get("model") and it.get("text"):
                     raw, lines = gen_speech(sid, d, it)
                     prep(raw, dest, {**it.get("prep", {}), "mono": True})
                     it["dur"] = round(duration(dest), 3)
@@ -524,8 +588,10 @@ def build(sid, only=None, force=False, check=False):
                 elif it.get("of"):
                     prep(raw_video(sid, raws, it["of"]), dest, it.get("prep", {}))
                 elif it.get("model"):
+                    previous = it.get("library_sources")
                     raws[it["file"]] = gen_visual(sid, d, it)
                     prep(raws[it["file"]], dest, it.get("prep", {}))
+                    changed |= previous != it.get("library_sources")
                 elif it.get("record"):
                     raw, it["cursor"] = record(sid, it)
                     prep(raw, dest, it.get("prep", {}))
@@ -545,6 +611,10 @@ def build(sid, only=None, force=False, check=False):
                 print(f"✗ {it['file']}：{e}"); ok = False; continue
         if not dest.exists():
             print(f"✗ {it['file']}：不存在"); ok = False; continue
+        try:
+            check_library_sources(it)
+        except (KeyError, ValueError, OSError) as e:
+            print(f"✗ {it['file']}：{e}"); ok = False; continue
         bad = dirty(dest)
         size = dest.stat().st_size
         total += size
