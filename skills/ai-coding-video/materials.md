@@ -14,6 +14,10 @@ T 类、G 类按**内容类型**分（用户要做的是哪种视频），同一
 
 ## 怎么做（不管用哪家服务）
 
+**新样片先查资产库。** 用户指定素材优先。分镜时从样片工具目录运行 `python3 tools/library.py find 关键词`，用 `show 资产ID` 查看角色身份、造型、提示词和裁切名。库默认在仓库根目录的 `asset-library/`，单装 Skill 时用 `AICV_LIBRARY` 指向已有库。找不到适配素材才补充。当前库图用于 G 类，T 类仍需真实来源。生成图不可冒充实拍。
+
+在 `assets.json` 直接取图可用 `{"file":"assets/host.png","library":"character/real-female-b2#upper"}`。生图参考可用 `"references":["library:character/real-female-b2#upper","library:prop/laptop"]`，按顺序说明各图职责。视频用已生成的单镜头关键帧做 `ref`，不要直接传多视图。执行下方素材工具后核对 `library_sources` 和授权记录。
+
 1. **先列素材清单**：每份素材一行，写清文件、种类、出处或生成参数、许可、在片子里的哪几秒用。本库的样片用 `assets.json` 记，字段见 [samples/tools/assets.py](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/tools/assets.py) 开头的说明。
 2. **统一处理再进代码**：视频统一帧率（本库是 30 帧/秒）、去掉声音另存；图片缩到用得着的大小；数据只留要用的列和行。代码按帧取素材：第 k 帧取素材里的第 k 帧，不边播边拿，这样每帧只由时间 t 决定，同一份代码每次出的片子都一样。
 3. **剪辑和动效写在代码里**：镜头从素材哪一秒开始、放多快，写成一张表；字幕时刻从语音合成返回的逐字时间里算出来，不手对。

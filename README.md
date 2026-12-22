@@ -115,6 +115,8 @@ Node.js 18 以上、Python 3（Playwright 并装好 Chromium、Pillow、numpy、
 
 ## 仓库结构
 
+制作样片先查[资产库与调用规则](asset-library/README.md)，也可以直接浏览[母版图册](asset-library/gallery.md)。
+
 ```
 skills/ai-coding-video/   Skill 本体（唯一正本；其中 samples/、packs/ 是从下面两处同步来的代码，随 Skill 安装）
 samples/                  1 级样片：每种风格的渲染代码、出片脚本和截图；T 类、G 类另带素材 assets/ 和清单 assets.json
@@ -131,6 +133,8 @@ AGENTS.md                 给在本仓库里干活的 AI 助手看的约定
 ```
 
 ## 许可
+
+资产库的母版、卡片及裁图单独按[资产库使用范围](asset-library/README.md#维护与范围)处理。
 
 [MIT](LICENSE)。文字、代码和本仓库渲染的样片都适用；T 类、G 类样片的素材（`samples/<编号>/assets/`）按各自 `assets.json` 里逐份记的许可（公共领域、CC0，或随本仓库按 MIT 发布的 AI 生成素材）。风格提示词由整理者用自己的话写成，参考来源见 [sources.md](skills/ai-coding-video/sources.md)；缩略图和样片都由本仓库的代码渲染，不收录第三方的成片和截图；T 类用到的公共领域素材也经代码合成后才出片。「致敬风格」里提到的作品名和作者名归各自权利人所有，本仓库与他们没有关联，样片里的角色和场景都是原创的。
 

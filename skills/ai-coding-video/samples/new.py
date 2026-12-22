@@ -7,7 +7,7 @@
   1. scene.js 第一行写一句「怎么画的」（介绍页会用），再写 init() 和 draw()；函数速查见 API.md
   2. sound.py 写 score(m)
   3. meta.json 填英文名、英文描述，按实际用到的技术改 tech（标签只能用 Skill 的 data/tags.json 里有的）
-  T 类、G 类先填 assets.json，跑 python3 tools/assets.py <编号> 下载或生成素材
+  T 类、G 类先查资产库，填 assets.json，跑 python3 tools/assets.py <编号> 取图、下载或生成素材
   4. python3 batch.py <编号> --quick 看效果，满意了去掉 --quick 出片
 """
 import json
@@ -122,6 +122,7 @@ def main():
                                     ensure_ascii=False, indent=2) + "\n",
         }
         if tg:
+            print("先查素材：python3 tools/library.py find 关键词。库内生成图用于 G 类，T 类须核实真实来源。")
             files["assets.json"] = json.dumps(ASSETS_TG, ensure_ascii=False, indent=2) + "\n"
         made = []
         for name, txt in files.items():
