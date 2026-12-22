@@ -1,235 +1,38 @@
-// G-037 活动宣传与会后回顾双版联展（6 镜快节奏双阶段版）：
-// 镜1 (0-2.4s) 会前大字日期海报 + 动态倒计时环 → 镜2 (2.4-5.2s) 三轨议程瀑布流卡片 → 镜3 (5.2-7.4s) 报名行动号召 + SVG 模拟二维码席位卡 → 镜4 (7.4-10.0s) 章节闪切进入会后主会场回顾 → 镜5 (10.0-12.4s) 工作坊+开源展台快节奏双联切镜 → 镜6 (12.4-15.0s) 三图拼贴总结墙 + 参会数据落版，全程标注「AI 示意画面 · 非真实拍摄现场」
+// G-037 活动宣传与会后回顾双版联展：同一套图形语言讲活动前后两件事。前半是动态海报，日期 10.18 由长条、圆环、光圈这些几何形拼成并一直在转，三条整高色栏报议程，念到哪一场哪一栏撑开；门票落下，连同整张海报沿锯齿线撕成两半，露出后面的会场照片；后半换成满屏照片加巨大数字（520 位创作者、46 件作品），最后三张照片和两个数字拼成一面色块墙。
+const G037 = { cols: 3.1, tix: 5.3, tear: 5.92, n520: 6.72, work: 7.42, n46: 8.18, wall: 9.02 };   // 转场时刻，和旁白对齐；sound.py 同表
 scene({
-  id: 'G-037',
-  name: '活动宣传与会后回顾双版联展',
-  dur: 15,
-  still: 13.4,
-  dom: true,
-  fonts: ['Noto Sans SC', 'JetBrains Mono'],
-
-  async init() {
-    const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const [imgStage, imgWork, imgDemo] = await Promise.all([
-      loadImage('recap_stage.jpg'),
-      loadImage('recap_workshop.jpg'),
-      loadImage('recap_demo.jpg'),
-    ]);
-    const vo = A.items.find(it => it.kind === '语音合成') || {};
-    const voAt = Number(vo.at || 0.35);
-    const voLines = (vo.lines || []).map(l => ({ t0: voAt + l.t0, t1: voAt + l.t1, text: l.text }));
-
-    function drawCover(ctx, src, cw, ch, zoom, dx, dy) {
-      const sw = src.naturalWidth || 1280, sh = src.naturalHeight || 720;
-      const scale = Math.max(cw / sw, ch / sh) * zoom;
-      const dw = sw * scale, dh = sh * scale;
-      ctx.drawImage(src, (cw - dw) / 2 + dx, (ch - dh) / 2 + dy, dw, dh);
-    }
-
-    STAGE.innerHTML = '';
-    STAGE.style.background = 'radial-gradient(circle at 80% 15%, #2d1e66 0%, #0e1024 55%, #060712 100%)';
-    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
-    STAGE.style.color = '#f8fafc';
-    STAGE.style.overflow = 'hidden';
-
-    const padX = (LAND ? 52 : 32) * sc;
-
-    // 顶部双阶段指示
-    const topBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 24 : 42) * sc}px`,
-        display: 'flex', flexDirection: 'row',
-        justifyContent: 'flex-start', alignItems: 'center',
-        gap: `${8 * sc}px`, zIndex: '35',
-      },
-    });
-    const tabs = el('div', { style: { display: 'flex', gap: `${8 * sc}px` } }, topBar);
-    const tabA = el('div', { style: { padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px', background: '#7c3aed', color: '#fff', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, tabs, 'PART A · 会前报名宣传');
-    const tabB = el('div', { style: { padding: `${5 * sc}px ${14 * sc}px`, borderRadius: '999px', background: 'rgba(15,23,42,0.8)', border: '1px solid rgba(148,163,184,0.3)', color: '#94a3b8', fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900' } }, tabs, 'PART B · 会后现场回顾');
-
-    const stage = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${(LAND ? 82 : 104) * sc}px`, bottom: `${(LAND ? 120 : 196) * sc}px`,
-        overflow: 'hidden',
-      },
-    });
-
-    // ==================== 镜 1 (0-2.4s)：会前巨型日期海报钩子 ====================
-    const s1 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
-        background: 'radial-gradient(circle at 30% 40%, rgba(124,58,237,0.38), rgba(10,12,28,0.95) 68%)',
-        border: '1.5px solid rgba(167,139,250,0.45)', display: 'flex', flexDirection: 'column',
-        alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: `${28 * sc}px`,
-      },
-    }, stage);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 20 : 16) * sc}px`, fontWeight: '900', color: '#38bdf8', letterSpacing: '0.2em' } }, s1, 'SHANGHAI · 2026.10.18 · OPEN REGISTRATION');
-    el('div', { style: { fontSize: `${(LAND ? 68 : 48) * sc}px`, fontWeight: '900', marginTop: `${10 * sc}px`, background: 'linear-gradient(90deg, #fff, #c4b5fd, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } }, s1, '开放代码影像日');
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 26 : 20) * sc}px`, fontWeight: '800', color: '#e2e8f0', marginTop: `${6 * sc}px`, letterSpacing: '0.1em' } }, s1, 'OPEN CODE VIDEO DAY 2026');
-    const cdPill = el('div', {
-      style: { marginTop: `${22 * sc}px`, padding: `${10 * sc}px ${22 * sc}px`, borderRadius: '999px', background: 'rgba(124,58,237,0.28)', border: '1.5px solid #a78bfa', fontFamily: '"JetBrains Mono", monospace', fontSize: `${16 * sc}px`, fontWeight: '900', color: '#fde047' },
-    }, s1, '● 免费报名开启 · 3 大主题赛道 + 实战工作坊');
-
-    // ==================== 镜 2 (2.4-5.2s)：三轨议程瀑布流卡片 ====================
-    const s2 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
-        background: 'linear-gradient(155deg, rgba(16,22,46,0.96), rgba(8,10,22,0.98))',
-        border: '1.5px solid rgba(56,189,248,0.4)', padding: `${(LAND ? 28 : 18) * sc}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', opacity: '0',
-      },
-    }, stage);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, s2, 'FULL-DAY SCHEDULE · 三轨硬核议程一览');
-    const trGrid = el('div', { style: { display: 'grid', gridTemplateColumns: LAND ? 'repeat(3, 1fr)' : '1fr', gap: `${16 * sc}px`, flex: '1', margin: `${14 * sc}px 0` } }, s2);
-    const tracks = [
-      { tm: '09:30 · TRACK A', col: '#a78bfa', t: '主会场 Keynote', d: '代码驱动视频生产管线、多画幅自适应与确定性渲染实践' },
-      { tm: '13:30 · TRACK B', col: '#38bdf8', t: '实战工作坊', d: '现场 15 分钟写出 CSV 热更新数据短片与自动化质检脚本' },
-      { tm: '16:00 · TRACK C', col: '#34d399', t: '开源作品展', d: '40+ 创作者短剧、二维动漫与三维引擎作品沉浸体验' },
-    ];
-    const trCards = tracks.map(tr => {
-      const c = el('div', {
-        style: { padding: `${18 * sc}px`, borderRadius: `${16 * sc}px`, background: 'rgba(15,23,42,0.88)', border: `1.5px solid ${tr.col}88`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' },
-      }, trGrid);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', color: tr.col } }, c, tr.tm);
-      el('div', { style: { fontSize: `${(LAND ? 24 : 20) * sc}px`, fontWeight: '900', marginTop: `${6 * sc}px` } }, c, tr.t);
-      el('div', { style: { fontSize: `${14 * sc}px`, color: '#cbd5e1', lineHeight: '1.55', marginTop: `${6 * sc}px` } }, c, tr.d);
-      return c;
-    });
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, color: '#94a3b8' } }, s2, 'VENUE: 上海开源影像中心 · 免费向社区开发者与创作者开放');
-
-    // ==================== 镜 3 (5.2-7.4s)：报名行动号召 + 矢量模拟二维码席位卡 ====================
-    const s3 = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
-        background: 'linear-gradient(135deg, #1e1b4b, #0f172a)', border: '2px solid #8b5cf6',
-        display: 'flex', flexDirection: LAND ? 'row' : 'column', alignItems: 'center', justifyContent: 'center',
-        gap: `${(LAND ? 48 : 22) * sc}px`, padding: `${28 * sc}px`, opacity: '0',
-      },
-    }, stage);
-    const qrSvg = el('svg:svg', { viewBox: '0 0 120 120', style: { width: `${(LAND ? 190 : 150) * sc}px`, height: `${(LAND ? 190 : 150) * sc}px`, background: '#fff', padding: '10px', borderRadius: `${14 * sc}px`, flexShrink: '0' } }, s3);
-    // 确定性装饰模拟二维码块
-    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
-      const corner = (r < 3 && c < 3) || (r < 3 && c > 6) || (r > 6 && c < 3);
-      if (corner || ((r * 7 + c * 13) % 3 === 0)) {
-        el('svg:rect', { x: String(c * 12 + 1), y: String(r * 12 + 1), width: '10', height: '10', rx: '2', fill: '#0f172a' }, qrSvg);
-      }
-    }
-    const ctaR = el('div', { style: { textAlign: LAND ? 'left' : 'center' } }, s3);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#fde047' } }, ctaR, 'LIMITED 500 SEATS · 扫码快速预约');
-    el('div', { style: { fontSize: `${(LAND ? 40 : 32) * sc}px`, fontWeight: '900', marginTop: `${6 * sc}px` } }, ctaR, '立即锁定 10 月 18 日席位');
-    el('div', { style: { fontSize: `${16 * sc}px`, color: '#cbd5e1', marginTop: `${8 * sc}px` } }, ctaR, '扫码登记即可获取全套开源课程代码模板与工作坊资料');
-
-    // ==================== 镜 4 & 镜 5 (7.4-12.4s)：会后回顾单镜 + 工作坊/展台快节奏双联画廊 ====================
-    const sRecap = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`, overflow: 'hidden',
-        border: '1.5px solid rgba(56,189,248,0.5)', opacity: '0', zIndex: '18',
-      },
-    }, stage);
-    const cw = LAND ? 1280 : 720, ch = LAND ? 680 : 940;
-    const rcan = el('canvas', { width: String(cw), height: String(ch), style: { width: '100%', height: '100%', display: 'block' } }, sRecap);
-    const rctx = rcan.getContext('2d');
-    el('div', { style: { position: 'absolute', inset: '0', background: 'linear-gradient(180deg, rgba(6,7,18,0.12) 0%, rgba(6,7,18,0.82) 100%)', pointerEvents: 'none' } }, sRecap);
-    const rCap = el('div', { style: { position: 'absolute', left: `${26 * sc}px`, right: `${26 * sc}px`, bottom: `${22 * sc}px`, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' } }, sRecap);
-    const rLeft = el('div', {}, rCap);
-    const rTag = el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, rLeft, 'RECAP 01 · MAIN KEYNOTE');
-    const rTitle = el('div', { style: { fontSize: `${(LAND ? 34 : 26) * sc}px`, fontWeight: '900', marginTop: `${4 * sc}px` } }, rLeft, '主会场主题分享 · 满座开讲');
-
-    // ==================== 镜 6 (12.4-15.0s)：三图拼贴总结墙 + 参会数据落版 ====================
-    const sWall = el('div', {
-      style: {
-        position: 'absolute', inset: '0', borderRadius: `${22 * sc}px`,
-        background: 'linear-gradient(155deg, rgba(12,18,38,0.98), rgba(6,8,18,0.99))',
-        border: '1.5px solid rgba(56,189,248,0.45)', padding: `${(LAND ? 24 : 16) * sc}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: `${14 * sc}px`, opacity: '0', zIndex: '22',
-      },
-    }, stage);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '900', color: '#38bdf8' } }, sWall, 'POST-EVENT RECAP SUMMARY · 会后回顾全景墙');
-    const col3 = el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px`, flex: '1', minHeight: '0' } }, sWall);
-    [
-      { src: asset('recap_stage.jpg'), lb: '主会场 Keynote' },
-      { src: asset('recap_workshop.jpg'), lb: '实战工作坊' },
-      { src: asset('recap_demo.jpg'), lb: '开源作品展台' },
-    ].forEach(it => {
-      const f = el('div', { style: { position: 'relative', borderRadius: `${14 * sc}px`, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)' } }, col3);
-      el('img', { src: it.src, style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } }, f);
-      el('div', { style: { position: 'absolute', left: `${10 * sc}px`, bottom: `${10 * sc}px`, padding: `${4 * sc}px ${10 * sc}px`, borderRadius: `${6 * sc}px`, background: 'rgba(6,8,18,0.82)', fontSize: `${13 * sc}px`, fontWeight: '800' } }, f, it.lb);
-    });
-    const stats = el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${12 * sc}px` } }, sWall);
-    [['520+ 人', '参会开发者与创作者'], ['46 件', '现场共创开源影像作品'], ['98%', '工作坊综合满意度']].forEach(([v, k]) => {
-      const b = el('div', { style: { padding: `${12 * sc}px ${16 * sc}px`, borderRadius: `${12 * sc}px`, background: 'rgba(30,41,59,0.75)', border: '1px solid rgba(56,189,248,0.3)', textAlign: 'center' } }, stats);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 28 : 22) * sc}px`, fontWeight: '900', color: '#fde047' } }, b, v);
-      el('div', { style: { fontSize: `${12 * sc}px`, color: '#cbd5e1', marginTop: `${2 * sc}px` } }, b, k);
-    });
-
-    const capBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 22 : 48) * sc}px`,
-        padding: `${13 * sc}px ${22 * sc}px`, borderRadius: `${14 * sc}px`,
-        background: 'rgba(9,14,28,0.92)', border: '1px solid rgba(148,163,184,0.28)',
-        fontSize: `${(LAND ? 25 : 26) * sc}px`, fontWeight: '800', textAlign: 'center', color: '#f8fafc', zIndex: '35',
-      },
-    });
-
-    this.ctx = { imgStage, imgWork, imgDemo, rctx, cw, ch, drawCover, tabA, tabB, s1, s2, trCards, s3, sRecap, rTag, rTitle, sWall, capBar, voLines };
-  },
-
-  async draw(ctx, t) {
-    const s = this.ctx;
-    const isB = t >= 7.4;
-    s.tabA.style.background = isB ? 'rgba(15,23,42,0.8)' : '#7c3aed';
-    s.tabA.style.color = isB ? '#94a3b8' : '#fff';
-    s.tabB.style.background = isB ? '#0284c7' : 'rgba(15,23,42,0.8)';
-    s.tabB.style.color = isB ? '#fff' : '#94a3b8';
-
-    const p2 = eInOutCubic(clamp((t - 2.2) / 0.4, 0, 1));
-    const p3 = eInOutCubic(clamp((t - 5.0) / 0.4, 0, 1));
-    const p4 = eInOutCubic(clamp((t - 7.25) / 0.4, 0, 1));
-    const p6 = eInOutCubic(clamp((t - 12.25) / 0.45, 0, 1));
-
-    s.s1.style.opacity = String(1 - p2);
-    s.s1.style.transform = `scale(${(1.0 + t * 0.025).toFixed(4)})`;
-    s.s2.style.opacity = String(p2 * (1 - p3));
-    s.s3.style.opacity = String(p3 * (1 - p4));
-    s.s3.style.transform = `scale(${(0.96 + p3 * 0.04 + Math.max(0, t - 5.2) * 0.015).toFixed(4)})`;
-    s.sRecap.style.opacity = String(p4 * (1 - p6));
-    s.sWall.style.opacity = String(p6);
-    s.sWall.style.transform = `scale(${(0.96 + p6 * 0.04 + Math.max(0, t - 12.4) * 0.008).toFixed(4)})`;
-
-    if (p2 > 0.01 && p3 < 0.99) {
-      s.trCards.forEach((c, i) => {
-        const tp = eOutCubic(clamp((t - (2.45 + i * 0.35)) / 0.45, 0, 1));
-        c.style.opacity = String(tp);
-        c.style.transform = `translateY(${((1 - tp) * 20).toFixed(1)}px)`;
-      });
-    }
-
-    if (p4 > 0.01 && p6 < 0.99) {
-      s.rctx.clearRect(0, 0, s.cw, s.ch);
-      if (t < 10.0) {
-        const p = clamp((t - 7.4) / 2.6, 0, 1);
-        s.drawCover(s.rctx, s.imgStage, s.cw, s.ch, 1.03 + p * 0.10, -p * 24, 0);
-        s.rTag.textContent = 'RECAP 01 · MAIN KEYNOTE';
-        s.rTitle.textContent = '主会场主题分享 · 520 位开发者齐聚';
-      } else {
-        // 镜 5：工作坊 + 展台双联分屏动感剪辑
-        const p = clamp((t - 10.0) / 2.4, 0, 1);
-        const halfW = s.cw / 2;
-        s.rctx.save(); s.rctx.beginPath(); s.rctx.rect(0, 0, halfW - 4, s.ch); s.rctx.clip();
-        s.drawCover(s.rctx, s.imgWork, halfW, s.ch, 1.05 + p * 0.10, -p * 18, 0);
-        s.rctx.restore();
-        s.rctx.save(); s.rctx.beginPath(); s.rctx.rect(halfW + 4, 0, halfW - 4, s.ch); s.rctx.clip();
-        s.rctx.translate(halfW, 0);
-        s.drawCover(s.rctx, s.imgDemo, halfW, s.ch, 1.05 + p * 0.10, p * 18, 0);
-        s.rctx.restore();
-        s.rTag.textContent = 'RECAP 02 & 03 · WORKSHOP + DEMO GALLERY';
-        s.rTitle.textContent = '实战工作坊 × 46 件开源影像作品互动展';
-      }
-    }
-
-    const cur = s.voLines.find(l => t >= l.t0 - 0.1 && t <= l.t1 + 0.5) || s.voLines[s.voLines.length - 1];
-    s.capBar.textContent = cur ? cur.text : '';
-  },
+  id: 'G-037', name: '活动宣传与会后回顾双版联展', dur: 10, still: 1.9,
+  text: '开放代码影像日始边报名主会场工作坊作品展大屏分享动手做片逛展玩回顾位创作者共件一起做出来入场券号，。',
+  fonts: ["900 200px 'Noto Sans SC'", "400 400px 'Bebas Neue'"],
+  async init() { const [stage, work, demo] = await Promise.all(['recap_stage.jpg', 'recap_workshop.jpg', 'recap_demo.jpg'].map(loadImage)); const pre = document.createElement('canvas'); pre.width = W; pre.height = H; return { stage, work, demo, pre }; },
+  draw(ctx, t, s) {
+    const u = SHORT / 1080, T = G037, B = '#2B3BFF', CO = '#FF5A3C', LE = '#FFD91A', CR = '#FFF6E4', K = '#121212', PK = '#FF9CC8', SC = "'Noto Sans SC'";
+    const X = (g, f, c, str, x, y, al = 'left', bl = 'alphabetic') => { g.font = f; g.fillStyle = c; g.textAlign = al; g.textBaseline = bl; g.fillText(str, x, y); }, circ = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.fill(); };
+    const pop = (a, d = .45) => eOutBack(clamp((t - a) / d), 1.3), out = (a, d = .5) => eOutExpo(clamp((t - a) / d));
+    // 几何数字：1 是带斜切头的长条，0 是转动的胶片盘，8 是两只反向转的光圈
+    const one = (g, x, y, w, h, c, k) => { g.fillStyle = c; g.beginPath(); const yy = y + h * (1 - k); g.moveTo(x, yy + w * .55); g.lineTo(x + w, yy); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.fill(); };
+    const reel = (g, x, y, r, c, c2, k, a) => { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.rotate(a); circ(g, 0, 0, r, c); for (let i = 0; i < 6; i++) circ(g, Math.cos(i * TAU / 6) * r * .73, Math.sin(i * TAU / 6) * r * .73, r * .135, c2); circ(g, 0, 0, r * .47, c2); g.rotate(-a); g.fillStyle = CO; const q = r * .27 * (1 + .1 * Math.sin(t * 9)); g.beginPath(); g.moveTo(-q * .7, -q); g.lineTo(q * 1.05, 0); g.lineTo(-q * .7, q); g.fill(); g.restore(); };
+    const iris = (g, x, y, r, c, c2, k, a) => { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); circ(g, 0, 0, r, c); g.rotate(a); const q = r * (.42 + .1 * Math.sin(t * 3)); g.fillStyle = c2; g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(Math.cos(i * TAU / 6) * q, Math.sin(i * TAU / 6) * q); g.fill(); g.strokeStyle = c2; g.lineWidth = r * .045; for (let i = 0; i < 6; i++) { const p = i * TAU / 6; g.beginPath(); g.moveTo(Math.cos(p) * q, Math.sin(p) * q); g.lineTo(Math.cos(p + 1.02) * r * 1.01, Math.sin(p + 1.02) * r * 1.01); g.stroke(); } g.restore(); };
+    const poster = g => { g.fillStyle = B; g.fillRect(0, 0, W, H); const drift = t * 26 * u; g.save(); g.globalAlpha = .28; g.fillStyle = '#1420C8'; for (let i = -2; i < 16; i++) { const x = i * 190 * u + drift; g.beginPath(); g.moveTo(x, H); g.lineTo(x + 95 * u, H); g.lineTo(x + 95 * u + H * .5, 0); g.lineTo(x + H * .5, 0); g.fill(); } g.restore();
+      const spin = t * 1.5 + 5 * Math.exp(-t * 2.5); if (LAND) { const y = 70 * u, h = 650 * u, mid = y + h / 2; one(g, 84 * u, y, 176 * u, h, CR, out(.0)); reel(g, 640 * u, mid, h / 2, CR, B, pop(.1), spin); circ(g, 1064 * u, y + h - 74 * u - 260 * u * Math.abs(Math.sin(clamp((t - .3) / .9) * Math.PI * 2)) * (1 - clamp((t - .3) / .9)), 74 * u * pop(.25, .2), CO); one(g, 1192 * u, y, 176 * u, h, LE, out(.2)); iris(g, 1624 * u, y + 176 * u, 178 * u, LE, B, pop(.3), -spin); iris(g, 1624 * u, y + h - 178 * u, 206 * u, LE, B, pop(.38), spin); }
+      else { const h = 600 * u; one(g, 70 * u, 90 * u, 180 * u, h, CR, out(0)); reel(g, 660 * u, 390 * u, h / 2, CR, B, pop(.1), spin); circ(g, 985 * u, 664 * u - 240 * u * Math.abs(Math.sin(clamp((t - .3) / .9) * Math.PI * 2)) * (1 - clamp((t - .3) / .9)), 62 * u * pop(.25, .2), CO); one(g, 70 * u, 750 * u, 180 * u, h, LE, out(.2)); iris(g, 600 * u, 750 * u + 162 * u, 164 * u, LE, B, pop(.3), -spin); iris(g, 600 * u, 750 * u + h - 178 * u, 196 * u, LE, B, pop(.38), spin); }
+      const str = '开放代码影像日', z = (LAND ? 168 : 136) * u, x0 = (LAND ? 80 : 64) * u, yb = LAND ? 960 * u : 1580 * u; for (let i = 0; i < str.length; i++) { const k = out(1.28 + i * .06, .45); g.save(); g.beginPath(); g.rect(0, yb - z * 1.02, W, z * 1.24); g.clip(); X(g, `900 ${z}px ${SC}`, '#fff', str[i], x0 + i * z * 1.01, yb + (1 - k) * z * 1.2); g.restore(); }
+      const kb = pop(2.2, .3); if (kb > 0) { const bw = (LAND ? 440 : 952) * u, bh = (LAND ? 160 : 170) * u, bx = LAND ? W - 84 * u - bw : 64 * u, by = LAND ? 830 * u : 1670 * u; g.save(); g.translate(bx + bw / 2, by + bh / 2); g.scale(kb, kb); g.fillStyle = CO; g.fillRect(-bw / 2, -bh / 2, bw, bh); X(g, `900 ${(LAND ? 88 : 108) * u}px ${SC}`, '#fff', '开始报名', 0, 6 * u, 'center', 'middle'); g.restore(); } };
+    // 三条色栏
+    const ICON = [(g, r) => { for (let i = 0; i < 7; i++) { const hh = r * (.35 + .65 * Math.abs(Math.sin(t * 5.3 + i * 1.1)) * (1 - Math.abs(i - 3) * .14)); g.fillStyle = CR; rr(g, (i - 3) * r * .3 - r * .1, -hh, r * .2, hh * 2, r * .1); g.fill(); } }, (g, r) => { const o = r * (.5 + .22 * Math.sin(t * 6)); g.strokeStyle = K; g.lineWidth = r * .22; g.lineCap = 'butt'; g.lineJoin = 'miter'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * o, -r * .72); g.lineTo(d * (o + r * .55), 0); g.lineTo(d * o, r * .72); g.stroke(); } if (Math.floor(t * 5) % 2) { g.fillStyle = K; g.fillRect(-r * .09, -r * .55, r * .18, r * 1.1); } }, (g, r) => { const cs = [CO, B, LE, PK]; for (let i = 0; i < 4; i++) { const k = (t * 1.3 + i) % 4, a = Math.floor(k), f = eInOutCubic(clamp((k - a) * 1.6)), P = [[-1, -1], [1, -1], [1, 1], [-1, 1]], p = P[a], q = P[(a + 1) % 4], x = lerp(p[0], q[0], f) * r * .48, y = lerp(p[1], q[1], f) * r * .48; g.fillStyle = cs[i]; g.fillRect(x - r * .4, y - r * .4, r * .8, r * .8); } }];
+    const columns = g => { const f2 = eInOutCubic(clamp((t - 3.95) / .3)), f3 = eInOutCubic(clamp((t - 4.85) / .3)), w0 = [lerp(1.5, .92, f2), lerp(.75, 1.36, f2) - .3 * f3, .75 + .3 * f3], sum = w0.reduce((a, b) => a + b, 0), L = LAND ? W : H; let p = 0; const D = [['09:30', '主会场', '看大屏分享', CO, CR, 3.12], ['13:30', '工作坊', '一起动手做', LE, K, 3.24], ['16:00', '作品展', '边逛边玩', CR, K, 3.36]];
+      D.forEach(([tm, nm, sb, bg, fg, at], i) => { const w = L * w0[i] / sum, k = eOutExpo(clamp((t - at) / .5)); g.save(); if (LAND) g.translate(p, (1 - k) * H); else g.translate((1 - k) * W * (i % 2 ? -1 : 1), p); const cw = LAND ? w : W, ch = LAND ? H : w; g.beginPath(); g.rect(0, 0, cw + 1, ch + 1); g.clip(); g.fillStyle = bg; g.fillRect(0, 0, cw + 2, ch + 2); const m = clamp((w / L - .26) / .22); if (LAND) { const z = Math.min(cw * .44, 330 * u); X(g, `400 ${z}px 'Bebas Neue'`, fg, tm, 46 * u, 60 * u + z * .8); g.save(); g.translate(cw / 2, 540 * u); ICON[i](g, lerp(135, 215, m) * u); g.restore(); const z2 = Math.min((cw - 92 * u) / 3.06, 210 * u); X(g, `900 ${z2}px ${SC}`, fg, nm, 42 * u, 925 * u); g.globalAlpha = 1; X(g, `900 ${58 * u}px ${SC}`, fg, sb, 48 * u, 1016 * u); } else { const z = lerp(180, 250, m) * u, yy = ch / 2; X(g, `400 ${z}px 'Bebas Neue'`, fg, tm, 56 * u, yy - 22 * u); X(g, `900 ${lerp(130, 172, m) * u}px ${SC}`, fg, nm, 52 * u, yy + lerp(130, 176, m) * u); if (m > .25) { g.globalAlpha = clamp((m - .25) * 3); X(g, `900 ${60 * u}px ${SC}`, fg, sb, 56 * u, yy + 270 * u); g.globalAlpha = 1; } g.save(); g.translate(W - 230 * u, yy); ICON[i](g, lerp(120, 165, m) * u); g.restore(); } g.restore(); p += w; }); };
+    const ticket = g => { const k = clamp((t - T.tix) / .26); if (k <= 0) return; const tw = (LAND ? 1240 : 960) * u, th = (LAND ? 560 : 900) * u, z = lerp(2.2, 1, k * k), sq = t > T.tix + .26 ? Math.exp(-(t - T.tix - .26) * 9) * Math.sin((t - T.tix - .26) * 45) * .02 : 0; g.save(); g.translate(W / 2, H / 2); g.rotate(-.07 + sq); g.scale(z, z); g.globalAlpha = clamp(k * 2); g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(-tw / 2 + 22 * u, -th / 2 + 26 * u, tw, th); g.fillStyle = B; g.beginPath(); g.rect(-tw / 2, -th / 2, tw, th); for (const y of LAND ? [-1, 1] : []) g.moveTo(0, y * th / 2); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 8 * u; g.strokeRect(-tw / 2 + 24 * u, -th / 2 + 24 * u, tw - 48 * u, th - 48 * u); if (LAND) { X(g, `400 ${400 * u}px 'Bebas Neue'`, LE, '10.18', -tw / 2 + 70 * u, 92 * u); X(g, `900 ${92 * u}px ${SC}`, '#fff', '开放代码影像日', -tw / 2 + 72 * u, 216 * u); X(g, `900 ${168 * u}px ${SC}`, '#fff', '入', tw / 2 - 165 * u, -98 * u, 'center', 'middle'); X(g, `900 ${168 * u}px ${SC}`, '#fff', '场', tw / 2 - 165 * u, 92 * u, 'center', 'middle'); } else { X(g, `400 ${430 * u}px 'Bebas Neue'`, LE, '10.18', 0, -40 * u, 'center'); X(g, `900 ${112 * u}px ${SC}`, '#fff', '开放代码影像日', 0, 120 * u, 'center'); X(g, `900 ${190 * u}px ${SC}`, '#fff', '入 场', 0, 340 * u, 'center'); } g.restore(); };
+    // 照片
+    const cover = (g, im, x, y, w, h, z, fx = .5, fy = .5) => { const k = Math.max(w / im.naturalWidth, h / im.naturalHeight) * z, iw = w / k, ih = h / k; g.imageSmoothingQuality = 'high'; g.drawImage(im, clamp(fx * im.naturalWidth - iw / 2, 0, im.naturalWidth - iw), clamp(fy * im.naturalHeight - ih / 2, 0, im.naturalHeight - ih), iw, ih, x, y, w, h); };
+    const shade = (g, a) => { const q = g.createLinearGradient(0, H * .45, 0, H); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = q; g.fillRect(0, 0, W, H); };
+    const big = (g, num, sub, c, at) => { const k = clamp((t - at) / .16), z = lerp(1.7, 1, eOutCubic(k)) * (1 + .03 * Math.exp(-(t - at - .16 > 0 ? t - at - .16 : 9) * 8)); if (t < at) return; const fz = (LAND ? 560 : 640) * u, x = (LAND ? 70 : 50) * u, y = LAND ? H - 74 * u : H - 330 * u; g.save(); g.globalAlpha = clamp(k * 2); g.translate(x, y); g.scale(z, z); X(g, `400 ${fz}px 'Bebas Neue'`, c, num, 0, 0); const nw = g.measureText(num).width; if (LAND) X(g, `900 ${150 * u}px ${SC}`, '#fff', sub, nw + 40 * u, -6 * u); else X(g, `900 ${178 * u}px ${SC}`, '#fff', sub, 10 * u, 200 * u); g.restore(); };
+    const recap = g => { if (t < T.wall) { const p = t - T.tear; cover(g, s.stage, 0, 0, W, H, 1.02 + p * .06, LAND ? .5 : .36, .5); shade(g, .72); if (t < T.n520 + .02) { const k = out(T.tear + .16, .4), z = (LAND ? 300 : 250) * u; X(g, `900 ${z}px ${SC}`, '#fff', '会后回顾', W / 2, H * (LAND ? .56 : .5) + (1 - k) * 80 * u, 'center', 'middle'); }
+        const w1 = eInOutCubic(clamp((t - T.work + .1) / .3)); if (w1 > 0) { g.save(); g.beginPath(); g.rect(W * (1 - w1), 0, W, H); g.clip(); cover(g, s.work, 0, 0, W, H, 1.16 - (t - T.work) * .1, LAND ? .5 : .42, .45); shade(g, .78); g.restore(); if (w1 < 1) { g.fillStyle = LE; g.fillRect(W * (1 - w1) - 46 * u, 0, 46 * u, H); } } if (t < T.n46 - .02) big(g, '520', '位创作者', LE, T.n520);
+        const w2 = eInOutCubic(clamp((t - T.n46 + .22) / .28)); if (w2 > 0) { g.save(); g.beginPath(); g.rect(0, H * (1 - w2), W, H); g.clip(); cover(g, s.demo, 0, 0, W, H, 1.04 + (t - T.n46) * .08, LAND ? .45 : .2, .5); shade(g, .72); if (t >= T.n46 - .02) big(g, '46', '件作品', '#fff', T.n46); g.restore(); if (w2 < 1) { g.fillStyle = CO; g.fillRect(0, H * (1 - w2) - 46 * u, W, 46 * u); } } }
+      else { const gp = 18 * u; g.fillStyle = K; g.fillRect(0, 0, W, H); const c = LAND ? [[0, 0, .5, .6, s.stage, .5, .5], [.5, 0, .22, .6, LE, '520', '位创作者'], [.72, 0, .28, .6, s.work, .3, .4], [0, .6, .22, .4, CO, '46', '件作品'], [.22, .6, .34, .4, s.demo, .35, .5], [.56, .6, .44, .4, B]] : [[0, 0, 1, .3, s.stage, .5, .5], [0, .3, .5, .24, LE, '520', '位创作者'], [.5, .3, .5, .24, s.work, .3, .4], [0, .54, .5, .24, s.demo, .16, .5], [.5, .54, .5, .24, CO, '46', '件作品'], [0, .78, 1, .22, B]];
+        c.forEach((q, i) => { const k = eOutExpo(clamp((t - T.wall - i * .045) / .4)), x = q[0] * W + gp / 2, y = q[1] * H + gp / 2, w = q[2] * W - gp, h = q[3] * H - gp; g.save(); g.translate((i % 2 ? 1 : -1) * (1 - k) * W * (i % 3 === 2 ? 0 : 1), i % 3 === 2 ? (1 - k) * H : 0); g.beginPath(); g.rect(x, y, w, h); g.clip(); if (typeof q[4] !== 'string') cover(g, q[4], x, y, w, h, 1.05 + (t - T.wall) * .05, q[5], q[6]); else { g.fillStyle = q[4]; g.fillRect(x, y, w, h); if (q[5]) { const fg = q[4] === LE ? K : '#fff', z = Math.min(w * .62, h * .72); X(g, `400 ${z}px 'Bebas Neue'`, fg, q[5], x + w / 2, y + h * .5 + z * .24, 'center'); X(g, `900 ${Math.min(78 * u, w * .2)}px ${SC}`, fg, q[6], x + w / 2, y + h * .5 + z * .24 + 100 * u, 'center'); } else { const z = Math.min(w / 7.7, 118 * u); X(g, `400 ${z * 2}px 'Bebas Neue'`, LE, '10.18', x + 40 * u, y + h * .5 + z * .1); X(g, `900 ${z}px ${SC}`, '#fff', '开放代码影像日', x + 40 * u, y + h * .5 + z * 1.3); iris(g, x + w - 130 * u, y + h * .26, 86 * u, CO, B, 1, t * 2); } } g.restore(); }); } };
+    if (t < T.tear) { poster(ctx); if (t >= T.cols) columns(ctx); ticket(ctx); return; }
+    recap(ctx); const q = (t - T.tear) / .62; if (q < 1) { const g = s.pre.getContext('2d'), keep = t; t = T.tear - .001; g.save(); columns(g); ticket(g); g.restore(); t = keep; const e = q * q * .75 + q * .25, N = 26, pts = Array.from({ length: N + 1 }, (_, i) => [W * (LAND ? .56 : .5) + (hash1(i * 3.7) - .5) * 90 * u + (i % 2 ? 26 : -26) * u + (LAND ? (.5 - i / N) * 260 * u : 0), H * i / N]); for (const d of [-1, 1]) { ctx.save(); ctx.translate(d * e * W * .95, e * e * H * .25); ctx.translate(W / 2, H); ctx.rotate(d * e * .32); ctx.translate(-W / 2, -H); ctx.save(); ctx.translate(-d * 12 * u, 0); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(d < 0 ? 0 : W, 0); pts.forEach(([x, y], i) => ctx.lineTo(x - (d < 0 ? 0 : 0) + hash1(i + 40) * 14 * u * -d, y)); ctx.lineTo(d < 0 ? 0 : W, H); ctx.fill(); ctx.restore(); ctx.beginPath(); ctx.moveTo(d < 0 ? 0 : W, 0); pts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(d < 0 ? 0 : W, H); ctx.clip(); ctx.drawImage(s.pre, 0, 0); ctx.restore(); } }
+  }
 });

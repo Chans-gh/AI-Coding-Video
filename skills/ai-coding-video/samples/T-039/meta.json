@@ -1,10 +1,8 @@
 {
  "en_name": "Enterprise SOP training and error comparison",
- "en_how": "Interactive enterprise release-gate SOP training combining genuine Playwright ops-console screen capture with a 4-step structured checklist, red-vs-green anti-pattern comparison (--force skip-diff 502 spike), and config-driven v2.4 re-render badge.",
+ "en_how": "A four-step release checklist becomes four striped barrier gates: a crate of config rolls along a track and each passed check lifts an arm. Above it, a real screen recording of a purpose-built console is cropped to the buttons and command output so the text stays readable, with the cursor redrawn from the recorded track and clicks aligned to the narration. Skipping the checks sends the crate smashing through every gate, then both outcomes are compared side by side.",
  "tech": [
-  "HTML/CSS",
   "Canvas 2D",
-  "SVG",
   "Playwright",
   "ffmpeg"
  ]

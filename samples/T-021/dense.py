@@ -137,12 +137,12 @@ class Painter:
         c[g] = (im[vi, ui] * (1 - fu) + im[vi, ui + 1] * fu) * (1 - fv) + (im[vi + 1, ui] * (1 - fu) + im[vi + 1, ui + 1] * fu) * fv
         return u, v, Y[:, 2], g, c
 
-    def carve(self, X):
+    def carve(self, X, n=3):
         bad = np.zeros(len(X), int)
         for k in range(len(self.fr)):
             *_, g, c = self.look(k, X)
             bad += g & self.wall(c)
-        return bad < 3
+        return bad < n
 
     def paint(self, X, N, solid=None):
         """看得见（按 solid 的深度判断遮挡）的画面按正对程度的 4 次方加权平均；返回颜色和有没有取到"""
@@ -180,12 +180,13 @@ def surface(X, N, top, h=.0036):
     chi = irfftn(q, size)
     V, T, _, _ = marching_cubes(chi, np.median(chi[ix]))
     tri = (V * h + lo)[T]
-    P = np.concatenate([tri @ np.array(b) for b in ([1 / 3] * 3, [.66, .17, .17], [.17, .66, .17], [.17, .17, .66])])
+    P = np.concatenate([np.einsum('tvx,v->tx', tri, b) for b in ([1 / 3] * 3, [.66, .17, .17], [.17, .66, .17], [.17, .17, .66])])
     n = np.tile(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), (4, 1))
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
     dd, ii = cKDTree(X).query(P)
     n *= np.sign((n * N[ii]).sum(1).mean())
-    g = (dd < .05) & (P[:, 2] > top + .012) & (np.hypot(P[:, 0], P[:, 1]) < .4) & ((n * N[ii]).sum(1) > .1)
+    q = (n * N[ii]).sum(1)      # 贴着实测点的要朝向一致；离得远的是补洞（下巴底、肩后），放宽
+    g = (dd < .085) & (P[:, 2] > top + .012) & (np.hypot(P[:, 0], P[:, 1]) < .4) & ((q > .1) | (dd > .005) & (q > -.75))
     P, n, dd = P[g], n[g], dd[g]
     u = np.unique(np.floor(P / .0021).astype(int), axis=0, return_index=True)[1]
     return P[u] - n[u] * np.where(dd[u] < .003, .0012, 0)[:, None], n[u]
@@ -239,7 +240,7 @@ def main():
     Xs, Ns = surface(X, N, top)
     X, N, Xc, Nc = crown(X, N)
     g = Xs[:, 2] < 1.325
-    g &= pt.carve(Xs)
+    g &= pt.carve(Xs, 6)
     X, N = np.concatenate([X, Xs[g]]), np.concatenate([N, Ns[g]])
     C, ok = pt.paint(X, N, X)
     t = cKDTree(X[ok])
@@ -258,7 +259,8 @@ def main():
     parts.append((n * RIM + np.outer(z, [0, 0, 1]), n, np.array([86, 88, 104]) * (.35 + .65 * z / top)[:, None] * (1 + .12 * np.cos(a - .4))[:, None], 1))
     x, n = disc(RIM, 2.3, .0085, 0)
     c, g = pt.paint(x, n, np.concatenate([p[0] for p in parts]))
-    parts.append((x[g], n[g], c[g], 2))
+    c[~g] = c[g][cKDTree(x[g]).query(x[~g], k=40)[1][np.arange((~g).sum()), rng.integers(0, 40, (~g).sum())]]      # 台座脚下没拍到，借旁边的砖色
+    parts.append((x, n, c, 2))
     X, N, C = (np.concatenate([p[i] for p in parts]) for i in range(3))
     k = np.concatenate([np.full(len(p[0]), p[3]) for p in parts])
     # 每点 12 字节：位置 i16×3（除以 8000 得米）、法线 i8×2（八面体编码）、颜色 u8×3、类别 u8（0 雕像 1 台座 2 地面）；顺序打乱
