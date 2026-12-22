@@ -1,7 +1,7 @@
 {
   "upstream": "https://github.com/Chans-gh/AI-Video-Lesson",
   "revision": "4e59fd3f36ff14c69c713d5fcc2dfafd1732077e",
-  "usage": "课程库提供的样片制作素材，未单独确认原图公开再分发授权。",
+  "usage": "维护者自行生成，授权本仓库公开收录并用于样片制作。",
   "items": {
     "character/real-female-a1": {
       "name": "写实女A1",

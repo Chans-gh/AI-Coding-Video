@@ -6,7 +6,7 @@
 
 | 路径 | 是什么 | 怎么对待 |
 |---|---|---|
-| [asset-library/](asset-library/README.md) | 样片制作母版、裁切坐标和资产卡 | 先查库，按 ID 取图。源自私有课程库，公开分发前检查授权，不随 Skill 打包原图 |
+| [asset-library/](asset-library/README.md) | 样片制作母版、裁切坐标和资产卡 | 先查库，按 ID 取图。首批母版已获维护者公开收录授权，新增素材逐项记录许可，不随 Skill 打包原图 |
 | `skills/ai-coding-video/` | Skill 本体，唯一正本 | 改风格条目按它 README 的「维护」一节；改完跑 `python3 skills/ai-coding-video/scripts/build_index.py` 和 `--check` |
 | `skills/ai-coding-video/samples/`、`packs/` | 随 Skill 安装的样片和风格包代码（不含截图、T/G 类样片的素材和只给维护者用的工具；风格包演示片的素材 `packs/<名字>/demo/assets/` 随包安装，拷出去就能跑） | 生成物，不手改：改仓库根目录的 `samples/`、`packs/` 后跑 `build_index.py` 同步，`--check` 会查 |
 | `samples/<编号>/` | 样片：C 类是一种风格的渲染代码；T 类、G 类另带 `assets/` 素材和 `assets.json` | 每帧只由时间 t 决定；出 16:9 和 9:16 两版；C 类不引用任何外部图片、视频或生成模型 |

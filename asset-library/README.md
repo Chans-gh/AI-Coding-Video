@@ -45,4 +45,4 @@ python3 samples/tools/library.py check
 
 - [catalog.json](catalog.json) 是卡片正本。上游固定在其中的 `revision`，原路径为课程仓库 `library/<file>`，保留上游 Git 对象 ID 和文件 SHA-256。卡片提示词用于描述外观，未记录的原始生成参数不要推测。改图或裁切时保留旧 ID，给新版独立 ID 和版本。新增后更新图册，运行 `library.py check` 和 `python3 scripts/test_asset_library.py`。
 - 工具随 Skill 代码同步，母版只在仓库根目录保留一份。单独安装 Skill 或拷贝样片工具时，可将 `AICV_LIBRARY` 指向含 `catalog.json` 的库目录。裁图输出到被忽略的 `samples/out/library/`，不要在清单写绝对路径。
-- 母版、资产卡和裁图来自私有课程库，供本项目制作样片使用。公开再分发范围尚未逐项核实，勿自动套用代码的 MIT 许可。公开推送、打包原图或发布派生素材前，按实际授权检查。不要提交生成服务的上传记录、临时链接或密钥。
+- 首批母版由维护者自行生成，已确认可随本仓库公开收录并用于样片制作。使用本地副本无需访问上游私有课程库。后续新增素材按各自来源记录许可，代码的 MIT 许可不自动适用于素材。不要提交生成服务的上传记录、临时链接或密钥。
