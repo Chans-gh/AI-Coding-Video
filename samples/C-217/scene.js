@@ -298,7 +298,7 @@ scene({
     };
     // 镜头：[秒, {看点 x y z, 距离, 方位角, 俯仰角, 光圈}]
     const cam = LAND ? [
-      [0, { x: -7.5, y: 0, z: 3, d: 92, az: -112, el: 50, ap: .25 }], [1.7, { x: -4, y: 0, z: 2, d: 72, az: -98, el: 60, ap: .3 }], [3.1, { x: -5.4, y: -1.2, z: 1.5, d: 62, az: -99, el: 56, ap: .3 }], [5.3, { x: -2.6, y: -1.2, z: 1.8, d: 54, az: -84, el: 59, ap: .3 }],
+      [0, { x: -7.5, y: 0, z: 3, d: 92, az: -112, el: 50, ap: .25 }], [1.7, { x: -8.5, y: 0, z: 2, d: 74, az: -98, el: 60, ap: .3 }], [3.1, { x: -11.5, y: -1.8, z: 1.5, d: 66, az: -99, el: 56, ap: .3 }], [5.3, { x: -9.2, y: -1.8, z: 1.8, d: 60, az: -84, el: 59, ap: .3 }],
       [6.3, { x: 5.2, y: -3.3, z: 2.2, d: 21, az: -42, el: 64, ap: .11 }], [8.6, { x: 5.5, y: -3.0, z: 2.2, d: 17, az: -18, el: 69, ap: .11 }], [10, { x: -5.5, y: 0, z: 2, d: 80, az: -80, el: 64, ap: .25 }]
     ] : [
       [0, { x: 0, y: 5, z: 3, d: 118, az: -108, el: 54, ap: .3 }], [1.7, { x: 0, y: 3, z: 2, d: 100, az: -98, el: 62, ap: .35 }], [3.1, { x: -.8, y: -.8, z: 1.5, d: 82, az: -96, el: 60, ap: .4 }], [5.3, { x: .3, y: -1.6, z: 1.8, d: 74, az: -86, el: 62, ap: .4 }],
@@ -320,7 +320,7 @@ scene({
     // 每一段一句大字，左下角；下面一行小字写清时间快慢
     const X = LAND ? 100 * u : 76 * u, Y = LAND ? H - 176 * u : H - 300 * u, big = LAND ? 104 * u : 122 * u;
     {
-      const g = ctx.createLinearGradient(0, H, LAND ? W * .28 : 0, LAND ? H * .3 : H * .62); g.addColorStop(0, 'rgba(12,18,15,.8)'); g.addColorStop(1, 'rgba(12,18,15,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const g = ctx.createLinearGradient(0, H, LAND ? W * .3 : 0, LAND ? H * .3 : H * .62); g.addColorStop(0, 'rgba(12,18,15,.86)'); g.addColorStop(.5, 'rgba(12,18,15,.6)'); g.addColorStop(1, 'rgba(12,18,15,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     const head = (a, b, txt, sub, tag) => {
       const k = fade(a, b); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
