@@ -81,7 +81,7 @@ scene({
     const trail = mesh(tg, std('#fff', .75, 0, { vertexColors: true, side: T.DoubleSide }));
     const SW = [...Array(M)].map((_, k) => Array.from({ length: N }, (_, i) => [SIM.X(i, k * DT), SIM.V(i, k * DT)]));
     const drawTrail = (st, u, z, zs) => {                            // 每段一个小四边形；跨过切口的段不画
-      let q = 0, e = 0; const over = u > 0 ? 0 : 1.2; const wd = lerp(.62, LAND ? 1.35 : 1.9, u) * smooth(0, .6, zs);
+      let q = 0, e = 0; const over = 4.5 * (1 - smooth(0, .04, u)); const wd = lerp(.62, LAND ? 1.35 : 1.9, u) * smooth(0, .6, zs);
       for (let i = 0; i < N; i++) for (let k = 0; k * DT < st; k++) {
         const t0 = k * DT, t1 = Math.min(st, t0 + DT), s0 = wrap(SW[k][i][0]), s1 = s0 + (t1 < t0 + DT ? SIM.X(i, t1) : SW[k + 1][i][0]) - SW[k][i][0];
         const h = i === 0 ? .6 : 0, w = i === 0 ? wd * 1.5 : wd;
@@ -96,7 +96,7 @@ scene({
 
     // —— 路边的小树：只在开头当比例尺，展开前收进地里 ——
     const HP = lay(wrap(SIM.X(0, simT(1.4))), 0), Rn = mulberry32(218), trees = []; while (trees.length < 150) { const r = Rn() < .55 ? 118 + 60 * Rn() ** 1.4 : 100 * Math.sqrt(Rn()), a = Rn() * TAU; const q = [r * Math.cos(a), r * Math.sin(a), .75 + Rn() * .7]; if (r > 105 && (r < 126 || Math.cos(a - Math.atan2(HP[1], HP[0]) + .25) > .55 && r < 150)) continue; if (trees.every(p => Math.hypot(p[0] - q[0], p[1] - q[1]) > 6.5)) trees.push(q); }
-    const crown = new T.InstancedMesh(new T.IcosahedronGeometry(3, 1).scale(1, 1, 1.15).translate(0, 0, 5), std('#fff', .9), 150), trunk = new T.InstancedMesh(new T.CylinderGeometry(.35, .5, 3, 7).rotateX(Math.PI / 2).translate(0, 0, 1.5), std('#7a5a3c', .9), 150);
+    const crown = new T.InstancedMesh(new T.IcosahedronGeometry(3, 4).scale(1, 1, 1.15).translate(0, 0, 5), std('#fff', .9), 150), trunk = new T.InstancedMesh(new T.CylinderGeometry(.35, .5, 3, 7).rotateX(Math.PI / 2).translate(0, 0, 1.5), std('#7a5a3c', .9), 150);
     trees.forEach((_, i) => crown.setColorAt(i, new T.Color(['#8a9a4c', '#a3a552', '#6f8a4a', '#c08a3e'][Math.floor(Rn() * 4)]))); for (const o of [crown, trunk]) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; sc.add(o); }
     const mt = new T.Matrix4(), qt = new T.Quaternion(), ZA = new T.Vector3(0, 0, 1), pv = new T.Vector3(), sv = new T.Vector3();
 
@@ -111,7 +111,7 @@ scene({
         for (const o of [body, cab, roof, ...wheels, tail, headl]) o.setMatrixAt(i, mt);
         const c = i === 0 ? hero : speedCol(v); body.setColorAt(i, c); roof.setColorAt(i, c);
         tail.setColorAt(i, col.set('#7a1512').lerp(new T.Color(5, .35, .2), smooth(-.35, -1.1, acc) * (1 - u)));
-        if (i === 0) { const k = (.5 + 1.8 * smooth(2.2, 3.8, t)) * lerp(1, 2.2, u); pin.position.set(p[0], p[1], z + 5.2 * k + .7 * Math.sin(t * 6)); pin.scale.setScalar(k); pin.rotation.z = p[2] + Math.PI / 4; }
+        if (i === 0) { const k = (.5 + 1.2 * smooth(2.2, 3.8, t)) * lerp(1, 3, u); pin.position.set(p[0], p[1], z + 1.5 + 4.4 * k + .5 * Math.sin(t * 6)); pin.scale.setScalar(k); pin.rotation.z = p[2] + Math.PI / 4; }
       }
       for (const o of [body, cab, roof, ...wheels, tail, headl]) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
       const tk = 1 - smooth(5.6, 6.5, t); trees.forEach((q, i) => { mt.compose(pv.set(q[0], q[1], (tk - 1) * 9), qt.identity(), sv.setScalar(Math.max(.001, q[2] * tk))); crown.setMatrixAt(i, mt); trunk.setMatrixAt(i, mt); }); crown.instanceMatrix.needsUpdate = trunk.instanceMatrix.needsUpdate = true; crown.visible = trunk.visible = tk > .01;
@@ -120,7 +120,7 @@ scene({
     const hs = SIM.X(0, simT(1.9)), hp = lay(wrap(hs), 0);
     g.view = (t) => {
       const c = D.camera, { u, z, st, zs } = g.par(t), hp = lay(wrap(SIM.X(0, simT(Math.min(t, 2.6)))), 0), ha = hp[2];
-      const wide = LAND ? { x: -34, y: 0, z: -6, d: 460, az: -90, el: 44 } : { x: 0, y: 0, z: 26, d: 800, az: -90, el: 48 };
+      const wide = LAND ? { x: -64, y: 0, z: -6, d: 470, az: -90, el: 44 } : { x: 0, y: 0, z: 26, d: 800, az: -90, el: 48 };
       const flat = LAND ? { x: 0, y: 0, z: 232, d: 1010, az: -90, el: 7 } : { x: 0, y: 0, z: 508, d: 2520, az: -90, el: 7 };
       const near = !LAND ? { x: hp[0] + 6 * Math.cos(ha), y: hp[1] + 6 * Math.sin(ha), z: 4, d: 84, az: ha / D2 - 158, el: 30 } : { x: hp[0] + 4 * Math.cos(ha), y: hp[1] + 4 * Math.sin(ha), z: 3, d: 58, az: ha / D2 - 128, el: 31 };
       const near2 = { ...near, d: near.d * 1.18, el: 35 };
