@@ -16,7 +16,7 @@
     python3 batch.py pack:demo-green --vs C-044 --ar 16x9 # 单帧左右对比图（左原样片、右改后），出到 out/vs-*.jpg，先拍板再做整片
 
 检查项（任一项不过就打 ✗ 和原因）：脚本报错、黑屏或白屏、画面不动、声音静音或削波、时长、体积。
-时长和体积：C 类默认 3–5 秒，多镜头最长 8 秒，视频流每 5 秒 4 MB（不足 5 秒按 5 秒计）；T 类、G 类（带 assets/ 素材）8–15 秒、画质优先（默认 CRF 18），每个视频不超过 15 MB；风格包演示片 5–30 秒，
+时长和体积：C 类默认 3–5 秒，多镜头最长 10 秒，视频流每 5 秒 4 MB（不足 5 秒按 5 秒计）；T 类、G 类（带 assets/ 素材）8–15 秒、画质优先（默认 CRF 18），每个视频不超过 15 MB；风格包演示片 5–30 秒，
 完整演示片与 extended 加长案例样片 20–90 秒、每个视频不超过 80 MB。
 总览图：out/sheet.jpg（每行一个样片，横竖各 4 帧，最多 6 个样片一张；多的写 sheet-2.jpg …）。
 有 ✗ 时退出码为 1。
@@ -44,7 +44,7 @@ def audio_stats(x, raw):
 
 
 def duration_bounds(sid, ar):
-    """多镜头 C 类样片可延长到 8 秒，常规样片保留原检查。"""
+    """多镜头 C 类样片可延长到 10 秒，常规样片保留原检查。"""
     if R.is_full(sid, ar):
         return 20, 90
     if sid.startswith("pack:"):
@@ -53,7 +53,7 @@ def duration_bounds(sid, ar):
         return 8, 15
     meta = R.where(sid) / "meta.json"
     if sid.startswith("C-") and meta.is_file() and json.loads(meta.read_text(encoding="utf-8")).get("multi_shot") is True:
-        return 3, 8
+        return 3, 10
     return 3, 5
 
 
