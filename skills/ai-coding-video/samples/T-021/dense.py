@@ -213,6 +213,20 @@ def crown(X, N, zt=1.322):
     return X, N, x, n / np.linalg.norm(n, axis=1, keepdims=True)
 
 
+def soften(X, N, C):
+    """下巴底视频里没拍到，颜色不可信：越朝下越多地换成四周的平均色，压成阴影，过渡平滑"""
+    s = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
+    a = s(.45, .75, -N[:, 2]) * s(.86, .89, X[:, 2]) * (1 - s(1.0, 1.04, X[:, 2]))
+    i, good = np.flatnonzero(a > 0), (a < .02) & (X[:, 2] > .84)
+    dd, j = cKDTree(X[good]).query(X[i], k=240)
+    w = 1 / (dd + .003) ** 1.5
+    F = (C[good][j] * w[..., None]).sum(1) / w.sum(1)[:, None]
+    F = F[cKDTree(X[i]).query(X[i], k=120)[1]].mean(1)
+    C = C.copy()
+    C[i] += (F * .65 - C[i]) * a[i][:, None]
+    return C
+
+
 def disc(r0, r1, step, z):
     n = int(np.pi * (r1 * r1 - r0 * r0) / step ** 2)
     r, a = np.sqrt(r0 * r0 + (np.arange(n) + .5) / n * (r1 * r1 - r0 * r0)), np.arange(n) * 2.399963
@@ -247,17 +261,15 @@ def main():
     g = cKDTree(Xc).query(X)[0] < .004
     Xc, Nc, X, N = X[g], N[g], X[~g], N[~g]
     C, ok = pt.paint(X, N, X)
-    low = (N[:, 2] < -.5) & (X[:, 2] > .95)      # 下巴底：视频里只擦到边，颜色不可信，借四周的、压暗一点
-    ok &= ~low
     t = cKDTree(X[ok])
     C[~ok] = C[ok][t.query(X[~ok], k=24)[1]].mean(1)
-    C[low] *= .8
     say("雕像", len(X), "垫底", n0, "封顶", len(Xc))
     ix, rng = t.query(Xc, k=60)[1], np.random.default_rng(3)
     Cc = C[ok][ix[np.arange(len(Xc)), rng.integers(0, 60, len(Xc))]] * .35 + C[ok][ix].mean(1) * .65
     ix = cKDTree(X).query(X, k=9)[1]
     md = np.median(C[ix], 1)
     C = np.where(np.abs(C - md).sum(1, keepdims=True) > 22, md, C)
+    C = soften(X, N, C)
     parts = [(X, N, C, 0), (Xc, Nc, Cc, 0)]
     x, n = disc(0, RIM, .0028, top)
     parts.append((x, n, pt.paint(x, n, X)[0], 1))
