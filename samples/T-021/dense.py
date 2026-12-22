@@ -244,8 +244,6 @@ def main():
     X, N = np.concatenate([X, Xs[g]]), np.concatenate([N, Ns[g]])
     n0 = int(g.sum())
     X, N = surface(np.concatenate([X, Xc]), np.concatenate([N, Nc]), top, cell=.0016, under=0)      # 带着补好的点再解一遍：洞全部闭合，雕像只用这层曲面
-    g = pt.carve(X, 8)
-    X, N = X[g], N[g]
     g = cKDTree(Xc).query(X)[0] < .004
     Xc, Nc, X, N = X[g], N[g], X[~g], N[~g]
     C, ok = pt.paint(X, N, X)
