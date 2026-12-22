@@ -6,7 +6,7 @@
 
 1. 每 4 帧取一张，和相隔 6 帧的画面做极线校正、半全局双目匹配，得到深度图；
 2. 深度图互相核对：一个点至少被另外两张深度图认可才留下；落在背景墙颜色上的点删掉；按 2.1 毫米合并；
-3. 用点的法线解泊松方程，得到一层连续曲面，垫在点云下面补小孔；头顶视频里没拍到，按四周的曲率封顶；
+3. 用点的法线解泊松方程，得到一层连续曲面，垫在点云下面补小孔；头顶视频里没拍到，按四周的曲率封顶；再解一遍，得到没有洞的雕像表面；
 4. 台面和地面没有纹理、匹配不出来，按平面和圆柱取点；所有颜色都回到视频里取：只用看得见、又最正对的那些画面。
 """
 import json
@@ -151,7 +151,7 @@ class Painter:
             u, v, z, g, c = self.look(k, X)
             vd = POS[self.fr[k]] - X
             f = (vd * N).sum(1) / np.linalg.norm(vd, axis=1)
-            g = g & (f > .12) & ~self.wall(c)
+            g = g & (f > .2) & ~self.wall(c)
             if solid is not None:
                 us, vs, zs, gs, _ = self.look(k, solid)
                 buf = np.full((H // 3 + 1, W // 3 + 1), 99.0)
@@ -163,7 +163,7 @@ class Painter:
         return s / np.maximum(w, 1e-9)[:, None], w > 1e-6
 
 
-def surface(X, N, top, h=.0036):
+def surface(X, N, top, h=.0036, cell=.0021, under=.0012):
     """泊松方程（FFT 解）：点和法线 → 一层连续曲面上的点"""
     lo, size = np.array([-.5, -.5, .36]), (280, 280, 340)
     ix = tuple(((X - lo) / h).astype(int).T)
@@ -188,8 +188,8 @@ def surface(X, N, top, h=.0036):
     q = (n * N[ii]).sum(1)      # 贴着实测点的要朝向一致；离得远的是补洞（下巴底、肩后），放宽
     g = (dd < .085) & (P[:, 2] > top + .012) & (np.hypot(P[:, 0], P[:, 1]) < .4) & ((q > .1) | (dd > .005) & (q > -.75))
     P, n, dd = P[g], n[g], dd[g]
-    u = np.unique(np.floor(P / .0021).astype(int), axis=0, return_index=True)[1]
-    return P[u] - n[u] * np.where(dd[u] < .003, .0012, 0)[:, None], n[u]
+    u = np.unique(np.floor(P / cell).astype(int), axis=0, return_index=True)[1]
+    return P[u] - n[u] * np.where(dd[u] < .003, under, 0)[:, None], n[u]
 
 
 def crown(X, N, zt=1.322):
@@ -242,10 +242,17 @@ def main():
     g = Xs[:, 2] < 1.325
     g &= pt.carve(Xs, 6)
     X, N = np.concatenate([X, Xs[g]]), np.concatenate([N, Ns[g]])
+    n0 = int(g.sum())
+    X, N = surface(np.concatenate([X, Xc]), np.concatenate([N, Nc]), top, cell=.0016, under=0)      # 带着补好的点再解一遍：洞全部闭合，雕像只用这层曲面
+    g = cKDTree(Xc).query(X)[0] < .004
+    Xc, Nc, X, N = X[g], N[g], X[~g], N[~g]
     C, ok = pt.paint(X, N, X)
+    low = (N[:, 2] < -.5) & (X[:, 2] > .95)      # 下巴底：视频里只擦到边，颜色不可信，借四周的、压暗一点
+    ok &= ~low
     t = cKDTree(X[ok])
-    C[~ok] = C[ok][t.query(X[~ok])[1]]
-    say("雕像", len(X), "其中垫底", int(g.sum()), "封顶", len(Xc))
+    C[~ok] = C[ok][t.query(X[~ok], k=24)[1]].mean(1)
+    C[low] *= .8
+    say("雕像", len(X), "垫底", n0, "封顶", len(Xc))
     ix, rng = t.query(Xc, k=60)[1], np.random.default_rng(3)
     Cc = C[ok][ix[np.arange(len(Xc)), rng.integers(0, 60, len(Xc))]] * .35 + C[ok][ix].mean(1) * .65
     ix = cKDTree(X).query(X, k=9)[1]

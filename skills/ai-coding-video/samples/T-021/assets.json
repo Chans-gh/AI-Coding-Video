@@ -22,7 +22,7 @@
   {
    "file": "assets/cloud.bin",
    "kind": "数据",
-   "title": "彩色点云（约 100 万点，由 dense.py 从 orbit.mp4 逐帧双目匹配重建）",
+   "title": "彩色点云（约 90 万点，由 dense.py 从 orbit.mp4 逐帧双目匹配重建）",
    "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-021",
    "license": "CC0 1.0（基于 CC0 模型重建）",
    "author": "AI-Coding-Video",

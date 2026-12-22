@@ -247,8 +247,11 @@ def main():
     g = cKDTree(Xc).query(X)[0] < .004
     Xc, Nc, X, N = X[g], N[g], X[~g], N[~g]
     C, ok = pt.paint(X, N, X)
+    low = (N[:, 2] < -.5) & (X[:, 2] > .95)      # 下巴底：视频里只擦到边，颜色不可信，借四周的、压暗一点
+    ok &= ~low
     t = cKDTree(X[ok])
     C[~ok] = C[ok][t.query(X[~ok], k=24)[1]].mean(1)
+    C[low] *= .8
     say("雕像", len(X), "垫底", n0, "封顶", len(Xc))
     ix, rng = t.query(Xc, k=60)[1], np.random.default_rng(3)
     Cc = C[ok][ix[np.arange(len(Xc)), rng.integers(0, 60, len(Xc))]] * .35 + C[ok][ix].mean(1) * .65
