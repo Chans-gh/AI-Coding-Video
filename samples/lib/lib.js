@@ -553,6 +553,79 @@ function three3d(o = {}) {
   return { THREE: T, renderer, scene, camera, canvas, render() { renderer.render(scene, camera); } };
 }
 
+// 三维多重采样累积：同一帧把场景渲染 n 遍，每遍错开像素、镜头光圈上的点、快门里的时刻、主光面上的点和天光方向，在浮点缓冲里取平均，得到抗锯齿、景深、运动模糊、软阴影和环境遮蔽；采样点写死，每帧只由 t 决定。D 是 three3d() 的结果（建场景之前调用）。o：{n 遍数（默认 12）, key 主光 {pos, size 光面半径, color, intensity}, dome 天光 {color, intensity}, up 天光朝向（默认 [0,1,0]）, center、radius 阴影覆盖的范围, map 阴影图边长, ao 完全被遮处环境反射留多少, exposure, bloom, bloomAt 泛光阈值, vignette, tone 1 电影曲线 / 0 不压, shutter 快门占一帧的比例, background 底色画法}。返回 {key, dome 两盏灯, frame(t, cam) → 画布}：cam(时刻, 第几遍) 摆好物体和相机，返回 {focus 对焦距离, aperture 光圈半径}
+function accum3d(D, o = {}) {
+  const T = D.THREE, R = D.renderer, n = o.n || 12, w = D.canvas.width, h = D.canvas.height, V = (a) => new T.Vector3(...a);
+  if (!T.ShaderChunk.__aicv) {                       // 第 2 盏平行光（天光）的阴影另存一份当环境遮蔽，环境反射按它压暗
+    T.ShaderChunk.__aicv = 1; const C = T.ShaderChunk;
+    C.lights_fragment_begin = 'float aicvAO = 1.0, aicvS = 1.0;\n' + C.lights_fragment_begin.replace(
+      /directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \].*? : 1\.0);/,
+      'aicvS = $1; directLight.color *= aicvS;\n#if UNROLLED_LOOP_INDEX == 1\n aicvAO = aicvS;\n#endif');
+    C.lights_fragment_end += `\nreflectedLight.indirectDiffuse *= mix(${(o.ao ?? .12).toFixed(3)}, 1.0, aicvAO); reflectedLight.indirectSpecular *= mix(${(o.ao ?? .12).toFixed(3)}, 1.0, aicvAO);\n`;
+  }
+  R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.BasicShadowMap;
+  const c = V(o.center || [0, 0, 0]), rad = o.radius || 10, up = V(o.up || [0, 1, 0]).normalize();
+  const mkL = (q) => {
+    const L = new T.DirectionalLight(q.color || '#fff', q.intensity ?? 1); L.castShadow = true;
+    L.shadow.mapSize.set(o.map || 2048, o.map || 2048); L.shadow.bias = o.bias ?? -.0008; L.shadow.normalBias = o.normalBias ?? rad * .002;
+    const s = L.shadow.camera; s.left = s.bottom = -rad; s.right = s.top = rad; s.near = .1; s.far = rad * 6;
+    D.scene.add(L, L.target); return L;
+  };
+  const K = o.key || {}, key = mkL(K), dome = mkL(o.dome || { intensity: .5 });
+  const kd = V(K.pos || [3, 6, 4]);
+  const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r; };
+  const disk = (a, b) => { const r = Math.sqrt(a), p = b * TAU; return [r * Math.cos(p), r * Math.sin(p)]; };
+  const order = shuffle([...Array(n).keys()], 5), order2 = shuffle([...Array(n).keys()], 11);
+  const smp = [...Array(n)].map((_, i) => ({
+    px: [halton(i + 1, 2) - .5, halton(i + 1, 3) - .5], lens: disk((order[i] + .5) / n, (i * .618034) % 1),
+    time: (order2[i] + .5) / n - .5, key: disk((order2[i] + .5) / n, (i * .7548777) % 1), dome: disk((i + .5) / n * .96, (i * .618034 + .13) % 1),
+  }));
+  const t1 = Math.abs(up.y) < .9 ? new T.Vector3(0, 1, 0).cross(up).normalize() : new T.Vector3(1, 0, 0), t2 = up.clone().cross(t1);
+  const rt = (a, b, depth) => new T.WebGLRenderTarget(a, b, { type: T.HalfFloatType, depthBuffer: depth, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
+  const one = rt(w, h, true), sum = rt(w, h, false), b1 = rt(w >> 2, h >> 2, false), b2 = rt(w >> 2, h >> 2, false);
+  const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneGeometry(2, 2)); quad.frustumCulled = false; qs.add(quad);
+  const mat = (frag, u, extra) => new T.ShaderMaterial({ uniforms: Object.fromEntries(Object.entries(u).map(([k, v]) => [k, { value: v }])), depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'varying vec2 v;\n' + frag, ...extra });
+  const add = mat('uniform sampler2D a; uniform float k; void main(){ gl_FragColor = vec4(min(texture2D(a, v).rgb, vec3(24.)) * k, 1.); }', { a: one.texture, k: 1 / n }, { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendEquation: T.AddEquation, transparent: true });
+  const down = mat('uniform sampler2D a; uniform vec2 p; uniform float th; void main(){ vec3 c = vec3(0.); for(int i=0;i<4;i++) for(int j=0;j<4;j++) c += max(texture2D(a, v + (vec2(float(i),float(j)) - 1.5) * p).rgb - th, 0.); gl_FragColor = vec4(c / 16., 1.); }', { a: sum.texture, p: new T.Vector2(1 / w, 1 / h), th: o.bloomAt ?? 1 });
+  const blur = mat('uniform sampler2D a; uniform vec2 p; void main(){ vec3 c = vec3(0.); float s = 0.; for(int i=-14;i<=14;i++){ float x = float(i), g = exp(-x*x/70.) + .25 * exp(-abs(x) / 9.); c += texture2D(a, v + p * x).rgb * g; s += g; } gl_FragColor = vec4(c / s, 1.); }', { a: b1.texture, p: new T.Vector2() });
+  const out = mat(`uniform sampler2D a, b; uniform float ex, bl, vg, tn; uniform vec2 r;
+    vec3 film(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0., 1.); }
+    void main(){ vec3 c = texture2D(a, v).rgb + texture2D(b, v).rgb * bl; c *= ex;
+      vec2 q = (v - .5) * r / max(r.x, r.y) * 2.; c *= 1. - vg * smoothstep(.35, 1.35, length(q));
+      c = mix(clamp(c, 0., 1.), film(c), tn);
+      c = mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c));
+      c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.;
+      gl_FragColor = vec4(c, 1.); }`, { a: sum.texture, b: b1.texture, ex: o.exposure ?? 1, bl: o.bloom ?? .3, vg: o.vignette ?? .25, tn: o.tone ?? 1, r: new T.Vector2(w, h) });
+  const pass = (m, target, clear) => { quad.material = m; R.setRenderTarget(target); R.autoClear = clear; R.render(qs, qc); R.autoClear = true; };
+  const cam = D.camera, X = new T.Vector3(), Y = new T.Vector3(), Z = new T.Vector3();
+  return {
+    key, dome, center: c, out: out.uniforms,
+    frame(t, fn) {
+      R.setRenderTarget(sum); R.setClearColor(0, 0); R.clear();
+      for (let i = 0; i < n; i++) {
+        const s = smp[i], q = fn(t + s.time * (o.shutter ?? .5) / FPS, i) || {};
+        cam.updateMatrixWorld(); cam.updateProjectionMatrix(); cam.matrixWorld.extractBasis(X, Y, Z);
+        const e = cam.projectionMatrix.elements, ap = q.aperture || 0, F = q.focus || 10, dx = s.lens[0] * ap, dy = s.lens[1] * ap;
+        const keep = cam.position.clone(); cam.position.addScaledVector(X, dx).addScaledVector(Y, dy); cam.updateMatrixWorld();
+        e[8] += -e[0] * dx / F + s.px[0] * 2 / w; e[9] += -e[5] * dy / F + s.px[1] * 2 / h;
+        cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+        const ks = K.size ?? 1, kn = kd.clone().normalize(), ka = Math.abs(kn.y) < .9 ? new T.Vector3(0, 1, 0).cross(kn).normalize() : new T.Vector3(1, 0, 0), kb = kn.clone().cross(ka);
+        key.target.position.copy(c); key.position.copy(c).addScaledVector(kn, rad * 3).addScaledVector(ka, s.key[0] * ks / kd.length() * rad * 3).addScaledVector(kb, s.key[1] * ks / kd.length() * rad * 3);
+        const dz = Math.sqrt(1 - s.dome[0] ** 2 - s.dome[1] ** 2);
+        dome.target.position.copy(c); dome.position.copy(c).addScaledVector(up, dz * rad * 3).addScaledVector(t1, s.dome[0] * rad * 3).addScaledVector(t2, s.dome[1] * rad * 3);
+        const bg = D.scene.background; R.setRenderTarget(one); R.setClearColor(bg && bg.isColor ? bg : 0, 1); R.render(D.scene, cam);
+        cam.position.copy(keep);
+        pass(add, sum, false);
+      }
+      pass(down, b1, true);
+      for (const k of [1, 2.2]) { blur.uniforms.a.value = b1.texture; blur.uniforms.p.value.set(k * 4 / w, 0); pass(blur, b2, true); blur.uniforms.a.value = b2.texture; blur.uniforms.p.value.set(0, k * 4 / h); pass(blur, b1, true); }
+      pass(out, null, true);
+      return D.canvas;
+    },
+  };
+}
+
 // 影棚环境贴图：用代码画一张等距柱状图（上亮下暗 + 几条柔光灯带），过一遍 PMREM 当 scene.environment。
 // 玻璃（transmission）和金属没有环境就是一团黑，这个函数补上，且不引用任何外部图片。
 // o：{top, bottom 上下底色, bars [[u 横向位置 0~1, 宽, 亮度, 颜色]], tint 侧面冷色, bg 同时当背景}
@@ -1114,4 +1187,4 @@ const S = [];   // 场景列表（播放器读 S[0]）
 function scene(def) { S.push(def); }
 
 // 段文件是独立作用域：能用的全局就是 lib.js 顶层声明的这些。改 lib.js 加了新的顶层名字，这张表要跟着补（`samples/API.md` 有段代码那一节）。
-window.__FILM_GLOBALS__ = {mulberry32, hash1, hash2, vnoise, fbm, noise1, mk, rgba, hex2rgb, makePaper, weathering, toothMask, makeGrain, grain, vignette, samplePoints, shuffle, polyLen, drawPartial, resample, brushStroke, circlePts, linePts, rectPts, rr, wrapCJK, textReveal, toneMap, hatchLines, drawHatch, stipple, drawDots, toneRibbon, paintMap, flowField, strokePlan, drawStrokes, glInit, glProgram, glDraw, GLSL_LIB, el, svgRoot, timeline, three3d, studioEnv, physicsAt, p5Sketch, keyAt, skeleton2d, fluid2d, fluidSplat, fluidStep, fluidAt, fluidImage, asset, xhr, loadAssets, loadImage, loadText, parseCSV, loadVideo, srcSize, drawCover, drawContain, videoAt, loadMediaSafe, drawPlaceholder, cueAt, cueTime, caption, credits, say, sayingAt, sayP, subAt, shotAt, drawShots, scene, AR, W, H, FPS, LAND, SHORT, LONG, BPM, BEAT, clamp, lerp, inv, smooth, eOutCubic, eInOutCubic, eOutExpo, eInCubic, eOutBack, eOutElastic, TAU, stepT, GRAINS, GL, SVGNS, SEG, TIMING, S};
+window.__FILM_GLOBALS__ = {mulberry32, hash1, hash2, vnoise, fbm, noise1, mk, rgba, hex2rgb, makePaper, weathering, toothMask, makeGrain, grain, vignette, samplePoints, shuffle, polyLen, drawPartial, resample, brushStroke, circlePts, linePts, rectPts, rr, wrapCJK, textReveal, toneMap, hatchLines, drawHatch, stipple, drawDots, toneRibbon, paintMap, flowField, strokePlan, drawStrokes, glInit, glProgram, glDraw, GLSL_LIB, el, svgRoot, timeline, three3d, accum3d, studioEnv, physicsAt, p5Sketch, keyAt, skeleton2d, fluid2d, fluidSplat, fluidStep, fluidAt, fluidImage, asset, xhr, loadAssets, loadImage, loadText, parseCSV, loadVideo, srcSize, drawCover, drawContain, videoAt, loadMediaSafe, drawPlaceholder, cueAt, cueTime, caption, credits, say, sayingAt, sayP, subAt, shotAt, drawShots, scene, AR, W, H, FPS, LAND, SHORT, LONG, BPM, BEAT, clamp, lerp, inv, smooth, eOutCubic, eInOutCubic, eOutExpo, eInCubic, eOutBack, eOutElastic, TAU, stepT, GRAINS, GL, SVGNS, SEG, TIMING, S};

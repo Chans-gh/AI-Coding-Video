@@ -15,7 +15,7 @@
 ## 风格目录
 
 <!-- catalog:start -->
-共 307 种（纯代码 215 种，公共领域素材 44 种，AI 生成素材 48 种），其中 307 种已有样片。点名字跳到条目。
+共 310 种（纯代码 218 种，公共领域素材 44 种，AI 生成素材 48 种），其中 310 种已有样片。点名字跳到条目。
 
 | 题材 | 风格 |
 |---|---|
@@ -28,7 +28,7 @@
 | 卡通与动漫（17） | [C-048 1930 年代橡皮管卡通](styles/canvas-2d.md#C-048) · [C-049 80 年代赛璐璐动画](styles/canvas-2d.md#C-049) · [C-050 科幻情景喜剧卡通](styles/svg-html.md#C-050) · [C-051 扁平矢量角色短片](styles/svg-html.md#C-051) · [C-052 连环漫画 / 漫画分格](styles/canvas-2d.md#C-052) · [C-087 多画风穿越](styles/canvas-2d.md#C-087) · [C-104 1950 年代中世纪卡通](styles/svg-html.md#C-104) · [C-119 电视购物](styles/svg-html.md#C-119) · [C-154 逐帧沸腾线](styles/canvas-2d.md#C-154) · [C-185 水墨漫画](styles/canvas-2d.md#C-185) · [C-187 吉卜力式手绘动画](styles/canvas-2d.md#C-187) · [C-188 新海诚式光影](styles/canvas-2d.md#C-188) · [C-189 皮克斯式 3D 动画](styles/webgl.md#C-189) · [C-191 柯比式 60 年代美漫](styles/canvas-2d.md#C-191) · [C-192 瑞克和莫蒂式扁平卡通](styles/svg-html.md#C-192) · [C-193 南方公园式数字剪纸](styles/svg-html.md#C-193) · [C-212 彩色网点冒险漫画](styles/canvas-2d.md#C-212) |
 | 游戏（8） | [C-053 16-bit 像素平台](styles/canvas-2d.md#C-053) · [C-054 16-bit 像素 RPG](styles/canvas-2d.md#C-054) · [C-055 HD-2D](styles/webgl.md#C-055) · [C-056 微游戏快闪](styles/canvas-2d.md#C-056) · [C-057 综艺节奏扁平](styles/svg-html.md#C-057) · [C-058 可玩游戏 / 模拟器录屏](styles/canvas-2d.md#C-058) · [C-059 分屏“跑酷 + 讲解”](styles/webgl.md#C-059) · [C-122 16-bit 街机闯关](styles/canvas-2d.md#C-122) |
 | 电影年代与屏幕科技（19） | [C-060 16mm 黑白纪录片](styles/canvas-2d.md#C-060) · [C-061 1920 年代默片](styles/canvas-2d.md#C-061) · [C-062 后室 / 找到的录像带](styles/webgl.md#C-062) · [C-063 移轴微缩](styles/webgl.md#C-063) · [C-064 终端 / ASCII CRT](styles/terminal.md#C-064) · [C-065 科幻 HUD 界面](styles/svg-html.md#C-065) · [C-066 代码编辑器叙事](styles/svg-html.md#C-066) · [C-067 Demoscene](styles/webgl.md#C-067) · [C-105 科幻全息线框](styles/webgl.md#C-105) · [C-114 霓虹灯牌](styles/canvas-2d.md#C-114) · [C-121 电影预告片](styles/canvas-2d.md#C-121) · [C-153 合成波（Synthwave）](styles/webgl.md#C-153) · [C-159 魔灯幻灯片](styles/canvas-2d.md#C-159) · [C-160 玻璃版长曝光](styles/canvas-2d.md#C-160) · [C-166 60 年代液体灯光秀](styles/webgl.md#C-166) · [C-167 热成像](styles/webgl.md#C-167) · [C-168 字雨](styles/canvas-2d.md#C-168) · [C-176 老胶片（褪色彩色）](styles/canvas-2d.md#C-176) · [C-177 信号故障（Glitch）](styles/webgl.md#C-177) |
-| 3D 与实时图形（28） | [C-068 低多边形等距岛](styles/webgl.md#C-068) · [C-069 写实光线步进](styles/webgl.md#C-069) · [C-070 实时 WebGL 自然](styles/webgl.md#C-070) · [C-071 Blender 程序化场景](styles/external.md#C-071) · [C-072 爆炸图 / 剖面](styles/webgl.md#C-072) · [C-073 3D 战役 / 地图俯瞰](styles/webgl.md#C-073) · [C-074 风格化 3D 打斗](styles/webgl.md#C-074) · [C-075 抽象品牌片](styles/webgl.md#C-075) · [C-076 科学可视化](styles/webgl.md#C-076) · [C-077 生成式抽象 / 音乐可视化](styles/canvas-2d.md#C-077) · [C-078 体素世界](styles/webgl.md#C-078) · [C-079 赛博朋克霓虹都市](styles/webgl.md#C-079) · [C-080 3D 动画电影式卡通](styles/webgl.md#C-080) · [C-081 三渲二 3D 动漫](styles/webgl.md#C-081) · [C-082 霓虹流体](styles/webgl.md#C-082) · [C-106 孟菲斯微缩景](styles/webgl.md#C-106) · [C-111 桌面穿梭](styles/webgl.md#C-111) · [C-116 夜间博物馆特展](styles/webgl.md#C-116) · [C-126 虹彩玻璃泡](styles/webgl.md#C-126) · [C-127 发光宇宙](styles/webgl.md#C-127) · [C-149 早期光线追踪 CGI](styles/webgl.md#C-149) · [C-171 流动的丝线](styles/canvas-2d.md#C-171) · [C-172 萤火光尘](styles/canvas-2d.md#C-172) · [C-174 雨窗](styles/webgl.md#C-174) · [C-175 窗光与尘](styles/webgl.md#C-175) · [C-186 东方赛博](styles/webgl.md#C-186) · [C-195 末日工业暗黑科幻](styles/webgl.md#C-195) · [C-196 Hydra 视觉反馈合成](styles/webgl.md#C-196) |
+| 3D 与实时图形（31） | [C-068 低多边形等距岛](styles/webgl.md#C-068) · [C-069 写实光线步进](styles/webgl.md#C-069) · [C-070 实时 WebGL 自然](styles/webgl.md#C-070) · [C-071 Blender 程序化场景](styles/external.md#C-071) · [C-072 爆炸图 / 剖面](styles/webgl.md#C-072) · [C-073 3D 战役 / 地图俯瞰](styles/webgl.md#C-073) · [C-074 风格化 3D 打斗](styles/webgl.md#C-074) · [C-075 抽象品牌片](styles/webgl.md#C-075) · [C-076 科学可视化](styles/webgl.md#C-076) · [C-077 生成式抽象 / 音乐可视化](styles/canvas-2d.md#C-077) · [C-078 体素世界](styles/webgl.md#C-078) · [C-079 赛博朋克霓虹都市](styles/webgl.md#C-079) · [C-080 3D 动画电影式卡通](styles/webgl.md#C-080) · [C-081 三渲二 3D 动漫](styles/webgl.md#C-081) · [C-082 霓虹流体](styles/webgl.md#C-082) · [C-106 孟菲斯微缩景](styles/webgl.md#C-106) · [C-111 桌面穿梭](styles/webgl.md#C-111) · [C-116 夜间博物馆特展](styles/webgl.md#C-116) · [C-126 虹彩玻璃泡](styles/webgl.md#C-126) · [C-127 发光宇宙](styles/webgl.md#C-127) · [C-149 早期光线追踪 CGI](styles/webgl.md#C-149) · [C-171 流动的丝线](styles/canvas-2d.md#C-171) · [C-172 萤火光尘](styles/canvas-2d.md#C-172) · [C-174 雨窗](styles/webgl.md#C-174) · [C-175 窗光与尘](styles/webgl.md#C-175) · [C-186 东方赛博](styles/webgl.md#C-186) · [C-195 末日工业暗黑科幻](styles/webgl.md#C-195) · [C-196 Hydra 视觉反馈合成](styles/webgl.md#C-196) · [C-216 一片茶叶到分子](styles/webgl.md#C-216) · [C-217 机械表剖切](styles/webgl.md#C-217) · [C-218 幽灵堵车](styles/webgl.md#C-218) |
 
 T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，括号里是用到的素材：
 
@@ -54,7 +54,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 建筑与室内设计 | [T-044 户型图转室内漫游](styles/footage.md#T-044)（数据、三维模型、录像） | — |
 | 健康和运动指导 | [T-017 体操骨骼示范](styles/footage.md#T-017)（录像、数据） · [T-022 文字穿插主体景深](styles/footage.md#T-022)（录像、数据） | [G-020 拉伸跟练](styles/generated.md#G-020)（生图、生视频、语音合成） |
 
-按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（90） · [WebGL / 着色器 / Three.js](styles/webgl.md)（50） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（44） · [G 类：AI 生成素材](styles/generated.md)（48）
+按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（90） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（44） · [G 类：AI 生成素材](styles/generated.md)（48）
 <!-- catalog:end -->
 
 ## 按题材选风格
@@ -174,7 +174,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 ## C 类为主 + 穿插真实/AI 素材
 
 <!-- media-compat:start -->
-以 C 类为主风格、局部穿插 T（真实）或 G（AI 生成）素材时，按「素材兼容」分三档：**原生** 71 种（直接用主包 `media_slots.js` 内嵌）、**条件** 72 种（受控内嵌：G 类须锁伴生风格词，T 类须加框统一色调、忌裸贴实拍）；其余 **72 种「闭环」风格禁止开媒体插槽**，确需放实拍/AI 时只走 **L2 切镜客串**（见 [film.md](film.md) 与 [materials.md](materials.md)）。
+以 C 类为主风格、局部穿插 T（真实）或 G（AI 生成）素材时，按「素材兼容」分三档：**原生** 71 种（直接用主包 `media_slots.js` 内嵌）、**条件** 72 种（受控内嵌：G 类须锁伴生风格词，T 类须加框统一色调、忌裸贴实拍）；其余 **75 种「闭环」风格禁止开媒体插槽**，确需放实拍/AI 时只走 **L2 切镜客串**（见 [film.md](film.md) 与 [materials.md](materials.md)）。
 
 | 融合族群 | 原生适配（直接内嵌 T / G） | 条件适配（受控内嵌，忌全屏裸贴） |
 |---|---|---|
