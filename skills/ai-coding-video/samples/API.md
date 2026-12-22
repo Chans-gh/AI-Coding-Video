@@ -93,6 +93,7 @@ SVG / HTML 画面写 `dom: true`，画在全局 `STAGE`（盖在画布上的 W×
 
 - `timeline(o = {})` — GSAP：建一条暂停的时间轴，init 里把动画排好；draw 里 tl.seek(t) 跳到 t 秒，每帧只由 t 决定
 - `three3d(o = {})` — Three.js：建好渲染器、场景、相机，返回 {THREE, renderer, scene, camera, canvas, render()}，渲染器的画布另开一张，draw 里 render() 之后把它画到 ctx 上。o：{w, h 渲染尺寸（默认 W×H）, fov, near, far, alpha 透明底, shadows 开阴影, tone 色调映射（默认 ACESFilmic）, exposure}
+- `accum3d(D, o = {})` — 三维多重采样累积：同一帧把场景渲染 n 遍，每遍错开像素、镜头光圈上的点、快门里的时刻、主光面上的点和天光方向，在浮点缓冲里取平均，得到抗锯齿、景深、运动模糊、软阴影和环境遮蔽；采样点写死，每帧只由 t 决定。D 是 three3d() 的结果（建场景之前调用）。o：{n 遍数（默认 12）, key 主光 {pos, size 光面半径, color, intensity}, dome 天光 {color, intensity}, up 天光朝向（默认 [0,1,0]）, center、radius 阴影覆盖的范围, map 阴影图边长, ao 完全被遮处环境反射留多少, exposure, bloom, bloomAt 泛光阈值, vignette, tone 1 电影曲线 / 0 不压, shutter 快门占一帧的比例, background 底色画法}。返回 {key, dome 两盏灯, frame(t, cam) → 画布}：cam(时刻, 第几遍) 摆好物体和相机，返回 {focus 对焦距离, aperture 光圈半径}
 - `studioEnv(D, o = {})` — o：{top, bottom 上下底色, bars [[u 横向位置 0~1, 宽, 亮度, 颜色]], tint 侧面冷色, bg 同时当背景}
 - `physicsAt(world, t, step = 1 / 120)` — cannon-es：固定步长把物理推到 t 秒（每帧都从 0 重推，所以每帧只由 t 决定，结果可重复）。world 是 CANNON.World，step 是步长（默认 1/120 秒），bodies 推完就是 t 时刻的位置
 - `p5Sketch(setup, draw, o = {})` — p5（instance 模式 + noLoop）：在看不见的容器里建 W×H 画布，返回 Promise → {p, canvas, render(t, f)}，坐标原点都在左上角；render 设好 p.t、p.f，按 seed 重设 randomSeed / noiseSeed 后 redraw 一次；draw 里 await render(t) 后把 canvas 画到 ctx 上；draw 传 null 表示只在 setup 里画一次（静止的底图）。o：{w, h 画布尺寸（默认 W×H）, webgl 用 WEBGL 画布（p5.brush 要）, brush 接上 p5.brush, seed(t, f) → 每帧的种子（默认固定 1）}
