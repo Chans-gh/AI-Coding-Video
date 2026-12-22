@@ -10,6 +10,7 @@ from PIL import Image
 
 SAMPLES = Path(__file__).resolve().parents[1]
 ROOT = Path(os.environ.get("AICV_LIBRARY") or SAMPLES.parent / "asset-library").expanduser().resolve()
+FORMATS = {".png": "PNG", ".jpg": "JPEG"}
 
 
 def catalog():
@@ -19,17 +20,31 @@ def catalog():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def crops(entry):
+    """将实测分隔线展开为从 1 开始的行优先格号，避开格线。"""
+    boxes = dict(entry.get("crops", {}))
+    if "grid" in entry:
+        xs, ys = entry["grid"]
+        width, height = entry["size"]
+        x_edges, y_edges = [0, *xs, width], [0, *ys, height]
+        for row, (top, bottom) in enumerate(zip(y_edges, y_edges[1:])):
+            for col, (left, right) in enumerate(zip(x_edges, x_edges[1:])):
+                number = row * (len(xs) + 1) + col + 1
+                boxes[str(number)] = [left + 3, top + 3, right - left - 6, bottom - top - 6]
+    return boxes
+
+
 def lookup(data, key):
     name, sep, crop = key.partition("#")
     entry = data["items"].get(name)
-    if not entry or (sep and crop not in entry.get("crops", {})):
+    if not entry or (sep and crop not in crops(entry)):
         raise ValueError(f"找不到母版或裁切名 {key}，用 library.py find / show 查可用名称")
     path = (ROOT / entry["file"]).resolve()
-    if not path.is_relative_to(ROOT) or path.suffix != ".png":
+    if not path.is_relative_to(ROOT) or path.suffix not in FORMATS:
         raise ValueError(f"母版路径无效 {name}")
     if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
         raise ValueError(f"母版校验失败 {name}")
-    box = entry.get("crops", {}).get(crop)
+    box = crops(entry).get(crop)
     if sep:
         x, y, w, h = box
         width, height = entry["size"]
@@ -65,17 +80,23 @@ def check(data):
         entry, path, _ = lookup(data, name)
         if path in paths or not all(item.get(k) for k in ("name", "version", "prompt", "avoid", "category")):
             raise ValueError(f"重复文件或资产卡不完整 {name}")
+        if "base" in item:
+            base = data["items"].get(item["base"])
+            if not base or base.get("identity") != item.get("identity") or base["category"] != item["category"]:
+                raise ValueError(f"主图或角色身份不一致 {name}")
         paths.add(path)
         with Image.open(path) as im:
             im.load()
-            if im.format != "PNG" or list(im.size) != entry["size"] or im.info or im.getexif():
+            allowed = {"jfif", "jfif_version", "jfif_unit", "jfif_density", "dpi"} if im.format == "JPEG" else set()
+            if (im.format != FORMATS[path.suffix] or list(im.size) != entry["size"]
+                    or set(im.info) - allowed or im.getexif()):
                 raise ValueError(f"格式、尺寸或元数据异常 {name}")
-        for crop in entry.get("crops", {}):
+        for crop in crops(entry):
             lookup(data, name + "#" + crop)
             count += 1
-    extra = set(ROOT.rglob("*.png")) - paths
+    extra = {p for p in ROOT.rglob("*") if p.suffix.lower() in FORMATS} - paths
     if extra:
-        raise ValueError(f"未登记的 PNG 文件 {sorted(extra)}")
+        raise ValueError(f"未登记的母版文件 {sorted(extra)}")
     print(f"✓ {len(paths)} 张母版，{count} 个裁切位置")
 
 
@@ -94,13 +115,16 @@ def main():
     if args.action == "check":
         check(data)
     elif args.action == "show":
-        print(json.dumps(lookup(data, args.id)[0], ensure_ascii=False, indent=2))
+        entry, _, box = lookup(data, args.id)
+        print(json.dumps(dict(entry, crops=crops(entry), selected=box), ensure_ascii=False, indent=2))
     else:
         found = 0
         for name, item in data["items"].items():
             tags = " ".join(item["tags"])
             line = f"{name}  {item['category']} · {item['name']}  {tags}"
             if all(word.casefold() in (line + " " + item["prompt"]).casefold() for word in args.words):
+                if "grid" in item:
+                    line += f"  #1–#{len(crops(item))}"
                 print(line)
                 found += 1
         if not found:

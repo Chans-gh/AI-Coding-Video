@@ -69,6 +69,31 @@ class LibraryTests(unittest.TestCase):
             with Image.open(self.sample / item["file"]) as im:
                 self.assertEqual(im.size, (591, 580))
 
+    def test_grid_and_alternate_views(self):
+        data = library.catalog()["items"]
+        for key, item in data.items():
+            if "grid" in item:
+                boxes = library.crops(item)
+                self.assertEqual(list(boxes), [str(i+1) for i in range(len(boxes))])
+                for x, y, w, h in boxes.values():
+                    self.assertGreater(min(w, h), 0)
+                    self.assertLessEqual(x+w, item["size"][0])
+                    self.assertLessEqual(y+h, item["size"][1])
+        self.assertNotEqual(data["character/cat"]["identity"], data["character/cat-anthro"]["identity"])
+        with self.assertRaises(ValueError):
+            library.resolve("scene/cafe/angles#10")
+        self.write([
+            {"file": "assets/face.png", "library": "character/female-a/expressions#2"},
+            {"file": "assets/view.png", "library": "scene/park/angles#5"},
+            {"file": "assets/studio.jpg", "library": "scene/lecture-studio/strip"},
+        ])
+        self.assertTrue(self.build())
+        self.assertTrue(self.build(check=True))
+        face, view, studio = json.loads(self.manifest.read_text())["items"]
+        self.assertEqual(face["library_sources"][0]["crop"], [364, 3, 356, 554])
+        self.assertEqual(view["library_sources"][0]["crop"], [457, 284, 387, 278])
+        self.assertNotIn("crop", studio["library_sources"][0])
+
     def test_ordered_refs_and_video(self):
         self.write([
             {"file": "assets/phone.png", "library": "prop/phone"},

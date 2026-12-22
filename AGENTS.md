@@ -6,7 +6,7 @@
 
 | 路径 | 是什么 | 怎么对待 |
 |---|---|---|
-| [asset-library/](asset-library/README.md) | 样片制作母版、裁切坐标和资产卡 | 先查库，按 ID 取图。首批母版已获维护者公开收录授权，新增素材逐项记录许可，不随 Skill 打包原图 |
+| [asset-library/](asset-library/README.md) | 样片制作母版、裁切坐标和资产卡 | 先查库，按 ID 取图。前两批已获维护者公开收录授权，新增素材逐项记录许可，不随 Skill 打包原图 |
 | `skills/ai-coding-video/` | Skill 本体，唯一正本 | 改风格条目按它 README 的「维护」一节；改完跑 `python3 skills/ai-coding-video/scripts/build_index.py` 和 `--check` |
 | `skills/ai-coding-video/samples/`、`packs/` | 随 Skill 安装的样片和风格包代码（不含截图、T/G 类样片的素材和只给维护者用的工具；风格包演示片的素材 `packs/<名字>/demo/assets/` 随包安装，拷出去就能跑） | 生成物，不手改：改仓库根目录的 `samples/`、`packs/` 后跑 `build_index.py` 同步，`--check` 会查 |
 | `samples/<编号>/` | 样片：C 类是一种风格的渲染代码；T 类、G 类另带 `assets/` 素材和 `assets.json` | 每帧只由时间 t 决定；出 16:9 和 9:16 两版；C 类不引用任何外部图片、视频或生成模型 |
@@ -34,6 +34,7 @@
 ## T 类、G 类（维护者定）
 
 - **先查库再补素材**。尊重本片指定素材，分镜阶段先列所需角色、服装、道具、产品和场景，运行 `python3 samples/tools/library.py find 关键词`，用 `show` 核对卡片。适配时优先复用，缺项才生成、下载或请用户上传。按[样片资产库规则](asset-library/README.md)把 ID 和参考顺序写进 `assets.json`。当前库图用于 G 类，不能冒充 T 类实拍。C 类保持纯代码。
+- **连续镜头**沿用相同的 `identity` 与场景主图。按资产卡的 `role` 选表情、口型、光线和机位，格图用 `#格号` 取单格。生视频用单镜头关键帧，勿把整张设定表当首帧。动物与拟人版分开选。
 - **按内容类型分**，站在用户的角度：他看到或想做的那种视频属于哪一类，就去哪一类找做法。内容类型两类共用，取值在 `skills/ai-coding-video/data/tags.json` 的 `content_types`；C 类仍按风格和题材分。
 - **每个样片标出用到的素材**，3 种、2 种、1 种的组合都要有。T 类：录像（含口播）、录屏、照片、数据（表格、地图、卫星图、点云）、三维模型（CC0 网格和贴图）；G 类：生图（含语言模型写的 SVG）、生视频、语音合成，也可以搭配 T 类的公开素材（如 CC0 三维模型），出处、许可照 T 类记。
 - **T 类只用公共领域素材**（NASA、美国国会图书馆、Wikimedia Commons 上标为公共领域或 CC0 的等），每份记下出处链接和许可。素材里有人物的，照出处原样使用，不另加个人信息。
