@@ -94,6 +94,11 @@ SVG / HTML 画面写 `dom: true`，画在全局 `STAGE`（盖在画布上的 W×
 - `timeline(o = {})` — GSAP：建一条暂停的时间轴，init 里把动画排好；draw 里 tl.seek(t) 跳到 t 秒，每帧只由 t 决定
 - `three3d(o = {})` — Three.js：建好渲染器、场景、相机，返回 {THREE, renderer, scene, camera, canvas, render()}，渲染器的画布另开一张，draw 里 render() 之后把它画到 ctx 上。o：{w, h 渲染尺寸（默认 W×H）, fov, near, far, alpha 透明底, shadows 开阴影, tone 色调映射（默认 ACESFilmic）, exposure}
 - `studioEnv(D, o = {})` — o：{top, bottom 上下底色, bars [[u 横向位置 0~1, 宽, 亮度, 颜色]], tint 侧面冷色, bg 同时当背景}
+- `post3d(D, o = {})` — o：{ao 遮蔽强度 0–1（默认 .8）, aoR 遮蔽半径（世界单位，默认 .4）, aoFar 多远之后不再遮蔽, dof 景深最大模糊（像素，按 1080 短边，默认 0 关）, focus 对焦距离, range 清晰范围, bloom 泛光强度, thr 泛光阈值, exposure, sat 饱和度, contrast, tint [r,g,b] 乘色, lift [r,g,b] 暗部加色, vig 暗角, ca 色散（像素）, samples 抗锯齿（默认 4）}
+- `mirror3d(D, o = {})` — o：{y 高度, w, d 大小, x, z 中心, mat MeshStandardMaterial 的参数, k0 正对时的反射率（默认 .06）, gain 倒影亮度（默认 1）, blur 纵向拉花（屏幕比例，默认 0）, warp GLSL：由世界坐标 vec2 p 和时间 T 给出 vec2 扰动（默认小波浪）, mask GLSL：由 vec2 p 给出 0–1 哪里反光, res 倒影分辨率比例（默认 .5）}
+- `rboxGeo(w, h, d, r = .05, seg = 3)` — 圆角盒子：宽 w、高 h、深 d，圆角半径 r（棱边有高光，不像积木原型），seg 是圆角段数
+- `texFrom(w, h, fn, o = {})` — 画布贴图：fn(g, w, h) 在画布上画，返回 Three.js 贴图。o：{rx, ry 重复次数, srgb 颜色贴图 true（默认）、粗糙度和凹凸贴图写 false}
+- `ik2(a, b, l1, l2, pole)` — 双骨 IK：根 a 到目标 b（Vector3），两段长 l1、l2，pole 是关节朝哪边弯（方向）。返回 {j 关节位置, e 末端位置}，够不到时伸直
 - `physicsAt(world, t, step = 1 / 120)` — cannon-es：固定步长把物理推到 t 秒（每帧都从 0 重推，所以每帧只由 t 决定，结果可重复）。world 是 CANNON.World，step 是步长（默认 1/120 秒），bodies 推完就是 t 时刻的位置
 - `p5Sketch(setup, draw, o = {})` — p5（instance 模式 + noLoop）：在看不见的容器里建 W×H 画布，返回 Promise → {p, canvas, render(t, f)}，坐标原点都在左上角；render 设好 p.t、p.f，按 seed 重设 randomSeed / noiseSeed 后 redraw 一次；draw 里 await render(t) 后把 canvas 画到 ctx 上；draw 传 null 表示只在 setup 里画一次（静止的底图）。o：{w, h 画布尺寸（默认 W×H）, webgl 用 WEBGL 画布（p5.brush 要）, brush 接上 p5.brush, seed(t, f) → 每帧的种子（默认固定 1）}
 
