@@ -113,9 +113,16 @@ class Comp:
     def cam(self, c):
         if c not in self.L:
             L = {g: np.load(OUT / f"{self.ar}-{c}-{g}{self.x}.npy").astype("f4") for g in ("moon", "warm", "fw0", "fw1", "fw2", "mask")}; H, W = L["moon"].shape[:2]; m = np.clip(L["mask"], 0, 1); sky = np.clip(1 - m.sum(-1), 0, 1); loc, look, lens = CAM[self.ar][c]; f = np.array(look, float) - loc; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1.]); r /= np.linalg.norm(r); L["R"] = np.stack([r, np.cross(r, f), f]); L["o"] = np.array(loc, float); L["fl"] = lens / 24 * H
+            L["moon"] = self.round_moon(L, W, H, np.array(MOON[self.ar][c], float))
             g = np.random.default_rng(9); k = 420; st = np.zeros((H, W), "f4"); ys, xs = (g.uniform(0, .75, k) * H).astype(int), g.integers(1, W - 1, k); st[ys, xs] = g.exponential(.35, k); st = cv2.GaussianBlur(st, (0, 0), .75 * min(H, W) / 1134) * 2.0 * sky * (L["moon"].max(-1) < .25); L["st"], L["sx"] = st, W
             y, x = np.mgrid[0:H, 0:W].astype("f4"); yh = H / 2 + L["fl"] * f[2] / math.hypot(f[0], f[1]); dep = np.maximum((y - yh) / H, .004); L["wy"] = 1.2 / dep; L["wx"] = (x - W / 2) / H / dep * 1.2; L["amp"] = np.clip(dep * 5, 0, 1).astype("f4") * min(H, W) / 1080; L["xy"] = (x, y); L["wm"] = m[..., 0]; L["fg"] = m[..., 1]; self.L[c] = L
         return self.L[c]
+
+    def round_moon(self, L, W, H, P):
+        """广角镜头会把画面边上的月亮拉成椭圆：只在月亮附近沿径向压回正圆，往外平滑过渡到不变形"""
+        z = float((P - L["o"]) @ L["R"][2]); q = L["R"] @ (P - L["o"]); cx, cy = W / 2 + L["fl"] * q[0] / z, H / 2 - L["fl"] * q[1] / z; dx, dy = cx - W / 2, cy - H / 2; r = math.hypot(dx, dy) or 1; ux, uy = dx / r, dy / r
+        k = math.hypot(1, r / L["fl"]); R = L["fl"] * 11 / z * k; y, x = np.mgrid[0:H, 0:W].astype("f4"); ax, ay = x - cx, y - cy; d = np.hypot(ax, ay) / R; w = np.clip((3.2 - d) / 1.9, 0, 1); w = w * w * (3 - 2 * w); s = (ax * ux + ay * uy) * (k - 1) * w
+        return cv2.remap(L["moon"], (x + s * ux).astype("f4"), (y + s * uy).astype("f4"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
     def project(self, L, P):
         q = (P - L["o"]) @ L["R"].T; H, W = L["wm"].shape; z = np.maximum(q[:, 2], .1); return W / 2 + L["fl"] * q[:, 0] / z, H / 2 - L["fl"] * q[:, 1] / z

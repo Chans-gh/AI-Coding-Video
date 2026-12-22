@@ -9,7 +9,7 @@ def score(m):
     for i in range(26):   # 搭建：越往后越密
         t = .15 + 2.6 * (i / 26) ** .85
         m.put(woodblock(420 + 260 * float(r.random())) if i % 3 else tick(m, 2200), t, .13, float(r.uniform(-.5, .5)))
-        if i % 6 == 0: m.put(thud(70), t, .2)
+        if i % 6 == 0: m.put(thud(m), t, .2)
     for i in range(34):   # 渲染块
         m.put(tick(m, 2600 + 1200 * float(r.random())), 2.9 + i * .025, .1, float(r.uniform(-.8, .8)))
     m.put(whoosh(m, .9, 280, 2400), 2.95, .24)
