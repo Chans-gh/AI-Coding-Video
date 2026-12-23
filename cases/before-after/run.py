@@ -1,13 +1,17 @@
 """实跑对照：把一句真实指令交给一个全新的 AI 编程助手，原样留档；再给一条改片意见，接着同一个对话出第二版。
 
-  python3 cases/before-after/run.py <案例> <步名> <指令文件> [--next] [--cap 美元]
+  python3 cases/before-after/run.py <案例> <步名> <指令文件> [--next] [--cap 美元] [--sample 编号] [--credits 青水算力]
   python3 cases/before-after/run.py <案例> --compare <第一版.mp4> <第二版.mp4>    # 逐帧核对改了哪几段
 
 - 案例目录 cases/before-after/<案例>/：inputs/ 是给助手的素材，prompts/ 是指令原文，runs/<步名>/ 是留档
 - 工作目录 ~/practice/<案例>/video（仓库外），起点只有「素材」和本仓库的 Skill（skills/ai-coding-video）
 - 隔开：助手在单独的挂载空间里跑，用空目录盖住各仓库、别的练习和别的对话记录
 - 权限用自动模式（auto），不跳过权限检查；被拦的动作照实留在记录里
-- 不给任何密钥（KEEP_ENV 之外名字像密钥的环境变量都去掉）；要用生成服务的案例以后另加开关
+- 不给任何密钥（KEEP_ENV 之外名字像密钥的环境变量都去掉）
+- --sample：按样片规格做。工作目录里先放好出片工具（AICV_BASE 指的目录里的 samples/，默认 ~/practice-base）、公共领域曲库、
+  资产库（G 类）和「项目约定.md」填好编号的一份（存成 CLAUDE.md，助手开工自动读到）；指令本身仍是普通人的话
+- --credits：开生成通道。助手那边只有 gen_client.py，把任务写成文件；本脚本在外面核对剩余算力、调 scripts/providers/qingshui.py、
+  把结果放回去。助手拿不到 Key，超过上限的任务直接退回。每次扣了多少记在 runs/<步名>/credits.json；上限按整个案例累计
 - 失败即停：撞额度、报错、超过费用上限都退出码非 0，不重试；撞额度且一步没跑的不留记录（退出码 75）
 - 进仓库的只有 prompt.txt、result.md、summary.json、tree.txt；对话流和工作目录压缩包、成片不进（.gitignore）
 """
@@ -20,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 from pathlib import Path
 
@@ -29,7 +34,12 @@ SKILL = ROOT / "skills/ai-coding-video"
 BASE_DIR = Path.home() / "practice"
 MODEL = os.environ.get("AICV_RUN_MODEL", "")      # 不设就用助手的默认模型
 EFFORT = os.environ.get("AICV_RUN_EFFORT", "medium")
-SKIP_DIRS = {"node_modules", "__pycache__", ".cache"}
+BASE = Path(os.environ.get("AICV_BASE") or Path.home() / "practice-base")      # 出片工具（samples/ 连同 node_modules）
+SKIP_DIRS = {"node_modules", "__pycache__", ".cache", ".gen", "asset-library", "音乐库"}
+QUIET = ("samples/lib/", "samples/tools/", "samples/remotion/", "samples/out/")   # 清单里不列；lib、tools 被改了另外报
+SPEC = {"C": "纯代码样片：时长 6–10 秒，`meta.json` 写 `\"multi_shot\": true`；画面全部用代码画，不用图片、视频；声音只用 `lib/synth.py` 合成，不用曲库、旁白",
+        "T": "数据样片：时长 20–30 秒，`meta.json` 写 `\"extended\": true`；数据放 `assets/`、由代码读出来画，画面其余部分用代码画；配乐用「音乐库」里的",
+        "G": "生成素材样片：时长 20–30 秒，`meta.json` 写 `\"extended\": true`；可以生图、生视频、合成旁白，其余用代码画；配乐用「音乐库」里的"}
 SECRET = re.compile(r"(API_KEY|_SECRET|SECRET_|PASSWORD|GH_TOKEN|GITHUB_TOKEN|GDRIVE|ACCESS_KEY|CLOUDSDK_AUTH)")
 KEEP_ENV = ("ANTHROPIC_API_KEY",)
 # 盖住：练习总目录、仓库所在目录、别的对话记录和临时文件；只把本案例的两处挂回来
@@ -45,6 +55,114 @@ done
 rmdir "$S/w" "$S/p" "$S"
 cd "$W"; exec "$@"
 '''
+
+
+def scaffold(work, sid, credits):
+    """样片工程：出片工具、曲库、资产库、项目约定"""
+    shutil.copytree(BASE / "samples", work / "samples", symlinks=True)
+    lib, rows = work / "音乐库", []
+    if sid[0] != "C":
+        lib.mkdir()
+        for p in sorted((ROOT / "samples").glob("[TG]-*/assets.json")):
+            for i in json.loads(p.read_text(encoding="utf-8"))["items"]:
+                src = p.parent / i["file"]
+                if i.get("kind") in ("配乐", "音效") and i.get("license") == "CC0 1.0" and i.get("download") and src.exists():
+                    h = hashlib.sha256(src.read_bytes()).hexdigest()
+                    if h not in [r["h"] for r in rows]:
+                        f = f"{'bgm' if i['kind'] == '配乐' else 'sfx'}-{len(rows) + 1:02d}-{re.sub(r'[^A-Za-z0-9]+', '-', i.get('title', ''))[:36].strip('-')}{src.suffix}"
+                        shutil.copy(src, lib / f)
+                        d = subprocess.run(["ffprobe", "-v", "0", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout
+                        rows.append({"h": h, "file": f, "秒": round(float(d), 1), **{k: i[k] for k in ("kind", "title", "source", "download", "license", "author", "credit") if k in i}})
+        for x in rows:
+            x.pop("h")
+        (lib / "清单.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    if sid[0] == "G":
+        shutil.copytree(ROOT / "asset-library", work / "asset-library")
+    if credits:
+        shutil.copy(HERE / "gen_client.py", work / "samples/gen_client.py")
+    gen = (HERE / "项目约定-生成.md").read_text(encoding="utf-8").replace("{算力}", f"{credits:g}") if credits else "这一支没有开生成服务，不要生图、生视频、合成旁白。\n"
+    txt = (HERE / "项目约定.md").read_text(encoding="utf-8")
+    (work / "CLAUDE.md").write_text(txt.replace("{规格}", SPEC[sid[0]]).replace("{生成}", gen).replace("{编号}", sid), encoding="utf-8")
+
+
+def price(job):
+    """按实测单价先估一笔，拿来卡上限；实际以服务返回的为准"""
+    if job["type"] == "image":
+        return 1
+    if job["type"] == "tts":
+        return max(1, len(job.get("text", "")) * 60 / 1e6)
+    sec = float(job.get("params", {}).get("duration", 5))
+    return sec * (2 if job.get("model") == "Doubao-Seedance-2.0" else 1.5)
+
+
+def fix_link(f):
+    """服务有时把临时下载链接当文件内容写下来：按链接取回真文件，不再扣算力"""
+    if f.stat().st_size < 4000 and f.read_bytes()[:4] == b"http":
+        url, tmp = f.read_text().strip(), f.with_suffix(".part")
+        r = subprocess.run(["curl", "-fsSL", "--retry", "3", "--max-time", "120", "-o", str(tmp), "-K", "-"], input=f'url = "{url}"', text=True, capture_output=True)
+        if r.returncode:
+            raise RuntimeError("服务返回的是链接，按链接没取回来")
+        tmp.rename(f)
+
+
+class Broker(threading.Thread):
+    """生成通道：盯着 <工作目录>/.gen/*.req.json，一个任务一个线程"""
+
+    def __init__(self, work, cap, used, log):
+        super().__init__(daemon=True)
+        self.work, self.cap, self.used, self.log, self.rows = work.resolve(), cap, used, log, []
+        self.dir, self.lock, self.stop = work / ".gen", threading.Lock(), False
+        self.dir.mkdir(exist_ok=True)
+
+    def run(self):
+        while not self.stop:
+            for q in self.dir.glob("*.req.json"):
+                t = q.rename(q.with_suffix(".taken"))
+                threading.Thread(target=self.one, args=(t,), daemon=True).start()
+            time.sleep(.5)
+
+    def one(self, f):
+        rid, est, row = f.name.split(".")[0], 0, None
+        try:
+            req = json.loads(f.read_text(encoding="utf-8"))
+            job, out = req["job"], Path(req["out"]).resolve()
+            for p in [out, *map(Path, job.get("refs") or [])]:
+                if not p.resolve().is_relative_to(self.work):
+                    raise RuntimeError(f"{p} 不在项目里")
+            if job["type"] not in ("image", "video", "tts"):
+                raise RuntimeError("只有生图、生视频、语音合成；矢量图请直接写 SVG")
+            est = price(job)
+            with self.lock:
+                if self.used + est > self.cap + 1e-6:
+                    raise RuntimeError(f"超过算力上限：已用约 {self.used:g}，这个任务约 {est:g}，上限 {self.cap:g}")
+                self.used += est
+                row = {"id": job["id"], "type": job["type"], "model": job.get("model"), "credits": est, "ok": False}
+                self.rows.append(row)
+            jf = self.dir / f"{rid}.job.json"
+            jf.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "scripts/providers/qingshui.py"), str(jf), str(out)], capture_output=True, text=True, timeout=1500,
+                               env={**os.environ, "QINGSHUI_SKILL": os.environ.get("QINGSHUI_SKILL") or str(next(ROOT.parent.glob("[aA][iI]-[vV]ideo-[pP]roject")) / ".claude/skills/qingshui")})
+            glog = out / "gen/log.json"
+            if glog.exists():
+                e = [x for x in json.loads(glog.read_text(encoding="utf-8")) if x.get("id") == job["id"]]
+                if e and isinstance(e[-1].get("quota_cost"), (int, float)):
+                    with self.lock:
+                        self.used += e[-1]["quota_cost"] - est
+                        row["credits"] = e[-1]["quota_cost"]
+            if r.returncode:
+                raise RuntimeError(re.sub(r"https?://\S+", "<链接>", (r.stderr or r.stdout)[-600:]))
+            got = json.loads(r.stdout.strip().splitlines()[-1])
+            fix_link(Path(got["file"]))
+            row["ok"], res = True, {"ok": True, "out": got}
+        except Exception as e:
+            res = {"ok": False, "error": str(e)}
+            if row:
+                row["error"] = str(e)[-300:]
+        res["used"], res["cap"] = round(self.used, 2), self.cap
+        self.log.write_text(json.dumps({"cap": self.cap, "used": round(self.used, 2), "rows": self.rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        tmp = self.dir / f"{rid}.tmp"
+        tmp.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+        tmp.rename(self.dir / f"{rid}.res.json")
 
 
 def proj_of(work):
@@ -88,13 +206,25 @@ def run(a):
         work.mkdir(parents=True)
         if (case / "inputs").exists():
             shutil.copytree(case / "inputs", work / "素材")
-        shutil.copytree(SKILL, work / ".claude/skills/ai-coding-video", ignore=shutil.ignore_patterns(*SKIP_DIRS))
+        shutil.copytree(SKILL, work / ".claude/skills/ai-coding-video", ignore=shutil.ignore_patterns("node_modules", "__pycache__"))
+        if a.sample:
+            scaffold(work, a.sample, a.credits)
     text = (case / "prompts" / a.prompt).read_text(encoding="utf-8").strip()
     out.mkdir(parents=True)
     (out / "prompt.txt").write_text(text + "\n", encoding="utf-8")
     proj = proj_of(work)
     proj.mkdir(parents=True, exist_ok=True)
     env = {k: v for k, v in os.environ.items() if k in KEEP_ENV or not SECRET.search(k)}
+    env["AICV_SKILL"] = str(work / ".claude/skills/ai-coding-video")
+    broker = None
+    if a.credits:
+        used = sum(json.loads(p.read_text(encoding="utf-8"))["used_step"] for p in (case / "runs").glob("*/credits.json"))
+        broker = Broker(work, a.credits, used, out / "credits.json")
+        broker.start()
+        for k in ("IMAGE", "VIDEO", "TTS"):
+            env[f"AICV_{k}_CMD"] = f"python3 {work}/samples/gen_client.py"
+        env["AICV_GEN_DIR"] = str(work / ".gen")
+        env.update(BASH_DEFAULT_TIMEOUT_MS="600000", BASH_MAX_TIMEOUT_MS="1500000")
     args = ["claude", "-p", "--effort", EFFORT, "--permission-mode", "auto", "--setting-sources", "project",
             "--output-format", "stream-json", "--verbose", "--max-budget-usd", str(a.cap)]
     args += (["--model", MODEL] if MODEL else []) + (["--resume", prev["session_id"]] if prev else [])
@@ -104,6 +234,10 @@ def run(a):
     with open(out / "stream.jsonl", "w") as so, open(out / "err.txt", "w") as se:
         rc = subprocess.run(iso + args + [text], cwd=work, env=env, stdout=so, stderr=se, stdin=subprocess.DEVNULL).returncode
     wall = time.time() - t0
+    if broker:
+        broker.stop = True
+        (out / "credits.json").write_text(json.dumps({"cap": a.credits, "used_step": round(broker.used - used, 2), "rows": broker.rows},
+                                                     ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     res = next((d for d in reversed(list(events(out / "stream.jsonl"))) if d.get("type") == "result"), {})
     if res.get("api_error_status") == 429 and (res.get("num_turns") or 0) <= 1:
         shutil.rmtree(out)
@@ -113,10 +247,12 @@ def run(a):
         print(f"额度用完，没跑：{res.get('result')}")
         sys.exit(75)
     rows = tree(work)
+    full, rows = rows, [x for x in rows if not x.startswith(QUIET)]
+    touched = [x.split("\t")[0] for x in full if x.startswith(QUIET[:3]) and before.get(x.split("\t")[0]) != x]
     (out / "tree.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
     new = {r.split("\t")[0]: r for r in rows}
     with tarfile.open(out / "workspace.tar.gz", "w:gz") as t:
-        t.add(work, arcname="video", filter=lambda ti: None if set(Path(ti.name).parts) & (SKIP_DIRS | {".claude"}) else ti)
+        t.add(work, arcname="video", filter=lambda ti: None if set(Path(ti.name).parts) & (SKIP_DIRS | {".claude"}) or ti.name.startswith(("video/samples/out", "video/samples/lib", "video/samples/tools", "video/samples/remotion")) else ti)
     cum = res.get("total_cost_usd") or 0
     summ = {"case": a.case, "step": a.step, "how": "接着上一步的对话" if prev else "全新的对话",
             "time": time.strftime("%Y-%m-%d %H:%M %z", time.localtime(t0)), "session_id": res.get("session_id"),
@@ -125,7 +261,11 @@ def run(a):
             "cost_usd": round(cum - (prev["session_cost_usd"] if prev else 0), 3), "session_cost_usd": round(cum, 3), "cap_usd": a.cap,
             "skill_version": re.search(r"^version: (\S+)", (SKILL / "SKILL.md").read_text(encoding="utf-8"), re.M).group(1),
             "files": sorted([f"+ {k}" for k in new if k not in before] + [f"~ {k}" for k in new if k in before and before[k] != new[k]]
-                            + [f"- {k}" for k in before if k not in new], key=lambda x: x[2:])}
+                            + [f"- {k}" for k in before if k not in new and not k.startswith(QUIET)], key=lambda x: x[2:])}
+    if touched:
+        summ["tools_changed"] = touched
+    if broker:
+        summ["credits"] = round(broker.used - used, 2)
     (out / "summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "result.md").write_text((res.get("result") or "（没有回复）") + "\n", encoding="utf-8")
     print(f"{a.case}/{a.step}：{summ['minutes']} 分钟，{summ['turns']} 轮，${summ['cost_usd']}，出错 {summ['is_error']}（{summ['subtype']}）")
@@ -170,6 +310,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("case"), ap.add_argument("step", nargs="?"), ap.add_argument("prompt", nargs="?")
     ap.add_argument("--next", action="store_true"), ap.add_argument("--cap", type=float, default=5)
+    ap.add_argument("--sample", help="按样片规格做，写样片编号，如 G-052（只在第一步写）"), ap.add_argument("--credits", type=float, default=0)
     ap.add_argument("--compare", nargs=2, metavar=("第一版", "第二版"))
     a = ap.parse_args()
     if a.compare:
