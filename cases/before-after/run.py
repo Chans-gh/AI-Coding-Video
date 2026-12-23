@@ -216,13 +216,53 @@ def events(stream):
             pass
 
 
+def fork(case, work, step):
+    """回到 <step> 刚做完的样子：文件从留档还原，对话截到那一步为止，之后的版本和意见都看不到。返回放回原样的函数"""
+    prev = json.loads((case / "runs" / step / "summary.json").read_text(encoding="utf-8"))
+    proj, keep = proj_of(work), BASE_DIR / f"_fork-{case.name}"        # keep 在隔离区外，助手看不到
+    keep.mkdir()
+    work.rename(keep / "video"), proj.rename(keep / "proj")
+    shutil.copytree(keep / "video", work, symlinks=True)
+    end = time.mktime(time.strptime(prev["time"], "%Y-%m-%d %H:%M %z")) + (prev["minutes"] + 1.5) * 60
+    for x in tree(work):
+        f = x.split("\t")[0]
+        if not f.startswith(QUIET) or (work / f).stat().st_mtime > end:
+            (work / f).unlink()
+    with tarfile.open(case / "runs" / step / "workspace.tar.gz") as t:
+        t.extractall(work.parent, filter="tar")
+    for dp, dns, fns in sorted(os.walk(work), key=lambda x: -len(x[0])):
+        if not os.listdir(dp):
+            os.rmdir(dp)
+    want = (case / "runs" / step / "tree.txt").read_text(encoding="utf-8").split("\n")[:-1]
+    got = [x for x in tree(work) if not x.startswith(QUIET)]
+    name = f"{prev['session_id']}.jsonl"
+    lines = (keep / "proj" / name).read_text(encoding="utf-8").splitlines(keepends=True)
+    kinds = [json.loads(x) for x in lines]
+    cut = next((i for i, d in enumerate(kinds) if (d.get("timestamp") or "") > time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(end))), len(lines))
+    while cut and kinds[cut - 1].get("type") != "cost-state":
+        cut -= 1
+    proj.mkdir()
+    (proj / name).write_text("".join(lines[:cut]), encoding="utf-8")
+
+    def back(to):
+        work.rename(keep / to), proj.rename(keep / f"{to}-proj")
+        (keep / "video").rename(work), (keep / "proj").rename(proj)
+    if sorted(want) != sorted(got) or not cut:
+        back("bad")
+        sys.exit(f"没还原到第 {step} 步，不跑：文件差 {sorted(set(want) ^ set(got))[:10]}，对话留 {cut} 行")
+    print(f"已回到第 {step} 步：{len(got)} 个文件一致，对话留前 {cut} 行（共 {len(lines)} 行）")
+    return prev, back
+
+
 def run(a):
     case, work = HERE / a.case, BASE_DIR / a.case / "video"
     out = case / "runs" / a.step
     if out.exists():
         sys.exit(f"{out} 已存在，换个步名")
-    prev = None
-    if a.next:
+    prev = back = None
+    if a.fork:
+        prev, back = fork(case, work, a.fork)
+    elif a.next:
         steps = sorted((case / "runs").glob("*/summary.json"), key=lambda p: p.stat().st_mtime)
         if not steps:
             sys.exit("还没跑过第一步")
@@ -256,7 +296,7 @@ def run(a):
         env.update(BASH_DEFAULT_TIMEOUT_MS="600000", BASH_MAX_TIMEOUT_MS="1500000")
     args = ["claude", "-p", "--effort", EFFORT, "--permission-mode", "auto", "--setting-sources", "project",
             "--output-format", "stream-json", "--verbose", "--max-budget-usd", str(a.cap)]
-    args += (["--model", MODEL] if MODEL else []) + (["--resume", prev["session_id"]] if prev else [])
+    args += (["--model", MODEL] if MODEL else []) + (["--resume", prev["session_id"]] if prev else []) + (["--fork-session"] if a.fork else [])
     iso = ["unshare", "-m", "--propagation", "private", "sh", "-c", ISOLATE, "sh", str(work), str(proj), str(BASE_DIR), str(ROOT.parent)]
     before = {r.split("\t")[0]: r for r in tree(work)}
     t0 = time.time()
@@ -271,6 +311,8 @@ def run(a):
     res = next((d for d in reversed(list(events(out / "stream.jsonl"))) if d.get("type") == "result"), {})
     if res.get("api_error_status") == 429 and (res.get("num_turns") or 0) <= 1:
         shutil.rmtree(out)
+        if back:
+            back(a.step)
         if not prev:
             shutil.rmtree(work.parent)
             shutil.rmtree(proj, ignore_errors=True)
@@ -284,7 +326,7 @@ def run(a):
     with tarfile.open(out / "workspace.tar.gz", "w:gz") as t:
         t.add(work, arcname="video", filter=lambda ti: None if set(Path(ti.name).parts) & (SKIP_DIRS | {".claude"}) or ti.name.startswith(("video/samples/out", "video/samples/lib", "video/samples/tools", "video/samples/remotion")) else ti)
     cum = res.get("total_cost_usd") or 0
-    summ = {"case": a.case, "step": a.step, "how": "上一步中途断了，同一对话接着做" if a.go_on else "接着上一步的对话" if prev else "全新的对话",
+    summ = {"case": a.case, "step": a.step, "how": f"从第 {a.fork} 步的对话分叉，看不到之后的步骤" if a.fork else "上一步中途断了，同一对话接着做" if a.go_on else "接着上一步的对话" if prev else "全新的对话",
             "time": time.strftime("%Y-%m-%d %H:%M %z", time.localtime(t0)), "session_id": res.get("session_id"),
             "is_error": bool(rc or res.get("is_error") or not res), "subtype": res.get("subtype"), "exit": rc,
             "minutes": round(wall / 60, 1), "turns": res.get("num_turns"),
@@ -300,6 +342,9 @@ def run(a):
     (out / "result.md").write_text((res.get("result") or "（没有回复）") + "\n", encoding="utf-8")
     print(f"{a.case}/{a.step}：{summ['minutes']} 分钟，{summ['turns']} 轮，${summ['cost_usd']}，出错 {summ['is_error']}（{summ['subtype']}）")
     print("\n".join(f for f in summ["files"] if f.endswith((".mp4", ".wav"))), "\n---\n", res.get("result") or "", sep="")
+    if back:
+        back(a.step)
+        print(f"这次的目录在 {BASE_DIR / f'_fork-{a.case}' / a.step}")
     sys.exit(1 if summ["is_error"] else 0)
 
 
@@ -342,6 +387,7 @@ def main():
     ap.add_argument("--next", action="store_true"), ap.add_argument("--cap", type=float, default=5)
     ap.add_argument("--sample", help="按样片规格做，写样片编号，如 G-052（只在第一步写）"), ap.add_argument("--credits", type=float, default=0)
     ap.add_argument("--go-on", action="store_true", help="配合 --next：上一步因额度等原因中途断了，接着做完")
+    ap.add_argument("--fork", metavar="步名", help="从这一步刚做完的状态分叉，代替 --next；之后的步骤原样保留")
     ap.add_argument("--compare", nargs=2, metavar=("第一版", "第二版"))
     a = ap.parse_args()
     if a.compare:

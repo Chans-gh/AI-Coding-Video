@@ -1,0 +1,71 @@
+{
+ "cap": 35.0,
+ "used": 17.0,
+ "rows": [
+  {
+   "id": "roof",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "close",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [404]: {\"error\":{\"message\":\"模型不存在，请检查模型名称。 (request id: 202612231109471936591958268d9d6KQH0FuVg)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"model_not_found\"}}"
+  },
+  {
+   "id": "ground",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "rail",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "town",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "window",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "close",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "throw",
+   "type": "video",
+   "model": "Doubao-Seedance-2.0-mini",
+   "credits": 0,
+   "ok": false,
+   "error": "❌ job throw: resolution 1080p not in 480p / 720p for Doubao-Seedance-2.0-mini"
+  },
+  {
+   "id": "throw",
+   "type": "video",
+   "model": "Doubao-Seedance-2.0",
+   "credits": 10,
+   "ok": true
+  }
+ ]
+}
