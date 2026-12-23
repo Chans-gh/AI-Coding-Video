@@ -1,6 +1,6 @@
 {
  "cap": 45.0,
- "used": 42.0,
+ "used_step": 7.5,
  "rows": [
   {
    "id": "v_frozen",
