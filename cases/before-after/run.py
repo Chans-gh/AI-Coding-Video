@@ -113,6 +113,26 @@ class Broker(threading.Thread):
         self.work, self.cap, self.used, self.log, self.rows = work.resolve(), cap, used, log, []
         self.dir, self.lock, self.stop = work / ".gen", threading.Lock(), False
         self.dir.mkdir(exist_ok=True)
+        self.skill = os.environ.get("QINGSHUI_SKILL") or str(next(ROOT.parent.glob("[aA][iI]-[vV]ideo-[pP]roject")) / ".claude/skills/qingshui")
+        self.shared = {}
+
+    def share(self, f):
+        """参考图要公开链接：用青水自己的分享上传，同一张图只传一次；这一步跑完由 cleanup 撤回"""
+        h = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+        with self.lock:
+            if h not in self.shared:
+                r = subprocess.run(["node", f"{self.skill}/scripts/api.js", "share", str(f), "--name", "ref"], capture_output=True, text=True, timeout=120)
+                m, k = re.search(r"分享成功: (\S+)", r.stdout), re.search(r"hash: ([0-9a-f]+)", r.stdout)
+                if r.returncode or not m or not k:
+                    raise RuntimeError("参考图没传上去，还没开始生成，不扣算力")
+                self.shared[h] = (m[1], k[1])
+            return self.shared[h][0]
+
+    def cleanup(self):
+        for _, k in self.shared.values():
+            r = subprocess.run(["node", f"{self.skill}/scripts/api.js", "unshare", k], capture_output=True, text=True)
+            if r.returncode:
+                print(f"参考图没撤回：{k}")
 
     def run(self):
         while not self.stop:
@@ -138,10 +158,12 @@ class Broker(threading.Thread):
                 self.used += est
                 row = {"id": job["id"], "type": job["type"], "model": job.get("model"), "credits": est, "ok": False}
                 self.rows.append(row)
+            if job.get("refs"):
+                job["refs"] = [self.share(p) for p in job["refs"]]
             jf = self.dir / f"{rid}.job.json"
             jf.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
             r = subprocess.run([sys.executable, str(ROOT / "scripts/providers/qingshui.py"), str(jf), str(out)], capture_output=True, text=True, timeout=1500,
-                               env={**os.environ, "QINGSHUI_SKILL": os.environ.get("QINGSHUI_SKILL") or str(next(ROOT.parent.glob("[aA][iI]-[vV]ideo-[pP]roject")) / ".claude/skills/qingshui")})
+                               env={**os.environ, "QINGSHUI_SKILL": self.skill})
             glog = out / "gen/log.json"
             if glog.exists():
                 e = [x for x in json.loads(glog.read_text(encoding="utf-8")) if x.get("id") == job["id"]]
@@ -150,12 +172,19 @@ class Broker(threading.Thread):
                         self.used += e[-1]["quota_cost"] - est
                         row["credits"] = e[-1]["quota_cost"]
             if r.returncode:
-                raise RuntimeError(re.sub(r"https?://\S+", "<链接>", (r.stderr or r.stdout)[-600:]))
+                say = [x for x in (r.stderr + "\n" + r.stdout).splitlines() if "❌" in x or "任务失败" in x]
+                raise RuntimeError(re.sub(r"https?://\S+", "<链接>", "\n".join(say)[:600] or (r.stderr or r.stdout)[-600:]))
             got = json.loads(r.stdout.strip().splitlines()[-1])
             fix_link(Path(got["file"]))
             row["ok"], res = True, {"ok": True, "out": got}
         except Exception as e:
             res = {"ok": False, "error": str(e)}
+            log = Path(req["out"]) / "gen/log.json" if row else None
+            if row and job["type"] != "tts" and not (log.exists() and any(x.get("id") == job["id"] and x.get("task_id") for x in json.loads(log.read_text(encoding="utf-8")))):
+                with self.lock:                # 服务那边没建任务：没开始生成，不计算力
+                    self.used -= row["credits"]
+                    row["credits"] = 0
+                res["error"] += "\n（没建成任务，不扣算力）"
             if row:
                 row["error"] = str(e)[-300:]
         res["used"], res["cap"] = round(self.used, 2), self.cap
@@ -236,6 +265,7 @@ def run(a):
     wall = time.time() - t0
     if broker:
         broker.stop = True
+        broker.cleanup()
         (out / "credits.json").write_text(json.dumps({"cap": a.credits, "used_step": round(broker.used - used, 2), "rows": broker.rows},
                                                      ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     res = next((d for d in reversed(list(events(out / "stream.jsonl"))) if d.get("type") == "result"), {})
