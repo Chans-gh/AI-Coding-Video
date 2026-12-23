@@ -1,5 +1,5 @@
 {
- "count": 310,
+ "count": 315,
  "styles": [
   {
    "id": "C-001",
@@ -9243,7 +9243,7 @@
    "file": "styles/generated.md",
    "layer": "generated",
    "image": "images/G-032.jpg",
-   "prompt": "用「MG 科学原理动画」：浅白底、水蓝和珊瑚色，把一台厨下净水器立体剖开，镜头一路钻进去：水龙头、加压水泵、卷起来的膜、膜的断面，直到缠在一起的高分子网络。膜不画成带圆孔的筛网，而是致密薄层：水分子在缝隙里一步步挤过去，裹着水的盐离子进不来，随浓水流走。最后一口气退回整机，纯水和浓水从两根管分开出去。厚度等数字注明来源，粒子标为放大示意。",
+   "prompt": "用「MG 科学原理动画」：深海蓝扁平矢量，画面正中一座大水箱，中间立着一片膜。活塞压下去，自来水一侧的水分子被推向膜，另一侧的纯净水慢慢涨起来。再推进一枚占满画面高度的圆形放大镜：膜是缠在一起的高分子网络，没有筛网那样的圆孔，水分子从缝隙里挤过去，裹着水的钠离子、氯离子大部分被挡下，随浓水流走。厚度取自公开论文，粒子标明放大示意。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -9258,14 +9258,12 @@
    ],
    "fit": "物理与化学机制科普、工艺流程动画、独立知识短片",
    "verified": [
-    "Three.js",
     "SVG",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "Three.js",
     "SVG",
     "Canvas 2D",
     "Playwright",
@@ -9385,7 +9383,7 @@
    "file": "styles/generated.md",
    "layer": "generated",
    "image": "images/G-035.jpg",
-   "prompt": "用「数字人口播与知识图解」：先生成一段原创讲师半身口播，声音和口型同时生成，再把人物抠出来站进深绿黑板的图解里。例句拆成一张张纸卡绕在人物身边，按讲解依次贴上 Q、K、V 标签；讲师抬手时，一条黄色粗弧线从代词连到它指的那个词，线越粗权重越大，权重写明示意。竖版重排卡片，不让手和脸挡住关键词。字幕压在讲台边沿，关键词加下划线。",
+   "prompt": "用「数字人口播与知识图解」：先生成两段首尾衔接的原创讲师半身口播，声音和口型同时生成，直接用原声。开场讲师全屏、大字抛出问题，随后画面收成左右分屏：左边讲师，右边浅紫灰底的图解。例句排成一行词块，先问「它」指谁，每个词长出查询、键、值三色格子，再从「它」拉出弧线，线越粗权重越大，最粗的落到答案上，下方用柱子显示权重并写明示意。竖版改成上讲师下图解，字幕条夹在中间。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -9998,6 +9996,97 @@
     {
      "label": "《爸，你回头》分镜与对白",
      "url": "https://github.com/Chans-gh/AI-Coding-Video/blob/main/samples/G-048/story.json"
+    }
+   ]
+  },
+  {
+   "id": "G-049",
+   "class": "G",
+   "name": "剖开机器钻进微观",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-049.jpg",
+   "prompt": "用「剖开机器钻进微观」：浅白底、水蓝和珊瑚色，把一台厨下净水器立体剖开，镜头一路钻进去：水龙头、加压水泵、卷起来的膜、膜的断面，直到缠在一起的高分子网络。膜不画成带圆孔的筛网，而是致密薄层：水分子在缝隙里一步步挤过去，裹着水的盐离子进不来，随浓水流走。最后一口气退回整机，纯水和浓水从两根管分开出去。厚度等数字注明来源，粒子标为放大示意。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "生图",
+    "语音合成"
+   ],
+   "techniques": [
+    "生成矢量与动效素材",
+    "语音合成驱动"
+   ],
+   "fit": "家电与设备原理科普、材料和膜技术讲解、工厂工艺介绍",
+   "verified": [
+    "Three.js",
+    "SVG",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "SVG",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-049/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-049"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "Wang 等 2023，Science Advances",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10104469"
+    }
+   ]
+  },
+  {
+   "id": "G-050",
+   "class": "G",
+   "name": "讲师站进黑板图解",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-050.jpg",
+   "prompt": "用「讲师站进黑板图解」：先生成一段原创讲师半身口播，声音和口型同时生成，再把人物抠出来站进深绿黑板的图解里。例句拆成一张张纸卡绕在人物身边，按讲解依次贴上 Q、K、V 标签；讲师抬手时，一条黄色粗弧线从代词连到它指的那个词，线越粗权重越大，权重写明示意。竖版重排卡片，不让手和脸挡住关键词。字幕压在讲台边沿，关键词加下划线。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "口播 / 数字人",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "数字人口播",
+    "音画同生视频",
+    "图生视频与首尾帧"
+   ],
+   "fit": "课程概念讲解口播、虚拟讲师短视频、语言与逻辑类知识图解",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-050/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-050"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
     }
    ]
   },
@@ -11234,7 +11323,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-029.jpg",
-   "prompt": "用「企业经营汇报」：把一本摊开的纸质年报放在奶油色桌面上，四个季度的营收从印好的格子里长成四座纸楼，楼高按 CSV 里的数算，楼上亮灯的窗数等于留存率。镜头贴着书页走：先看全年最高的一座，再绕到毛利回落的那一季，楼角按跌幅切掉一块；下一季计划以朱红砖块补回缺口。宋体大标题印在纸上，字幕压在纸边，数字与旁白同时出现。",
+   "prompt": "用「企业经营汇报」：黑色大厅里立着四面发光的大屏，地面映出倒影，镜头一口气从一面推到下一面，不切不叠化。四面屏依次放全年营收和四季柱、客户留存曲线、三季度毛利、下季度计划；每面只留一个铺满半屏的琥珀金大数字。毛利跌破时整面屏转红，写明少了几个百分点和原因。数字全部从季度经营 CSV 读，跟着旁白落定，最后拉回全景。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11411,7 +11500,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-033.jpg",
-   "prompt": "用「实物使用与对比测评」：浅灰白摄影棚加信号橙，开场两张微距照片左右对开，随后两台机器按真实尺寸建模登场。每个差别用一个动作证明：贴地侧看并叠上第二台比厚度，多个窗口从屏幕飞出看多任务，放上两台秤比重量，手写笔当场在平板上批注。规格从表格读，超大黑体数字直接立在机器旁边，结尾给两句谁该选哪台。",
+   "prompt": "用「实物使用与对比测评」：炭黑影棚里两台无标机器左右对峙，一边香槟金光，一边冰蓝光。先推到接口和转轴的微距，再把两台按同一比例画成厚度截面并标出毫米数；接着一张四行的大字参数表，两侧的条往中间对拉，每行标出占优的一边。参数从规格 CSV 读，照片只当道具图，不写「实测」。结尾两台回到台上，各给一句适合谁。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11424,15 +11513,13 @@
     "批注与前后对比",
     "数据可视化"
    ],
-   "fit": "数码与消费品横评、两款产品逐项对比、选购指南",
+   "fit": "数码与消费品横评、两款产品参数对比、选购指南",
    "verified": [
-    "Three.js",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "Three.js",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
@@ -11771,7 +11858,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-041.jpg",
-   "prompt": "用「PPT/PDF 课程转视频」：把公开报告的原页放在桌面上，不重排不改写。镜头一次不断地从封面移到时间表、燃料表和结论页，先用荧光笔划出原文所在的一行，再让这些数字从纸面立起来长成图表：下降过程的时间轴与五次报警、燃料装了多少用了多少、还能悬停几秒。每个数字能在同一画面里找到出处行，角上写报告名和页码。",
+   "prompt": "用「PPT/PDF 课程转视频」：把一份公开报告精读成三步课。开场从封面里扇形抽出三页，顶部放三步进度；之后左边是原页，镜头推到要讲的那几行，荧光笔正片叠底划出原文；右边是讲义，划到的数字飞过来画成图：时间轴和五次报警、装了用了剩了多少燃料的同比例柱子、余量还能烧几秒的长条。白底方格纸加钴蓝，竖版改成上原页下讲义。结尾三张总结卡各带一条原文。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11786,13 +11873,11 @@
    ],
    "fit": "公开报告和论文精读、PPT 或 PDF 课件转讲解视频、长文档拆解与企业内训",
    "verified": [
-    "Three.js",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "Three.js",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
@@ -11942,6 +12027,139 @@
     {
      "label": "AI Coding Video",
      "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-045",
+   "class": "T",
+   "name": "立体纸楼年报",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-045.jpg",
+   "prompt": "用「立体纸楼年报」：把一本摊开的纸质年报放在奶油色桌面上，四个季度的营收从印好的格子里长成四座纸楼，楼高按 CSV 里的数算，楼上亮灯的窗数等于留存率。镜头贴着书页走：先看全年最高的一座，再绕到毛利回落的那一季，楼角按跌幅切掉一块；下一季计划以朱红砖块补回缺口。宋体大标题印在纸上，字幕压在纸边，数字与旁白同时出现。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "文稿转片"
+   ],
+   "fit": "年报和季报的开场短片、经营数据复盘、公益或机构年度总结",
+   "verified": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-045/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-045"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-046",
+   "class": "T",
+   "name": "三维实物动作对比",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-046.jpg",
+   "prompt": "用「三维实物动作对比」：浅灰白摄影棚加信号橙，两台机器按规格表里的尺寸建模，开场先拍两个微距特写，再拉开并排登场。每个差别用一个动作证明：贴地侧看并叠上第二台比厚度，多个窗口从屏幕飞出看多任务，放上两台秤比重量，手写笔当场在平板上批注。规格从表格读，超大黑体数字直接立在机器旁边，结尾给两句谁该选哪台。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "数码与消费品横评、两款产品逐项对比、新品卖点演示",
+   "verified": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-046/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-046"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "AI Coding Video",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-047",
+   "class": "T",
+   "name": "原页长出图表的一镜讲解",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-047.jpg",
+   "prompt": "用「原页长出图表的一镜讲解」：把公开报告的原页放在桌面上，不重排不改写。镜头一次不断地从封面移到时间表、燃料表和结论页，先用荧光笔划出原文所在的一行，再让这些数字从纸面立起来长成图表：下降过程的时间轴与五次报警、燃料装了多少用了多少、还能悬停几秒。每个数字能在同一画面里找到出处行，角上写报告名和页码。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "照片"
+   ],
+   "techniques": [
+    "文稿转片",
+    "批注与前后对比",
+    "数据可视化"
+   ],
+   "fit": "公开报告和论文精读、档案与史料讲解、长文档里的关键数字拆解",
+   "verified": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-047/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-047"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "NASA《Apollo 11 Mission Report》",
+     "url": "https://ntrs.nasa.gov/citations/19700008096"
     }
    ]
   }

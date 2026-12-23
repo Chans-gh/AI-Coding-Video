@@ -3,21 +3,12 @@
   {
    "file": "assets/laptop_34.png",
    "kind": "照片",
-   "title": "轻薄金属笔记本 3/4 视角去底实物图（切自维护者自有四视图道具图 100302_01）",
+   "title": "轻薄金属笔记本 3/4 视角去底道具图（切自维护者自有四视图道具图 100302_01）",
    "source": "https://github.com/Chans-gh/AI-Coding-Video",
    "license": "维护者自有原创无标道具图，随本仓库按 MIT 发布",
    "author": "AI Coding Video",
-   "credit": "实物图 维护者自有",
-   "edit": "从四视图裁出左上 3/4 视角并去除纯白底色、去掉元数据"
-  },
-  {
-   "file": "assets/laptop_side.png",
-   "kind": "照片",
-   "title": "轻薄金属笔记本侧面轮廓图（切自 100302_01）",
-   "source": "https://github.com/Chans-gh/AI-Coding-Video",
-   "license": "维护者自有原创无标道具图，随本仓库按 MIT 发布",
-   "author": "AI Coding Video",
-   "edit": "裁出右上侧面轮廓并去白底、去元数据"
+   "credit": "道具图 维护者自有",
+   "edit": "从资产库 prop/laptop 四视图裁出左上 3/4 视角，放大两倍后去掉白底和元数据"
   },
   {
    "file": "assets/laptop_macro.jpg",
@@ -36,15 +27,6 @@
    "license": "维护者自有原创无标道具图，随本仓库按 MIT 发布",
    "author": "AI Coding Video",
    "edit": "裁出左上正面与手写笔并去除纯白底色、去元数据"
-  },
-  {
-   "file": "assets/tablet_side.png",
-   "kind": "照片",
-   "title": "深灰平板电脑与手写笔侧面轮廓图（切自 100302_06）",
-   "source": "https://github.com/Chans-gh/AI-Coding-Video",
-   "license": "维护者自有原创无标道具图，随本仓库按 MIT 发布",
-   "author": "AI Coding Video",
-   "edit": "裁出右上侧面并去白底、去元数据"
   },
   {
    "file": "assets/tablet_macro.jpg",

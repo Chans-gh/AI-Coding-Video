@@ -1,8 +1,7 @@
 {
   "en_name": "MG science mechanism animation",
-  "en_how": "One continuous dive through a cut-open under-sink water purifier in white, water blue and coral: tap, pump, spiral-wound membrane, a cross-section of the roughly 150 nm polyamide layer, then the tangled polymer network where water molecules thread through gaps and hydrated ions are held back, before pulling out to show pure water and concentrate leaving separately.",
+  "en_how": "Deep-sea-blue flat vector explainer of reverse osmosis: a piston presses tap water against a membrane in one large tank while pure water rises on the far side, then a full-height round magnifier shows a tangled polymer network with no round pores, water molecules squeezing through and hydrated salt ions held back.",
   "tech": [
-    "Three.js",
     "SVG",
     "Canvas 2D",
     "Playwright",

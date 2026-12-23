@@ -20,22 +20,7 @@
     "grok_mode": "reference-to-video"
    },
    "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "数字人口播前半段 AI 音画同生（参考图生视频）",
-   "edit": "用 Robust Video Matting 逐帧抠像：本文件是去掉演播室底色的前景，同名 _a 文件是遮罩"
-  },
-  {
-   "file": "assets/avatar_p1_a.mp4",
-   "kind": "生视频",
-   "model": "grok-imagine-video-1.5",
-   "prompt": "保持人物形象<IMAGE_0>完全一致（金发、纯白西装套装），现代明亮极简科技演播室虚化浅灰蓝背景，固定中近景机位，半身居中出镜。她面向正前方镜头亲切自信地微笑，伴随克制优雅的讲解手势，用清晰自然的普通话女声口型说：“大模型如何抓准句子重点？自注意力机制会为每个词生成查询、键和值三个向量。”口型与说话完全同步，专业影棚柔和主光，无文字无字幕无水印。",
-   "params": {
-    "duration": 8,
-    "aspect_ratio": "16:9",
-    "grok_mode": "reference-to-video"
-   },
-   "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "数字人口播前半段 AI 音画同生（参考图生视频）·遮罩",
-   "edit": "上一份的抠像遮罩（白为人物）"
+   "credit": "数字人口播前半段 AI 音画同生（参考图生视频）"
   },
   {
    "file": "assets/avatar_p1.mp3",
@@ -59,21 +44,7 @@
    },
    "license": "AI 生成，随本仓库按 MIT 发布",
    "credit": "数字人口播后半段 AI 音画同生（末帧无缝衔接）",
-   "edit": "用 Robust Video Matting 逐帧抠像：本文件是去掉演播室底色的前景，同名 _a 文件是遮罩；剪掉 4.8 秒之后的「本讲师由人工智能数字人合成」"
-  },
-  {
-   "file": "assets/avatar_p2_a.mp4",
-   "kind": "生视频",
-   "model": "grok-imagine-video-1.5",
-   "prompt": "保持首帧人物形象（金发、纯白西装套装）、固定机位与明亮科技演播室背景完全一致。她继续面向镜头自然微笑讲解并配合优雅手势，用清晰自然的普通话女声口型说：“再用点积加权把高分连线锁定到街道，瞬间完成语义消歧。本讲师由人工智能数字人合成。”口型与说话完全同步，动作连贯自然，无文字无字幕无水印。",
-   "params": {
-    "duration": 7,
-    "aspect_ratio": "16:9",
-    "grok_mode": "first-last-frame"
-   },
-   "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "数字人口播后半段 AI 音画同生（末帧无缝衔接）·遮罩",
-   "edit": "上一份的抠像遮罩（白为人物）"
+   "edit": "画面只用前 4.8 秒，剪掉末尾自述合成的一句"
   },
   {
    "file": "assets/avatar_p2.mp3",

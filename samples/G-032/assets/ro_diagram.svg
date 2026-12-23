@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="768" height="256" viewBox="0 0 768 256">
-  <!-- 三个图标，各占 256 见方：水泵 / 纯水杯 / 浓水排走 -->
-  <g fill="none" stroke="#0E4C7A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="128" cy="136" r="74"/><path d="M128 62h92v52"/><path d="M128 136c0-34 12-46 34-50M128 136c30 17 34 33 26 54M128 136c-30 17-46 13-60-4"/><circle cx="128" cy="136" r="9" fill="#0E4C7A"/>
-    <path d="M318 62h132l-16 148a12 12 0 0 1-12 10h-76a12 12 0 0 1-12-10z"/><path d="M326 126c22-16 40 14 60 0s38-10 56 0"/>
-    <path d="M552 74h96a40 40 0 0 1 40 40v84"/><path d="M660 172l28 30 28-30"/>
-  </g>
-  <g fill="#FF7A5C"><circle cx="562" cy="132" r="13"/><circle cx="606" cy="156" r="13"/><circle cx="566" cy="186" r="13"/></g>
-  <path d="M334 142c20-12 34 14 54 2s34-10 48 0l-7 62H341z" fill="#7CC8EC"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1400" viewBox="0 0 640 700">
+  <!-- 活塞：推杆、连接座、活塞头和密封圈，底边就是水面 -->
+  <rect x="268" y="0" width="104" height="560" fill="#B9D3E2"/>
+  <rect x="268" y="0" width="34" height="560" fill="#E9F5FB"/>
+  <rect x="346" y="0" width="26" height="560" fill="#93B6CA"/>
+  <path d="M214 600l34-66h144l34 66z" fill="#8FB2C7"/>
+  <path d="M214 600l34-66h42l-22 66z" fill="#D5E8F2"/>
+  <rect x="0" y="592" width="640" height="102" rx="16" fill="#DCEEF7"/>
+  <rect x="0" y="592" width="640" height="26" rx="13" fill="#fff"/>
+  <rect x="0" y="646" width="640" height="24" fill="#FF8A3D"/>
+  <rect x="0" y="670" width="640" height="24" rx="10" fill="#A9C9DB"/>
 </svg>
