@@ -1,5 +1,10 @@
 {
   "en_name": "Ghibli-style hand-drawn animation",
-  "en_how": "Sky, cumulus clouds, far hills and the hillside cottage are painted once into three off-screen canvases: each cloud is dozens of round gradients from bright to grey stacked into volume, with gouache dabs dotted along the lit edges, and the three layers pan at different speeds for parallax. Several thousand grass blades in the foreground are redrawn every frame; one gust travels from left to right in order of x, so the grass wave, the big tree, the washing on the line, and the girl's skirt and braid move one after another. The girl uses thin clean lines with two-tone cel fills (the shadow is the shape minus the shape shifted towards the light); when her hat lifts in the wind she raises a hand and holds it down.",
-  "tech": ["Canvas 2D", "Playwright", "ffmpeg"]
+  "en_how": "Four shots tell one small story: a girl stands in a wheat field until a gust takes her straw hat; a close-up as she reaches for it; a tracking shot as she runs along the field path and leaps a fence; and a cottage door where the hat settles on a cat and she laughs. Clouds, hills, cottage and stone wall are painted once into off-screen layers with hundreds of gouache dabs and pan at different speeds. Thousands of wheat stalks are redrawn every frame, bent by one travelling gust, so stalks, ribbon, braids and skirt move one after another. Characters use clean brown outlines with two-tone cel fills (the shadow is the shape minus the shape shifted towards the light), and arms and legs are solved by two-bone IK so the run cycle, the leap and the landing keep hands and feet attached.",
+  "tech": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+  ],
+  "multi_shot": true
 }

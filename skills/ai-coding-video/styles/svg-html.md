@@ -694,13 +694,13 @@
 ![体育直播包装](../images/C-120.jpg)
 
 ```text
-用体育直播包装风格：开场是夜场体育馆，交叉的探照光束、点阵灯组成的看台和一角绿茵，之后是带球衣斜纹的深藏青数据卡，左上比分角标、右上红色“直播”徽章、底部来源滚动条始终不动，双方用橙和灰蓝区分，数字滚动、对比条填满，高潮撒彩纸。
+用体育直播包装风格：真三维的夜场球场，条纹草皮、两层坐满人的看台、扫动的探照灯；镜头先从高处飞进球场，再跟在射手身后看他助跑、起脚、门将飞身扑救，进球时双色斜条整屏扫过打出“进球！”，切到球门后的慢动作回放，球把球网顶出一个鼓包、拖着发光的球路，最后是射手张开双臂庆祝、旁边滑出数据卡。左上比分角标、右上“直播／回放”徽章、底部滚动条始终不动，双方用橙和灰蓝区分，数字滚动、对比条填满，撒彩纸。
 ```
 
 - 题材：平面设计与动态排版
 - 素材兼容：原生（扁平栅格）
 - 适合：两款产品对比、排行榜、年度成绩
-- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-120/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-120)
 - 技术（建议）：HTML/CSS · SVG · GSAP
 - 参考：[code-video sports.md](https://github.com/Changroro/code-video/blob/main/references/styles/sports.md)
