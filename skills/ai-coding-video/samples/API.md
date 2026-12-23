@@ -131,7 +131,7 @@ SVG / HTML 画面写 `dom: true`，画在全局 `STAGE`（盖在画布上的 W×
 - `cueAt(A, t)` — t 时刻该显示的字幕：A 是 loadAssets() 的结果，旁白素材的 lines 是 [{t0, t1, text}]（相对这段旁白的起点 at），返回那一条 {text, p 进度 0–1, t0, t1}，没有就 null
 - `cueTime(A, kw, fallback = Infinity)` — 旁白说到关键词 kw 的时刻（秒）：在字幕行里找，按字数在这一行的起止之间线性估计；找不到返回 fallback（默认 Infinity）
 - `caption(ctx, text, o = {})` — 字幕条：文字居中，按 maxW 折行，画在 y（底边）上方；o：{size, font, color, bg 底色（null 不画底）, stroke 描边色, maxW, y, align}；返回字幕块高度
-- `credits(A)` — 素材出处：assets.json 里每份素材的 credit 拼成一行（片尾、角落的小字署名用）
+- `credits(A)` — 素材出处：assets.json 里每份素材的 credit 拼成一行（片尾、角落的小字署名用）；AI 生成的素材不上画面，模型和来源只记在 assets.json
 
 **完整出片的段（player.html?p=<项目>&seg=<段号>：段长和每句的时间从 timing.json 读进 SEG）**
 

@@ -39,8 +39,8 @@ def score(m):
     for t, k in beats(m.dur):
         r = rate(t); even = k % 2 == 0
         if r < .5:                                                  # 慢放：一滴一答，拨钉撞叉口、齿落叉瓦
-            m.put(thud(m, .35), t, .34); m.put(woodblock(1500 if even else 1130, .16), t, .34, -.25 if even else .25)
-            m.put(tick(m, 3600 if even else 2900), t, .4, -.25 if even else .25); m.put(tick(m, 4600), t + .055, .22)
+            m.put(thud(m, .35), t, .22); m.put(woodblock(1500 if even else 1130, .16), t, .22, -.25 if even else .25)
+            m.put(tick(m, 3600 if even else 2900), t, .26, -.25 if even else .25); m.put(tick(m, 4600), t + .055, .15)
         elif r < 3:
             m.put(tick(m, 3500 if even else 2900), t, .2, .3); m.put(woodblock(1700 if even else 1350, .05), t, .07, .3)
         elif k % 2 == 0:

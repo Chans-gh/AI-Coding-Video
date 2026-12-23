@@ -1,32 +1,17 @@
 #!/usr/bin/env python3
 """C-204 金融 K 线行情复盘：NumPy 生成确定性 OHLC 行情与 MA5/MA12 均线，Skia 离屏绘制暗色交易终端 K 线图、成交量柱与突破放量标注，零浏览器直接输出 MP4。"""
 import math
-import shutil
 from functools import lru_cache
-import subprocess
 import sys
-import tempfile
-import wave
 from pathlib import Path
 import numpy as np
 import skia
 
 HERE = Path(__file__).resolve().parent
-SAMPLES = HERE.parent
-sys.path.insert(0, str(SAMPLES / "lib"))
-import synth
-import sound as sound_mod
+sys.path.insert(0, str(HERE.parent / "lib"))
+import skiakit as K  # noqa: E402
 
-FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
-
-
-def load_tf(paths, fallback="Helvetica"):
-    for p in paths:
-        if Path(p).exists():
-            tf = skia.Typeface.MakeFromFile(p)
-            if tf is not None:
-                return tf
-    return skia.Typeface(fallback)
+DUR, FPS, STILL = 4.5, 30, 4.1
 
 
 def market_data():
@@ -84,14 +69,10 @@ class Chart:
     def __init__(self, portrait):
         self.portrait = portrait
         self.w, self.h = (720, 1280) if portrait else (1280, 720)
-        info = skia.ImageInfo.Make(int(self.w * 1.5), int(self.h * 1.5),
-                                   skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType)
-        self.surface = skia.Surface.MakeRaster(info)
-        self.c = self.surface.getCanvas()
-        self.c.scale(1.5, 1.5)
-        self.zh = load_tf(['/System/Library/Fonts/STHeiti Medium.ttc',
-                           '/System/Library/Fonts/Hiragino Sans GB.ttc'], 'Noto Sans CJK SC')
-        self.mono = load_tf(['/System/Library/Fonts/Menlo.ttc'], 'monospace')
+        self.st = K.Stage("9x16" if portrait else "16x9")
+        self.c = self.st.canvas
+        self.zh = K.zh(__file__)
+        self.mono = K.mono()
         self.fonts = {}
         self.o, self.hi, self.lo, self.close, self.vol = market_data()
         self.ma5, self.ma12 = (trailing_ma(self.close, n) for n in (5, 12))
@@ -220,43 +201,13 @@ class Chart:
             txt(f'DAY {event + 1}', box_x + 109, py + 28, 16, muted, 'right')
             txt('成交量 / 前5日均量', box_x - 109, py + 55, 16, white, zh=True)
             txt(f'{self.ratio:.2f}', box_x + 109, py + 55, 19, white, 'right')
-        return self.surface.makeImageSnapshot()
+        return self.st.rgba()
 
 
-def render_ar(ar: str, dur: float = 4.5, fps: int = 30):
+def make(ar):
     chart = Chart(ar == "9x16")
-    w, h = chart.surface.width(), chart.surface.height()
-    with tempfile.TemporaryDirectory(prefix=f"c204_{ar}_") as td:
-        m = synth.Mix(dur, seed=204)
-        sound_mod.score(m)
-        wav = Path(td) / "audio.wav"
-        pcm = (np.clip(m.master(), -1.0, 1.0) * 32767).astype("<i2")
-        with wave.open(str(wav), "wb") as wf:
-            wf.setnchannels(2)
-            wf.setsampwidth(2)
-            wf.setframerate(synth.SR)
-            wf.writeframes(pcm.tobytes())
-
-        out = HERE / f"C-204-{ar}.mp4"
-        cmd = [FFMPEG, "-loglevel", "error", "-y", "-f", "rawvideo", "-s", f"{w}x{h}",
-               "-pix_fmt", "rgba", "-r", str(fps), "-i", "-", "-i", str(wav),
-               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-               "-c:a", "aac", "-b:a", "160k", "-map_metadata", "-1",
-               "-bsf:v", "filter_units=remove_types=6", "-fflags", "+bitexact",
-               "-movflags", "+faststart", str(out)]
-        with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
-            for fi in range(round(dur * fps)):
-                image = chart.frame(fi / fps)
-                proc.stdin.write(image.tobytes())
-            proc.stdin.close()
-            if proc.wait():
-                raise RuntimeError("ffmpeg failed for C-204")
-        subprocess.run([FFMPEG, "-loglevel", "error", "-y", "-ss", "4.1", "-i", str(out),
-                        "-frames:v", "1", "-vf", "scale=1280:720" if ar == "16x9" else "scale=720:1280",
-                        "-q:v", "2", "-map_metadata", "-1", str(out.with_suffix(".jpg"))], check=True)
-        print(f"OK C-204 {ar}: {out.stat().st_size / 1024:.1f} KB")
+    return lambda fi: chart.frame(fi / FPS)
 
 
 if __name__ == "__main__":
-    render_ar("16x9")
-    render_ar("9x16")
+    K.main(__file__)

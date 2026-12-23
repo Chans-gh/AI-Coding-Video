@@ -7,7 +7,7 @@ const HOLES = [            // 洞口中心 (x, y，占图宽高的比例)、半�
   { x: .497, y: .520, r: .100, bz: 1.0 },
 ];
 const LYRICS = ['推开那扇圆窗', '落进海的漩涡', '穿过一颗气泡', '原来你在这里'];
-const T0 = .8, SEG = 3.5;      // 0.8 秒起推，每层 3.5 秒
+const T0 = .8, LAYER = 3.5;      // 0.8 秒起推，每层 3.5 秒
 scene({
   id: 'G-006', name: '无限放大拼贴', dur: 14, still: 6.1,
   fonts: ["700 40px 'Noto Serif SC'", "400 40px 'Noto Sans SC'"],
@@ -21,12 +21,12 @@ scene({
   },
   draw(ctx, t, s) {
     const u = SHORT / 1080;
-    const Z = clamp((t - T0) / SEG, 0, 3), L = Math.min(3, Math.floor(Z)), f = L < 3 ? Z - L : .35 * smooth(T0 + 3 * SEG, 14, t);
+    const Z = clamp((t - T0) / LAYER, 0, 3), L = Math.min(3, Math.floor(Z)), f = L < 3 ? Z - L : .35 * smooth(T0 + 3 * LAYER, 14, t);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     level(ctx, s, L, f, 1, 0, 0, 0);
     // 歌词：每层一句，字随推进逐个亮起
-    const li = Math.min(3, Math.floor(clamp((t - T0 + .3) / SEG, 0, 3.99)));
-    const line = LYRICS[li], p = clamp((t - T0 + .3 - li * SEG) / (SEG * .7), 0, 1);
+    const li = Math.min(3, Math.floor(clamp((t - T0 + .3) / LAYER, 0, 3.99)));
+    const line = LYRICS[li], p = clamp((t - T0 + .3 - li * LAYER) / (LAYER * .7), 0, 1);
     ctx.save(); ctx.font = `700 ${(LAND ? 64 : 76) * u}px 'Noto Serif SC'`; ctx.textBaseline = 'middle';
     const cw = (LAND ? 74 : 88) * u, x0 = W / 2 - cw * (line.length - 1) / 2, y = H - (LAND ? 130 : 300) * u;
     [...line].forEach((ch, i) => {

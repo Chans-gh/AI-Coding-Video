@@ -8,7 +8,7 @@ const ROWS = [   // 月份, 杯数, 人气饮品（虚构）
 // 每格在 months.jpg（1200 × 896）里的位置：列、行的像素范围
 const COLS = [[34, 303], [322, 591], [610, 879], [898, 1167]], LINES = [[29, 297], [313, 584], [600, 867]];
 scene({
-  id: 'G-019', name: '十二月插画回顾', dur: 13.5, still: 6.3,
+  id: 'G-019', name: '十二月插画回顾', dur: 12.4, still: 6.3,
   fonts: ["900 40px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'", "400 40px 'Bebas Neue'"],
   text: '街角咖啡的二〇二六年度回顾十二个月一共卖出四万一千杯最忙是八月冰咖啡了五千多谢你明年见一二三四五六七八九十热可可桂花拿铁樱花美式冷萃南瓜人气饮品全年累计插画生成旁白合成配乐',
   async init() {
@@ -88,11 +88,14 @@ scene({
         const e = eOutCubic(d), tx = wx + sx * k, ty = wy + sy * k;
         const fx = W / 2 - sw * k / 2, fy = H / 2 - sh * k / 2;
         ctx.globalAlpha = clamp(d * 3);
-        ctx.drawImage(s.img, sx, sy, sw, sh, lerp(fx, tx, e), lerp(fy, ty, e), sw * k, sh * k);
+        // 拼好以后不停住：从一月到十二月一格接一格轻轻鼓起来，扫两遍到片尾
+        const wv = ((t - WALL - 1.1 - i * .09) % 1.5) / .55, z = 1 + (t > WALL + 1.1 + i * .09 && wv < 1 ? .055 * Math.sin(Math.PI * wv) : 0);
+        ctx.save(); ctx.translate(lerp(fx, tx, e) + sw * k / 2, lerp(fy, ty, e) + sh * k / 2); ctx.scale(z, z);
+        ctx.drawImage(s.img, sx, sy, sw, sh, -sw * k / 2, -sh * k / 2, sw * k, sh * k); ctx.restore();
         if (i === 7 && wp >= 1) {
           ctx.strokeStyle = ACC; ctx.lineWidth = 7 * u;
           const pp = eOutCubic(inv(WALL + 1.0, WALL + 1.5, t));
-          drawPartial(ctx, rectPts(tx - 6 * u, ty - 6 * u, sw * k + 12 * u, sh * k + 12 * u, 0), pp, true); ctx.stroke();
+          drawPartial(ctx, rectPts(tx + sw * k / 2 - (sw * k / 2 + 6 * u) * z, ty + sh * k / 2 - (sh * k / 2 + 6 * u) * z, (sw * k + 12 * u) * z, (sh * k + 12 * u) * z, 0), pp, true); ctx.stroke();
         }
       }
       ctx.globalAlpha = 1;

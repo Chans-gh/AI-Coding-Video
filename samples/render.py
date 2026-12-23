@@ -29,6 +29,8 @@ MAX_BYTES = 4_000_000          # C 类视频流体积上限：超过就加大压
 ASSET_CLASSES = "TG"           # 带素材的 T 类、G 类：8–15 秒，画质优先，每个视频（含声音）不超过 15 MB
 MAX_FILE_TG = 15_000_000
 MAX_BYTES_TG = 14_000_000
+LUFS, LU_TOL, TP_MAX = -14.0, 3.0, -1.0   # 成片声音：整体响度 −14 ± 3 LUFS，真峰值不高于 −1 dBTP；合格的不动
+LU_AIM, GR_MAX = -16.4, 8.0     # 偏轻又没有峰值余量的：拉到 −16.4 就停，瞬态最多压掉 8 dB，不把动态压扁
 FULL_MAX_FILE = 80_000_000     # 风格包完整演示片与 extended 加长案例样片（20–90 秒）每个视频不超过 80 MB
 
 
@@ -43,6 +45,39 @@ CHROME = os.environ.get("CHROME") or next((p for p in ["/opt/pw-browsers/chromiu
 
 class SceneError(Exception):
     pass
+
+
+def is_skia(sid):
+    """Skia 样片：目录里是 render_skia.py（接口见 lib/skiakit.py），没有 scene.js"""
+    return not sid.startswith("pack:") and (where(sid) / "render_skia.py").exists()
+
+
+class SkiaPage:
+    """一个画幅的 Skia 样片，接口和 Page 一样（dur/fps/still/frame/close），不开浏览器。"""
+
+    def __init__(self, sid, ar, scale=1.0):
+        self.errors, self.log, self.scale = [], [], scale
+        mod = load_module(where(sid) / "render_skia.py", f"skia_{sid}")
+        self.dur, self.fps, self.still = mod.DUR, mod.FPS, mod.STILL
+        try:
+            self.draw = mod.make(ar)
+        except Exception as e:
+            raise SceneError(f"{type(e).__name__}: {e}") from e
+        self.last = round(self.dur * self.fps) - 1
+
+    def image(self, t):
+        a = self.draw(min(self.last, max(0, round(t * self.fps))))
+        im = Image.fromarray(a, "RGBA").convert("RGB")
+        return im if self.scale == 1 else im.resize((round(im.width * self.scale), round(im.height * self.scale)), Image.LANCZOS)
+
+    def frame(self, t, fmt="jpeg", quality=95):
+        b = io.BytesIO()
+        im = self.image(t)
+        im.save(b, "PNG") if fmt == "png" else im.save(b, "JPEG", quality=quality, subsampling=0 if quality >= 95 else 2)
+        return b.getvalue()
+
+    def close(self):
+        self.draw = None
 
 
 def is_remotion(sid):
@@ -107,7 +142,9 @@ def jpeg_to_png(b):
 
 
 def page(pw, sid, ar, scale=1.0, query=""):
-    """按样片类型开页面：scene.jsx → Remotion，scene.js → 播放器"""
+    """按样片类型开页面：render_skia.py → Skia，scene.jsx → Remotion，scene.js → 播放器"""
+    if is_skia(sid):
+        return SkiaPage(sid, ar, scale)
     return RemotionPage(sid, ar, scale) if is_remotion(sid) else Page(pw, sid, ar, scale, query)
 
 
@@ -262,7 +299,18 @@ class Page:
         self.b.close()
 
 
+def load_module(path, name):
+    """按路径载入一个 python 文件（sound.py、render_skia.py）"""
+    if str(HERE / "lib") not in sys.path:
+        sys.path.insert(0, str(HERE / "lib"))
+    spec = importlib.util.spec_from_file_location(re.sub(r"\W", "_", name), path)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
 def scene_dur(sid, ar="16x9"):
+    if is_skia(sid):
+        return float(re.search(r"^DUR.*?= *([\d.]+)", (where(sid) / "render_skia.py").read_text(encoding="utf-8"), re.M).group(1))
     src = where(sid) / ("scene.jsx" if is_remotion(sid) else demo_files(sid, ar)[0] + ".js")
     m = re.search(r"\bdur[:=]\s*([\d.]+)", src.read_text(encoding="utf-8"))
     return float(m.group(1)) if m else 3.0
@@ -273,12 +321,9 @@ def make_sound(sid, dur, tag="", ar="16x9"):
     src = where(sid) / demo_files(sid, ar)[1]
     if not src.exists():
         return None, None, None
-    if str(HERE / "lib") not in sys.path:
-        sys.path.insert(0, str(HERE / "lib"))
+    mod = load_module(src, f"sound_{stem(sid)}_{src.stem}")
     from scipy.io import wavfile
     import synth
-    spec = importlib.util.spec_from_file_location(f"sound_{stem(sid)}_{src.stem}".replace("-", "_"), src)
-    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     m = synth.Mix(dur)
     mod.score(m)
     raw = m.buf[: int(dur * synth.SR)].copy()
@@ -287,6 +332,114 @@ def make_sound(sid, dur, tag="", ar="16x9"):
     wav = OUT / f"{stem(sid)}{tag}.wav"
     wavfile.write(wav, synth.SR, (x * 32767).astype(np.int16))
     return wav, x, raw
+
+
+def probe_loud(path):
+    """ffmpeg ebur128 实测：(整体响度 LUFS, 真峰值 dBTP)，没有声音时都是 -99"""
+    r = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", str(path), "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    tail = r.stderr[r.stderr.rfind("Summary:"):]
+    i = re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", tail)
+    p = re.search(r"True peak:\s+Peak:\s+(-?[\d.]+|-inf) dBFS", tail)
+    f = lambda m: float(m.group(1)) if m and m.group(1) != "-inf" else -99.0
+    return f(i), f(p)
+
+
+def measure(x, wav):
+    """一段声音的 (响度, 真峰值)，wav 是临时文件的位置"""
+    from scipy.io import wavfile
+    import synth
+    wavfile.write(wav, synth.SR, x.astype(np.float32))
+    return probe_loud(wav)
+
+
+def limit4x(x, ceil_db=-2.0, look=.005, rel=.08, sr=44100):
+    """4 倍采样率看峰值的限幅：增益只在超过 ceil 的地方往下压，提前 look 秒、release 秒放开"""
+    from scipy.ndimage import minimum_filter1d
+    from scipy.signal import resample_poly
+    up = np.max(np.abs(resample_poly(x, 4, 1, axis=0)), axis=1)
+    peak = up.reshape(-1, 4).max(axis=1)[: len(x)] if len(up) >= 4 * len(x) else np.pad(up, (0, 4 * len(x) - len(up))).reshape(-1, 4).max(axis=1)
+    c = 10 ** (ceil_db / 20)
+    g = np.minimum(1.0, c / np.maximum(peak, 1e-9))
+    g = minimum_filter1d(g, 2 * max(1, int(look * sr)) + 1)   # 提前 look 秒开始压
+    a = np.exp(-1 / (rel * sr))
+    out, cur = np.empty_like(g), 1.0
+    for i, v in enumerate(g):                        # 压得快、放得慢
+        cur = v if v < cur else a * cur + (1 - a) * v
+        out[i] = cur
+    return x * out[:, None]
+
+
+def level(x, wav, ceil, bias=0.):
+    """样片的响度处理：返回 (处理后的声音, 说明)；已经合格的原样返回。
+    只动两种：响度偏离 LUFS 达 LU_TOL 以上的、真峰值超过上限的。能靠整体增减音量解决的就不限幅（动态、对位都不变）；
+    偏轻又没有余量的，拉到稳稳进合格范围（LU_AIM）就停，只把冒头的瞬态限幅，压掉的不超过 GR_MAX dB。ceil 是编码前允许的真峰值；bias 是 AAC 编码让响度变了多少（全是高频噪声的声音会轻零点几 LU）。"""
+    lu, tp = measure(x, wav); lu += bias
+    if lu <= -98 or (abs(lu - LUFS) < LU_TOL and tp <= ceil):
+        return x, ""
+    room = ceil - tp                                  # 真峰值离上限还有多少，负数就是超了
+    gain = min(LUFS - lu, room) if abs(lu - LUFS) >= LU_TOL else room
+    if lu + gain >= LU_AIM:
+        return x * 10 ** (gain / 20), f"{gain:+.1f} dB"
+    gain = LU_AIM - lu
+    for _ in range(4):                                # 限幅会吃掉一点响度：量一遍，补差
+        gain = min(gain, room + GR_MAX)
+        z = x * 10 ** (gain / 20)
+        y = limit4x(z, ceil - .1, rel=.03)
+        got = measure(y, wav)[0] + bias
+        if got >= LU_AIM - .1 or gain >= room + GR_MAX:
+            break
+        gain += LU_AIM - got
+    on = float(np.mean(np.max(np.abs(y), axis=1) < .89 * np.max(np.abs(z), axis=1)))   # 压掉 1 dB 以上的时间占比
+    return y, f"{gain:+.1f} dB，瞬态限幅最多 {gain - room:.1f} dB（占 {on:.0%} 的时间）"
+
+
+def loud_problems(lu, tp):
+    """成片声音的响度检查：返回不合格的原因"""
+    if lu <= -98:
+        return []
+    return ([f"响度 {lu:.1f} LUFS（要 {LUFS:g} ± {LU_TOL:g}）"] if abs(lu - LUFS) > LU_TOL else []) + \
+           ([f"真峰值 {tp:.1f} dBTP > {TP_MAX:g}"] if tp > TP_MAX else [])
+
+
+def mux(video, wav, x, dst, abr, log):
+    """画面流原样拷贝，配上声音 x 写成 dst；先按响度规则处理，编成 AAC 后实测，峰值还超就再让一点。返回 (响度, 真峰值)"""
+    from scipy.io import wavfile
+    import synth
+    def write(y):
+        wavfile.write(wav, synth.SR, (np.clip(y, -1, 1) * 32767).astype(np.int16))
+        # 不用 -shortest：声音按采样取整，比画面短一点点，-shortest 会剪掉最后几帧
+        # 去掉元数据和编码器信息（容器标签、x264 写进码流的参数 SEI），成片里不留软件、设备信息
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", abr,
+                        "-bsf:v", "filter_units=remove_types=6", "-map_metadata", "-1", "-fflags", "+bitexact",
+                        "-flags:a", "+bitexact", "-metadata:s:v:0", "encoder=", "-metadata:s:a:0", "encoder=",
+                        "-movflags", "+faststart", str(dst)], check=True)
+        return probe_loud(dst)
+    lu, tp = write(x)
+    lu0, tp0, note, ceil = lu, tp, "", TP_MAX
+    bias = lu - measure(x, wav)[0] if loud_problems(lu, tp) else 0.
+    for _ in range(6):                                # AAC 编码后峰值会冒出来一点，冒多少编完才知道：超了就把上限再放低
+        if note and tp <= TP_MAX or not loud_problems(lu, tp):
+            break
+        ceil -= .4 if not note else tp - TP_MAX + .1
+        y, note = level(x, wav, ceil, bias)
+        if not note:                                  # 母带本身没超、只是编码后超：按超出的量整体减
+            note = f"{TP_MAX - tp - .1:+.1f} dB"; y = x * 10 ** ((TP_MAX - tp - .1) / 20)
+        lu, tp = write(y)
+    log.append(f"响度：{lu:.1f} LUFS，真峰值 {tp:.1f} dBTP" + (f"（原 {lu0:.1f} / {tp0:.1f}，{note}）" if note else ""))
+    return lu, tp
+
+
+def revoice(sid, ar, log):
+    """只换音轨：重新合成声音、处理响度，配到已有成片的画面上（画面流一个字节不动）。返回 (响度, 真峰值)"""
+    mp4 = where(sid) / f"{stem(sid)}-{ar}.mp4"
+    dur = round(mp4_duration(mp4) * 30) / 30
+    wav, x, raw = make_sound(sid, dur, f"-{ar}-rev", ar)
+    tmp = OUT / f"{stem(sid)}-{ar}-rev.mp4"
+    r = mux(mp4, wav, x, tmp, "192k" if is_full(sid, ar) or is_asset_class(sid) else "128k", log)
+    shutil.move(tmp, mp4); wav.unlink()
+    return r
 
 
 def probe(jpeg):
@@ -327,15 +480,13 @@ def encode(p, sid, ar, log):
         tmp.replace(silent)
     first.unlink(missing_ok=True)
     vbytes = silent.stat().st_size
-    wav, _, _ = make_sound(sid, p.dur, f"-{ar}", ar)
-    abr = "192k" if hq else "128k"
-    audio = ["-i", str(wav), "-c:a", "aac", "-b:a", abr] if wav else []   # 不用 -shortest：声音按采样取整，比画面短一点点，-shortest 会剪掉最后几帧
+    wav, x, _ = make_sound(sid, p.dur, f"-{ar}", ar)
     mp4 = where(sid) / f"{stem(sid)}-{ar}.mp4"
-    # 去掉元数据和编码器信息（容器标签、x264 写进码流的参数 SEI），成片里不留软件、设备信息
-    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(silent), *audio, "-c:v", "copy",
-                    "-bsf:v", "filter_units=remove_types=6", "-map_metadata", "-1", "-fflags", "+bitexact",
-                    "-flags:a", "+bitexact", "-metadata:s:v:0", "encoder=", "-metadata:s:a:0", "encoder=",
-                    "-movflags", "+faststart", str(mp4)], check=True)
+    if wav:
+        mux(silent, wav, x, mp4, "192k" if hq else "128k", log)
+    else:
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(silent), "-c:v", "copy", "-bsf:v", "filter_units=remove_types=6",
+                        "-map_metadata", "-1", "-fflags", "+bitexact", "-metadata:s:v:0", "encoder=", "-movflags", "+faststart", str(mp4)], check=True)
     silent.unlink()
     if wav:
         wav.unlink()

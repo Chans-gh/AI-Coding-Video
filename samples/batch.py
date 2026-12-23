@@ -6,6 +6,8 @@
     python3 batch.py all --quick            # 所有已有 scene.js 的样片
     python3 batch.py C-001 --ar 16x9        # 只出一个画幅
     python3 batch.py C-001 --sound          # 只合成声音到 out/C-001.wav，改配乐时试听
+    python3 batch.py C-001 --audio          # 只换音轨：重新合成声音、处理响度，配到已有成片上，画面流原样拷贝（先 media.py pull）；
+                                            # 不走 batch.py 出片的样片（render_blender.py、render_moviepy.py 等）出完片也跑一遍它
     python3 batch.py C-001 -j 2             # 并行数（默认 4）
     python3 batch.py C-001 --at 2.4         # 只截 2.4 秒那一帧（全分辨率）到 out/，单独看可疑的画面
     python3 batch.py C-178 C-179 --sheet    # 不重新出片：从已有的 mp4 抽帧，重画这几个样片的总览图
@@ -15,7 +17,7 @@
     python3 batch.py pack:news-brief@parallax.clip        # meta.json 另写了 clip（和 full 同画幅）的包：切换片段写成 @<键>.clip，只出那一种画幅
     python3 batch.py pack:demo-green --vs C-044 --ar 16x9 # 单帧左右对比图（左原样片、右改后），出到 out/vs-*.jpg，先拍板再做整片
 
-检查项（任一项不过就打 ✗ 和原因）：脚本报错、黑屏或白屏、画面不动、声音静音或削波、时长、体积。
+检查项（任一项不过就打 ✗ 和原因）：脚本报错、黑屏或白屏、画面不动、声音静音或削波、成片响度（−14 ± 3 LUFS）和真峰值（≤ −1 dBTP）、时长、体积。
 时长和体积：C 类默认 3–5 秒，多镜头最长 10 秒，视频流每 5 秒 4 MB（不足 5 秒按 5 秒计）；T 类、G 类（带 assets/ 素材）8–15 秒、画质优先（默认 CRF 18），每个视频不超过 15 MB；风格包演示片 5–30 秒，
 完整演示片与 extended 加长案例样片 20–90 秒、每个视频不超过 80 MB。
 总览图：out/sheet.jpg（每行一个样片，横竖各 4 帧，最多 6 个样片一张；多的写 sheet-2.jpg …）。
@@ -117,6 +119,8 @@ def task(sid, ar, quick):
                 elif vbytes > R.MAX_BYTES * max(1, dur / 5):
                     why.append(f"体积超限（视频 {vbytes / 1e6:.1f} MB）")
                 real = R.mp4_duration(mp4)
+                loud = R.probe_loud(mp4)
+                why += R.loud_problems(*loud)
                 if real is not None and abs(real - dur) > .15:
                     why.append(f"成片时长 {real:.2f}s ≠ {dur}s")
             p.close()
@@ -134,7 +138,7 @@ def task(sid, ar, quick):
             else:
                 (R.OUT / f"{R.stem(sid)}-{ar}-chk.wav").unlink()
                 pk, rms, over = audio_stats(x, raw)
-                snd = f"声 {rms:.0f} dB"
+                snd = f"声 {rms:.0f} dB" if quick else "声 {:.1f} LUFS / {:.1f} dBTP".format(*loud)
                 log.append(f"声音：峰值 {pk:.1f} dBFS，RMS {rms:.1f} dBFS，压平 {over:.2%}")
                 if rms < -40:
                     why.append(f"声音静音（RMS {rms:.0f} dB）")
@@ -145,6 +149,15 @@ def task(sid, ar, quick):
     except Exception as e:                                   # 出片流程本身出错
         log.append(f"异常：{e!r}")
         return finish(res, [f"出片失败：{str(e)[:80]}"], log, t0, "")
+
+
+def audio_task(sid, ar):
+    log = []
+    try:
+        why = R.loud_problems(*R.revoice(sid, ar, log))
+    except Exception as e:
+        why = [f"换音轨失败：{str(e)[:80]}"]
+    return f"{'✗' if why else '✓'} {sid} {ar:5} {'；'.join(log)}{'  ' if why else ''}{'；'.join(why)}", not why
 
 
 def shot_times(sid, dur):
@@ -222,7 +235,7 @@ def sheets(ids, results, ars):
 
 
 def all_ids():
-    return sorted({p.parent.name for c in "CTG" for pat in (f"{c}-*/scene.js", f"{c}-*/scene.jsx") for p in HERE.glob(pat)})
+    return sorted({p.parent.name for c in "CTG" for pat in (f"{c}-*/scene.js", f"{c}-*/scene.jsx", f"{c}-*/render_skia.py") for p in HERE.glob(pat)})
 
 
 def make_vs_image(left_jpeg, right_jpeg, left_label, right_label, slot_w=960):
@@ -250,6 +263,7 @@ def main():
     ap.add_argument("ids", nargs="+")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--sound", action="store_true")
+    ap.add_argument("--audio", action="store_true")
     ap.add_argument("--ar", choices=["16x9", "9x16", "both"], default="both")
     ap.add_argument("-j", type=int, default=4)
     ap.add_argument("--at", type=float)
@@ -266,10 +280,17 @@ def main():
             pk, rms, over = audio_stats(x, raw)
             print(f"{sid} → out/{wav.name}  峰值 {pk:.1f} dBFS  RMS {rms:.1f} dBFS  压平 {over:.2%}")
         return
+    if a.audio:
+        ars = ["16x9", "9x16"] if a.ar == "both" else [a.ar]
+        bad = 0
+        with ProcessPoolExecutor(max_workers=a.j) as ex:
+            for line, ok in ex.map(audio_task, *zip(*[(s, ar) for s in ids for ar in ars if R.allowed(s, ar)])):
+                print(line, flush=True); bad += not ok
+        sys.exit(1 if bad else 0)
     if not (HERE / "node_modules" / "@fontsource").exists():
         sys.exit("缺字体：先在 samples/ 下运行 npm install")
     check_ids = ids + ([R.expand(a.vs)[0]] if a.vs else [])
-    missing = [s for s in check_ids if not any((R.where(s) / n).exists() for n in ("scene.js", "scene.jsx"))]
+    missing = [s for s in check_ids if not any((R.where(s) / n).exists() for n in ("scene.js", "scene.jsx", "render_skia.py"))]
     if missing:
         sys.exit(f"没有 scene.js：{' '.join(missing)}（先用 new.py 起骨架）")
     ars = ["16x9", "9x16"] if a.ar == "both" else [a.ar]

@@ -284,32 +284,7 @@ def measure(x, sr):
     return r
 
 
-def probe_loud(path):
-    r = subprocess.run([R.ffmpeg(), "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    tail = r.stderr[r.stderr.rfind("Summary:"):]
-    i = re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", tail)
-    p = re.search(r"True peak:\s+Peak:\s+(-?[\d.]+|-inf) dBFS", tail)
-    f = lambda m: float(m.group(1)) if m and m.group(1) != "-inf" else -99.0
-    return f(i), f(p)
-
-
-def limit4x(x, ceil_db=TP_AIM, look=.005, rel=.08, sr=44100):
-    """4 倍采样率看峰值的限幅：增益只在超过 ceil 的地方往下压，提前 look 秒、release 秒放开"""
-    from scipy.signal import resample_poly
-    up = np.max(np.abs(resample_poly(x, 4, 1, axis=0)), axis=1)
-    peak = up.reshape(-1, 4).max(axis=1)[: len(x)] if len(up) >= 4 * len(x) else np.pad(up, (0, 4 * len(x) - len(up))).reshape(-1, 4).max(axis=1)
-    c = 10 ** (ceil_db / 20)
-    g = np.minimum(1.0, c / np.maximum(peak, 1e-9))
-    w = max(1, int(look * sr))
-    from scipy.ndimage import minimum_filter1d
-    g = minimum_filter1d(g, 2 * w + 1)               # 提前 look 秒开始压
-    a = np.exp(-1 / (rel * sr))
-    out, cur = np.empty_like(g), 1.0
-    for i, v in enumerate(g):                        # 压得快、放得慢
-        cur = v if v < cur else a * cur + (1 - a) * v
-        out[i] = cur
-    return x * out[:, None]
+probe_loud, limit4x = R.probe_loud, R.limit4x      # 和样片出片用同一份
 
 
 def master(x, sr):

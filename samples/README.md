@@ -14,6 +14,7 @@
 | `API.md` | `lib.js` 和 `synth.py` 的函数速查，写场景时读它，不用读源码；由 `tools/apidoc.py` 生成 |
 | `lib/synth.py` | 合成器：鼓、拨弦、钟、方波、锯齿波、风声等，全部用代码算出波形 |
 | `lib/lib.js` | 公共工具：确定性随机数、噪声、缓动、纸纹、WebGL 全屏着色器、SVG/HTML 舞台、GSAP 时间轴和 p5 画布的接法 |
+| `lib/skiakit.py` | Skia 样片的公共部分：排版坐标 1280×720 / 720×1280、按 1080p 真实像素出帧、读素材、开源字体 |
 | `player.html` | 在浏览器里播放某个样片，出片时也靠它逐帧截图 |
 | `new.py` | 给新样片起骨架 |
 | `new_pack.py` | 给轻量风格包起骨架（1 套配置 + 4 个核心部件），以及保存/列出个人全局风格包（`~/aicv-my-styles/`） |
@@ -48,13 +49,16 @@ python3 batch.py C-168 --quick       # 改代码时用：每个画幅只抽 8 �
 python3 batch.py C-168 C-169         # 出横竖两版视频、静帧，并更新 Skill 里的缩略图（4 路并行）
 python3 batch.py all --quick         # 所有样片
 python3 batch.py C-168 --sound       # 只合成声音到 out/C-168.wav，改配乐时试听
+python3 batch.py C-168 --audio       # 只换音轨：重新合成声音、处理响度，配到已有成片上，画面流原样拷贝
 python3 tools/mark.py C-168          # 在风格条目里写上缩略图、「技术（已验证）」「样片代码」，并跑词典自检
 python3 batch.py pack:dark-keynote   # 风格包的演示片（packs/dark-keynote/demo/），见 packs/README.md
 python3 new_pack.py my-green --from C-044 --accent '#2BD99F' --my-styles   # 起轻量风格包并存进 ~/aicv-my-styles/
 python3 batch.py pack:my-green --vs C-044 --ar 16x9                        # 出「原样片（左）vs 改后（右）」单帧对比图
 ```
 
-`batch.py` 每个样片每个画幅只打一行摘要（✓，或 ✗ 加原因），详细日志在 `out/<编号>-<画幅>.log`。自动检查：脚本报错、黑屏或白屏、画面不动（比较相隔 0.2 秒的两帧）、声音静音或削波、时长（C 类默认 3–5 秒，多镜头最长 10 秒，常规 T/G 类 8–15 秒，`extended` 案例样片 20–90 秒）、视频体积（画质优先：C 类视频流每 5 秒 4 MB，超过 5 秒按时长同比例计算，常规 T/G 类 15 MB，`extended` 案例样片与完整风格包演示片 80 MB，T/G 类默认 CRF 18 + 192k 音频，仅超出高上限时渐进微调）。总览图 `out/sheet.jpg` 每行一个样片，横竖各 4 帧，最多 6 个样片一张，多的写 `sheet-2.jpg`。先看摘要，再看总览图，只有 ✗ 或看着可疑的才单独打开。
+`batch.py` 每个样片每个画幅只打一行摘要（✓，或 ✗ 加原因），详细日志在 `out/<编号>-<画幅>.log`。自动检查：脚本报错、黑屏或白屏、画面不动（比较相隔 0.2 秒的两帧）、声音静音或削波、成片响度（−14 LUFS，允许差 3 LU）和真峰值（不超过 −1 dBTP）、时长（C 类默认 3–5 秒，多镜头最长 10 秒，常规 T/G 类 8–15 秒，`extended` 案例样片 20–90 秒）、视频体积（画质优先：C 类视频流每 5 秒 4 MB，超过 5 秒按时长同比例计算，常规 T/G 类 15 MB，`extended` 案例样片与完整风格包演示片 80 MB，T/G 类默认 CRF 18 + 192k 音频，仅超出高上限时渐进微调）。总览图 `out/sheet.jpg` 每行一个样片，横竖各 4 帧，最多 6 个样片一张，多的写 `sheet-2.jpg`。先看摘要，再看总览图，只有 ✗ 或看着可疑的才单独打开。
+
+出片时会顺带处理响度：合格的声音原样不动；不合格的先整体增减音量，偏轻又没有峰值余量的才对冒头的瞬态限幅（最多压 8 dB），拉到 −16.4 LUFS 左右就停，不把动态压扁。处理前后的数字写在日志和摘要里。每个样片做完就是合格的响度，不用在 `sound.py` 里为响度调总音量。
 
 改了 `lib.js` 或 `synth.py` 的注释后跑 `python3 tools/apidoc.py` 更新 `API.md`（`--check` 检查是否过期）。
 
@@ -80,7 +84,7 @@ python3 scripts/media.py check              # 核对清单和 Release 一致
 
 | 库 | 版本 | 许可证 | 在哪用 |
 |---|---|---|---|
-| `@fontsource/*`（10 种字体） | 5.2.5 | SIL OFL 1.1（字体本身） | 所有样片的文字 |
+| `@fontsource/*`（11 种字体） | 5.2.5 | SIL OFL 1.1（字体本身） | 所有样片的文字 |
 | [GSAP](https://gsap.com) | 3.15.0 | GSAP 标准「无偿」许可证（免费用于不卖访问权的作品，不可再分发为开发工具的一部分） | 场景写 `libs: ['gsap']`，用 `timeline()` 建暂停的时间轴，`draw` 里 `tl.seek(t)` |
 | [p5.js](https://p5js.org) | 2.3.4 | LGPL-2.1 | `libs: ['p5']`，用 `p5Sketch()` 起 instance 模式 + `noLoop` 的画布，逐帧 `redraw` |
 | [p5.brush](https://github.com/acamposuribe/p5.brush) | 3.0.0 | MIT | `libs: ['p5.brush']`（会连 p5.js 一起载入），水彩填色和铅笔笔刷，要 WEBGL 画布 |
@@ -93,6 +97,8 @@ python3 scripts/media.py check              # 核对清单和 Release 一致
 
 每帧仍然只由时间 `t` 决定：GSAP 用暂停的时间轴 `seek(t)`，p5 用 `noLoop` 加逐帧 `redraw`（每帧前按固定种子重设 `randomSeed`/`noiseSeed`），Rough.js 每个图形写死 `seed`，cannon-es 每帧把世界从 0 按 1/120 秒的固定步长重推到 t（用 `world.step(dt)`，不用看真实时钟的 `fixedStep`），Remotion 的帧号就是 `useCurrentFrame()`。
 新加库要改三处：`package.json`（装）、`player.html` 的 `LIBS`（从哪个文件载入）、这张表（版本和许可证）。
+
+Skia 样片（目录里是 `render_skia.py`）也不走 `player.html`：文件里写 `DUR, FPS, STILL` 和 `make(ar)`，返回按帧号画图的函数，公共部分用 `lib/skiakit.py`。Python 依赖：`pip install skia-python fonttools brotli`，Linux 容器里缺 `libEGL` 时再装 `libegl1`、`libgl1`。
 
 Remotion 样片不走 `player.html`：`render.py` 认出目录里的 `scene.jsx` 后，起一个常驻的 node 进程 `remotion/serve.mjs`，它 bundle 一次、开一个浏览器，然后按 `t` 出帧。浏览器用容器里已有的 Chromium（环境变量 `CHROME`，默认 `/opt/pw-browsers/chromium`），不额外下载。
 

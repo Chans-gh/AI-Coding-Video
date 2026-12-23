@@ -31,9 +31,6 @@ scene({
       drawCover(ctx, img, ...pic, { zoom: seg === 2 ? lerp(1.3, 1.45, lt / 3.3) : lerp(1.05, 1.15, lt / 4.5), fy: seg === 2 ? .8 : .5 });
     }
     ctx.restore();
-    ctx.save(); ctx.font = `700 ${18 * u}px 'Noto Sans SC'`; const lab = '示意图 · AI 生成', lw = ctx.measureText(lab).width + 24 * u;
-    ctx.fillStyle = 'rgba(15,29,58,.75)'; rr(ctx, pic[0] + pic[2] - lw - 14 * u, pic[1] + pic[3] - 44 * u, lw, 32 * u, 6 * u); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(lab, pic[0] + pic[2] - lw - 2 * u, pic[1] + pic[3] - 28 * u); ctx.restore();
     // 数据卡
     ctx.save(); rr(ctx, ...card, 18 * u); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(15,29,58,.15)'; ctx.shadowBlur = 24 * u; ctx.fill(); ctx.restore();
     const [cx, cy, cw, ch] = card, a = smooth(st, st + .4, t);
@@ -92,7 +89,7 @@ scene({
     const ty = H - 50 * u; ctx.fillStyle = NAVY; ctx.fillRect(0, ty, W, 50 * u);
     ctx.save(); ctx.beginPath(); ctx.rect(0, ty, W, 50 * u); ctx.clip();
     ctx.font = `400 ${22 * u}px 'Noto Sans SC'`; ctx.fillStyle = '#cfd6e4';
-    const tick = '夏天的城区比郊外热上好几度　·　柏油路和混凝土白天吸热、晚上放热　·　多种树、做屋顶绿化、刷浅色屋面都能降温　·　示意图由 AI 生成　·　';
+    const tick = '夏天的城区比郊外热上好几度　·　柏油路和混凝土白天吸热、晚上放热　·　多种树、做屋顶绿化、刷浅色屋面都能降温　·　';
     const tw = ctx.measureText(tick).width, off = (t * 140 * u) % tw;
     ctx.fillText(tick, -off, ty + 27 * u); ctx.fillText(tick, tw - off, ty + 27 * u); ctx.restore();
     // 字幕、署名

@@ -50,11 +50,11 @@
 ![HyperFrames 编排发布片](../images/C-198.jpg)
 
 ```text
-用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，暗色渐变与细网格底上由 GSAP 时间轴编排大标题入场、斜向扫光掠过、三张关键指标卡片依次弹入，最后拉出巨型核心数字收尾，横竖屏自适应排版，配科技发布会节奏电子音。
+用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页，由一条 GSAP 时间轴编排、HyperFrames CLI 逐帧渲染成 MP4。讲的就是「代码变成画面」：奶油色圆点纸底上，代码窗口一行行敲字，每敲完一行，旁边预览里就多一层（天空太阳、远山湖面、火车与高架桥、近岸松树、大标题）；预览放大到满屏动起来，扫过一道光；再斜着立起来，拆成一层层悬空的 HTML、CSS、SVG，下面时间轴的播放头同步走；随后几十格画面连成胶片斜着滚过，帧数一路数到底；最后画面装进巨型核心数字里继续跑，渲染命令走完进度条收尾。配色用青绿、朱红、明黄、奶油色加深墨绿描边，平涂矢量带硬边投影；横竖屏各排各的版式，配轻快拨弦、敲键盘和走片声。
 ```
 
 - 题材：信息讲解与产品发布
-- 素材兼容：原生（暗色科技）
+- 素材兼容：原生（扁平栅格）
 - 适合：软件与 AI 产品发布、特性速览、数据亮点宣发、自动化模板视频
 - 技术（已验证）：HyperFrames · HTML/CSS · SVG · GSAP · ffmpeg
 - 样片代码：[samples/C-198/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-198)
@@ -68,7 +68,7 @@
 ![Manim 数学几何证明](../images/C-199.jpg)
 
 ```text
-用「Manim 数学几何证明」风格：使用 Manim Community Edition 在深蓝黑底上精确绘制单位圆与坐标系，金色半径向量匀速旋转，青色垂线与水平虚线实时把圆周动点投影到右侧正弦曲线上同步描出完整周期，底部实时刷新角度与正弦值读数，横竖屏独立构图，配清澈电子琶音与铃声。
+用「Manim 数学几何证明」风格：使用 Manim Community Edition 在深蓝黑网格底上连着讲三步。先让圆上的点匀速转一圈，虚线把它投影成一条波，横屏圆在左、波往右走，竖屏圆在上、波往下走；再把圆里的直角三角形复制成四个拼进大正方形，平移三个，让中间的单位正方形变成两个小正方形，飞出恒等式 cos²θ + sin²θ = 1；最后转一整圈，用叠起来的两块面积验证它始终等于 1。公式用 LaTeX 排版，同一个量从头到尾同一种颜色，配跟着动点升降的拨音和落位的木质敲击。
 ```
 
 - 题材：信息讲解与产品发布
@@ -218,7 +218,7 @@
 - 题材：信息讲解与产品发布
 - 素材兼容：原生（暗色科技）
 - 适合：上市公司财报速览、商业财经解读、季度经营复盘与运营周报视频化
-- 技术（已验证）：Skia · NumPy · ffmpeg
+- 技术（已验证）：NumPy · Skia · ffmpeg
 - 样片代码：[samples/C-210/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-210)
 - 技术（建议）：Skia · NumPy · ffmpeg
 - 参考：[Skia](https://skia.org/) · [skia-python](https://kyamagu.github.io/skia-python/)
@@ -236,7 +236,7 @@
 - 题材：信息讲解与产品发布
 - 素材兼容：原生（暗色科技）
 - 适合：数码与消费品横评测评、好物导购对比、竞品方案多维打分短视频
-- 技术（已验证）：Skia · NumPy · ffmpeg
+- 技术（已验证）：NumPy · Skia · ffmpeg
 - 样片代码：[samples/C-211/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-211)
 - 技术（建议）：Skia · NumPy · ffmpeg
 - 参考：[Skia](https://skia.org/) · [skia-python](https://kyamagu.github.io/skia-python/)
