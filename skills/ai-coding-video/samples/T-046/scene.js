@@ -136,7 +136,8 @@ scene({
       } else if (sh === 1) {                                                 // 贴地侧看：厚度占满画面
         const d1 = lerp(.75, 0, eOutCubic(inv(.0, .5, lt))), d2 = lerp(1.2, 0, eOutCubic(inv(1.55, 2.05, lt)));
         const sp = LAND ? 1.64 : 1.62, zoom = LAND ? .1 : .1; L.open(0);
-        set(L.G, LAND ? -sp : -1.3, LAND ? 0 : .52, 0); if (!LAND) { s.shelf.visible = true; s.shelf.position.set(-2.72, .475, .36); } set(P.G, sp - (LAND ? .56 : .92), d1, LAND ? -.12 : -.12); set(P2.G, sp - (LAND ? .56 : .92), TH + .003 + d2 + (lt < 1.5 ? 9 : 0), -.12);
+        set(L.G, LAND ? -sp : -1.3, LAND ? 0 : .52, 0); if (!LAND) { s.shelf.visible = true; s.shelf.position.set(-2.72, .475, .36); } set(P.G, sp - (LAND ? .56 : .92), d1, LAND ? -.12 : -.12); const in2 = LAND ? 0 : 1 - eOutCubic(inv(1.5, 2.0, lt)); set(P2.G, sp - (LAND ? .56 : .92) + in2 * 2.6, TH + .003 + (LAND ? d2 : .06 * (1 - eInCubic(inv(1.95, 2.08, lt)))) + (lt < 1.5 ? 9 : 0), -.12); // 竖版从右侧滑入，不从大数字后面落下
+       
         look(LAND ? .05 : .02, .1, 1.06, lerp(.05, -.03, smooth(0, 3.2, lt)), .035, LAND ? 2.25 : 2.75, 0, LAND ? .14 : .235, LAND ? 24 : 30);
       } else if (sh === 2) {                                                 // 多窗口：窗口从屏幕里飞出来
         L.open(1.92); const px = LAND ? .9 : 0; set(L.G, px, 0, 0, 0, LAND ? -.5 : -.38);
