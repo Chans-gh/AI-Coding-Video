@@ -1125,13 +1125,13 @@
 ![美国都市写实主义](../images/C-145.jpg)
 
 ```text
-用美国都市写实主义风格：空荡的餐馆、加油站和公寓窗边，清晨或深夜的光以锋利的硬边斜块落在墙和地板上，色面平整几乎看不到笔触，人物孤零零地坐着不动，只有光斑缓慢移动扫过脸，配色是暖黄、青绿和砖红，镜头固定不动，声音只有远处的车声。
+用美国都市写实主义风格：空荡的餐馆、加油站和公寓窗边，清晨或深夜的光以锋利的硬边斜块落在墙和地板上，色面平整几乎看不到笔触，人物孤零零地坐着，动作很小，光斑缓慢移动扫过脸，配色是暖黄、青绿和砖红；用几个固定机位把一天讲完，比如晨街驶过的电车、窗前独坐、拆开的信、傍晚对楼一扇扇亮起的窗，镜头本身不动，声音只有车声、钟表和纸响。
 ```
 
 - 题材：手绘与绘画
 - 素材兼容：条件（胶片屏幕）
 - 适合：孤独与城市题材、短篇小说改编、安静的情绪片
-- 技术（已验证）：Canvas 2D · GSAP · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-145/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-145)
 - 技术（建议）：Canvas 2D · GSAP
 - 参考：[huashu 风格卡 24_hopper](https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/24_hopper.md)
