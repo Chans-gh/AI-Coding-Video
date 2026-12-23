@@ -1,0 +1,34 @@
+{
+ "cap": 8.0,
+ "used_step": 4,
+ "rows": [
+  {
+   "id": "probe",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "dish",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "docs",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "vo",
+   "type": "tts",
+   "model": "speech-2.8-turbo",
+   "credits": 1,
+   "ok": true
+  }
+ ]
+}

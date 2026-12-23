@@ -1,0 +1,24 @@
+{
+ "case": "E8-ledger",
+ "step": "2",
+ "how": "接着上一步的对话",
+ "time": "2026-12-23 04:52 +0000",
+ "session_id": "6bcd6073-5ec6-44eb-bff9-559c761e9bbf",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 5.2,
+ "turns": 17,
+ "cost_usd": 1.003,
+ "session_cost_usd": 4.498,
+ "cap_usd": 6.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "~ samples/G-054/G-054-16x9.mp4",
+  "~ samples/G-054/G-054-9x16.mp4",
+  "~ samples/G-054/scene.js",
+  "+ 成片/v2/小满记账-拍小票-横版16x9.mp4",
+  "+ 成片/v2/小满记账-拍小票-竖版9x16.mp4"
+ ],
+ "credits": 0
+}

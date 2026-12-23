@@ -1,0 +1,25 @@
+{
+ "case": "E5-milktea",
+ "step": "vague",
+ "how": "从第 1 步的对话分叉，看不到之后的步骤",
+ "time": "2026-12-23 12:06 +0000",
+ "session_id": "d3c7c09f-24f7-48e2-8c36-2331a0999069",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 2.9,
+ "turns": 10,
+ "cost_usd": 1.386,
+ "session_cost_usd": 3.425,
+ "cap_usd": 4.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "~ samples/T-046/T-046-16x9.jpg",
+  "~ samples/T-046/T-046-16x9.mp4",
+  "~ samples/T-046/T-046-9x16.jpg",
+  "~ samples/T-046/T-046-9x16.mp4",
+  "~ samples/T-046/scene.js",
+  "+ 成片/v2/第50周销量-横版.mp4",
+  "+ 成片/v2/第50周销量-竖版.mp4"
+ ]
+}

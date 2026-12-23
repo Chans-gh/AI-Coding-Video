@@ -1,0 +1,24 @@
+{
+ "case": "E5-milktea",
+ "step": "2",
+ "how": "接着上一步的对话",
+ "time": "2026-12-23 04:23 +0000",
+ "session_id": "a7e94bde-1ea3-4e0b-83bc-baa12ee40608",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 3.8,
+ "turns": 14,
+ "cost_usd": 0.821,
+ "session_cost_usd": 2.86,
+ "cap_usd": 6.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "~ samples/T-046/T-046-16x9.mp4",
+  "~ samples/T-046/T-046-9x16.mp4",
+  "~ samples/T-046/meta.json",
+  "~ samples/T-046/scene.js",
+  "+ 成片/v2/第50周销量-横版.mp4",
+  "+ 成片/v2/第50周销量-竖版.mp4"
+ ]
+}

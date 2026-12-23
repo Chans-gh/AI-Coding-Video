@@ -1,4 +1,4 @@
-# T 类：公共领域素材（44 种）
+# T 类：公共领域素材（48 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -842,3 +842,79 @@
 - 样片代码：[samples/T-044/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-044)
 - 技术（建议）：Blender · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-045"></a>
+
+## T-045 手绘小店年度小结
+
+![手绘小店年度小结](../images/T-045.jpg)
+
+```text
+用「手绘小店年度小结」把一张年度数据表做成 25 秒的暖色插画片：以墨绿门脸、暖黄灯和趴在收银台上的橘猫开场和收尾，中间一个数字配一个店里的画面，营业天数画成格子日历，卖出的书排成书架，会员画成一群小人，活动画成大人小孩围坐听故事、座位一个个坐满。数字从表里读出，跟着音乐往上数，每屏只讲一个数。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 节拍对齐剪辑
+- 适合：小店年终总结、会员感谢片、社区机构年报
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-045/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-045)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E3-bookstore)
+
+<a id="T-046"></a>
+
+## T-046 奶茶杯销量周报
+
+![奶茶杯销量周报](../images/T-046.jpg)
+
+```text
+用「奶茶杯销量周报」把一张每日销量表做成 22 秒的店铺周报：开头一杯奶茶边装满边数出全周总数，接着用横条赛跑选出卖得最好的一款，再排开七只杯子，一天一杯，卖得越多装得越满，最忙那天满到加盖插吸管，最后用品名乘日期的色块表和三张小结卡收尾。奶油白、焦糖棕配一点抹茶绿，所有数字都从表里算，换一张表就是下一周的片子。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 节拍对齐剪辑
+- 适合：餐饮门店周报、加盟商晨会、商品销量复盘
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-046/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-046)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E5-milktea)
+
+<a id="T-047"></a>
+
+## T-047 周报换数与环比
+
+![周报换数与环比](../images/T-047.jpg)
+
+```text
+用「周报换数与环比」接着上一期的数据片做下一期：版式、颜色和配乐沿用，只换数据表，把上一期的表留作对照。总数落定后弹出「比上周多多少、涨跌百分之几」的标签，涨用绿色向上箭头，跌用红褐色向下箭头；排行榜每一款后面标出比上周多卖或少卖多少，并点出上周的第一名。所有结论由两张表算出，下一期只要再放一张新表。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 节拍对齐剪辑
+- 适合：每周经营例会、连载数据栏目、门店环比播报
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-047/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-047)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/G4-milktea-next)
+
+<a id="T-048"></a>
+
+## T-048 表情贴纸科普
+
+![表情贴纸科普](../images/T-048.jpg)
+
+```text
+用「表情贴纸科普」把一份资料讲成 23 秒的科普短片：粗描边、放射光底色、字和图像贴纸一样弹出来，一个会冒火冒汗的辣椒宝宝从头演到尾。先抛出喝水还是喝牛奶的问题，再画小分子飞进细胞膜把通道撞开，说明辣其实是烫的感觉。实验不列步骤，让它坐在桌前把七杯饮料挨个喝过去，旁边放一块秒表，人数用小人数出来。结果排上领奖台，推测的部分盖一枚章说明还没有定论，结尾列出处。
+```
+
+- 内容类型：知识科普讲解
+- 素材：数据
+- 技术类型：数据可视化 · 剪辑与字幕
+- 适合：生活冷知识、实验结果解读、小红书和视频号科普
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-048/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-048)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E4-chili)

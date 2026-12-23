@@ -1,5 +1,5 @@
 {
- "count": 310,
+ "count": 324,
  "styles": [
   {
    "id": "C-001",
@@ -7992,6 +7992,45 @@
    "refs": []
   },
   {
+   "id": "C-219",
+   "class": "C",
+   "name": "小怪兽等公交",
+   "file": "styles/canvas-2d.md",
+   "layer": "canvas-2d",
+   "image": "images/C-219.jpg",
+   "prompt": "用「毛茸茸小怪兽情绪短片」画一条 10 秒的小故事：黄昏街边，一只薄荷绿、长着两只小角的毛球怪兽蹦到站牌下等公交。先让它探头张望，再叹气、跺脚、踢石子，石子弹回来砸在头上。这时打雷下雨，把它的毛淋塌，镜头推近看它委屈的眼睛。车灯扫进来，公交车进站，它湿漉漉地跳上车，在车窗里眯眼挥手。毛、雨、表情和灯光全部由代码算出，情绪靠眼皮、嘴角和身体的压扁拉伸来演，不用文字。",
+   "theme": "卡通与动漫",
+   "media_fit": "闭环",
+   "media_family": null,
+   "content_type": "",
+   "materials": [],
+   "techniques": [],
+   "fit": "治愈小动画、表情包角色短片、品牌吉祥物故事",
+   "verified": [
+    "Canvas 2D",
+    "Python 合成音频",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "render_code": {
+    "path": "samples/C-219/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-219"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E11-monster"
+    }
+   ]
+  },
+  {
    "id": "G-001",
    "class": "G",
    "name": "编辑部纸拼贴讲解",
@@ -10008,6 +10047,410 @@
    ]
   },
   {
+   "id": "G-049",
+   "class": "G",
+   "name": "反转小短剧",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-049.jpg",
+   "prompt": "用「反转小短剧」拍一条 25 秒的双人误会戏：先生成一张两人同框的剧照，后面每个镜头都照着它生成，长相、发型、衣服才能前后一致。一处场景、六个镜头：同框交代关系，道具特写埋下误会，两人各一个近景各说一句台词，开门揭晓反转，最后停在被打脸的人脸上。对白用生视频自带的原声，字幕按说话时间对齐。牌子上的字、开合的门和彩纸由代码画，配乐在反转处换曲，在尴尬处骤停。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "角色一致性",
+    "图生视频与首尾帧",
+    "音画同生视频"
+   ],
+   "fit": "职场喜剧短剧、反转段子、品牌剧情广告",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-049/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-049"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E12-elevator"
+    }
+   ]
+  },
+  {
+   "id": "G-050",
+   "class": "G",
+   "name": "晚霞动画短片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-050.jpg",
+   "prompt": "用「晚霞动画短片」做一条 25 秒、没有旁白的日系动画：原创少女在傍晚的天台扔出一只纸飞机，纸飞机依次飞过几处风景，落在另一扇窗前。扔出去的一下用生视频，其余用同一画风的背景图，由代码加慢推镜头、闪动的海面、交替的道口灯和飘动的头发。纸飞机由代码画，每段的飞行方向都接得上。整片光线从金色夕阳慢慢转到紫蓝黄昏，相邻镜头色温要连得住，最后只出一行字。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "图生视频与首尾帧",
+    "生图加代码动画",
+    "分镜到成片编排"
+   ],
+   "fit": "情绪短片、音乐短片、节日祝福动画",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-050/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-050"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E13-paperplane"
+    }
+   ]
+  },
+  {
+   "id": "G-051",
+   "class": "G",
+   "name": "系列新品上新片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-051.jpg",
+   "prompt": "用「系列新品上新片」给同一系列的下一款产品做 20 秒上新：先看上一支片子的底色、字体、分栏和切镜节奏，照着它换产品。把一张产品图抠成杯身和吸管两层，由代码推近、摆动、翻吸管，图上的像素不改。容量用新旧两款的刻度对比，倒进去的饮料没过旧款那条线。讲提手时画两道刻度线标出厚度，再让产品自己离开桌面。每屏一个卖点，切镜踩在鼓点上，结尾列清卖点、价格和上市时间。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "生图",
+    "数据"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "节拍对齐剪辑"
+   ],
+   "fit": "系列产品换款、电商主图视频、新品预热",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频",
+    "NumPy",
+    "SciPy",
+    "Pillow"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-051/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-051"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/G3-cup2"
+    }
+   ]
+  },
+  {
+   "id": "G-052",
+   "class": "G",
+   "name": "插画新闻快讯",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-052.jpg",
+   "prompt": "用「插画新闻快讯」把一条科技新闻讲给外行听：先生成三四张同一画风的社论插画，横版左字右图，竖版上下排。开头第一句先说结果，再依次讲出了什么事、怎么修好、有多远、还差什么。数据通断画成信号波形，时间画成两点连线，讲距离时让镜头跟着一束信号从地球飞出去，地球缩成小点，飞满一天才到，再反着飞回来。字幕跟旁白逐句对齐，结尾写清原文标题、网站和日期。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "新闻资讯解说",
+   "materials": [
+    "生图",
+    "语音合成"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "语音合成驱动"
+   ],
+   "fit": "科技快讯、航天科普、机构新闻的短视频版",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-052/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-052"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E6-voyager"
+    }
+   ]
+  },
+  {
+   "id": "G-053",
+   "class": "G",
+   "name": "卡通主播讲知识",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-053.jpg",
+   "prompt": "用「卡通主播讲知识」让一个原创卡通动物当主播，25 秒讲清一条生活常识。先生成一张半身定妆图，再用它当首帧生成一段边说边比划的视频，挑出手势自然的几段往返拼接，接点藏在右边换画面的一刻，旁白结束时收成闭嘴微笑。横版主播在左、讲解卡片在右，竖版卡片在上、主播在下。卡片里用代码画实物和分类桶，讲到哪样哪样就飞进对应颜色的桶，字幕逐句对齐旁白，最后一屏汇总并写明以当地规定为准。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "口播 / 数字人",
+   "materials": [
+    "生图",
+    "生视频",
+    "语音合成"
+   ],
+   "techniques": [
+    "数字人口播",
+    "图生视频与首尾帧",
+    "语音合成驱动"
+   ],
+   "fit": "生活常识科普、社区宣传、品牌吉祥物讲解",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "NumPy",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-053/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-053"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E7-takeout"
+    }
+   ]
+  },
+  {
+   "id": "G-054",
+   "class": "G",
+   "name": "App 新功能演示",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-054.jpg",
+   "prompt": "用「App 新功能演示」介绍一个还没有录屏的功能：按功能说明用代码画出整部手机和界面，先演旧办法有多麻烦，再让一个触点依次点开新功能，走完三步，步骤条跟着打勾。每次点按把镜头推近到手指按的位置，点完再拉回来，标题始终露在外面。界面动作对准合成旁白的逐字时间，最后回到首页看总数更新，用一句口号收尾。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "语音合成",
+    "数据"
+   ],
+   "techniques": [
+    "语音合成驱动",
+    "剪辑与字幕"
+   ],
+   "fit": "应用商店预览、功能上线通知、产品原型讲解",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-054/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-054"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E8-ledger"
+    }
+   ]
+  },
+  {
+   "id": "G-055",
+   "class": "G",
+   "name": "季节活动预热片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-055.jpg",
+   "prompt": "用「季节活动预热片」给线下活动做 20 秒出头的预告：生成四张同一季节、同一地点的实景感画面，分别对应开场、主打内容、市集和傍晚演出。开头两秒内把活动名、日期和地点都写出来，日期和名字差不多醒目。代码在静图上加慢速运镜、飘落的花瓣、水面闪光和依次点亮的串灯，信息写在纸牌和吊牌上，最后一屏逐条列出时间、地点、入场方式和优惠。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "生图",
+    "数据"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "分镜到成片编排"
+   ],
+   "fit": "市集和节庆预热、社区活动邀请、现场大屏循环播放",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-055/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-055"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E9-coffeefest"
+    }
+   ]
+  },
+  {
+   "id": "G-056",
+   "class": "G",
+   "name": "卡通安全操作培训",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-056.jpg",
+   "prompt": "用「卡通安全操作培训」教一套几步就能记住的动作：粗描边的扁平卡通办公室里，一个小人带着看完全程，画面一直留着口诀的几个字，讲到哪步亮哪个，做完打勾。先列动手前要确认的条件，再逐步特写手部动作。最容易做错的一步先演错的，打红叉，再演对的，打绿勾，差别只在一处。末尾说清拿不准时该怎么办，并列出资料出处。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "语音合成"
+   ],
+   "techniques": [
+    "语音合成驱动",
+    "剪辑与字幕"
+   ],
+   "fit": "新员工入职、消防和安全培训、设备使用须知",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-056/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-056"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E10-extinguisher"
+    }
+   ]
+  },
+  {
+   "id": "G-057",
+   "class": "G",
+   "name": "单图新品上新",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-057.jpg",
+   "prompt": "用「单图新品上新」只凭一张产品图做 15 秒上新片：抠出产品，由代码推近、扫光、落进杯架，图上的像素不改。浅灰底、左对齐大字、细线和编号标签，只用一种橙色点重点。每镜讲一个卖点，都用看得见的动作演：时钟快转说保温，咖啡倒满玻璃杯的那一刻数字正好数到容量，圈出按钮说一键开盖。切镜落在 120 拍的鼓点上，结尾用四张小卡收齐卖点。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "生图"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "节拍对齐剪辑"
+   ],
+   "fit": "新品上架、电商主图视频、小店只有一张产品图时",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频",
+    "NumPy",
+    "SciPy",
+    "Pillow"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-057/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-057"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E2-cup"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -11953,6 +12396,178 @@
     {
      "label": "AI Coding Video",
      "url": "https://github.com/Chans-gh/AI-Coding-Video"
+    }
+   ]
+  },
+  {
+   "id": "T-045",
+   "class": "T",
+   "name": "手绘小店年度小结",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-045.jpg",
+   "prompt": "用「手绘小店年度小结」把一张年度数据表做成 25 秒的暖色插画片：以墨绿门脸、暖黄灯和趴在收银台上的橘猫开场和收尾，中间一个数字配一个店里的画面，营业天数画成格子日历，卖出的书排成书架，会员画成一群小人，活动画成大人小孩围坐听故事、座位一个个坐满。数字从表里读出，跟着音乐往上数，每屏只讲一个数。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "节拍对齐剪辑"
+   ],
+   "fit": "小店年终总结、会员感谢片、社区机构年报",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-045/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-045"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E3-bookstore"
+    }
+   ]
+  },
+  {
+   "id": "T-046",
+   "class": "T",
+   "name": "奶茶杯销量周报",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-046.jpg",
+   "prompt": "用「奶茶杯销量周报」把一张每日销量表做成 22 秒的店铺周报：开头一杯奶茶边装满边数出全周总数，接着用横条赛跑选出卖得最好的一款，再排开七只杯子，一天一杯，卖得越多装得越满，最忙那天满到加盖插吸管，最后用品名乘日期的色块表和三张小结卡收尾。奶油白、焦糖棕配一点抹茶绿，所有数字都从表里算，换一张表就是下一周的片子。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "节拍对齐剪辑"
+   ],
+   "fit": "餐饮门店周报、加盟商晨会、商品销量复盘",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-046/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-046"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E5-milktea"
+    }
+   ]
+  },
+  {
+   "id": "T-047",
+   "class": "T",
+   "name": "周报换数与环比",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-047.jpg",
+   "prompt": "用「周报换数与环比」接着上一期的数据片做下一期：版式、颜色和配乐沿用，只换数据表，把上一期的表留作对照。总数落定后弹出「比上周多多少、涨跌百分之几」的标签，涨用绿色向上箭头，跌用红褐色向下箭头；排行榜每一款后面标出比上周多卖或少卖多少，并点出上周的第一名。所有结论由两张表算出，下一期只要再放一张新表。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "年度回顾和数据总结",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "节拍对齐剪辑"
+   ],
+   "fit": "每周经营例会、连载数据栏目、门店环比播报",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-047/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-047"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/G4-milktea-next"
+    }
+   ]
+  },
+  {
+   "id": "T-048",
+   "class": "T",
+   "name": "表情贴纸科普",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-048.jpg",
+   "prompt": "用「表情贴纸科普」把一份资料讲成 23 秒的科普短片：粗描边、放射光底色、字和图像贴纸一样弹出来，一个会冒火冒汗的辣椒宝宝从头演到尾。先抛出喝水还是喝牛奶的问题，再画小分子飞进细胞膜把通道撞开，说明辣其实是烫的感觉。实验不列步骤，让它坐在桌前把七杯饮料挨个喝过去，旁边放一块秒表，人数用小人数出来。结果排上领奖台，推测的部分盖一枚章说明还没有定论，结尾列出处。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "剪辑与字幕"
+   ],
+   "fit": "生活冷知识、实验结果解读、小红书和视频号科普",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-048/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-048"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E4-chili"
     }
    ]
   }

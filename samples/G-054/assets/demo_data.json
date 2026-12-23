@@ -1,0 +1,13 @@
+{
+  "app": "小满记账",
+  "items": [
+    {"name": "番茄", "price": 6.80, "cat": "吃的"},
+    {"name": "鸡蛋", "price": 15.90, "cat": "吃的"},
+    {"name": "牛奶", "price": 23.50, "cat": "吃的"},
+    {"name": "洗衣液", "price": 32.90, "cat": "日用"}
+  ],
+  "total": 79.10,
+  "cats": [{"name": "吃的", "sum": 46.20, "n": 3}, {"name": "日用", "sum": 32.90, "n": 1}],
+  "month_before": 1268.40,
+  "month_after": 1347.50
+}

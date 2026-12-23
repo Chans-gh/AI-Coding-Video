@@ -1,0 +1,14 @@
+{
+ "cap": 35.0,
+ "used_step": 0.0,
+ "rows": [
+  {
+   "id": "ground_dusk",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 0,
+   "ok": false,
+   "error": "❌ 提交失败: quota error: 您今日图片生成量已达峰值限额（500/500张），请明日再试"
+  }
+ ]
+}
