@@ -7,7 +7,7 @@ const BALL = [.39, .09]; // 定格那一帧里球的位置（素材坐标 0–1�
 scene({
   id: 'G-011', name: '高光慢放集锦', dur: 11, still: 6.2,
   fonts: ["900 40px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'", "400 40px 'Bebas Neue'", "700 40px 'JetBrains Mono'"],
-  text: '红队蓝队本周最佳起跳滞空秒最高点数据为示意慢放绝杀扣篮第四节画面生成配乐',
+  text: '红队蓝队本周最佳起跳滞空秒最高点慢放绝杀扣篮第四节画面生成配乐',
   async init() { return { A: await loadAssets(), v: await loadVideo('dunk.mp4') }; },
   async draw(ctx, t, s) {
     const u = SHORT / 1080, RED = '#d7263d', GOLD = '#ffc145';
@@ -48,8 +48,6 @@ scene({
         ctx.font = `400 ${84 * u}px 'Bebas Neue'`; ctx.fillStyle = '#fff'; ctx.fillText((val * eOutCubic(inv(kt, kt + .5, t))).toFixed(2), x + 30 * u, y + 128 * u);
         ctx.font = `400 ${40 * u}px 'Bebas Neue'`; ctx.fillStyle = GOLD; ctx.fillText(unit, x + 200 * u, y + 128 * u); ctx.restore();
       });
-      if (frz) { ctx.save(); ctx.globalAlpha = smooth(5.8, 6, t) * .8; ctx.font = `400 ${18 * u}px 'Noto Sans SC'`; ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-        ctx.fillText('数据为示意', W - 40 * u, H - (LAND ? 40 : 150) * u); ctx.restore(); }
     }
     // 扣进：闪白 + 轻微震屏感（白边框）
     const hit = 7.7, fh = 1 - smooth(hit, hit + .35, t);

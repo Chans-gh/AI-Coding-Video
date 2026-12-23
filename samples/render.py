@@ -30,7 +30,7 @@ ASSET_CLASSES = "TG"           # 带素材的 T 类、G 类：8–15 秒，画�
 MAX_FILE_TG = 15_000_000
 MAX_BYTES_TG = 14_000_000
 LUFS, LU_TOL, TP_MAX = -14.0, 3.0, -1.0   # 成片声音：整体响度 −14 ± 3 LUFS，真峰值不高于 −1 dBTP；合格的不动
-GR_MAX = 4.0                    # 偏轻的拉响时，最多限幅压掉几 dB，不把动态压扁
+LU_AIM, GR_MAX = -16.4, 8.0     # 偏轻又没有峰值余量的：拉到 −16.4 就停，瞬态最多压掉 8 dB，不把动态压扁
 FULL_MAX_FILE = 80_000_000     # 风格包完整演示片与 extended 加长案例样片（20–90 秒）每个视频不超过 80 MB
 
 
@@ -345,6 +345,14 @@ def probe_loud(path):
     return f(i), f(p)
 
 
+def measure(x, wav):
+    """一段声音的 (响度, 真峰值)，wav 是临时文件的位置"""
+    from scipy.io import wavfile
+    import synth
+    wavfile.write(wav, synth.SR, x.astype(np.float32))
+    return probe_loud(wav)
+
+
 def limit4x(x, ceil_db=-2.0, look=.005, rel=.08, sr=44100):
     """4 倍采样率看峰值的限幅：增益只在超过 ceil 的地方往下压，提前 look 秒、release 秒放开"""
     from scipy.ndimage import minimum_filter1d
@@ -362,22 +370,28 @@ def limit4x(x, ceil_db=-2.0, look=.005, rel=.08, sr=44100):
     return x * out[:, None]
 
 
-def level(x, lu, tp, extra=0.0):
+def level(x, wav, ceil, bias=0.):
     """样片的响度处理：返回 (处理后的声音, 说明)；已经合格的原样返回。
-    只动两种：响度偏离 LUFS 达 LU_TOL 以上的、真峰值超过 TP_MAX 的。能靠整体增减音量解决的就不限幅（动态、对位都不变）；
-    偏轻的先拉到能进合格范围为止，不够的部分才限幅，压掉的不超过 GR_MAX dB。extra 是 AAC 编码后多出来的峰值，要预先让掉。"""
-    if lu <= -98 or (abs(lu - LUFS) < LU_TOL and tp + extra <= TP_MAX):
+    只动两种：响度偏离 LUFS 达 LU_TOL 以上的、真峰值超过上限的。能靠整体增减音量解决的就不限幅（动态、对位都不变）；
+    偏轻又没有余量的，拉到稳稳进合格范围（LU_AIM）就停，只把冒头的瞬态限幅，压掉的不超过 GR_MAX dB。ceil 是编码前允许的真峰值；bias 是 AAC 编码让响度变了多少（全是高频噪声的声音会轻零点几 LU）。"""
+    lu, tp = measure(x, wav); lu += bias
+    if lu <= -98 or (abs(lu - LUFS) < LU_TOL and tp <= ceil):
         return x, ""
-    gain = LUFS - lu if abs(lu - LUFS) >= LU_TOL else 0.0
-    room = TP_MAX - extra - tp                        # 真峰值离上限还有多少，负数就是超了
-    if gain > room:
-        keep = LUFS - (LU_TOL - .8) - lu              # 至少要加这么多才稳稳进合格范围
-        gain = max(room, min(keep, room + GR_MAX))
-    y = x * 10 ** (gain / 20)
-    if gain > room + .05:
-        y = limit4x(y, TP_MAX - extra - .1)
-        return y, f"{gain:+.1f} dB，限幅 {gain - room:.1f} dB"
-    return y, f"{gain:+.1f} dB"
+    room = ceil - tp                                  # 真峰值离上限还有多少，负数就是超了
+    gain = min(LUFS - lu, room) if abs(lu - LUFS) >= LU_TOL else room
+    if lu + gain >= LU_AIM:
+        return x * 10 ** (gain / 20), f"{gain:+.1f} dB"
+    gain = LU_AIM - lu
+    for _ in range(4):                                # 限幅会吃掉一点响度：量一遍，补差
+        gain = min(gain, room + GR_MAX)
+        z = x * 10 ** (gain / 20)
+        y = limit4x(z, ceil - .1, rel=.03)
+        got = measure(y, wav)[0] + bias
+        if got >= LU_AIM - .1 or gain >= room + GR_MAX:
+            break
+        gain += LU_AIM - got
+    on = float(np.mean(np.max(np.abs(y), axis=1) < .89 * np.max(np.abs(z), axis=1)))   # 压掉 1 dB 以上的时间占比
+    return y, f"{gain:+.1f} dB，瞬态限幅最多 {gain - room:.1f} dB（占 {on:.0%} 的时间）"
 
 
 def loud_problems(lu, tp):
@@ -402,20 +416,18 @@ def mux(video, wav, x, dst, abr, log):
                         "-flags:a", "+bitexact", "-metadata:s:v:0", "encoder=", "-metadata:s:a:0", "encoder=",
                         "-movflags", "+faststart", str(dst)], check=True)
         return probe_loud(dst)
-    write(x)
-    wav0 = probe_loud(wav)
-    extra, note = 0.0, ""
-    lu, tp = probe_loud(dst)
-    for _ in range(5):
-        if not loud_problems(lu, tp) and abs(lu - LUFS) < LU_TOL:
+    lu, tp = write(x)
+    lu0, tp0, note, ceil = lu, tp, "", TP_MAX
+    bias = lu - measure(x, wav)[0] if loud_problems(lu, tp) else 0.
+    for _ in range(6):                                # AAC 编码后峰值会冒出来一点，冒多少编完才知道：超了就把上限再放低
+        if note and tp <= TP_MAX or not loud_problems(lu, tp):
             break
-        if tp > TP_MAX or not note:
-            extra += max(0.0, tp - TP_MAX + .1) if note else max(0.0, tp - wav0[1])
-        y, note = level(x, *wav0, extra=extra)
-        if not note:
-            break
+        ceil -= .4 if not note else tp - TP_MAX + .1
+        y, note = level(x, wav, ceil, bias)
+        if not note:                                  # 母带本身没超、只是编码后超：按超出的量整体减
+            note = f"{TP_MAX - tp - .1:+.1f} dB"; y = x * 10 ** ((TP_MAX - tp - .1) / 20)
         lu, tp = write(y)
-    log.append(f"响度：{lu:.1f} LUFS，真峰值 {tp:.1f} dBTP" + (f"（原 {wav0[0]:.1f} / {wav0[1]:.1f}，{note}）" if note else ""))
+    log.append(f"响度：{lu:.1f} LUFS，真峰值 {tp:.1f} dBTP" + (f"（原 {lu0:.1f} / {tp0:.1f}，{note}）" if note else ""))
     return lu, tp
 
 

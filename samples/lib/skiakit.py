@@ -86,7 +86,7 @@ def _face(family, subset, weight):
 
 def mono():
     """等宽：JetBrains Mono"""
-    return _face("jetbrains-mono", "latin", 400)
+    return _face("jetbrains-mono", "latin", 500)
 
 
 def display():

@@ -3,7 +3,7 @@
 scene({
   id: 'G-021', name: '伪监控录像', dur: 12.5, still: 3.0,
   fonts: ["700 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'", "400 40px 'JetBrains Mono'"],
-  text: 'AI生成虚构检测到移动回放截图已保存后院摄像头实时画面事件浣熊？倒带',
+  text: '检测到移动回放截图已保存后院摄像头实时画面事件浣熊？倒带',
   async init() {
     const A = await loadAssets(), v = await loadVideo('grill.mp4');
     const src = LAND ? mk(960, 540) : mk(600, 800);
@@ -86,11 +86,5 @@ void main(){
       ctx.fillStyle = '#e8ede8'; ctx.font = `700 ${34 * u}px 'Noto Sans SC'`; ctx.fillText('检测到移动 · 浣熊？', 125 * u, ey);
       ctx.textAlign = 'right'; ctx.font = mono(28); ctx.fillStyle = '#8a948e'; ctx.fillText('23:47:14', W - 70 * u, ey); ctx.globalAlpha = 1;
     }
-    // 常驻标识：AI 生成 · 虚构
-    const bw = 250 * u, bh = 54 * u, bx = LAND ? 40 * u : W - bw - 40 * u, by = LAND ? H - bh - 40 * u : H - bh - 40 * u;
-    ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(ctx, bx, by, bw, bh, 10 * u); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2 * u; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 ${28 * u}px 'Noto Sans SC'`;
-    ctx.fillText('AI 生成 · 虚构', bx + bw / 2, by + bh / 2 + 1 * u);
   }
 });

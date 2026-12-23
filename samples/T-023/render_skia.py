@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "lib"))
 import skiakit as K  # noqa: E402
 
-DUR, FPS, STILL = 8.5, 30, None
+DUR, FPS, STILL = 8.5, 30, 5.0
 
 
 def track_nozzle(frames: np.ndarray):
