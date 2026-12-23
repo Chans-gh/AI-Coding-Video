@@ -1,165 +1,76 @@
-// T-029 企业经营汇报：一本翻开的纸质年报，四季营收从纸面立起成一组纸建筑；窗灯是客户留存，三季度塌下的一角是丢掉的毛利，下季度用朱红砖补上
+// T-029 企业经营汇报：黑色大厅里立着四面玻璃屏，镜头一口气从一面推到下一面——全年营收、客户留存、毛利回落、下季计划，地面映出每面屏的光
 // 素材：数据（季度经营 CSV）；旁白（公开音色）；配乐 CC0
 scene({
   id: 'T-029',
   name: '企业经营汇报',
   dur: 15,
-  still: 8.6,
+  still: 8.8,
   libs: ['three'],
-  fonts: ["900 60px 'Noto Serif SC'", "700 40px 'Noto Serif SC'", "italic 400 40px 'Playfair Display'", "400 40px 'Bebas Neue'", "700 30px 'Noto Sans SC'"],
-  text: '低点已到星云智造年度经营汇报全年营收万元客户留存率三季度毛利率交付成本拉低下季度聚焦降本与智算收尾一二三四季度单位百万盏灯亮着个百分点企业智算套件进度待补上目录页营收毛利留存交付项目核心网关重构边缘计算平台多云调度引擎正常偏高模拟升至',
+  fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 60px 'Bebas Neue'"],
+  text: '星云智造年度经营汇报全年营收万元百客户留存率三季度毛利回落交付成本偏高比二少个百分点下季度计划降本智算收尾企业套件进度目标把压下来0123456789,.%Q',
 
   async init() {
     const A = await loadAssets(), rows = parseCSV(await loadText('quarterly_ops.csv'));
-    const D = three3d({ fov: 30, near: .5, far: 80 }), T = D.THREE;
-    const acc = accum3d(D, { n: +(Q.get('n') || 9), key: { pos: [-6, 8.5, 5], size: 2.2, color: '#fff3e2', intensity: 2.7 }, dome: { color: '#eaf0ff', intensity: 1.0 }, center: [0, 1.5, 0], radius: 11, map: 2048, ao: .35, exposure: 1.0, bloom: .1, bloomAt: 1.2, vignette: .16, shutter: .4, tone: .55 });
-    D.scene.background = new T.Color('#CDBD9F');
-    D.scene.add(new T.HemisphereLight('#fff8ea', '#e6d6ba', 1.05));
-    const PAPER = '#FBF6EA', RED = '#CF3A1E';
-    const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .95, metalness: 0, ...o });
-
-    // ---- 年报内页（跨页）：印着季度表和营收刻度 ----
-    const PW = 17, PD = 12.4, px = 200;
-    const tex = texFrom(PW * px, PD * px, (g, w, h) => {
-      g.scale(px, px); g.fillStyle = '#F4ECDB'; g.fillRect(0, 0, PW, PD);
-      const S = "'Noto Serif SC'"; const ink = '#231E19';
-      const X = x => x + PW / 2, Z = z => z + PD / 2;
-      g.fillStyle = ink; g.fillRect(X(-7.9), Z(-5.55), 15.8, .05);
-      g.font = `900 .62px ${S}`; g.fillText('星云智造', X(-7.9), Z(-4.75)); g.font = `italic 400 .5px 'Playfair Display'`; g.fillText('Annual Report 2025', X(-4.9), Z(-4.78));
-      g.textAlign = 'right'; g.font = `400 .5px 'Bebas Neue'`; g.fillText('29', X(7.9), Z(-4.78)); g.textAlign = 'left';
-      // 四块地基：编号、季度、营收
-      rows.forEach((r, i) => {
-        const x = -5.1 + i * 3.4; g.strokeStyle = ink; g.lineWidth = .025; g.strokeRect(X(x - 1.12), Z(-1.12), 2.24, 2.24);
-        g.fillStyle = ink; g.textAlign = 'left'; g.font = `400 1.02px 'Bebas Neue'`; g.fillText(r.quarter, X(x - 1.12), Z(2.28));
-        g.textAlign = 'right'; g.font = `400 .74px 'Bebas Neue'`; g.fillStyle = RED; g.fillText(r.revenue_m.toFixed(1), X(x + 1.12), Z(2.26));
-        g.fillStyle = '#6b6054'; g.font = `700 .24px ${S}`; g.fillText('营收 百万元', X(x + 1.12), Z(2.62));
-        // 下方小表：真实读自 CSV
-        const tb = [['毛利率', r.margin_pct + '%'], ['留存率', r.retention_pct + '%'], ['交付', r.delivery_pct + '%'], [r.project, r.progress_pct + '%']];
-        tb.forEach(([k, v], n) => { const z = 3.3 + n * .46; g.fillStyle = ink; g.fillRect(X(x - 1.12), Z(z - .33), 2.24, .012); g.textAlign = 'left'; g.font = `700 .24px ${S}`; g.fillText(k, X(x - 1.12), Z(z)); g.textAlign = 'right'; g.font = `400 .3px 'Bebas Neue'`; g.fillText(v, X(x + 1.12), Z(z)); });
-      });
-      const R = mulberry32(9); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${R() < .5 ? '90,70,40' : '255,255,255'},${R() * .07})`; g.fillRect(R() * PW, R() * PD, .015 + R() * .09, .012); }
-      const gt = g.createLinearGradient(PW / 2 - 1, 0, PW / 2 + 1, 0); gt.addColorStop(0, 'rgba(60,40,20,0)'); gt.addColorStop(.5, 'rgba(60,40,20,.2)'); gt.addColorStop(1, 'rgba(60,40,20,0)'); g.fillStyle = gt; g.fillRect(PW / 2 - 1, 0, 2, PD);
+    const D = three3d({ fov: LAND ? 34 : 40, near: .1, far: 200, tone: 0 }), T = D.THREE; D.renderer.toneMapping = T.NoToneMapping; D.scene.background = new T.Color('#050506'); D.scene.fog = new T.Fog('#050506', 30, 95);
+    const PW = LAND ? 1600 : 900, PH = LAND ? 900 : 1300, UW = LAND ? 8 : 4.5, UH = UW * PH / PW, GAP = LAND ? 8.7 : 5.6;
+    const gl = texFrom(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.4, 'rgba(255,255,255,.32)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+    // 地面：细格线，越远越暗
+    const fl = texFrom(512, 512, (g) => { g.fillStyle = '#09090B'; g.fillRect(0, 0, 512, 512); g.strokeStyle = 'rgba(255,190,90,.16)'; g.lineWidth = 2; g.strokeRect(0, 0, 512, 512); }); fl.wrapS = fl.wrapT = T.RepeatWrapping; fl.repeat.set(60, 60); fl.anisotropy = 16;
+    const floor = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshBasicMaterial({ map: fl, transparent: true, opacity: .84 })); floor.rotation.x = -Math.PI / 2; floor.renderOrder = 2; D.scene.add(floor);
+    const P = [0, 1, 2, 3].map(k => {
+      const c = mk(PW * 1.25, PH * 1.25), tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 16; const G = new T.Group(), a = (k - 1.5) * (LAND ? -.2 : -.16); G.position.set((k - 1.5) * GAP, 0, -Math.abs(k - 1.5) * -.9); G.rotation.y = a; D.scene.add(G);
+      const m = new T.Mesh(new T.PlaneGeometry(UW, UH), new T.MeshBasicMaterial({ map: tx, transparent: true, fog: true })); m.position.y = UH / 2 + .35; m.renderOrder = 4; G.add(m);
+      const r = new T.Mesh(new T.PlaneGeometry(UW, UH), new T.MeshBasicMaterial({ map: tx, transparent: true, fog: true, opacity: 1, side: T.BackSide })); r.scale.y = -1; r.position.y = -UH / 2 - .35; r.renderOrder = 1; r.material.side = T.DoubleSide; G.add(r);
+      const h = new T.Mesh(new T.PlaneGeometry(UW * 1.7, UH * 1.9), new T.MeshBasicMaterial({ map: gl, transparent: true, opacity: .2, color: ['#FFB020', '#FFB020', '#FF3B30', '#FFB020'][k], blending: T.AdditiveBlending, depthWrite: false, fog: false })); h.position.set(0, UH / 2 + .35, -.25); h.renderOrder = 3; G.add(h);
+      return { G, m, c, tx, h, a };
     });
-    tex.anisotropy = 16;
-    const page = new T.Mesh(new T.PlaneGeometry(PW, PD), std('#ffffff', { map: tex })); page.rotation.x = -Math.PI / 2; page.receiveShadow = true; D.scene.add(page);
-    for (let k = 1; k < 7; k++) { const b = new T.Mesh(new T.BoxGeometry(PW + k * .05, .05, PD + k * .04), std(k % 2 ? '#E9DFC9' : '#F6EFE0')); b.position.set((hash1(k) - .5) * .06, -.03 - k * .055, (hash1(k + 9) - .5) * .05); b.receiveShadow = true; D.scene.add(b); }
-    const cover = new T.Mesh(rboxGeo(PW + .8, .14, PD + .7, .06), std('#8E2415', { roughness: .7 })); cover.position.y = -.5; cover.receiveShadow = true; D.scene.add(cover);
-    const desk = new T.Mesh(new T.PlaneGeometry(120, 120), std('#CDBD9F')); desk.rotation.x = -Math.PI / 2; desk.position.y = -.57; desk.receiveShadow = true; D.scene.add(desk);
-
-    // ---- 四栋纸楼：高度 = 营收，层高固定 ----
-    const S0 = 1.9, FH = .42, UNIT = .165;
-    const lit = new T.MeshStandardMaterial({ color: '#ffffff', emissive: '#000000', roughness: .6 });
-    const box = new T.BoxGeometry(1, 1, 1), M = new T.Matrix4(), towers = [], wins = [];
-    const shade = o => { o.castShadow = o.receiveShadow = true; return o; };
-    const slab = (g, x, y, z, w, h, d, m) => { const b = shade(new T.Mesh(box, m)); b.position.set(x, y, z); b.scale.set(w, h, d); g.add(b); return b; };
-    const wall = std(PAPER), edge = std('#FFFDF6'), core = std(RED);
-    const CUT = .92, CUTF = 3;                                             // 三季度缺的一角：平面 0.92×0.92、三层高 ≈ 全楼体积的 6.4%
-    rows.forEach((r, i) => {
-      const g = new T.Group(); g.position.set(-5.1 + i * 3.4, 0, 0); D.scene.add(g);
-      const F = Math.round(r.revenue_m * UNIT / FH), h = F * FH, q3 = i === 2, y1 = q3 ? h - CUTF * FH : h;
-      slab(g, 0, y1 / 2, 0, S0, y1, S0, wall);
-      if (q3) {                                                            // 上三层：L 形，切面露出朱红纸芯
-        slab(g, -CUT / 2, y1 + CUTF * FH / 2, 0, S0 - CUT, CUTF * FH, S0, wall); slab(g, (S0 - CUT) / 2, y1 + CUTF * FH / 2, -CUT / 2, CUT, CUTF * FH, S0 - CUT, wall);
-        slab(g, S0 / 2 - CUT + .006, y1 + CUTF * FH / 2, S0 / 2 - CUT / 2, .012, CUTF * FH, CUT, core); slab(g, S0 / 2 - CUT / 2, y1 + CUTF * FH / 2, S0 / 2 - CUT + .006, CUT, CUTF * FH, .012, core); slab(g, S0 / 2 - CUT / 2, y1 + .006, S0 / 2 - CUT / 2, CUT, .012, CUT, core);
-      }
-      for (let f = 0; f <= F; f++) {                                       // 每层出挑的楼板，像一层层叠起来的卡纸
-        const y = f * FH, o = f === F ? .16 : .1, th = f === F ? .07 : .035;
-        if (q3 && f > F - CUTF) { slab(g, -CUT / 2 - o / 4, y, 0, S0 - CUT + o / 2, th, S0 + o, edge); slab(g, (S0 - CUT) / 2 + o / 4, y, -CUT / 2 - o / 4, CUT + o / 2, th, S0 - CUT + o / 2, edge); }
-        else slab(g, 0, y, 0, S0 + o, th, S0 + o, edge);
-      }
-      if (!q3) { slab(g, -.3, h + .2, -.3, .7, .4, .7, wall); if (i === 3) slab(g, -.3, h + .75, -.3, .05, 1.1, .05, core); }
-      for (let f = 0; f < F; f++) for (let s = 0; s < 4; s++) for (let k = 0; k < 4; k++) {
-        const u = (k - 1.5) * .44, y = f * FH + FH / 2, d = S0 / 2 + .004;
-        const p = [[u, y, d, .27, .24, .02], [d, y, u, .02, .24, .27], [u, y, -d, .27, .24, .02], [-d, y, u, .02, .24, .27]][s];
-        const gone = q3 && f >= F - CUTF && ((s === 0 && u > S0 / 2 - CUT) || (s === 1 && u > S0 / 2 - CUT));
-        wins.push({ tw: i, p, gone, f, F, r: hash1(wins.length * 3 + 11) });
-      }
-      towers.push({ g, h, F });
-    });
-    // 96.4% 的窗亮着
-    const order = wins.map((w, i) => i).sort((a, b) => wins[a].r - wins[b].r), dark = Math.round(wins.length * (1 - rows[3].retention_pct / 100));
-    // 让不亮的窗散在朝镜头的两面，看得见
-    let dk = 0; for (const i of order) { const s = Math.floor((i % 16) / 4); if (dk < dark && s < 2 && !wins[i].gone) { wins[i].dark = true; dk++; } }
-    const winM = new T.InstancedMesh(box, new T.MeshStandardMaterial({ roughness: .5 }), wins.length); winM.instanceColor = new T.InstancedBufferAttribute(new Float32Array(wins.length * 3), 3); winM.frustumCulled = false; D.scene.add(winM);
-    // 掉下来的纸砖：3 层 × 3 × 3
-    const N = 3, bits = [], t3 = towers[2], bs = CUT / N;
-    for (let f = 0; f < CUTF; f++) for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
-      const k = bits.length, m = std(PAPER), o = shade(new T.Mesh(new T.BoxGeometry(bs * .97, FH * .97, bs * .97), m));
-      D.scene.add(o); const R = n => hash1(k * 13 + n * 7 + 5);
-      bits.push({ o, m, home: [t3.g.position.x + S0 / 2 - CUT + bs * (a + .5), t3.h - CUTF * FH + FH * (f + .5), S0 / 2 - CUT + bs * (b + .5)], v: [.35 + a * .45 + R(1) * 1.0, .5 + R(2) * .8, .8 + b * .5 + R(3) * 1.5], w: [(R(4) - .5) * 9, (R(5) - .5) * 7, (R(6) - .5) * 9], d: (CUTF - 1 - f) * .13 + (N - 1 - a) * .05 + (N - 1 - b) * .05 + R(7) * .06, yaw: R(8) * 3, back: R(9) * .5 + f * .28 });
-    }
-    return { A, rows, D, T, acc, towers, wins, winM, bits, FH, M };
+    return { A, rows, D, T, P, PW, PH, UW, UH };
   },
 
   draw(ctx, t, s) {
-    const { T, D, acc, towers, wins, winM, bits, FH } = s, U = SHORT / 1080, RED = '#CF3A1E', INK = '#231E19';
-    const V = new T.Vector3(), Qn = new T.Quaternion(), Sc = new T.Vector3(), E = new T.Euler(), col = new T.Color(), c0 = new T.Color('#EDE3CD'), cL = new T.Color('#FFB52E'), cD = new T.Color('#6F675C'), cP = new T.Color('#FBF6EA'), cR = new T.Color(RED);
-    const T_FALL = 6.75, T_BACK = 11.0;
-    const rise = (i, x) => eOutBack(inv(.75 + i * .42, 1.75 + i * .42, x), .9);
-    // 镜头：[目标x,y,z, 方位角, 俯角, 距离]
-    const KEY = LAND
-      ? [[0, [0, -.4, .7, -.1, 1.12, 24]], [2.4, [-.5, 1.7, .5, -.34, .44, 25.6]], [4.1, [-.5, 1.9, .4, -.28, .38, 24.6]], [6.2, [-.2, 1.8, .4, -.16, .34, 23]], [7.3, [.9, 1.3, .8, .46, .4, 16.6]], [10.3, [.9, 1.15, .9, .54, .45, 16]], [11.6, [.7, 1.9, .5, .48, .4, 19.5]], [15, [-.7, 1.8, .5, .34, .4, 25.6]]]
-      : [[0, [0, -.4, .4, -.2, 1.2, 33]], [2.4, [0, 2.4, .4, -.8, .5, 35]], [4.1, [0, 2.4, .4, -.76, .46, 34]], [6.2, [.2, 2.4, .4, -.6, .42, 31]], [7.3, [1.7, 2.3, .8, .62, .42, 21]], [10.3, [1.7, 2.2, .9, .72, .46, 20.5]], [11.6, [1.7, 2.4, .5, .72, .44, 26]], [15, [.2, 2.5, .4, .8, .48, 34]]];
-    acc.frame(t, x => {
-      towers.forEach((w, i) => { w.g.position.y = (rise(i, x) - 1) * (w.h + 1.5); });
-      const all = inv(4.15, 5.7, x);
-      wins.forEach((w, i) => {
-        const g = towers[w.tw].g.position, p = w.p, on = w.gone ? 0 : 1;
-        V.set(g.x + p[0], g.y + p[1], g.z + p[2]); Sc.set(p[3] * on, p[4] * on, p[5] * on); Qn.identity(); s.M.compose(V, Qn, Sc); winM.setMatrixAt(i, s.M);
-        const l = smooth(0, .12, all * 1.1 - w.r * .98); col.copy(c0).lerp(w.dark ? cD : cL, l); if (!w.dark) col.multiplyScalar(1 + l * .55); winM.setColorAt(i, col);
-      });
-      winM.instanceMatrix.needsUpdate = winM.instanceColor.needsUpdate = true;
-      const g3 = towers[2].g.position.y;
-      bits.forEach(b => {
-        const u = Math.max(0, x - T_FALL - b.d), rest = FH * .5 * .97, y0 = b.home[1], G = 11;
-        const tl = (b.v[1] + Math.sqrt(b.v[1] ** 2 + 2 * G * (y0 - rest))) / G, q = Math.min(u, tl), sl = u > tl ? (1 - Math.exp(-(u - tl) * 5)) * .22 : 0;
-        let px = b.home[0] + b.v[0] * (q + sl), py = y0 + b.v[1] * q - G / 2 * q * q, pz = b.home[2] + b.v[2] * (q + sl);
-        if (u > tl) { const z = u - tl; py = rest + Math.abs(Math.sin(z * 9)) * .16 * Math.exp(-z * 6); }
-        const k = u > 0 ? q : 0; let rx = b.w[0] * k, ry = b.w[1] * k, rz = b.w[2] * k;
-        const st = smooth(tl * .72, tl, u); rx = lerp(rx, 0, st); rz = lerp(rz, 0, st); ry = lerp(ry, b.yaw, st);
-        const h = eInOutCubic(inv(T_BACK + b.back, T_BACK + b.back + .75, x));
-        px = lerp(px, b.home[0], h); pz = lerp(pz, b.home[2], h); py = lerp(py, b.home[1], h) + Math.sin(h * Math.PI) * 1.3; ry *= 1 - h;
-        b.o.position.set(px, py + g3, pz); b.o.rotation.set(rx, ry, rz); b.m.color.copy(cP).lerp(cR, smooth(T_BACK - .3 + b.back * .6, T_BACK + .2 + b.back, x));
-      });
-      const c = keyAt(KEY, x), cam = D.camera; cam.fov = LAND ? 30 : 32;
-      const [tx, ty, tz, az, el, d] = c, dr = Math.sin(x * .4) * .015;
-      cam.position.set(tx + Math.sin(az + dr) * Math.cos(el) * d, ty + Math.sin(el) * d, tz + Math.cos(az + dr) * Math.cos(el) * d); cam.lookAt(tx, ty, tz);
-      if (LAND) cam.setViewOffset(W, H, -W * lerp(.215, .135, smooth(1.2, 2.6, x)), 0, W, H); else cam.setViewOffset(W, H, 0, -H * lerp(.2, .1, smooth(.6, 2.2, x)), W, H);
-      cam.updateProjectionMatrix();
-      return { focus: d, aperture: .05 };
-    });
-    ctx.drawImage(D.canvas, 0, 0, W, H);
+    const { D, T, P, PW, PH, UW, UH, rows } = s, F = "'Noto Sans SC'", N = "'Bebas Neue'", AM = '#FFB020', WH = '#F6F3EC', MU = '#8C877D', RED = '#FF4A3D', cam = D.camera;
+    const B = [2.4, 4.02, 6.08, 10.5, 13.6];                                   // 每面屏的开始时刻（跟旁白走），最后一个是退回全景
+    const p = (a, d = .5) => eOutCubic(inv(a, a + d, t));
+    const paint = (k, fn) => { const now = t; if (k && now < 3) t = 99; const g = P[k].c.getContext('2d'); g.setTransform(1.25, 0, 0, 1.25, 0, 0); g.clearRect(0, 0, PW, PH); const hot = k === 2 ? smooth(7.3, 8.2, t) * (1 - smooth(13.6, 14.2, t) * .5) : 0;
+      const l = g.createLinearGradient(0, 0, PW, PH); l.addColorStop(0, hot ? `rgb(${lerp(30, 58, hot)},${lerp(28, 17, hot)},${lerp(26, 16, hot)})` : '#1E1C1A'); l.addColorStop(1, '#0F0E0E'); g.fillStyle = l; rr(g, 2, 2, PW - 4, PH - 4, 30); g.fill(); g.lineWidth = 3; g.strokeStyle = hot > .5 ? 'rgba(255,90,75,.55)' : 'rgba(255,214,150,.3)'; g.stroke(); g.save(); rr(g, 2, 2, PW - 4, PH - 4, 30); g.clip(); const q = g.createLinearGradient(0, 0, PW * .7, PH * .7); q.addColorStop(0, 'rgba(255,255,255,.07)'); q.addColorStop(.42, 'rgba(255,255,255,.015)'); q.addColorStop(.421, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, PW, PH); g.restore(); fn(g); P[k].tx.needsUpdate = true; t = now; };
+    const tx = (g, q, x, y, z, c = WH, al = 'left', f = F, w = 900) => { g.font = `${w} ${z}px ${f}`; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'alphabetic'; g.fillText(q, x, y); return g.measureText(q).width; };
+    // ---------- 一：全年营收 ----------
+    const tot = rows.reduce((a, r) => a + r.revenue_m, 0) * 100;
+    paint(0, g => { const e = eOutExpo(inv(.1, B[0] + .5, t));
+      tx(g, '全年营收', 80, LAND ? 150 : 170, LAND ? 72 : 92, WH); const v = Math.round(tot * Math.max(e, .0)).toLocaleString('en-US'); const w = tx(g, v, 72, LAND ? 490 : 510, LAND ? 380 : 380, AM, 'left', N, 400); tx(g, '万元', 80, LAND ? 610 : 610, LAND ? 72 : 80, AM);
+      const bx = LAND ? 860 : 80, bw = LAND ? 130 : 160, gp = LAND ? 36 : 34, base = LAND ? 780 : 1180, hh = LAND ? 560 : 420; rows.forEach((r, i) => { const q = eOutBack(inv(.5 + i * .22, 1.35 + i * .22, t), .9), h = hh * r.revenue_m / 31.9 * q, x = bx + i * (bw + gp), last = i === 3; const l = g.createLinearGradient(0, base - h, 0, base); l.addColorStop(0, last ? '#FFC75A' : '#6E655A'); l.addColorStop(1, last ? '#B26A00' : '#2C2824'); g.fillStyle = l; g.fillRect(x, base - h, bw, h); if (q > .3) tx(g, r.revenue_m.toFixed(1), x + bw / 2, base - h - 18, 64, last ? AM : WH, 'center', N, 400); tx(g, r.quarter, x + bw / 2, base + 62, 54, MU, 'center', N, 400); }); });
+    // ---------- 二：客户留存 ----------
+    paint(1, g => { const e = eInOutCubic(inv(B[1] - .1, B[1] + 1.35, t)), vs = rows.map(r => r.retention_pct); const u = e * 3, i = Math.min(2, Math.floor(u)), v = lerp(vs[i], vs[i + 1], u - i);
+      tx(g, '客户留存率', 80, LAND ? 150 : 170, LAND ? 72 : 92, WH); const w = tx(g, v.toFixed(1), 72, LAND ? 490 : 510, LAND ? 380 : 380, WH, 'left', N, 400); tx(g, '%', 72 + w + 22, LAND ? 490 : 510, 130, AM, 'left', N, 400);
+      const x0 = LAND ? 800 : 110, x1 = LAND ? 1480 : 790, y = q => (LAND ? 730 : 1090) - (q - 93) / 3.6 * (LAND ? 480 : 380), pt = vs.map((q, k) => [lerp(x0, x1, k / 3), y(q)]); const bb = LAND ? 780 : 1150; const cur = []; for (let k = 0; k <= 60; k++) { const z = k / 60 * u, j = Math.min(2, Math.floor(z)); cur.push([lerp(pt[j][0], pt[j + 1][0], z - j), lerp(pt[j][1], pt[j + 1][1], z - j)]); }
+      const l = g.createLinearGradient(0, y(96.4), 0, bb); l.addColorStop(0, 'rgba(255,176,32,.42)'); l.addColorStop(1, 'rgba(255,176,32,0)'); g.fillStyle = l; g.beginPath(); g.moveTo(cur[0][0], bb); cur.forEach(q => g.lineTo(...q)); g.lineTo(cur[60][0], bb); g.fill(); g.strokeStyle = AM; g.lineWidth = 12; g.lineJoin = g.lineCap = 'round'; g.beginPath(); cur.forEach(q => g.lineTo(...q)); g.stroke();
+      pt.forEach((q, k) => { const o = inv(k - .2, k, u + (k ? 0 : .3)); if (o > 0) { g.globalAlpha = o; g.fillStyle = k === 3 ? AM : WH; g.beginPath(); g.arc(q[0], q[1], k === 3 ? 22 : 13, 0, TAU); g.fill(); tx(g, vs[k].toFixed(1), q[0], q[1] - 40, k === 3 ? 84 : 62, k === 3 ? AM : WH, 'center', N, 400); g.globalAlpha = 1; } tx(g, rows[k].quarter, q[0], bb + 62, 54, MU, 'center', N, 400); }); });
+    // ---------- 三：毛利回落 ----------
+    paint(2, g => { const vs = rows.map(r => r.margin_pct), u = eInOutCubic(inv(B[2] + .1, B[2] + 1.0, t)) + eInCubic(inv(7.35, 7.95, t)) + 0, i = Math.min(1, Math.floor(u)), red = smooth(7.5, 8, t), v = lerp(vs[i], vs[i + 1], u - i), rec = eInOutCubic(inv(9.3, 10.1, t));
+      tx(g, '三季度毛利率', 80, LAND ? 150 : 170, LAND ? 72 : 92, WH); const w = tx(g, v.toFixed(1), 72, LAND ? 460 : 490, LAND ? 360 : 370, red > .5 ? RED : WH, 'left', N, 400); tx(g, '%', 72 + w + 20, LAND ? 460 : 490, 120, red > .5 ? RED : WH, 'left', N, 400);
+      const e = p(8.3); g.globalAlpha = e; tx(g, '比二季度少 6.4 个百分点', 80, LAND ? 580 : 595, LAND ? 50 : 56, WH, 'left', F, 700); tx(g, '交付成本偏高', 80, LAND ? 670 : 695, LAND ? 72 : 80, RED); g.globalAlpha = 1;
+      const x0 = LAND ? 830 : 110, x1 = LAND ? 1480 : 790, y = q => (LAND ? 700 : 1090) - (q - 29) / 7.6 * (LAND ? 470 : 280), pt = vs.map((q, k) => [lerp(x0, x1, k / 3), y(q)]), un = Math.min(3, u + rec), bb = LAND ? 780 : 1160; g.lineCap = g.lineJoin = 'round';
+      const seg = (a, b, c, ds) => { const m = clamp(un - a); if (m <= 0) return; g.strokeStyle = c; g.lineWidth = 14; g.setLineDash(ds || []); g.beginPath(); g.moveTo(...pt[a]); g.lineTo(lerp(pt[a][0], pt[b][0], m), lerp(pt[a][1], pt[b][1], m)); g.stroke(); g.setLineDash([]); }; seg(0, 1, WH); seg(1, 2, RED); seg(2, 3, '#8C877D');
+      pt.forEach((q, k) => { const o = inv(k - .15, k, un + (k ? 0 : .3)); if (o > 0) { g.globalAlpha = o; const h = k === 2; if (h) { const z = (t * .8) % 1; g.strokeStyle = `rgba(255,74,61,${1 - z})`; g.lineWidth = 6; g.beginPath(); g.arc(q[0], q[1], 26 + z * 60, 0, TAU); g.stroke(); } g.fillStyle = h ? RED : k === 3 ? MU : WH; g.beginPath(); g.arc(q[0], q[1], h ? 26 : 14, 0, TAU); g.fill(); tx(g, vs[k].toFixed(1), q[0] + (h ? -60 : 0), h ? q[1] + 26 : q[1] - 38, h ? 96 : 62, h ? RED : k === 3 ? MU : WH, h ? 'right' : 'center', N, 400); g.globalAlpha = 1; } tx(g, rows[k].quarter, q[0], bb + 62, 54, k === 2 && red > .5 ? RED : MU, 'center', N, 400); }); });
+    // ---------- 四：下季计划 ----------
+    paint(3, g => { tx(g, '下季度', 80, LAND ? 150 : 170, LAND ? 72 : 92, WH); const pr = rows[3].progress_pct, f = eInOutCubic(inv(12.3, 13.3, t));
+      const card = (x, y, w, h, a, n, ti, fn) => { const e = p(a, .6); g.save(); g.globalAlpha = e; g.translate(0, (1 - e) * 50); g.fillStyle = 'rgba(255,255,255,.055)'; g.fillRect(x, y, w, h); g.fillStyle = AM; g.fillRect(x, y, w * e, 8); tx(g, n, x + w - 40, y + 118, 84, 'rgba(255,176,32,.4)', 'right', N, 400); tx(g, ti, x + 44, y + 160, LAND ? 120 : 116, WH); fn(x + 44, y, w - 88, h); g.restore(); };
+      const W1 = LAND ? 700 : 740, H1 = LAND ? 600 : 500;
+      card(80, LAND ? 220 : 230, W1, H1, B[3] + .1, '1', '降本', (x, y, w, h) => { tx(g, '把交付成本压下来', x, y + 250, 54, MU, 'left', F, 700); const q = eInOutCubic(inv(11.6, 12.4, t)); for (let i = 0; i < 9; i++) { const bh = lerp(30 + (9 - i) * 0 + 150, 150 - i * 13, q) * (LAND ? 1 : .8); g.fillStyle = i === 8 ? AM : '#5B5348'; g.fillRect(x + i * (w / 9), y + h - 46 - bh, w / 9 - 12, bh); } });
+      card(LAND ? 820 : 80, LAND ? 220 : 752, W1, H1, B[3] + 1.0, '2', '智算收尾', (x, y, w, h) => { tx(g, '企业智算套件进度', x, y + 250, 54, MU, 'left', F, 700); const v = lerp(pr, 100, f), yb = y + h - 130; tx(g, Math.round(v) + '%', x, yb - 14, LAND ? 160 : 96, AM, 'left', N, 400); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(x, yb + 20, w, 54); g.fillStyle = AM; g.fillRect(x, yb + 20, w * v / 100, 54); }); });
 
-    // ---------- 版面文字：衬线大字压在留白处 ----------
-    const SE = "'Noto Serif SC'", L = LAND ? 96 : 72, TOP = LAND ? 120 : 150;
-    const block = (a, b, fn) => { const i = eOutCubic(inv(a, a + .5, t)), o = eInCubic(inv(b - .3, b, t)); if (i <= 0 || o >= 1) return; ctx.save(); ctx.globalAlpha = Math.min(i * 1.4, 1) * (1 - o); ctx.translate(0, (1 - i) * 36 * U - o * 20 * U); fn(i); ctx.restore(); };
-    const txt = (str, x, y, font, c, al = 'left') => { ctx.font = font; ctx.fillStyle = c; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; ctx.fillText(str, x, y); return ctx.measureText(str).width; };
-    // 封面标题
-    // 版心浅底只在需要时托住字：用纸色渐隐，不画卡片
-    const veil = smooth(.0, .3, t) * (LAND ? .82 : .8), vg = LAND ? ctx.createLinearGradient(0, 0, W * .46, 0) : ctx.createLinearGradient(0, 0, 0, H * .4);
-    vg.addColorStop(0, `rgba(240,230,208,${veil})`); vg.addColorStop(.55, `rgba(240,230,208,${veil * .72})`); vg.addColorStop(1, 'rgba(240,230,208,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-    block(.1, 2.45, () => {
-      txt('2025', L - 6, TOP + 190, `400 ${LAND ? 250 : 260}px 'Bebas Neue'`, RED);
-      txt('星云智造', L, TOP + (LAND ? 330 : 345), `900 ${LAND ? 104 : 118}px ${SE}`, INK); txt('年度经营汇报', L, TOP + (LAND ? 455 : 480), `900 ${LAND ? 78 : 96}px ${SE}`, INK);
-    });
-    const num = (v, unit, y, sz, c) => { const w = txt(v, L - 6, y, `400 ${sz}px 'Bebas Neue'`, c); txt(unit, L + w + 10, y - sz * .02, `900 ${sz * .3}px ${SE}`, c); };
-    block(2.45, 4.1, () => { txt('全年营收', L, TOP + 70, `900 ${LAND ? 70 : 78}px ${SE}`, INK); num(Math.round(lerp(0, 9800, eOutCubic(inv(2.5, 3.4, t)))).toLocaleString('en-US'), '万元', TOP + (LAND ? 325 : 350), LAND ? 270 : 300, RED); });
-    block(4.1, 6.3, () => {
-      txt('客户留存', L, TOP + 70, `900 ${LAND ? 70 : 78}px ${SE}`, INK); num(lerp(93.5, 96.4, eOutCubic(inv(4.3, 5.6, t))).toFixed(1), '%', TOP + (LAND ? 325 : 350), LAND ? 270 : 300, INK);
-      const y = TOP + (LAND ? 410 : 440); ctx.fillStyle = '#F2A41F'; ctx.fillRect(L, y - 36, 40, 40); txt('每 100 扇窗，亮着 96 扇', L + 58, y, `700 ${LAND ? 40 : 44}px ${SE}`, INK);
-    });
-    block(6.45, 10.55, () => {
-      txt('三季度毛利率', L, TOP + 70, `900 ${LAND ? 70 : 78}px ${SE}`, INK); num(lerp(35.8, 29.4, eInOutCubic(inv(7.0, 8.0, t))).toFixed(1), '%', TOP + (LAND ? 325 : 350), LAND ? 270 : 300, RED);
-      if (t > 8) { ctx.globalAlpha *= smooth(8, 8.4, t); txt('比二季度低 6.4 点', L, TOP + (LAND ? 412 : 442), `700 ${LAND ? 41 : 50}px ${SE}`, INK); txt('缺口来自交付成本', L, TOP + (LAND ? 478 : 514), `700 ${LAND ? 41 : 50}px ${SE}`, INK); }
-    });
-    block(10.6, 15.6, () => {
-      txt('下季度', L, TOP + 70, `900 ${LAND ? 70 : 78}px ${SE}`, INK);
-      const li = (a, y, k, r) => { const p = eOutCubic(inv(a, a + .45, t)); if (p <= 0) return; ctx.save(); ctx.globalAlpha *= p; ctx.fillStyle = RED; ctx.fillRect(L, y - (LAND ? 104 : 112), 12 * p, LAND ? 122 : 132); txt(k, L + 40, y, `900 ${LAND ? 116 : 128}px ${SE}`, INK); const w = ctx.measureText(k).width; txt(r, L + 40, y + (LAND ? 62 : 68), `700 ${LAND ? 40 : 46}px ${SE}`, '#5d5145'); ctx.restore(); };
-      li(11.0, TOP + 225, '降本', '把塌掉的一角补回来'); li(12.1, TOP + (LAND ? 455 : 480), '收尾', '智算套件已到 94%');
-    });
-
-    // ---------- 字幕：页脚一行衬线字，左侧朱红短线 ----------
-    const c = cueAt(s.A, t);
-    if (c) { const sz = LAND ? 48 : 56, y = H - (LAND ? 62 : 170), p = eOutCubic(clamp((t - c.t0) / .25)); ctx.save(); ctx.font = `900 ${sz}px ${SE}`; ctx.textAlign = 'center'; const w = ctx.measureText(c.text).width; ctx.fillStyle = 'rgba(244,236,219,.93)'; ctx.fillRect(W / 2 - w / 2 - 30, y - sz * 1.1, w + 60, sz * 1.58); ctx.fillStyle = RED; ctx.fillRect(W / 2 - w / 2 - 30, y - sz * 1.1, 8 * U, sz * 1.58); ctx.globalAlpha = p; ctx.fillStyle = INK; ctx.fillText(c.text, W / 2, y); ctx.restore(); }
+    // ---------- 镜头：一条连续的线，停在每面屏前慢慢推 ----------
+    const CY = UH / 2 + .35, half = Math.tan(cam.fov / 2 * Math.PI / 180), dist = (LAND ? UH / 2 / half / .8 : UW / 2 / (half * W / H) / .93), Yo = LAND ? -.32 : -.1;
+    const stop = (k, d, sh) => { const q = P[k], a = q.a + sh, x = q.G.position.x, z = q.G.position.z; return [x + Math.sin(a) * dist * d, CY + .05, z + Math.cos(a) * dist * d, x, CY + Yo, z]; };
+    const wide = LAND ? [[0, 3.6, 34, 0, 4.2, 0], [-2, 3.2, 30, -1.5, 4, 0], [1.5, 4.6, 33, 0, 4.2, 0], [0, 4.4, 35, 0, 4.4, 0]] : [[-15, 3.2, 20, -3.4, 7.4, 0], [-14, 3.2, 18.5, -4.6, 7, 0], [14.4, 3.2, 20, 3.8, 7.4, 0], [15, 3.2, 21.5, 3.2, 7.6, 0]];
+    const K = [[0, wide[0]], [1.55, wide[1]], [B[0] + .1, stop(0, 1.04, .1)], [B[1] - .2, stop(0, .98, .02)], [B[1] + .45, stop(1, 1.04, .1)], [B[2] - .2, stop(1, .98, 0)], [B[2] + .5, stop(2, 1.05, .1)], [8.2, stop(2, .99, .0)], [B[3] - .15, stop(2, .97, -.05)], [B[3] + .55, stop(3, 1.04, .1)], [B[4] - .2, stop(3, .98, 0)], [14.45, wide[2]], [15.2, wide[3]]];
+    const c = keyAt(K, t); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]);
+    P.forEach((q, k) => { const near = 1 - smooth(3, 10, Math.abs(c[3] - q.G.position.x)); q.h.material.opacity = (k === 2 ? .16 + .2 * smooth(7.5, 8.1, t) : .15) + .03 * Math.sin(t * 1.2 + k); q.m.material.color.setScalar(lerp(.8, 1, near)); });
+    D.render(); ctx.drawImage(D.canvas, 0, 0, W, H);
+    // 开场标题
+    const o = Math.max(1 - eInCubic(inv(1.3, 1.7, t)), eOutCubic(inv(14.2, 14.55, t))); if (o > 0) { ctx.save(); ctx.globalAlpha = o; const g = ctx.createLinearGradient(0, 0, 0, H * .5); g.addColorStop(0, 'rgba(5,5,6,.85)'); g.addColorStop(1, 'rgba(5,5,6,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * .5); if (LAND) { tx(ctx, '2025', 96, 222, 210, AM, 'left', N, 400); tx(ctx, '星云智造', 470, 140, 72, WH); tx(ctx, '年度经营汇报', 470, 222, 72, WH); } else { tx(ctx, '2025', 64, 370, 340, AM, 'left', N, 400); tx(ctx, '星云智造', 70, 510, 96, WH); tx(ctx, '年度经营汇报', 70, 630, 96, WH); } ctx.restore(); }
+    // 字幕
+    const y0 = LAND ? H - 190 : H - 330, cg = ctx.createLinearGradient(0, y0, 0, H); cg.addColorStop(0, 'rgba(5,5,6,0)'); cg.addColorStop(.6, 'rgba(5,5,6,.9)'); ctx.fillStyle = cg; ctx.fillRect(0, y0, W, H - y0);
+    const q = cueAt(s.A, t); if (q) { ctx.save(); ctx.globalAlpha = eOutCubic(clamp((t - q.t0) / .2)); tx(ctx, q.text, W / 2, LAND ? H - 46 : H - 130, LAND ? 52 : 62, WH, 'center'); ctx.restore(); }
   },
 });

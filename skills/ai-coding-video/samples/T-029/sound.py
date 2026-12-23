@@ -1,18 +1,15 @@
-"""T-029 企业经营汇报：高管旁白 + CC0 配乐 + 纸楼升起的纸声、窗灯点亮、三季度塌角的闷响与碎块、朱红砖归位"""
+"""T-029 企业经营汇报：旁白 + CC0 配乐，另加镜头飞过每面屏的风声、数字落定和毛利转红的低音。"""
 from pathlib import Path
-from synth import assets, bell, thud, tick, whoosh, woodblock
+from synth import assets, impact, thud, tick, whoosh
 
 
 def score(m):
-    assets(m, Path(__file__).parent, music=0.21, duck=0.42, voice=0.95)
-    for i in range(4):                                   # 四栋楼依次立起
-        m.put(whoosh(m, 0.5, 240 + i * 60, 1300 + i * 200), 0.85 + i * 0.42, 0.1, -0.5 + i * 0.33)
-        m.put(woodblock(420 + i * 60, 0.14), 1.6 + i * 0.42, 0.13, -0.5 + i * 0.33)
-    for k in range(14):                                  # 窗灯
-        m.put(tick(m, 2600 + (k % 4) * 260), 4.25 + k * 0.1, 0.035, -0.6 + (k * 0.37) % 1.2)
-    m.put(thud(m, 0.6), 7.35, 0.42)                      # 塌角
-    for k in range(9):
-        m.put(woodblock(300 + (k * 83) % 260, 0.09), 7.42 + k * 0.07, 0.11, 0.1 + (k * 0.29) % 0.5)
-    for k in range(8):                                   # 砖块归位
-        m.put(woodblock(560 + k * 40, 0.09), 11.55 + k * 0.17, 0.09, 0.2)
-    m.put(bell(784, 0.9), 13.1, 0.1)
+    assets(m, Path(__file__).parent, music=0.20, duck=0.42, voice=0.95)
+    for ts, g in ((1.6, .16), (3.85, .15), (5.9, .15), (10.35, .15), (13.4, .17)):   # 镜头推向下一面屏
+        m.put(whoosh(m, 0.65, 240, 1700), ts, g)
+    m.put(impact(m), 2.75, 0.14)                          # 全年营收落定
+    m.put(tick(m, 1900), 5.35, 0.14)                      # 留存 96.4%
+    m.put(thud(m, 0.6), 7.92, 0.34)                       # 毛利跌到 29.4%
+    m.put(tick(m, 1500), 10.7, 0.12)
+    m.put(tick(m, 1500), 11.6, 0.12)
+    m.put(impact(m), 13.25, 0.10)                         # 进度走满
