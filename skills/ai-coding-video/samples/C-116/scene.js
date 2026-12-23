@@ -113,9 +113,9 @@ scene({
     s.dust.geometry.attributes.position.needsUpdate = true; s.dust.material.opacity = .75 * (sh === 3 ? 1 : G[sh].on);
     // 机位
     const set = (p, l, fov) => { cam.position.set(...p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(...l); }, u = lt / 2.5, x = XS[Math.min(sh, 2)], y = G[Math.min(sh, 2)].c.y;
-    if (sh < 3) { const az = [lerp(-.42, -.18, u), lerp(.42, .16, u), lerp(-.30, .10, u)][sh], r = (L ? [4.3, 4.0, 3.6] : [5.5, 5.3, 4.9])[sh] - .45 * eInOutCubic(u), el = [.16, .24, .22][sh], lx = L ? .42 : 0, ly = L ? -.07 : -.40;
+    if (sh < 3) { const az = [lerp(-.42, -.18, u), lerp(.42, .16, u), lerp(-.30, .10, u)][sh], r = (L ? [4.3, 4.0, 4.05] : [5.5, 5.3, 4.9])[sh] - .45 * eInOutCubic(u), el = [.16, .24, .22][sh], lx = L ? [.42, .42, .54][sh] : 0, ly = L ? -.07 : -.40;
       set([x + lx + Math.sin(az) * r, y + ly + Math.sin(el) * r, Math.cos(az) * r], [x + lx, y + ly, 0], L ? 27 : 38); }
-    else { const p = lt / 2.3, z = eOutCubic(p); set(L ? [lerp(2.2, .5, z), lerp(1.9, 1.75, z), lerp(6.2, 11.2, z)] : [lerp(5.2, 6.9, z), lerp(2.0, 2.3, z), lerp(4.2, 6.5, z)], L ? [lerp(1.6, 0, z), lerp(1.9, 2.0, z), 0] : [lerp(2.4, 1.0, z), lerp(1.9, 1.7, z), 0], L ? 34 : 67); }
+    else { const p = lt / 2.3, z = eOutCubic(p); set(L ? [lerp(2.2, .5, z), lerp(1.9, 1.75, z), lerp(6.2, 11.2, z)] : [lerp(6.3, 6.9, z), lerp(2.1, 2.3, z), lerp(5.6, 6.5, z)], L ? [lerp(1.6, 0, z), lerp(1.9, 2.0, z), 0] : [lerp(1.15, 1.0, z), lerp(1.8, 1.7, z), 0], L ? 34 : 67); }
     cam.updateMatrixWorld(); const vp = new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); G.forEach((g, i) => { g.U.uVP.value.copy(vp); g.gm.visible = true; });
     s.fl.update(t); s.PP.render({ dof: sh < 3 ? 13 : 0, focus: sh < 3 ? cam.position.distanceTo(G[sh].c) - .1 : 10, range: sh < 3 ? 1.1 : 9 }); ctx.drawImage(D.canvas, 0, 0, W, H);
     // 字条、角标

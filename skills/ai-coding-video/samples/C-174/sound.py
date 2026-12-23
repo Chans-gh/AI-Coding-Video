@@ -27,4 +27,4 @@ def score(m):
     for k, n in enumerate([[50, 57, 62, 65], [46, 53, 62, 65], [48, 55, 64, 67]]):                            # 很轻的一层和声，每个镜头换一个
         m.put(pad([hz(x) for x in n], [3.4, 3.4, 3.6][k], cutoff=900, a=.8, rel=1.0), [0, 3.0, 6.1][k], .16)
     m.put(filt(m.noise(3.4), "band", [180, 700]) * np.minimum(tt(3.4) / .8, 1), 6.1, .05)                       # 屋里的闷声
-    m.put(pluck(hz(74), 1.6), 6.5, .10, .3); m.put(pluck(m, hz(69), 1.8), 7.3, .10, .1); m.put(pluck(m, hz(65), 2.0), 8.1, .11, -.1)
+    m.put(pluck(hz(74), 1.6), 6.5, .10, .3); m.put(pluck(hz(69), 1.8), 7.3, .10, .1); m.put(pluck(hz(65), 2.0), 8.1, .11, -.1)

@@ -305,7 +305,7 @@
 - 题材：3D 与实时图形
 - 素材兼容：条件（3D展陈）
 - 适合：历史战役
-- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：Three.js · GLSL · WebGL · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-073/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-073)
 - 技术（建议）：WebGL · Three.js
 
@@ -571,7 +571,7 @@
 - 题材：3D 与实时图形
 - 素材兼容：原生（3D展陈）
 - 适合：产品回顾、历史沿革、成果展示
-- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：Three.js · GLSL · WebGL · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-116/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-116)
 - 技术（建议）：WebGL · Three.js · GSAP
 - 参考：[code-video museum.md](https://github.com/Changroro/code-video/blob/main/references/styles/museum.md)
@@ -768,7 +768,7 @@
 - 题材：3D 与实时图形
 - 素材兼容：条件（胶片屏幕）
 - 适合：失恋与思念、深夜电台、学习陪伴背景
-- 技术（已验证）：WebGL2 · GLSL · Playwright · ffmpeg
+- 技术（已验证）：WebGL2 · GLSL · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-174/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-174)
 - 技术（建议）：WebGL · GLSL
 
