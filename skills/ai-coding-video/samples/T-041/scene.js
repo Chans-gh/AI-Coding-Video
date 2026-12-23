@@ -1,723 +1,101 @@
-// T-041 PPT/PDF 课程转视频：腾讯 2026 Q3 业绩公告（50 页精读三步课，Canvas 2D 高速矢量与高清原页渲染）
-// 4 幕结构：
-// 幕1 (0.0-4.0s) 50 页公告扇形提取 → 3 步课程大纲重组
-// 幕2 (4.0-13.15s) STEP 01 基本盘稳健（p.01 荧光高亮营收 2,073 亿 +8% → 翻页 p.06 锁定营销 +19% / 云服务 +35% + 分部柱图）
-// 幕3 (13.15-20.2s) STEP 02 看穿利润背离（p.08 框选剔除新 AI 投入核心盈利 833 亿 +8% + 利润还原桥图 + p.03 Hy4/WorkBuddy 生态证据）
-// 幕4 (20.2-29.0s) STEP 03 押注算力周期（p.12 高亮资本开支 814 亿 +527% 与自由现金流还原 → 三步课程总结卡）
+// T-041 PPT/PDF 课程转视频：NASA《阿波罗 11 号任务报告》三页精读课——一边是原页，荧光笔划到哪一行；一边是讲义，那一行的数字飞过来画成图
+// 素材：照片（扫描的原页，不重排不改写）；旁白；配乐。每个数字都能在原页上指出来：5-13 页时刻表、9-32 页推进剂表、9-24 页低油量时间线
 scene({
   id: 'T-041',
   name: 'PPT/PDF 课程转视频',
-  dur: 29.0,
-  still: 16.8,
-  fonts: ['Noto Sans SC', 'JetBrains Mono'],
+  dur: 32.4,
+  still: 11.0,
+  fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'"],
+  text: '年写了一份登月报告三百多页我们只看第时间从点火到落地分秒计算机警次燃料装磅用掉剩余量低油灯亮还能烧关机离必须决断的那刻差阿波罗号任务加注消耗精读课一二三占读完这三飞行 0123456789:,.%-',
 
   async init() {
-    const A = await loadAssets();
-    const [metaTxt, imgP01, imgP03, imgP06, imgP08, imgP12] = await Promise.all([
-      loadText('pdf_meta.json'),
-      loadImage('pdf_p01.jpg'),
-      loadImage('pdf_p03.jpg'),
-      loadImage('pdf_p06.jpg'),
-      loadImage('pdf_p08.jpg'),
-      loadImage('pdf_p12.jpg'),
-    ]);
-    const meta = JSON.parse(metaTxt);
-    const vo = A.items.find(it => it.kind === '旁白') || {};
-    const voAt = Number(vo.at || 0.35);
-    const voLines = (vo.lines || []).map(l => ({ t0: voAt + l.t0, t1: voAt + l.t1, text: l.text }));
-    const IMGS = { pdf_p01: imgP01, pdf_p03: imgP03, pdf_p06: imgP06, pdf_p08: imgP08, pdf_p12: imgP12 };
-    return { meta, voLines, IMGS };
+    const A = await loadAssets(), im = await Promise.all(['a11_cover.jpg', 'a11_p5-13.jpg', 'a11_p9-32.jpg', 'a11_p9-24.jpg'].map(f => loadImage(f)));
+    return { A, im };
   },
 
   draw(ctx, t, s) {
-    const sc = SHORT / 1080;
-    const { meta, voLines, IMGS } = s;
+    const { im } = s, F = "'Noto Sans SC'", INK = '#10204A', CO = '#1F4BE0', YE = '#FFE23D', RED = '#E8321F', MU = '#7C88A6', LINE = '#D5DDEE';
+    const T1 = 4.9, T2 = 11.3, T3 = 20.4, T4 = 30.45;
+    const p = (a, d = .5) => eOutCubic(inv(a, a + d, t)), pb = (a, d = .55) => eOutBack(inv(a, a + d, t), 1.2);
+    const tx = (q, x, y, z, c = INK, al = 'left', w = 900) => { ctx.font = `${w} ${z}px ${F}`; ctx.fillStyle = c; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; ctx.fillText(q, x, y); return ctx.measureText(q).width; };
+    const box = (x, y, w, h, r, c) => { ctx.fillStyle = c; rr(ctx, x, y, w, h, r); ctx.fill(); };
+    const shadow = (fn, b = 40, a = .16) => { ctx.save(); ctx.shadowColor = `rgba(24,40,90,${a})`; ctx.shadowBlur = b; ctx.shadowOffsetY = b * .35; fn(); ctx.restore(); };
+    const FS = LAND ? .73 : .59;
+    // ---------- 方格纸 ----------
+    ctx.fillStyle = '#F5F8FF'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(60,100,220,.11)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 30; x < W; x += 60) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 30; y < H; y += 60) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
 
-    function box(x, y, w, h, r, fill, stroke, sw = 1.5) {
-      ctx.save();
-      rr(ctx, x, y, w, h, r);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); }
-      ctx.restore();
+    // 原页窗口、讲义窗口
+    const PA = LAND ? [70, 140, 830, 780] : [50, 196, 980, 640], CH = LAND ? [950, 140, 900, 780] : [50, 880, 980, 760];
+    // 每页的取景：[中心 u, 中心 v, 可见宽]，单位是原页宽 640
+    const VW = LAND ? [null,
+      [[T1, [320, 414, 640]], [5.9, [320, 414, 640]], [6.7, [262, 350, 400]], [7.6, [262, 490, 440]]],
+      [[T2, [320, 414, 640]], [11.9, [320, 414, 640]], [12.6, [240, 270, 400]], [15.4, [240, 270, 400]], [16, [240, 300, 390]], [18.5, [240, 300, 390]], [19, [240, 330, 380]]],
+      [[T3, [320, 414, 640]], [20.9, [320, 414, 640]], [21.6, [275, 232, 460]]]]
+      : [null,
+        [[T1, [320, 330, 640]], [5.8, [320, 330, 640]], [6.6, [250, 340, 450]], [7.6, [320, 488, 640]]],
+        [[T2, [320, 330, 640]], [11.9, [320, 330, 640]], [12.6, [240, 270, 420]], [18.5, [240, 280, 410]], [19, [240, 300, 400]]],
+        [[T3, [320, 330, 640]], [20.9, [320, 330, 640]], [21.6, [272, 212, 460]]]];
+    const HL = [null,
+      [[122, 298, 350, 312, 6.2], [122, 668, 350, 682, 7.6], ...[369, 433, 510, 535, 548].map((y, k) => [122, y - 7, k === 1 ? 272 : 410, y + 6, 9.05 + k * .22, 1])],
+      [[62, 203, 418, 219, 12.4], [62, 287, 418, 303, 15.9], [62, 357, 418, 373, 18.75, 1]],
+      [[80, 147, 150, 188, 21.2], [298, 160, 348, 190, 24.8, 1], [378, 138, 436, 190, 27.8]]];
+    const PT = [T1, T2, T3, T4];
+    const view = k => keyAt(VW[k], t), spot = (k, u, v) => { const [cu, cv, uw] = view(k), z = PA[2] / uw; return [PA[0] + PA[2] / 2 + (u - cu) * z, PA[1] + PA[3] / 2 + (v - cv) * z]; };
+    const page = (k, x, y, w, h, vw) => { const m = im[k], [cu, cv, uw] = vw, z = w / uw, px = 640 * z, py = px * m.height / m.width; ctx.save(); rr(ctx, x, y, w, h, 14); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); const X = x + w / 2 - cu * z, Y = y + h / 2 - cv * z; ctx.drawImage(m, X, Y, px, py);
+      ctx.globalCompositeOperation = 'multiply'; for (const [a, b, c, d, at, red] of HL[k] || []) { const q = eOutCubic(inv(at, at + .45, t)); if (q > 0) { ctx.fillStyle = red ? '#FFB2A6' : YE; ctx.fillRect(X + (a - 4) * z, Y + (b - 2) * z, (c - a + 8) * z * q, (d - b + 4) * z); } } ctx.restore(); };
+
+    // ---------- 开场：封面，三页从里面抽出来；第一页飞进原页窗口 ----------
+    if (t < T1 + .75) {
+      const out = eInOutCubic(inv(T1 - .25, T1 + .45, t)), fan = eInOutCubic(inv(2.35, 3.5, t)), ph = LAND ? 820 : 900, pw = ph * .777, cx = LAND ? 1330 : 540, cy = LAND ? 545 : 1090;
+      const X = LAND ? 100 : 60, Y = LAND ? 0 : -85, e = p(-.3, .6); ctx.save(); ctx.translate(-out * 1100, 0); tx('1969', X, Y + (LAND ? 360 : 380), LAND ? 230 : 270, CO); tx('阿波罗 11 号', X, Y + (LAND ? 500 : 530), LAND ? 96 : 104); const q = p(2.6); const wd = LAND ? 500 : 560; ctx.fillStyle = YE; ctx.fillRect(X - 10, Y + (LAND ? 590 : 565), wd * q, LAND ? 120 : 130); ctx.save(); ctx.beginPath(); ctx.rect(X - 10, 0, wd * q, H); ctx.clip(); tx('只看三页', X + 12, Y + (LAND ? 688 : 668), LAND ? 110 : 124); ctx.restore(); ctx.restore();
+      for (const k of [3, 2, 1, 0]) { ctx.save(); const sp = LAND ? 290 : 272, dx = k ? lerp(0, (k - 2) * sp + (LAND ? 40 : 0), fan) : lerp(0, LAND ? -60 : 0, fan), dy = k ? lerp(0, LAND ? 0 : 170, fan) : lerp(0, LAND ? 1100 : 1400, eInCubic(inv(2.3, 3.0, t))), rot = k ? lerp(0, (k - 2) * .11, fan) : -.03 * (1 - fan); const sc = k ? lerp(1, FS, fan) : 1;
+        if (k === 1 && out > 0) { ctx.restore(); continue; }
+        ctx.translate(cx + dx + (k > 1 ? out * 1500 : 0), cy + dy); ctx.rotate(rot); ctx.scale(sc, sc); shadow(() => box(-pw / 2, -ph / 2, pw, ph, 6, '#fff'), 46, .22); ctx.drawImage(im[k], -pw / 2, -ph / 2, pw, ph); if (k) { const b = pb(3.3 + k * .15); ctx.scale(b, b); box(-70, -ph / 2 + 40, 140, 140, 70, CO); tx(k, 0, -ph / 2 + 148, 104, '#fff', 'center'); } ctx.restore(); }
     }
 
-    // ── 0. 深蓝金融课程桌底 + 缓慢漂移点阵 ──
-    const bg = ctx.createRadialGradient(W * 0.2, H * 0.14, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.9);
-    bg.addColorStop(0, '#182848');
-    bg.addColorStop(0.55, '#0B1325');
-    bg.addColorStop(1, '#060A14');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    // ---------- 顶部三步进度 ----------
+    const hd = eOutCubic(inv(T1 - .1, T1 + .4, t)) * (1 - eInCubic(inv(T4 - .2, T4 + .15, t)));
+    if (hd > 0) { ctx.save(); ctx.translate(0, (hd - 1) * 200); const names = ['看时间', '看燃料', '看余量'], x0 = LAND ? 70 : 50, tw = W - x0 * 2, gp = 24, w = (tw - gp * 2) / 3, y = LAND ? 34 : 60, h = LAND ? 76 : 100;
+      names.forEach((n, k) => { const a = PT[k], b = PT[k + 1], on = t >= a - .05 && t < b - .05, done = t >= b - .05, x = x0 + k * (w + gp); box(x, y, w, h, h / 2, done ? '#C9D7FF' : '#E3EAF9'); if (on) { ctx.save(); rr(ctx, x, y, w, h, h / 2); ctx.clip(); ctx.fillStyle = CO; ctx.fillRect(x, y, w * smooth(a - .05, a + .4, t), h); ctx.restore(); } tx(`${k + 1}  ${n}`, x + w / 2, y + h * .5 + (LAND ? 17 : 19), LAND ? 46 : 52, on && t > a + .2 ? '#fff' : done ? CO : MU, 'center'); }); ctx.restore(); }
 
-    ctx.save();
-    ctx.fillStyle = 'rgba(148,163,184,0.18)';
-    const gStep = 34 * sc;
-    const gxOff = (Math.sin(t * 0.4) * 14 * sc + gStep) % gStep;
-    const gyOff = (t * 8 * sc) % gStep;
-    for (let gx = gxOff; gx < W; gx += gStep) {
-      for (let gy = gyOff; gy < H; gy += gStep) {
-        ctx.fillRect(gx, gy, 1.8 * sc, 1.8 * sc);
-      }
-    }
-    ctx.restore();
-
-    const padX = (LAND ? 46 : 30) * sc;
-    const topY = (LAND ? 22 : 40) * sc;
-
-    // ── 1. 顶部课程标识 + 三步导航胶囊 ──
-    const badgeW = 190 * sc, badgeH = 34 * sc;
-    const gB = ctx.createLinearGradient(padX, topY, padX + badgeW, topY + badgeH);
-    gB.addColorStop(0, '#0052D9'); gB.addColorStop(1, '#1D7DFF');
-    box(padX, topY, badgeW, badgeH, 8 * sc, gB, null);
-    ctx.font = `900 ${13 * sc}px "JetBrains Mono", monospace`;
-    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('0700.HK · PDF 精读课', padX + badgeW / 2, topY + badgeH / 2);
-
-    ctx.textAlign = 'left';
-    ctx.font = `900 ${(LAND ? 21 : 21) * sc}px "Noto Sans SC", sans-serif`;
-    ctx.fillStyle = '#F8FAFC';
-    ctx.fillText('腾讯控股 2026 Q3 业绩公告（50 页拆解）', padX + badgeW + 14 * sc, topY + badgeH / 2);
-
-    const activeStep = t < 4.0 ? -1 : t < 13.15 ? 0 : t < 20.2 ? 1 : 2;
-    const stepDefs = [
-      { id: '01', name: '基本盘与高增' },
-      { id: '02', name: '利润背离还原' },
-      { id: '03', name: '算力周期开支' },
-    ];
-    const pillH = 34 * sc;
-    const pillW = LAND ? 148 * sc : (W - padX * 2 - 18 * sc) / 3;
-    const pillY = LAND ? topY : topY + badgeH + 14 * sc;
-    const pillStartX = LAND ? W - padX - (pillW * 3 + 18 * sc) : padX;
-    stepDefs.forEach((sd, i) => {
-      const px = pillStartX + i * (pillW + 9 * sc);
-      const isOn = i === activeStep;
-      const isDone = activeStep > i || t >= 24.45;
-      box(
-        px, pillY, pillW, pillH, pillH / 2,
-        isOn ? 'rgba(14,165,233,0.24)' : isDone ? 'rgba(34,197,94,0.16)' : 'rgba(15,23,42,0.75)',
-        isOn ? '#38BDF8' : isDone ? 'rgba(34,197,94,0.62)' : 'rgba(148,163,184,0.26)',
-        1.4 * sc,
-      );
-      ctx.font = `900 ${13 * sc}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = isOn ? '#38BDF8' : isDone ? '#4ADE80' : '#64748B';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(sd.id, px + 14 * sc, pillY + pillH / 2);
-      ctx.font = `800 ${13.5 * sc}px "Noto Sans SC", sans-serif`;
-      ctx.fillStyle = isOn ? '#FFFFFF' : isDone ? '#DCFCE7' : '#94A3B8';
-      ctx.fillText(sd.name, px + 40 * sc, pillY + pillH / 2);
-    });
-
-    // 主舞台边界
-    const stX = padX;
-    const stY = (LAND ? 78 : 138) * sc;
-    const stW = W - padX * 2;
-    const stH = H - stY - (LAND ? 106 : 168) * sc;
-
-    // ════════════════════════════════════════════════════════
-    // ACT 1 (0.00 - 4.15s): 5 页 PDF 扑克扇形展开 + 3 步重组大纲
-    // ════════════════════════════════════════════════════════
-    if (t < 4.18) {
-      const introA = t < 3.70 ? 1 : 1 - eInOutCubic(clamp((t - 3.70) / 0.46, 0, 1));
-      ctx.save();
-      ctx.globalAlpha = introA;
-
-      const fanOpen = eOutCubic(clamp(t / 1.45, 0, 1));
-      const gather = eInOutCubic(clamp((t - 2.35) / 0.75, 0, 1));
-      const fanCx = stX + (LAND ? stW * 0.25 : stW * 0.50);
-      const fanCy = stY + (LAND ? stH * 0.52 : stH * 0.24);
-      const cardW = (LAND ? 278 : 228) * sc;
-      const cardH = cardW * (1754 / 1240);
-
-      const fanSpecs = [
-        { key: 'pdf_p01', pg: 'P.01 业绩摘要' },
-        { key: 'pdf_p03', pg: 'P.03 AI 生态' },
-        { key: 'pdf_p06', pg: 'P.06 分部营收' },
-        { key: 'pdf_p08', pg: 'P.08 核心盈利' },
-        { key: 'pdf_p12', pg: 'P.12 资本开支' },
-      ];
-      fanSpecs.forEach((sp, i) => {
-        const idx = i - 2;
-        const ang = (idx * 12.2 * fanOpen * (1 - 0.55 * gather)) * Math.PI / 180;
-        const dx = idx * (LAND ? 46 : 38) * sc * fanOpen * (1 - 0.45 * gather);
-        const dy = Math.abs(idx) * 14 * sc * fanOpen;
-        const sC = 0.88 + 0.12 * fanOpen - Math.abs(idx) * 0.02;
-
-        ctx.save();
-        ctx.translate(fanCx + dx, fanCy + dy);
-        ctx.rotate(ang);
-        ctx.scale(sC, sC);
-        ctx.shadowColor = 'rgba(0,0,0,0.58)';
-        ctx.shadowBlur = 32 * sc;
-        ctx.shadowOffsetY = 14 * sc;
-        rr(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 10 * sc);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-        ctx.save();
-        rr(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 10 * sc);
-        ctx.clip();
-        ctx.drawImage(IMGS[sp.key], -cardW / 2, -cardH / 2, cardW, cardH);
-        ctx.restore();
-        box(-cardW / 2 + 10 * sc, -cardH / 2 + 10 * sc, 108 * sc, 24 * sc, 5 * sc, 'rgba(11,19,37,0.9)', 'rgba(56,189,248,0.6)', 1 * sc);
-        ctx.font = `900 ${11.5 * sc}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = '#38BDF8'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(sp.pg, -cardW / 2 + 17 * sc, -cardH / 2 + 22 * sc);
-        ctx.restore();
-      });
-
-      // 右侧（竖屏下方）三步重组大纲卡
-      const rx = LAND ? stX + stW * 0.53 : stX + 8 * sc;
-      const rw = LAND ? stW * 0.45 : stW - 16 * sc;
-      const ry0 = LAND ? stY + stH * 0.11 : stY + stH * 0.48;
-      const hIn = eOutCubic(clamp((t - 0.55) / 0.55, 0, 1));
-
-      ctx.save();
-      ctx.globalAlpha = introA * hIn;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.font = `900 ${13.5 * sc}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#38BDF8';
-      ctx.fillText('CONTENT EXTRACTION · 50 PAGES → 3 MODULES', rx, ry0 + (1 - hIn) * 18 * sc);
-      ctx.font = `900 ${(LAND ? 38 : 34) * sc}px "Noto Sans SC", sans-serif`;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText('50 页财报浓缩为三步核心解析', rx, ry0 + 44 * sc + (1 - hIn) * 18 * sc);
-      ctx.restore();
-
-      const outlines = [
-        { no: '01', col: '#38BDF8', pgs: 'P.01 · P.06', title: '基本盘与高增引擎', sub: '营收 2,073 亿 (+8%) · 营销 +19% · 云服务 +35%' },
-        { no: '02', col: '#F59E0B', pgs: 'P.03 · P.08', title: '看穿利润表观背离', sub: '剔除新 AI 投入，核心经营盈利反增 +8% 至 833 亿' },
-        { no: '03', col: '#22C55E', pgs: 'P.12',        title: '算力周期资本开支', sub: '单季 CapEx 814 亿 (+527%) · FCF 还原转正 +169 亿' },
-      ];
-      const oH = (LAND ? 104 : 112) * sc;
-      const oGap = (LAND ? 18 : 14) * sc;
-      outlines.forEach((it, i) => {
-        const op = eOutCubic(clamp((t - (1.70 + i * 0.35)) / 0.45, 0, 1));
-        if (op <= 0.01) return;
-        const oy = ry0 + 96 * sc + i * (oH + oGap);
-        const dx = (1 - op) * 36 * sc;
-        ctx.save();
-        ctx.globalAlpha = introA * op;
-        box(rx + dx, oy, rw, oH, 16 * sc, 'rgba(15,23,42,0.86)', `${it.col}66`, 1.5 * sc);
-        box(rx + dx + 18 * sc, oy + (oH - 48 * sc) / 2, 48 * sc, 48 * sc, 12 * sc, `${it.col}26`, it.col, 1.6 * sc);
-        ctx.font = `900 ${19 * sc}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = it.col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(it.no, rx + dx + 42 * sc, oy + oH / 2);
-
-        ctx.textAlign = 'left';
-        ctx.font = `900 ${(LAND ? 22 : 23) * sc}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(it.title, rx + dx + 82 * sc, oy + oH * 0.35);
-
-        ctx.font = `700 ${(LAND ? 15.5 : 16.5) * sc}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = '#CBD5E1';
-        ctx.fillText(it.sub, rx + dx + 82 * sc, oy + oH * 0.70);
-
-        box(rx + dx + rw - 112 * sc, oy + 16 * sc, 94 * sc, 26 * sc, 13 * sc, 'rgba(148,163,184,0.16)', null);
-        ctx.font = `800 ${12 * sc}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = '#CBD5E1'; ctx.textAlign = 'center';
-        ctx.fillText(it.pgs, rx + dx + rw - 65 * sc, oy + 29 * sc);
-        ctx.restore();
-      });
-      ctx.restore();
+    // ---------- 原页窗口：换页时旧页向左抽走，新页从下面推上来 ----------
+    for (const k of [1, 2, 3]) {
+      const a = PT[k - 1], b = PT[k]; if (t < a - .3 || t > b + .5) continue;
+      const i = eInOutCubic(inv(a - .25, a + .45, t)), o = eInCubic(inv(b - .25, b + .12, t)); let x = PA[0], y = PA[1], w = PA[2], h = PA[3], r = 0;
+      if (k === 1) { const ph = (LAND ? 820 : 900) * FS, pw = ph * .777, cx = LAND ? 1330 - 290 + 40 : 540 - 272, cy = LAND ? 545 : 1260; x = lerp(cx - pw / 2, x, i); y = lerp(cy - ph / 2, y, i); w = lerp(pw, w, i); h = lerp(ph, h, i); r = lerp(-.11, 0, i); } else y += (1 - i) * H;
+      ctx.save(); ctx.translate(x + w / 2 - o * (PA[0] + PA[2] + 90), y + h / 2); ctx.rotate(r - o * .06); shadow(() => box(-w / 2, -h / 2, w, h, 14, '#fff')); page(k, -w / 2, -h / 2, w, h, view(k)); ctx.lineWidth = 5; ctx.strokeStyle = INK; rr(ctx, -w / 2, -h / 2, w, h, 14); ctx.stroke(); ctx.restore();
     }
 
-    // ════════════════════════════════════════════════════════
-    // ACT 2–4 主解析双栏区（3.75 - 29.0s）
-    // ════════════════════════════════════════════════════════
-    if (t >= 3.75) {
-      const studyIn = eOutCubic(clamp((t - 3.75) / 0.45, 0, 1));
-      const outroIn = eOutCubic(clamp((t - 24.45) / 0.55, 0, 1));
-      const studyA = studyIn * (1 - outroIn * 0.85);
+    // ---------- 讲义窗口 ----------
+    const card = (a, b, fn) => { if (t < a - .1 || t > b + .2) return; const i = eOutCubic(inv(a, a + .55, t)), o = eInCubic(inv(b - .25, b + .12, t)); ctx.save(); ctx.translate((1 - i) * (LAND ? 1000 : 0) + o * (W + 60 - CH[0]), (1 - i) * (LAND ? 0 : 1100)); shadow(() => box(...CH, 26, '#fff')); ctx.translate(CH[0], CH[1]); fn(CH[2], CH[3]); ctx.restore(); };
+    const fly = (k, u, v, lx, ly, a, c = CO) => { const q = inv(a, a + .55, t); if (q <= 0 || q >= 1) return; const [x0, y0] = spot(k, u, v), x1 = CH[0] + lx, y1 = CH[1] + ly, e = eInOutCubic(q), pt = z => [lerp(x0, x1, z), lerp(y0, y1, z) - Math.sin(z * Math.PI) * 130]; for (let i = 7; i >= 0; i--) { const z = clamp(e - i * .035), [x, y] = pt(z); ctx.globalAlpha = (1 - i / 8) * .9; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 22 - i * 2, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; };
+    // 一：时间线，报警插在它发生的那一刻
+    const TL = { x: 70, w: CH[2] - 140, y: LAND ? 660 : 640 }, X = m => TL.x + TL.w * m / (12 + 35 / 60), AL = [['1202', 5, 17, 1], ['1202', 5, 57, 0], ['1201', 9, 13, 2], ['1202', 9, 38, 1], ['1202', 9, 53, 0]];
+    card(T1 + .1, T2, (w, h) => { const g = eInOutCubic(inv(7.9, 9.0, t)), se = Math.round(755 * g), al = AL.filter((_, k) => t > 9.55 + k * .22).length, up = eInOutCubic(inv(9.2, 9.6, t));
+      const n1 = String(Math.floor(se / 60)), n2 = String(se % 60).padStart(2, '0'), z = LAND ? 126 : 142; let x = 66; const y = LAND ? 190 : 190; x += tx(n1, x, y, z, INK) + 8; x += tx('分', x, y, z * .5, INK) + 18; x += tx(n2, x, y, z, INK) + 8; tx('秒', x, y, z * .5, INK); tx('从点火到落地', 70, y + 72, 52, MU);
+      if (al) { const e = pb(9.5); ctx.save(); ctx.translate(w - 66, y); ctx.scale(e, e); tx(al, -z * 1.2, 0, z * 1.15, RED, 'right'); tx('次报警', 0, 0, z * .37, RED, 'right'); ctx.restore(); }
+      box(TL.x, TL.y - 14, TL.w, 28, 14, '#E3EAF9'); box(TL.x, TL.y - 14, Math.max(28, TL.w * g), 28, 14, CO); for (const [m, q, a, al2] of [[0, '点火', 6.6, 'left'], [12 + 35 / 60, '落地', 8.8, 'right']]) { const e = pb(a); if (e > 0) { ctx.fillStyle = CO; ctx.beginPath(); ctx.arc(X(m), TL.y, 30 * e, 0, TAU); ctx.fill(); ctx.globalAlpha = clamp(e); tx(q, al2 === 'left' ? X(m) - 30 : X(m) + 30, TL.y + 88, 56, CO, al2); ctx.globalAlpha = 1; } }
+      AL.forEach(([c, m, q, lv], k) => { const e = pb(9.55 + k * .22); if (e <= 0) return; const px = X(m + q / 60), hh = (90 + lv * 84) * e, y1 = TL.y - 14 - hh; ctx.strokeStyle = RED; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px, TL.y); ctx.lineTo(px, y1); ctx.stroke(); const bw = 228; box(px - bw, y1 - 36, bw + 3, 72, 10, RED); tx(c, px - bw + 14, y1 + 16, 42, '#fff'); tx(`${m}:${String(q).padStart(2, '0')}`, px - 12, y1 + 14, 36, '#FFD9D2', 'right', 700); }); });
+    if (t > T1 + 1 && t < T2) { fly(1, 200, 305, X(0), TL.y, 6.35); fly(1, 200, 675, X(12.58), TL.y, 7.9); [369, 433, 510, 535, 548].forEach((y, k) => fly(1, 150, y, X(AL[k][1] + AL[k][2] / 60), TL.y - 60, 9.1 + k * .22, RED)); }
+    // 二：三根柱子，按同一比例
+    const B = [[18184, '加注', CO, 13.0], [17414, '用掉', '#A9B6D3', 16.4], [770, '剩下', RED, 19.05]], bs = LAND ? 610 : 590, bh = LAND ? 440 : 420, bx = k => CH[2] * (.19 + k * .31);
+    card(T2 + .1, T3, (w, h) => { ctx.fillStyle = INK; ctx.fillRect(50, bs, w - 100, 6); B.forEach(([v, n, c, a], k) => { const e = eOutCubic(inv(a, a + .7, t)), y = bs - v / 18184 * bh * e, bw = 200; if (t < a - .7) { tx(n, bx(k), bs + 84, 58, '#C5CFE4', 'center'); return; } box(bx(k) - bw / 2, y, bw, bs - y, 0, c); tx(n, bx(k), bs + 84, 58, k === 2 ? RED : INK, 'center'); if (e > 0) { const big = k === 2 ? eOutBack(inv(a, a + .5, t), 1.4) : 1; tx(Math.round(v * e).toLocaleString('en-US'), bx(k), y - 28, (k === 2 ? 150 : 74) * big, k === 2 ? RED : k ? '#63719A' : CO, 'center'); } }); tx('单位：磅', w - 50, bs + (LAND ? 146 : 150), 40, MU, 'right', 700); });
+    if (t > T2 + .6 && t < T3) { fly(2, 395, 211, bx(0), bs - 40, 12.5); fly(2, 395, 295, bx(1), bs - 40, 15.95, '#7E8DB4'); fly(2, 397, 365, bx(2), bs - 20, 18.6, RED); }
+    // 三：余量条，从 116 秒往 0 烧
+    const GX = 60, GW = CH[2] - 120, GY = LAND ? 420 : 410, GH = 130, sx = q => GX + GW * (1 - q / 116);
+    card(T3 + .1, T4, (w, h) => { const d = eInOutCubic(inv(25.0, 26.2, t)), rem = lerp(116, 45, d), f = eInOutCubic(inv(29.2, 29.8, t)), show = p(22.85);
+      const z = LAND ? 230 : 250, last = t > 29.1, num = last ? 25 : Math.round(rem), pop = last ? lerp(.7, 1, pb(29.1)) : 1; ctx.save(); ctx.globalAlpha = show; ctx.translate(60, LAND ? 250 : 250); ctx.scale(pop, pop); const nw = tx(num, 0, 0, z, last ? RED : INK); tx('秒', nw + 16, 0, z * .42, last ? RED : INK); ctx.restore(); const lab = last ? '离决断只差' : num < 100 ? '关机时还剩' : '还能烧'; ctx.globalAlpha = show; tx(lab, w - 60, LAND ? 246 : 246, 60, last ? RED : MU, 'right'); ctx.globalAlpha = 1;
+      const q = eOutCubic(inv(21.9, 22.7, t)); box(GX, GY, GW, GH, 12, '#E3EAF9'); ctx.save(); rr(ctx, GX, GY, GW, GH, 12); ctx.clip(); ctx.fillStyle = CO; const l = sx(rem); ctx.fillRect(l, GY, (GX + GW - l) * (d > 0 ? 1 : q), GH); if (f > 0) { ctx.fillStyle = RED; ctx.fillRect(sx(45), GY, (sx(20) - sx(45)) * f, GH); } ctx.restore();
+      const tick = (v, n, a, c, dy, al) => { const e = p(a); if (e <= 0) return; const x = sx(v); ctx.globalAlpha = e; ctx.fillStyle = c; ctx.fillRect(x - 4, GY - 20, 8, GH + 20 + dy); tx(n, al === 'left' ? x - 4 : al === 'right' ? x + 4 : x, GY + GH + dy + 58, 50, c, al); ctx.globalAlpha = 1; };
+      tick(116, '灯亮 116', 21.95, INK, 26, 'left'); tick(45, '关机 45', 25.9, INK, 26, 'center'); tick(20, '必须决断 20', 28.1, RED, 112, 'center'); });
+    if (t > T3 + .6 && t < T4) { fly(3, 115, 168, sx(116) + 20, GY + 60, 21.4); fly(3, 323, 175, sx(45), GY + 60, 25.4); fly(3, 407, 165, sx(20), GY + 60, 27.75, RED); }
 
-      // 左/上：高清 PDF 页面视口；右/下：动态数据解析面板
-      const docX = stX;
-      const docY = stY;
-      const docW = LAND ? stW * 0.525 : stW;
-      const docH = LAND ? stH : stH * 0.485;
+    // ---------- 收尾：三张总结卡 ----------
+    if (t > T4 - .05) { const C = [['5', '次报警', '12 分 35 秒里'], ['770', '磅', '落地时剩的燃料'], ['25', '秒', '离必须决断']]; const e0 = p(T4, .5); tx('三页，读完一次登月', W / 2, (LAND ? 175 : 260) - (1 - e0) * 200, LAND ? 104 : 98, INK, 'center');
+      C.forEach(([n, u, d], k) => { const e = eOutBack(inv(T4 + .05 + k * .12, T4 + .6 + k * .12, t), .8), w = LAND ? 560 : 960, h = LAND ? 660 : 440, x = LAND ? 70 + k * 610 : 60, y = (LAND ? 260 : 370) + (LAND ? 0 : k * 480) + (1 - e) * 1300; shadow(() => box(x, y, w, h, 26, '#fff')); const V = [[262, LAND ? 520 : 525, LAND ? 330 : 330], [240, 365, 380], [290, 175, 400]][k], iw = LAND ? w : 400, ih = LAND ? 250 : h; page(k + 1, x, y, iw, ih, V); ctx.fillStyle = [CO, CO, CO][k]; if (LAND) ctx.fillRect(x, y + 250, w, 8); else ctx.fillRect(x + 400, y, 8, h);
+        const X0 = LAND ? x + 44 : x + 456, Y0 = LAND ? y + 480 : y + 255; const nw = tx(n, X0, Y0, LAND ? 210 : 210, RED); tx(u, X0 + nw + 14, Y0, 62, RED); tx(d, X0, Y0 + 104, 58, INK); }); }
 
-      const panX = LAND ? stX + stW * 0.548 : stX;
-      const panY = LAND ? stY : stY + stH * 0.508;
-      const panW = LAND ? stW * 0.452 : stW;
-      const panH = LAND ? stH : stH * 0.492;
-
-      // 绘制高精度 PDF 单页 + 聚焦缩放 + multiply 荧光笔 + 红框标签
-      function drawPdfViewport(pageKey, pgTitle, zoom, focusY, skewX, anns) {
-        ctx.save();
-        ctx.globalAlpha = studyA;
-        box(docX, docY, docW, docH, 18 * sc, '#0D172B', 'rgba(148,163,184,0.28)', 1.5 * sc);
-
-        ctx.save();
-        rr(ctx, docX, docY, docW, docH, 18 * sc);
-        ctx.clip();
-
-        const img = IMGS[pageKey];
-        const baseW = docW * (LAND ? 0.86 : 0.90);
-        const baseH = baseW * (1754 / 1240);
-        const pw = baseW * zoom;
-        const ph = baseH * zoom;
-        const px = docX + (docW - pw) / 2;
-        const py = docY + docH / 2 - focusY * ph;
-
-        ctx.save();
-        // 轻微翻页透视水平缩放与倾斜
-        const cx = docX + docW / 2, cy = docY + docH / 2;
-        ctx.translate(cx, cy);
-        ctx.transform(skewX, 0, 0, 1, 0, 0);
-        ctx.translate(-cx, -cy);
-
-        // 纸张立体阴影
-        ctx.shadowColor = 'rgba(0,0,0,0.55)';
-        ctx.shadowBlur = 38 * sc;
-        ctx.shadowOffsetY = 14 * sc;
-        rr(ctx, px, py, pw, ph, 8 * sc);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-
-        ctx.save();
-        rr(ctx, px, py, pw, ph, 8 * sc);
-        ctx.clip();
-        ctx.drawImage(img, px, py, pw, ph);
-
-        // 基于 pdf_meta.json 精确归一化坐标绘制荧光黄涂抹与红框标注
-        const boxes = meta.pages[pageKey].boxes;
-        for (const a of anns) {
-          const b = boxes[a.key];
-          if (!b) continue;
-          const bx = px + (b[0] - 0.008) * pw;
-          const by = py + (b[1] - 0.004) * ph;
-          const bw = (b[2] + 0.016) * pw;
-          const bh = (b[3] + 0.008) * ph;
-
-          const hp = clamp(a.hi, 0, 1);
-          if (hp > 0.01) {
-            ctx.save();
-            ctx.globalCompositeOperation = 'multiply';
-            ctx.fillStyle = a.hiCol || 'rgba(250, 204, 21, 0.42)';
-            ctx.fillRect(bx, by, bw * hp, bh);
-            ctx.restore();
-          }
-
-          const ba = clamp(a.box, 0, 1);
-          if (ba > 0.01) {
-            ctx.save();
-            ctx.globalAlpha = studyA * ba;
-            rr(ctx, bx - 2 * sc, by - 2 * sc, bw + 4 * sc, bh + 4 * sc, 5 * sc);
-            ctx.strokeStyle = a.col || '#DC2626';
-            ctx.lineWidth = 2.8 * sc;
-            ctx.stroke();
-
-            if (a.label) {
-              ctx.font = `900 ${13 * sc}px "Noto Sans SC", sans-serif`;
-              const lw = ctx.measureText(a.label).width + 20 * sc;
-              const lh = 25 * sc;
-              const lx = bx + bw - lw;
-              const ly = Math.max(docY + 52 * sc, by - lh - 5 * sc);
-              box(lx, ly, lw, lh, 5 * sc, a.col || '#DC2626', null);
-              ctx.fillStyle = '#FFFFFF';
-              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-              ctx.fillText(a.label, lx + lw / 2, ly + lh / 2);
-            }
-            ctx.restore();
-          }
-        }
-        ctx.restore();
-        ctx.restore();
-
-        // 左上角真实原页来源胶囊
-        ctx.font = `800 ${12.5 * sc}px "JetBrains Mono", monospace`;
-        const cw = ctx.measureText(pgTitle).width + 26 * sc;
-        box(docX + 16 * sc, docY + 14 * sc, cw, 30 * sc, 15 * sc, 'rgba(11,19,37,0.92)', 'rgba(56,189,248,0.5)', 1.2 * sc);
-        ctx.fillStyle = '#E0F2FE'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(pgTitle, docX + 29 * sc, docY + 29 * sc);
-
-        ctx.restore();
-        ctx.restore();
-      }
-
-      // 绘制右侧解析卡片外框与标题头
-      function drawPanelFrame(accent, badgeTxt, titleTxt, alpha) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        const gP = ctx.createLinearGradient(panX, panY, panX, panY + panH);
-        gP.addColorStop(0, 'rgba(17,28,50,0.96)');
-        gP.addColorStop(1, 'rgba(10,17,32,0.98)');
-        box(panX, panY, panW, panH, 18 * sc, gP, `${accent}55`, 1.5 * sc);
-
-        const px0 = panX + 26 * sc;
-        const py0 = panY + 24 * sc;
-        ctx.font = `900 ${12.5 * sc}px "JetBrains Mono", monospace`;
-        const bw = ctx.measureText(badgeTxt).width + 24 * sc;
-        box(px0, py0, bw, 28 * sc, 7 * sc, `${accent}24`, `${accent}99`, 1.2 * sc);
-        ctx.fillStyle = accent; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(badgeTxt, px0 + 12 * sc, py0 + 14 * sc);
-
-        ctx.font = `900 ${(LAND ? 26 : 25) * sc}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(titleTxt, px0, py0 + 54 * sc);
-        ctx.restore();
-      }
-
-      // ── STEP 01 (3.75 - 13.15s) ──
-      if (t < 13.15) {
-        const isP06 = t >= 8.85;
-        if (!isP06) {
-          const u = clamp((t - 4.0) / 4.85, 0, 1);
-          const zoom = lerp(1.02, LAND ? 1.26 : 1.14, eOutCubic(clamp((t - 4.0) / 1.4, 0, 1))) + u * 0.06;
-          const fy = lerp(0.45, 0.50, eOutCubic(clamp((t - 4.0) / 1.4, 0, 1))) + Math.sin(t * 0.9) * 0.005;
-          drawPdfViewport('pdf_p01', 'SOURCE · P.01 业绩摘要表（2026 Q3）', zoom, fy, 0.98 + 0.02 * Math.cos(t * 0.8), [
-            { key: 'rev_row', hi: (t - 5.25) / 0.85, box: (t - 5.55) / 0.35, label: '营收 ¥2,073 亿 · YoY +8%', col: '#DC2626' },
-            { key: 'gp_row',  hi: (t - 6.95) / 0.75, box: (t - 7.25) / 0.35, label: '毛利 ¥1,159 亿 · 毛利率 56%', col: '#0284C7' },
-          ]);
-        } else {
-          const u = clamp((t - 8.85) / 4.3, 0, 1);
-          const flip = eOutCubic(clamp((t - 8.85) / 0.50, 0, 1));
-          const zoom = lerp(1.10, LAND ? 1.26 : 1.15, flip) + u * 0.06;
-          const fy = lerp(0.24, 0.34, eInOutCubic(clamp((t - 10.15) / 1.1, 0, 1)));
-          const sx = 0.65 + 0.35 * flip;
-          drawPdfViewport('pdf_p06', 'SOURCE · P.06 业务分部收入与云服务增速', zoom, fy, sx, [
-            { key: 'mkt_row',    hi: (t - 8.95) / 0.65, box: (t - 9.10) / 0.30, label: '营销服务 +19%（AI 广告引擎）', col: '#16A34A' },
-            { key: 'fbs_row',    hi: (t - 10.10) / 0.55, box: 0 },
-            { key: 'cloud_desc', hi: (t - 10.55) / 0.75, box: (t - 10.85) / 0.30, label: '云服务收入飙升 +35%', col: '#0284C7' },
-          ]);
-        }
-
-        // 右/下：STEP 01 KPI 与三大板块营收柱状图
-        drawPanelFrame('#38BDF8', 'STEP 01 · REVENUE & GROWTH', '基本盘稳健，营销与云双引擎领跑', studyA);
-        ctx.save();
-        ctx.globalAlpha = studyA;
-        const ix = panX + 26 * sc, iw = panW - 52 * sc;
-        const kpiY = panY + 106 * sc;
-        const kpiW = (iw - 14 * sc) / 2;
-        const kpiH = (LAND ? 110 : 104) * sc;
-        const kP = eOutCubic(clamp((t - 4.35) / 0.8, 0, 1));
-
-        const kpis = [
-          { lbl: '2026 Q3 总收入', val: `¥${Math.round(2073 * kP).toLocaleString()} 亿`, tag: '+8% YoY', col: '#38BDF8' },
-          { lbl: '毛利 / 毛利率',  val: `¥${Math.round(1159 * kP).toLocaleString()} 亿`, tag: '56% 稳健', col: '#22C55E' },
-        ];
-        kpis.forEach((kp, i) => {
-          const kx = ix + i * (kpiW + 14 * sc);
-          box(kx, kpiY, kpiW, kpiH, 14 * sc, 'rgba(15,23,42,0.82)', `${kp.col}55`, 1.3 * sc);
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.font = `700 ${14 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#94A3B8';
-          ctx.fillText(kp.lbl, kx + 18 * sc, kpiY + 28 * sc);
-          ctx.font = `900 ${(LAND ? 34 : 31) * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(kp.val, kx + 18 * sc, kpiY + 69 * sc);
-          box(kx + kpiW - 92 * sc, kpiY + 17 * sc, 76 * sc, 24 * sc, 12 * sc, `${kp.col}26`, null);
-          ctx.font = `900 ${12 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = kp.col; ctx.textAlign = 'center';
-          ctx.fillText(kp.tag, kx + kpiW - 54 * sc, kpiY + 29 * sc);
-        });
-
-        // 三大业务分部增速条
-        const segY = kpiY + kpiH + 18 * sc;
-        const segH = (LAND ? 268 : 238) * sc;
-        box(ix, segY, iw, segH, 14 * sc, 'rgba(15,23,42,0.78)', 'rgba(148,163,184,0.22)', 1.2 * sc);
-        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.font = `800 ${14.5 * sc}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = '#CBD5E1';
-        ctx.fillText('三大核心分部营收拆解（人民币亿元）', ix + 18 * sc, segY + 28 * sc);
-
-        const segs = [
-          { name: '增值服务（本土游戏 +11%）', right: '983 亿  +3%',             pct: 0.92, col1: '#475569', col2: '#94A3B8' },
-          { name: '金融科技及企业服务',        right: '637 亿  +9% · 云 +35%',   pct: 0.62, col1: '#0284C7', col2: '#38BDF8' },
-          { name: '营销服务（AI 广告引擎）',   right: '430 亿  +19%',            pct: 0.44, col1: '#16A34A', col2: '#4ADE80' },
-        ];
-        const rowStep = (segH - 56 * sc) / 3;
-        segs.forEach((sg, i) => {
-          const bp = eOutCubic(clamp((t - (5.6 + i * 0.28)) / 0.72, 0, 1));
-          const ry = segY + 54 * sc + i * rowStep;
-          ctx.textAlign = 'left';
-          ctx.font = `800 ${15.5 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#F1F5F9';
-          ctx.fillText(sg.name, ix + 18 * sc, ry + 14 * sc);
-          ctx.textAlign = 'right';
-          ctx.font = `900 ${15 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = sg.col2;
-          ctx.fillText(sg.right, ix + iw - 18 * sc, ry + 14 * sc);
-
-          const trX = ix + 18 * sc, trY = ry + 34 * sc, trW = iw - 36 * sc, trH = 12 * sc;
-          box(trX, trY, trW, trH, 6 * sc, 'rgba(148,163,184,0.16)', null);
-          const fw = Math.max(12 * sc, trW * sg.pct * bp);
-          const fg = ctx.createLinearGradient(trX, trY, trX + fw, trY);
-          fg.addColorStop(0, sg.col1); fg.addColorStop(1, sg.col2);
-          box(trX, trY, fw, trH, 6 * sc, fg, null);
-        });
-
-        // 云服务 +35% 突出亮点条
-        const ccP = isP06 ? eOutCubic(clamp((t - 10.55) / 0.48, 0, 1)) : 0.22;
-        const ccY = segY + segH + 16 * sc;
-        const ccH = Math.min(72 * sc, panY + panH - ccY - 20 * sc);
-        if (ccH > 40 * sc) {
-          ctx.save();
-          ctx.globalAlpha = studyA * ccP;
-          const cg = ctx.createLinearGradient(ix, ccY, ix + iw, ccY);
-          cg.addColorStop(0, 'rgba(14,165,233,0.24)'); cg.addColorStop(1, 'rgba(34,197,94,0.20)');
-          box(ix, ccY, iw, ccH, 12 * sc, cg, 'rgba(56,189,248,0.62)', 1.4 * sc);
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.font = `800 ${15.5 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#E0F2FE';
-          ctx.fillText('AI 与 GPU 租用拉动企业服务提速', ix + 18 * sc, ccY + ccH / 2);
-          ctx.textAlign = 'right';
-          ctx.font = `900 ${24 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#38BDF8';
-          ctx.fillText('云服务 +35%', ix + iw - 18 * sc, ccY + ccH / 2);
-          ctx.restore();
-        }
-        ctx.restore();
-      }
-
-      // ── STEP 02 (13.15 - 20.20s): 看穿利润背离 ──
-      else if (t < 20.20) {
-        const u = clamp((t - 13.15) / 7.05, 0, 1);
-        const flip = eOutCubic(clamp((t - 13.15) / 0.50, 0, 1));
-        const zoom = lerp(1.10, LAND ? 1.28 : 1.15, flip) + u * 0.06;
-        const fy = lerp(0.17, 0.22, eInOutCubic(clamp((t - 14.5) / 1.8, 0, 1)));
-        const rdDim = 1 - 0.72 * eOutCubic(clamp((t - 15.95) / 0.45, 0, 1));
-        drawPdfViewport('pdf_p08', 'SOURCE · P.08 研发投入与核心经营盈利还原', zoom, fy, 0.65 + 0.35 * flip, [
-          { key: 'rd_para', hi: (t - 14.25) / 0.80, box: clamp((t - 14.55) / 0.35, 0, 1) * rdDim, label: '一般及行政 +29%（AI 研发加码）', col: '#F59E0B' },
-          { key: 'op_para', hi: (t - 15.95) / 0.90, box: (t - 16.25) / 0.35, label: '剔除新 AI 投入：核心盈利 833 亿 (+8%)', col: '#DC2626' },
-        ]);
-
-        drawPanelFrame('#F59E0B', 'STEP 02 · PROFIT BRIDGE', '看穿利润表观背离：核心盈利反增 +8%', studyA * flip);
-        ctx.save();
-        ctx.globalAlpha = studyA * flip;
-        const ix = panX + 26 * sc, iw = panW - 52 * sc;
-        const brY = panY + 106 * sc;
-        const brH = (LAND ? 298 : 254) * sc;
-        box(ix, brY, iw, brH, 16 * sc, 'rgba(15,23,42,0.82)', 'rgba(245,158,11,0.36)', 1.3 * sc);
-
-        const cols = [
-          { title: '表观 Non-IFRS\n经营盈利', val: '¥681 亿', tag: 'YoY -6%', col: '#F87171', frac: 0.72, p: eOutCubic(clamp((t - 13.55) / 0.65, 0, 1)) },
-          { title: '加回新 AI\n研发与运营',     val: '+152 亿', tag: '战略投入', col: '#F59E0B', frac: 0.36, p: eOutCubic(clamp((t - 14.70) / 0.65, 0, 1)) },
-          { title: '剔除新 AI 后\n核心经营盈利', val: '¥833 亿', tag: '反增 +8%', col: '#22C55E', frac: 0.96, p: eOutCubic(clamp((t - 16.05) / 0.75, 0, 1)) },
-        ];
-        const colW = (iw - 36 * sc) / 3;
-        const maxBarH = brH - 138 * sc;
-        const baseLineY = brY + brH - 54 * sc;
-
-        cols.forEach((c, i) => {
-          const cx = ix + 18 * sc + i * colW + colW / 2;
-          const bw = colW * 0.56;
-          const bh = Math.max(6 * sc, maxBarH * c.frac * c.p);
-          const by = baseLineY - bh;
-
-          const bgC = ctx.createLinearGradient(cx, by, cx, baseLineY);
-          bgC.addColorStop(0, c.col); bgC.addColorStop(1, `${c.col}44`);
-          box(cx - bw / 2, by, bw, bh, 8 * sc, bgC, c.col, 1.4 * sc);
-
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.font = `900 ${(LAND ? 23 : 21) * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = c.col;
-          ctx.fillText(c.val, cx, by - 36 * sc);
-
-          box(cx - 42 * sc, by - 22 * sc, 84 * sc, 20 * sc, 10 * sc, `${c.col}26`, null);
-          ctx.font = `900 ${11.5 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = c.col;
-          ctx.fillText(c.tag, cx, by - 12 * sc);
-
-          const lines = c.title.split('\n');
-          ctx.font = `800 ${13 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#CBD5E1';
-          ctx.fillText(lines[0], cx, baseLineY + 18 * sc);
-          ctx.fillText(lines[1], cx, baseLineY + 36 * sc);
-        });
-
-        // 底部嵌入 P.03 AI 生态实锤卡
-        const aiP = eOutCubic(clamp((t - 15.05) / 0.55, 0, 1));
-        const aiY = brY + brH + 18 * sc;
-        const aiH = Math.min(148 * sc, panY + panH - aiY - 22 * sc);
-        if (aiP > 0.01 && aiH > 80 * sc) {
-          ctx.save();
-          ctx.globalAlpha = studyA * flip * aiP;
-          box(ix, aiY, iw, aiH, 14 * sc, 'rgba(15,23,42,0.88)', 'rgba(56,189,248,0.45)', 1.3 * sc);
-          const thW = (LAND ? 92 : 84) * sc, thH = aiH - 22 * sc;
-          ctx.save();
-          rr(ctx, ix + 14 * sc, aiY + 11 * sc, thW, thH, 8 * sc);
-          ctx.clip();
-          ctx.drawImage(IMGS.pdf_p03, 0, 1754 * 0.34, 1240, 1754 * 0.36, ix + 14 * sc, aiY + 11 * sc, thW, thH);
-          ctx.restore();
-          const tx = ix + 14 * sc + thW + 16 * sc;
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.font = `900 ${12 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#38BDF8';
-          ctx.fillText('P.03 新 AI 投入去向实锤 · 单季研发费 323.6 亿', tx, aiY + aiH * 0.24);
-          ctx.font = `800 ${(LAND ? 15 : 15.5) * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#F8FAFC';
-          ctx.fillText('• 混元 Hy4：Agent Arena 综合排名中国模型第一', tx, aiY + aiH * 0.53);
-          ctx.fillStyle = '#E2E8F0';
-          ctx.fillText('• WorkBuddy：DAU 破千万，日耗超 100 万亿 tokens', tx, aiY + aiH * 0.78);
-          ctx.restore();
-        }
-        ctx.restore();
-      }
-
-      // ── STEP 03 (20.20 - 29.00s): 资本开支暴增超 5 倍 ──
-      else {
-        const u = clamp((t - 20.20) / 4.8, 0, 1);
-        const flip = eOutCubic(clamp((t - 20.20) / 0.50, 0, 1));
-        const zoom = lerp(1.10, LAND ? 1.28 : 1.15, flip) + u * 0.06;
-        const fy = lerp(0.29, 0.35, eInOutCubic(clamp((t - 21.1) / 1.5, 0, 1)));
-        drawPdfViewport('pdf_p12', 'SOURCE · P.12 资本开支与自由现金流', zoom, fy, 0.65 + 0.35 * flip, [
-          { key: 'capex_row', hi: (t - 20.60) / 0.75, box: (t - 20.90) / 0.35, label: '单季资本开支 814 亿（YoY +527%）', col: '#DC2626' },
-          { key: 'fcf_para',  hi: (t - 22.10) / 0.85, box: (t - 22.40) / 0.35, label: '剔除算力预付款：FCF 转正 +169 亿', col: '#16A34A' },
-        ]);
-
-        drawPanelFrame('#22C55E', 'STEP 03 · AI CAPEX CYCLE', '单季资本开支暴增超 5 倍，全力押注算力', studyA * flip);
-        ctx.save();
-        ctx.globalAlpha = studyA * flip;
-        const ix = panX + 26 * sc, iw = panW - 52 * sc;
-        const capY = panY + 106 * sc;
-        const capH = (LAND ? 310 : 264) * sc;
-        box(ix, capY, iw, capH, 16 * sc, 'rgba(15,23,42,0.82)', 'rgba(34,197,94,0.38)', 1.3 * sc);
-
-        const caps = [
-          { per: '2025 Q3', val: '¥130 亿', tag: '基期',     col: '#64748B', frac: 0.16, p: eOutCubic(clamp((t - 20.55) / 0.45, 0, 1)) },
-          { per: '2026 Q2', val: '¥528 亿', tag: '加速建仓', col: '#38BDF8', frac: 0.65, p: eOutCubic(clamp((t - 20.90) / 0.55, 0, 1)) },
-          { per: '2026 Q3', val: '¥814 亿', tag: '+527%',    col: '#FACC15', frac: 1.00, p: eOutCubic(clamp((t - 21.25) / 0.70, 0, 1)) },
-        ];
-        const colW = (iw - 36 * sc) / 3;
-        const maxBarH = capH - 122 * sc;
-        const baseY = capY + capH - 38 * sc;
-
-        caps.forEach((c, i) => {
-          const cx = ix + 18 * sc + i * colW + colW / 2;
-          const bw = colW * 0.54;
-          const bh = Math.max(8 * sc, maxBarH * c.frac * c.p);
-          const by = baseY - bh;
-          const gC = ctx.createLinearGradient(cx, by, cx, baseY);
-          gC.addColorStop(0, c.col); gC.addColorStop(1, `${c.col}44`);
-          box(cx - bw / 2, by, bw, bh, 8 * sc, gC, c.col, 1.5 * sc);
-
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.font = `900 ${(LAND ? 25 : 22) * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = c.col;
-          ctx.fillText(c.val, cx, by - 36 * sc);
-
-          box(cx - 42 * sc, by - 22 * sc, 84 * sc, 20 * sc, 10 * sc, `${c.col}26`, null);
-          ctx.font = `900 ${11.5 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = c.col;
-          ctx.fillText(c.tag, cx, by - 12 * sc);
-
-          ctx.font = `800 ${14 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#CBD5E1';
-          ctx.fillText(c.per, cx, baseY + 18 * sc);
-        });
-
-        // 自由现金流说明条
-        const fY = capY + capH + 18 * sc;
-        const fH = Math.min(92 * sc, panY + panH - fY - 22 * sc);
-        if (fH > 50 * sc) {
-          box(ix, fY, iw, fH, 14 * sc, 'rgba(15,23,42,0.88)', 'rgba(250,204,21,0.45)', 1.3 * sc);
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.font = `800 ${15 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#F1F5F9';
-          ctx.fillText('自由现金流表观 -691 亿', ix + 18 * sc, fY + fH * 0.34);
-          ctx.font = `700 ${13.5 * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#94A3B8';
-          ctx.fillText('主因大额算力采购预付款', ix + 18 * sc, fY + fH * 0.68);
-
-          const pillW2 = (LAND ? 210 : 216) * sc;
-          box(ix + iw - pillW2 - 14 * sc, fY + (fH - 42 * sc) / 2, pillW2, 42 * sc, 10 * sc, 'rgba(34,197,94,0.20)', '#22C55E', 1.4 * sc);
-          ctx.font = `900 ${15 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#4ADE80'; ctx.textAlign = 'center';
-          ctx.fillText('剔除预付款转正 +169 亿', ix + iw - pillW2 / 2 - 14 * sc, fY + fH / 2);
-        }
-        ctx.restore();
-      }
-
-      // ════════════════════════════════════════════════════════
-      // ACT 4 结语三步课程总结卡（24.45 - 29.00s）
-      // ════════════════════════════════════════════════════════
-      if (outroIn > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = outroIn;
-        const og = ctx.createRadialGradient(W / 2, stY + stH * 0.38, 30, W / 2, stY + stH * 0.5, stW * 0.72);
-        og.addColorStop(0, 'rgba(15,28,54,0.95)');
-        og.addColorStop(1, 'rgba(7,12,24,0.98)');
-        box(stX, stY, stW, stH, 18 * sc, og, 'rgba(56,189,248,0.40)', 1.5 * sc);
-
-        const cy0 = stY + stH * (LAND ? 0.16 : 0.12);
-        const pillW0 = 330 * sc;
-        box(W / 2 - pillW0 / 2, cy0 - 16 * sc, pillW0, 32 * sc, 16 * sc, 'rgba(56,189,248,0.16)', 'rgba(56,189,248,0.55)', 1.2 * sc);
-        ctx.font = `900 ${13 * sc}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = '#38BDF8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('COURSE TAKEAWAY · 一句话读懂腾讯 2026 Q3', W / 2, cy0);
-
-        ctx.font = `900 ${(LAND ? 46 : 42) * sc}px "Noto Sans SC", sans-serif`;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText('基本盘扎实，全力押注 AI 算力周期', W / 2, cy0 + (LAND ? 62 : 66) * sc);
-
-        const sums = [
-          { no: 'STEP 01 · 基本盘稳健', col: '#38BDF8', big: '¥2,073 亿', desc1: '营收 YoY +8%，毛利率 56%', desc2: '营销 +19% · 云服务飙升 +35%' },
-          { no: 'STEP 02 · 盈利未失速', col: '#F59E0B', big: '¥833 亿',   desc1: '剔除新 AI 产品投入后',     desc2: '核心 Non-IFRS 盈利反增 +8%' },
-          { no: 'STEP 03 · 算力强投入', col: '#FACC15', big: '¥814 亿',   desc1: '单季 CapEx 同比暴增 +527%', desc2: '剔除算力预付款 FCF +169 亿' },
-        ];
-        const sPad = (LAND ? 62 : 34) * sc;
-        const sGap = (LAND ? 22 : 18) * sc;
-        const sW = LAND ? (stW - sPad * 2 - sGap * 2) / 3 : (stW - sPad * 2);
-        const sH = (LAND ? 268 : 226) * sc;
-        const sY0 = cy0 + (LAND ? 124 : 132) * sc;
-
-        sums.forEach((sm, i) => {
-          const cp = eOutCubic(clamp((t - (24.65 + i * 0.25)) / 0.50, 0, 1));
-          if (cp <= 0.01) return;
-          const bob = Math.sin(t * 2.2 + i * 1.1) * 4 * sc * cp;
-          const sx = LAND ? stX + sPad + i * (sW + sGap) : stX + sPad;
-          const sy = (LAND ? sY0 : sY0 + i * (sH + sGap)) + (1 - cp) * 24 * sc + bob;
-          ctx.save();
-          ctx.globalAlpha = outroIn * cp;
-          box(sx, sy, sW, sH, 18 * sc, 'rgba(15,23,42,0.92)', `${sm.col}66`, 1.6 * sc);
-          ctx.fillStyle = sm.col;
-          rr(ctx, sx + 22 * sc, sy + 20 * sc, 52 * sc, 5 * sc, 3 * sc); ctx.fill();
-
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.font = `900 ${14 * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = sm.col;
-          ctx.fillText(sm.no, sx + 22 * sc, sy + 48 * sc);
-
-          ctx.font = `900 ${(LAND ? 46 : 44) * sc}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(sm.big, sx + 22 * sc, sy + sH * 0.48);
-
-          ctx.font = `700 ${(LAND ? 16 : 18) * sc}px "Noto Sans SC", sans-serif`;
-          ctx.fillStyle = '#CBD5E1';
-          ctx.fillText(sm.desc1, sx + 22 * sc, sy + sH * 0.74);
-          ctx.fillStyle = '#94A3B8';
-          ctx.fillText(sm.desc2, sx + 22 * sc, sy + sH * 0.87);
-          ctx.restore();
-        });
-
-        ctx.font = `700 ${13.5 * sc}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = '#94A3B8'; ctx.textAlign = 'center';
-        ctx.fillText('数据来源：腾讯控股有限公司（0700.HK）截至 2026 年 9 月 30 日止三季度业绩公布（全文 50 页提炼）', W / 2, stY + stH - 28 * sc);
-        ctx.restore();
-      }
-    }
-
-    // ── 底部高清课程字幕条 ──
-    const curLine = voLines.find(l => t >= l.t0 - 0.08 && t <= l.t1 + 0.14);
-    if (curLine) {
-      const aIn = eOutCubic(clamp((t - (curLine.t0 - 0.08)) / 0.16, 0, 1));
-      const aOut = 1 - clamp((t - (curLine.t1 - 0.04)) / 0.18, 0, 1);
-      const a = aIn * aOut;
-      if (a > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = a;
-        const fs = (LAND ? 24 : 26) * sc;
-        ctx.font = `800 ${fs}px "Noto Sans SC", sans-serif`;
-        const tw = ctx.measureText(curLine.text).width;
-        const bw = Math.min(W - 64 * sc, tw + 52 * sc);
-        const bh = (LAND ? 52 : 58) * sc;
-        const bx = (W - bw) / 2;
-        const by = H - (LAND ? 78 : 118) * sc;
-        box(bx, by, bw, bh, 12 * sc, 'rgba(8,14,26,0.90)', 'rgba(56,189,248,0.42)', 1.3 * sc);
-        ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(curLine.text, W / 2, by + bh / 2);
-        ctx.restore();
-      }
-    }
+    // ---------- 字幕 ----------
+    const q = cueAt(s.A, t); if (q && t < T4) { const z = LAND ? 54 : 62, y = LAND ? 1016 : 1762; ctx.font = `900 ${z}px ${F}`; const w = ctx.measureText(q.text).width; box(W / 2 - w / 2 - 40, y - z * .5 - (LAND ? 26 : 34), w + 80, z + (LAND ? 26 : 36), 16, INK); tx(q.text, W / 2, y + z * .3 - (LAND ? 7 : 8), z, '#fff', 'center'); }
   },
 });

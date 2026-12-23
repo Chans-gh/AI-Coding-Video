@@ -1,4 +1,4 @@
-# T 类：公共领域素材（48 种）
+# T 类：公共领域素材（51 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -546,16 +546,16 @@
 ![企业经营汇报](../images/T-029.jpg)
 
 ```text
-用「企业经营汇报」：采用 Bloomberg/发布会级深色毛玻璃与 CSS 3D 连续镜头调度，由模拟季度经营 CSV 驱动 4 幕平滑转场——巨型琥珀金营收数字钩子配左色条 KPI 玻璃卡、SVG 渐变季度柱状图与项目进度甘特双盘、3D 推近聚焦 Q3 毛利悬崖红框预警、下季三阶行动路线卡；配青水沉稳高管公开音色与广播级字幕。
+用「企业经营汇报」：黑色大厅里立着四面发光的大屏，地面映出倒影，镜头一口气从一面推到下一面，不切不叠化。四面屏依次放全年营收和四季柱、客户留存曲线、三季度毛利、下季度计划；每面只留一个铺满半屏的琥珀金大数字。毛利跌破时整面屏转红，写明少了几个百分点和原因。数字全部从季度经营 CSV 读，跟着旁白落定，最后拉回全景。
 ```
 
 - 内容类型：年度回顾和数据总结
 - 素材：数据
 - 技术类型：数据可视化 · 文稿转片
 - 适合：企业季度/年度经营总结、业务复盘简报、管理层汇报开场
-- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-029/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-029)
-- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="T-030"></a>
@@ -584,16 +584,16 @@
 ![软件功能发布录屏](../images/T-031.jpg)
 
 ```text
-用「软件功能发布录屏」：以 Apple/Linear 发布会级渐变大字开场，3D 透视俯仰飞入 Playwright 真实录制的高颜值 SaaS 演示工作台（含侧栏、火花折线卡与流光主按钮）；逐帧确定性播放录屏并随真实点击平滑推近 1.7 倍叠加矢量光标与双环涟漪，收尾退后虚化浮现双栏实测结果与明确能力边界。
+用「软件功能发布录屏」：先写一个能真操作的演示页面，用脚本点一遍并逐帧录成 2K 高清，桌面布局和手机布局各录一份，横竖版各用各的录屏，不裁切不放大。录屏做成一块悬在浅桃色影棚里的白色薄板，镜头只跟关键动作：导入、排序、找到最慢的一行、导出；最慢那行从屏幕里抬起来，导出的文件飞到镜头前。大字只说用户能得到什么，不写制作说明。
 ```
 
 - 内容类型：教程和录屏演示
 - 素材：录屏 · 数据
 - 技术类型：录屏增强 · 剪辑与字幕
 - 适合：SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-031/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-031)
-- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="T-032"></a>
@@ -622,16 +622,16 @@
 ![实物使用与对比测评](../images/T-033.jpg)
 
 ```text
-用「实物使用与对比测评」：以暗铝质感双机展台对峙开场，导入两款授权无标实物多视角图（轻薄笔记本与平板手写笔），通过 CSS 3D 镜头推拉依次呈现双机 3/4 视角展台、侧面激光卡尺实测厚度对照与微距工艺特写、CSV 驱动的五维客观参数对比表与胜出标记，收尾给出双栏适用人群与产品局限声明。
+用「实物使用与对比测评」：炭黑影棚里两台无标机器左右对峙，一边香槟金光，一边冰蓝光。先推到接口和转轴的微距，再把两台按同一比例画成厚度截面并标出毫米数；接着一张四行的大字参数表，两侧的条往中间对拉，每行标出占优的一边。参数从规格 CSV 读，照片只当道具图，不写「实测」。结尾两台回到台上，各给一句适合谁。
 ```
 
 - 内容类型：产品广告和带货
 - 素材：照片 · 数据
 - 技术类型：批注与前后对比 · 数据可视化
-- 适合：数码与消费品横评、同条件实测对比、客观选购指南
-- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 适合：数码与消费品横评、两款产品参数对比、选购指南
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-033/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-033)
-- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="T-034"></a>
@@ -755,16 +755,16 @@
 ![长访谈多主题切片短视频](../images/T-040.jpg)
 
 ```text
-用「长访谈多主题切片短视频」：基于一段 54 秒公共领域宇航员访谈长素材及其逐词时间轴与人脸追踪轨迹，顶部全景波形条标出三段完整保留上下文的主题切片（历史跨度 / 时代转折 / 开放协作），下方同步播放对应实拍原声片段并配实时双语高亮字幕与上下文完整性徽标，直观呈现「一次转录、多条不失真拆条」的播客与访谈生产方法。
+用「长访谈多主题切片短视频」：亮黄底上铺一条长胶片，画格取自访谈原片，波形印在片边。剪刀沿话题的起止点剪下三段，分别落进三台手机，讲到哪一段哪台就推近并播放该段原声，其余两台静音等待。三段字幕各用一种样式：逐词点亮的粗体、报纸标题条、手写贴纸，都带中英对照。每段保留整句话，人物画面只按人脸轨迹取景，不改动；结尾三台并排同时播放。
 ```
 
 - 内容类型：播客和访谈可视化
 - 素材：录像 · 数据
 - 技术类型：高光切片 · 自动改画幅 · 剪辑与字幕
 - 适合：播客与深度访谈矩阵拆条、创始人专访金句系列、发布会长录像多主题分发
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-040/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-040)
-- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[NASA](https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission)
 
 <a id="T-041"></a>
@@ -774,17 +774,17 @@
 ![PPT/PDF 课程转视频](../images/T-041.jpg)
 
 ```text
-用「PPT/PDF 课程转视频」：以 50 页真实港交所上市公司业绩公告（腾讯控股 2026 Q3 业绩公布，0700.HK）为例，先由脚本提炼 5 页核心财务与运营单页并导出精确表格行与段落像素坐标；代码层开场将多页文档以扑克扇形动态展开并重组为三步精读课程大纲，随后在双栏教学舞台中随新闻主播中文旁白逐页翻动、平滑微距缩放聚焦关键财务行，以正片叠底荧光笔涂抹和错峰红框标签精准划出原文依据，另一侧同步驱动分部营收增速柱图、剔除新 AI 投入后的 Non-IFRS 利润还原桥（含 P.03 Hy4/WorkBuddy 生态实锤卡）与单季资本开支 5 倍飙升柱图，结尾汇总三步课程笔记与出处标注。
+用「PPT/PDF 课程转视频」：把一份公开报告精读成三步课。开场从封面里扇形抽出三页，顶部放三步进度；之后左边是原页，镜头推到要讲的那几行，荧光笔正片叠底划出原文；右边是讲义，划到的数字飞过来画成图：时间轴和五次报警、装了用了剩了多少燃料的同比例柱子、余量还能烧几秒的长条。白底方格纸加钴蓝，竖版改成上原页下讲义。结尾三张总结卡各带一条原文。
 ```
 
 - 内容类型：企业培训和课件
-- 素材：照片 · 数据
+- 素材：照片
 - 技术类型：文稿转片 · 批注与前后对比 · 数据可视化
-- 适合：财报与研报 PDF 课程化精读、PPT 培训课件自动转讲解视频、长文档结构化拆解与企业内训
+- 适合：公开报告和论文精读、PPT 或 PDF 课件转讲解视频、长文档拆解与企业内训
 - 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-041/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-041)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
-- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+- 参考：[NASA《Apollo 11 Mission Report》](https://ntrs.nasa.gov/citations/19700008096)
 
 <a id="T-042"></a>
 
@@ -918,3 +918,60 @@
 - 样片代码：[samples/T-048/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-048)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E4-chili)
+
+<a id="T-049"></a>
+
+## T-049 立体纸楼年报
+
+![立体纸楼年报](../images/T-049.jpg)
+
+```text
+用「立体纸楼年报」：把一本摊开的纸质年报放在奶油色桌面上，四个季度的营收从印好的格子里长成四座纸楼，楼高按 CSV 里的数算，楼上亮灯的窗数等于留存率。镜头贴着书页走：先看全年最高的一座，再绕到毛利回落的那一季，楼角按跌幅切掉一块；下一季计划以朱红砖块补回缺口。宋体大标题印在纸上，字幕压在纸边，数字与旁白同时出现。
+```
+
+- 内容类型：年度回顾和数据总结
+- 素材：数据
+- 技术类型：数据可视化 · 文稿转片
+- 适合：年报和季报的开场短片、经营数据复盘、公益或机构年度总结
+- 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-049/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-049)
+- 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-050"></a>
+
+## T-050 三维实物动作对比
+
+![三维实物动作对比](../images/T-050.jpg)
+
+```text
+用「三维实物动作对比」：浅灰白摄影棚加信号橙，两台机器按规格表里的尺寸建模，开场先拍两个微距特写，再拉开并排登场。每个差别用一个动作证明：贴地侧看并叠上第二台比厚度，多个窗口从屏幕飞出看多任务，放上两台秤比重量，手写笔当场在平板上批注。规格从表格读，超大黑体数字直接立在机器旁边，结尾给两句谁该选哪台。
+```
+
+- 内容类型：产品广告和带货
+- 素材：数据
+- 技术类型：批注与前后对比 · 数据可视化
+- 适合：数码与消费品横评、两款产品逐项对比、新品卖点演示
+- 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-050/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-050)
+- 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
+- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="T-051"></a>
+
+## T-051 原页长出图表的一镜讲解
+
+![原页长出图表的一镜讲解](../images/T-051.jpg)
+
+```text
+用「原页长出图表的一镜讲解」：把公开报告的原页放在桌面上，不重排不改写。镜头一次不断地从封面移到时间表、燃料表和结论页，先用荧光笔划出原文所在的一行，再让这些数字从纸面立起来长成图表：下降过程的时间轴与五次报警、燃料装了多少用了多少、还能悬停几秒。每个数字能在同一画面里找到出处行，角上写报告名和页码。
+```
+
+- 内容类型：企业培训和课件
+- 素材：照片
+- 技术类型：文稿转片 · 批注与前后对比 · 数据可视化
+- 适合：公开报告和论文精读、档案与史料讲解、长文档里的关键数字拆解
+- 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-051/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-051)
+- 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
+- 参考：[NASA《Apollo 11 Mission Report》](https://ntrs.nasa.gov/citations/19700008096)

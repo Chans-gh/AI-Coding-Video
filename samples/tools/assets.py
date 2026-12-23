@@ -525,11 +525,14 @@ def _record_py(job, work):
 def record(sid, item):
     """item["record"] = {"page": 相对样片目录的 HTML, "size": [宽, 高], "steps": [[动作, 参数…], …]}
     动作：wait 秒 / move 选择器 [秒] / click 选择器 [秒]（先移过去再点）/ scroll 选择器 [留出的像素] [秒]（平滑滚到它）/ key 按键。
+    另可写 "scale": 2（像素倍率）改为逐帧录制：时钟由脚本推进，不掉帧、文字清晰，不支持 scroll，页面动画须走 requestAnimationFrame。
     交给 tools/record.js（Node 版 Playwright）去录，缺失 Node playwright 时退回 Python 版；返回 (原始 webm, 鼠标轨迹 [[秒, x, y, 是否按下], …])，坐标是 0–1，画面里由 scene.js 重画鼠标"""
     spec = item["record"]
     work = OUT / "rec" / sid
     shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
     job = {"url": (SAMPLES / sid / spec["page"]).resolve().as_uri(), "size": spec.get("size", [1280, 720]), "steps": spec["steps"]}
+    if spec.get("scale"):
+        job["scale"] = spec["scale"]                    # 逐帧高清录制，见 record.js
     (work / "spec.json").write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
     r = subprocess.run(["node", str(Path(__file__).with_name("record.js")), str(work / "spec.json"), str(work)],
                        cwd=SAMPLES, capture_output=True, text=True)
@@ -537,7 +540,7 @@ def record(sid, item):
         if "Cannot find module 'playwright'" in r.stderr:
             return _record_py(job, work)
         raise RuntimeError("录屏失败：" + (r.stderr.strip().splitlines() or ["?"])[-1])
-    return work / "video.webm", json.loads((work / "track.json").read_text())
+    return work / ("video.mkv" if spec.get("scale") else "video.webm"), json.loads((work / "track.json").read_text())
 
 
 # ---------- 主流程 ----------

@@ -1,308 +1,89 @@
-// T-033 实物使用与对比测评：暗铝双机展台对峙，导入无标轻薄本与平板手写笔多视角去底图与微距图，通过 CSS 3D 镜头推拉呈现展台对峙、激光卡尺厚度实测、CSV 客观五维横评与双栏适用人群/局限建议
-// 素材：照片（维护者自有实物多视角图）；数据（同条件模拟实测参数）；旁白（青水精英青年公开音色）；配乐 CC0
+// T-033 实物使用与对比测评：暗场影棚里两台设备左右对峙，微距图压着等比例的厚度截面，四行参数从中线向两侧拉开，赢的一侧亮灯，最后各给一句该选谁
+// 素材：照片（两台无标道具的多视角图和微距图）；数据（参数 CSV）；旁白；配乐 CC0
 scene({
   id: 'T-033',
   name: '实物使用与对比测评',
-  dur: 15,
-  still: 5.4,
-  dom: true,
-  fonts: ['Noto Sans SC', 'JetBrains Mono'],
+  dur: 14.4,
+  still: 9.0,
+  fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 60px 'Bebas Neue'"],
+  text: '移动办公选轻薄本还是平板加手写笔同条件对比厚度毫米强在多窗口与续航胜在便携手绘批注按场景不盲选原生桌面受限分屏低延迟压感需外接重量久坐干活随身带画小时克',
 
   async init() {
-    const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const specs = parseCSV(await loadText('compare_specs.csv'));
-
-    STAGE.innerHTML = '';
-    STAGE.style.background = 'radial-gradient(circle at 22% 35%, #231d19 0%, #0d1118 46%, #070a10 100%)';
-    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
-    STAGE.style.color = '#f8fafc';
-    STAGE.style.overflow = 'hidden';
-
-    // 左右双色影棚氛围光（左香槟暖金 / 右冷灰冰蓝）
-    const glowL = el('div', {
-      style: {
-        position: 'absolute', left: '-10%', top: '10%', width: '55%', height: '80%', pointerEvents: 'none',
-        background: 'radial-gradient(circle, rgba(217,170,115,0.18) 0%, transparent 65%)',
-      },
-    });
-    const glowR = el('div', {
-      style: {
-        position: 'absolute', right: '-10%', top: '10%', width: '55%', height: '80%', pointerEvents: 'none',
-        background: 'radial-gradient(circle, rgba(56,189,248,0.16) 0%, transparent 65%)',
-      },
-    });
-
-    const padX = (LAND ? 72 : 42) * sc;
-    const topBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 36 : 62) * sc}px`,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: '30',
-      },
-    });
-    const hLeft = el('div', {}, topBar);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#d4a373', letterSpacing: '0.12em', fontWeight: '700' } }, hLeft, 'HARDWARE COMPARISON · SAME-CONDITION BENCH');
-    el('div', { style: { fontSize: `${(LAND ? 34 : 34) * sc}px`, fontWeight: '900', marginTop: `${3 * sc}px` } }, hLeft, '轻薄本 vs 平板+手写笔 · 实物横评');
-
-    const phaseTag = el('div', {
-      style: {
-        padding: `${7 * sc}px ${16 * sc}px`, borderRadius: '999px',
-        background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#e2e8f0', fontWeight: '700',
-      },
-    }, topBar, '01 / 04 · 外观对峙');
-
-    // 3D 摄像机舞台
-    const vp = el('div', { style: { position: 'absolute', inset: '0', perspective: `${1500 * sc}px` } });
-    const cam = el('div', { style: { position: 'absolute', inset: '0', transformStyle: 'preserve-3d' } }, vp);
-    const stageTop = (LAND ? 132 : 182) * sc;
-    const stageBot = (LAND ? 124 : 194) * sc;
-    const mkL = () => el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${stageTop}px`, bottom: `${stageBot}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'center',
-      },
-    }, cam);
-
-    // ================= 1. 双机 3D 展台对峙 =================
-    const L1 = mkL();
-    const vsGrid = el('div', {
-      style: {
-        position: 'relative', display: 'grid', gridTemplateColumns: LAND ? '1fr 1fr' : '1fr',
-        gap: `${26 * sc}px`, height: '100%', alignItems: 'center',
-      },
-    }, L1);
-    const mkStageCard = (title, sub, imgFile, accent, tag) => {
-      const c = el('div', {
-        style: {
-          height: '100%', borderRadius: `${24 * sc}px`, padding: `${28 * sc}px`,
-          background: 'linear-gradient(160deg, rgba(22,27,38,0.92), rgba(11,14,22,0.88))',
-          border: `1.5px solid ${accent}44`, boxShadow: `0 ${30 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
-          display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center',
-          position: 'relative', overflow: 'hidden',
-        },
-      }, vsGrid);
-      const top = el('div', { style: { width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, c);
-      el('div', { style: { fontSize: `${26 * sc}px`, fontWeight: '900', color: '#f8fafc' } }, top, title);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${15 * sc}px`, color: accent, padding: `${4 * sc}px ${12 * sc}px`, borderRadius: '999px', background: `${accent}1c`, border: `1px solid ${accent}55`, fontWeight: '700' } }, top, tag);
-      const img = el('img', {
-        src: asset(imgFile),
-        style: {
-          maxWidth: '82%', maxHeight: LAND ? '68%' : '58%', objectFit: 'contain',
-          filter: `drop-shadow(0 ${28 * sc}px ${36 * sc}px rgba(0,0,0,0.75))`,
-        },
-      }, c);
-      el('div', { style: { fontSize: `${19 * sc}px`, color: '#cbd5e1', fontWeight: '600' } }, c, sub);
-      return { c, img };
-    };
-    const pLap = mkStageCard('轻薄金属本 Pro', '1,240 g · 11.3 mm · 14.5 h 续航', 'laptop_34.png', '#e5b887', 'A · LAPTOP');
-    const pTab = mkStageCard('平板 + 压感手写笔', '615 g · 5.3 mm · 10.2 h 续航', 'tablet_front.png', '#38bdf8', 'B · TABLET');
-    const vsBadge = el('div', {
-      style: {
-        position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
-        width: `${76 * sc}px`, height: `${76 * sc}px`, borderRadius: '50%',
-        background: 'linear-gradient(135deg, #f8fafc, #94a3b8)', color: '#090d16',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${28 * sc}px`, fontWeight: '900',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        boxShadow: `0 0 0 ${6 * sc}px #0b0e14, 0 ${16 * sc}px ${40 * sc}px rgba(0,0,0,0.75)`, zIndex: '10',
-      },
-    }, vsGrid, 'VS');
-
-    // ================= 2. 侧面激光卡尺厚度实测 + 微距工艺特写 =================
-    const L2 = mkL();
-    const detGrid = el('div', {
-      style: {
-        display: 'grid', gridTemplateColumns: LAND ? '1fr 1fr' : '1fr', gap: `${24 * sc}px`, height: '100%',
-      },
-    }, L2);
-    const mkDetailCol = (name, sideFile, macroFile, mmTxt, ratioPct, accent) => {
-      const col = el('div', {
-        style: {
-          borderRadius: `${22 * sc}px`, background: 'rgba(16,20,30,0.92)',
-          border: `1.5px solid ${accent}44`, padding: `${22 * sc}px`,
-          display: 'grid', gridTemplateRows: 'auto minmax(0, 1fr) minmax(0, 1.15fr)', gap: `${14 * sc}px`,
-          boxShadow: `0 ${26 * sc}px ${70 * sc}px rgba(0,0,0,0.55)`, overflow: 'hidden', minHeight: '0',
-        },
-      }, detGrid);
-      const hdr = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' } }, col);
-      el('div', { style: { fontSize: `${24 * sc}px`, fontWeight: '900' } }, hdr, name);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${28 * sc}px`, fontWeight: '800', color: accent } }, hdr, mmTxt);
-
-      // 侧面轮廓 + 激光卡尺线
-      const sideBox = el('div', {
-        style: {
-          position: 'relative', borderRadius: `${14 * sc}px`, background: 'rgba(255,255,255,0.04)',
-          border: '1px solid rgba(148,163,184,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: `${14 * sc}px`, overflow: 'hidden', minHeight: '0',
-        },
-      }, col);
-      el('img', { src: asset(sideFile), style: { maxWidth: '84%', maxHeight: '78%', objectFit: 'contain', filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.7))' } }, sideBox);
-      const calBar = el('div', {
-        style: {
-          position: 'absolute', left: `${18 * sc}px`, bottom: `${12 * sc}px`, right: `${18 * sc}px`,
-          height: `${6 * sc}px`, background: 'rgba(148,163,184,0.2)', borderRadius: '99px', overflow: 'hidden',
-        },
-      }, sideBox);
-      const calFill = el('div', { style: { height: '100%', width: '0%', background: accent, borderRadius: '99px' } }, calBar);
-
-      // 微距特写
-      const macBox = el('div', {
-        style: {
-          position: 'relative', borderRadius: `${14 * sc}px`, overflow: 'hidden',
-          border: `1px solid ${accent}44`, minHeight: '0',
-        },
-      }, col);
-      const macImg = el('img', { src: asset(macroFile), style: { width: '100%', height: '100%', objectFit: 'cover' } }, macBox);
-      el('div', {
-        style: {
-          position: 'absolute', left: `${14 * sc}px`, bottom: `${12 * sc}px`,
-          padding: `${5 * sc}px ${12 * sc}px`, borderRadius: `${8 * sc}px`,
-          background: 'rgba(7,10,16,0.82)', fontFamily: '"JetBrains Mono", monospace',
-          fontSize: `${14 * sc}px`, color: '#e2e8f0',
-        },
-      }, macBox, 'MACRO · 机身与接口工艺微距');
-      return { calFill, macImg, ratioPct };
-    };
-    const dLap = mkDetailCol('轻薄本 · 实测厚度', 'laptop_side.png', 'laptop_macro.jpg', '11.3 mm', 100, '#e5b887');
-    const dTab = mkDetailCol('平板+笔 · 实测厚度', 'tablet_side.png', 'tablet_macro.jpg', '5.3 mm (-53%)', 47, '#38bdf8');
-
-    // ================= 3. CSV 驱动客观六维对比表 =================
-    const L3 = mkL();
-    const specCard = el('div', {
-      style: {
-        borderRadius: `${22 * sc}px`, background: 'rgba(16,20,30,0.94)',
-        border: '1px solid rgba(148,163,184,0.22)', padding: `${28 * sc}px ${32 * sc}px`,
-        boxShadow: `0 ${30 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
-        display: 'flex', flexDirection: 'column', gap: `${14 * sc}px`,
-      },
-    }, L3);
-    const shdr = el('div', { style: { display: 'grid', gridTemplateColumns: '1.1fr 1.1fr 1.1fr 1.2fr', paddingBottom: `${10 * sc}px`, borderBottom: '1px solid rgba(148,163,184,0.2)', fontSize: `${17 * sc}px`, color: '#94a3b8', fontWeight: '700' } }, specCard);
-    ['测评维度', '轻薄金属本', '平板 + 手写笔', '同条件测试说明'].forEach(t => el('div', {}, shdr, t));
-
-    const specRows = specs.map(r => {
-      const row = el('div', {
-        style: {
-          display: 'grid', gridTemplateColumns: '1.1fr 1.1fr 1.1fr 1.2fr', alignItems: 'center',
-          padding: `${13 * sc}px ${14 * sc}px`, borderRadius: `${12 * sc}px`,
-          background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(148,163,184,0.1)',
-          opacity: '0',
-        },
-      }, specCard);
-      el('div', { style: { fontSize: `${20 * sc}px`, fontWeight: '800', color: '#f8fafc' } }, row, r.metric);
-      const lapWin = r.winner === 'laptop';
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, fontWeight: lapWin ? '800' : '500', color: lapWin ? '#fcd34d' : '#94a3b8' } }, row, `${lapWin ? '✓ ' : ''}${r.laptop}`);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, fontWeight: !lapWin ? '800' : '500', color: !lapWin ? '#38bdf8' : '#94a3b8' } }, row, `${!lapWin ? '✓ ' : ''}${r.tablet}`);
-      el('div', { style: { fontSize: `${16 * sc}px`, color: '#cbd5e1' } }, row, r.note);
-      return row;
-    });
-
-    // ================= 4. 双栏适用人群与局限建议卡 =================
-    const L4 = mkL();
-    const verdGrid = el('div', {
-      style: { display: 'grid', gridTemplateColumns: LAND ? '1fr 1fr' : '1fr', gap: `${24 * sc}px` },
-    }, L4);
-    const mkVerd = (title, accent, fitList, limTxt) => {
-      const c = el('div', {
-        style: {
-          borderRadius: `${22 * sc}px`, padding: `${30 * sc}px`,
-          background: 'linear-gradient(180deg, rgba(22,27,38,0.95), rgba(12,16,24,0.92))',
-          border: `1.5px solid ${accent}66`, boxShadow: `0 ${28 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
-        },
-      }, verdGrid);
-      el('div', { style: { fontSize: `${28 * sc}px`, fontWeight: '900', color: accent } }, c, title);
-      fitList.forEach(f => el('div', { style: { fontSize: `${21 * sc}px`, color: '#f1f5f9', marginTop: `${14 * sc}px`, fontWeight: '600' } }, c, `✓ ${f}`));
-      el('div', {
-        style: {
-          marginTop: `${22 * sc}px`, padding: `${12 * sc}px ${16 * sc}px`, borderRadius: `${10 * sc}px`,
-          background: 'rgba(244,63,94,0.14)', border: '1px solid rgba(244,63,94,0.4)',
-          fontSize: `${18 * sc}px`, color: '#fecdd3', fontWeight: '600',
-        },
-      }, c, `局限提示：${limTxt}`);
-      return c;
-    };
-    const vLap = mkVerd('选轻薄本 Pro · 生产力优先', '#fcd34d', ['重度代码编译、多窗口办公与双外接屏', '14.5 小时本地长续航，无需外配键盘套'], '整机 1,240 g，手持阅览与手绘批注不如平板灵活');
-    const vTab = mkVerd('选平板 + 手写笔 · 轻便创作', '#38bdf8', ['5.3 mm 超薄与 615 g 极轻随身携带', '低延迟压感笔，开箱适合手绘、PDF 批注'], '多任务桌面生态与物理接口受限，加键盘后重量接近轻薄本');
-
-    // 字幕与署名
-    const subWrap = el('div', {
-      style: { position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 28 : 66) * sc}px`, display: 'flex', justifyContent: 'center', zIndex: '40' },
-    });
-    const subPill = el('div', {
-      style: {
-        padding: `${11 * sc}px ${26 * sc}px`, borderRadius: `${12 * sc}px`,
-        background: 'rgba(7,10,16,0.88)', border: '1px solid rgba(148,163,184,0.24)',
-        fontSize: `${(LAND ? 29 : 33) * sc}px`, fontWeight: '700', color: '#f8fafc', textAlign: 'center',
-      },
-    }, subWrap);
-    el('div', { style: { position: 'absolute', right: `${24 * sc}px`, bottom: `${10 * sc}px`, fontSize: `${14 * sc}px`, color: 'rgba(148,163,184,0.6)' } }, STAGE, credits(A));
-
-    return { A, sc, glowL, glowR, cam, phaseTag, L1, L2, L3, L4, pLap, pTab, vsBadge, dLap, dTab, specRows, vLap, vTab, subPill };
+    const A = await loadAssets(), rows = parseCSV(await loadText('compare_specs.csv')), I = {};
+    for (const [k, f] of [['lap', 'laptop_34.png'], ['tab', 'tablet_front.png'], ['lm', 'laptop_macro.jpg'], ['tm', 'tablet_macro.jpg']]) I[k] = await loadImage(f);
+    // 地面倒影用的翻转图：越往下越淡
+    const flip = im => { const c = mk(im.width, im.height), g = c.getContext('2d'); g.translate(0, im.height); g.scale(1, -1); g.drawImage(im, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in'; const l = g.createLinearGradient(0, 0, 0, im.height * .5); l.addColorStop(0, 'rgba(0,0,0,.42)'); l.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = l; g.fillRect(0, 0, im.width, im.height); return c; };
+    const grain = mk(256, 256), g = grain.getContext('2d'), d = g.createImageData(256, 256), R = mulberry32(7); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = R() * 255; d.data[i + 3] = 13; } g.putImageData(d, 0, 0);
+    return { A, I, rl: flip(I.lap), rt: flip(I.tab), grain, v: k => rows.find(r => r.metric.includes(k)) };
   },
 
   draw(ctx, t, s) {
-    const { sc, glowL, glowR, cam, phaseTag, L1, L2, L3, L4, pLap, pTab, vsBadge, dLap, dTab, specRows, vLap, vTab, subPill } = s;
-
-    glowL.style.transform = `translate3d(${Math.sin(t * 0.6) * 34 * sc}px, ${Math.cos(t * 0.5) * 20 * sc}px, 0)`;
-    glowR.style.transform = `translate3d(${-Math.sin(t * 0.6) * 34 * sc}px, ${-Math.cos(t * 0.5) * 20 * sc}px, 0)`;
-
-    const cs = keyAt([
-      [0.0,  { s: 1.06, rx: 5.0, ry: -3.0 }],
-      [3.5,  { s: 1.00, rx: 0.0, ry: 1.0 }],
-      [4.4,  { s: 1.04, rx: 2.5, ry: -2.0 }],
-      [7.4,  { s: 1.00, rx: 0.0, ry: 0.5 }],
-      [8.2,  { s: 1.03, rx: 1.8, ry: 1.5 }],
-      [11.4, { s: 1.00, rx: 0.0, ry: -0.8 }],
-      [12.2, { s: 1.04, rx: 2.0, ry: 0.8 }],
-      [15.0, { s: 1.00, rx: 0.0, ry: 0.0 }],
-    ], t);
-    cam.style.transform = `scale(${cs.s}) rotateX(${cs.rx}deg) rotateY(${cs.ry}deg)`;
-
-    const vis = (a, b, c, d) => eOutCubic(inv(a, b, t)) * (1 - smooth(c, d, t));
-    const v1 = vis(0.0, 0.55, 3.5, 4.1);
-    const v2 = vis(3.6, 4.2, 7.3, 7.9);
-    const v3 = vis(7.4, 8.0, 11.3, 11.9);
-    const v4 = eOutCubic(inv(11.4, 12.1, t));
-
-    [L1, L2, L3, L4].forEach((L, idx) => {
-      const v = [v1, v2, v3, v4][idx];
-      L.style.opacity = v.toFixed(3);
-      L.style.transform = `translate3d(0, ${(1 - v) * 30 * sc}px, 0)`;
-    });
-
-    const act = t < 3.8 ? 0 : t < 7.6 ? 1 : t < 11.6 ? 2 : 3;
-    phaseTag.textContent = ['01 / 04 · 外观对峙', '02 / 04 · 厚度与微距', '03 / 04 · 客观参数表', '04 / 04 · 选购建议与局限'][act];
-
-    // 1. 实物悬浮微动
-    const bob = Math.sin(t * 2.4) * 9 * sc;
-    pLap.img.style.transform = `translate3d(0, ${bob}px, 0) scale(${lerp(0.92, 1.0, eOutCubic(inv(0, 1.0, t)))})`;
-    pTab.img.style.transform = `translate3d(0, ${-bob}px, 0) scale(${lerp(0.92, 1.0, eOutCubic(inv(0.15, 1.15, t)))})`;
-    const vsP = eOutBack(inv(0.35, 0.95, t), 1.5);
-    vsBadge.style.transform = `translate(-50%,-50%) scale(${clamp(vsP)})`;
-
-    // 2. 卡尺厚度进度与微距缓慢推镜
-    const p2 = eOutCubic(inv(4.0, 5.4, t));
-    dLap.calFill.style.width = `${dLap.ratioPct * p2}%`;
-    dTab.calFill.style.width = `${dTab.ratioPct * p2}%`;
-    const mz = lerp(1.0, 1.14, clamp(inv(3.8, 7.6, t)));
-    dLap.macImg.style.transform = `scale(${mz.toFixed(4)})`;
-    dTab.macImg.style.transform = `scale(${mz.toFixed(4)})`;
-
-    // 3. 参数表逐行滑入
-    specRows.forEach((r, i) => {
-      const rp = eOutCubic(inv(7.7 + i * 0.22, 8.35 + i * 0.22, t));
-      r.style.opacity = rp.toFixed(3);
-      r.style.transform = `translate3d(${(1 - rp) * 32 * sc}px, 0, 0)`;
-    });
-
-    // 4. 双栏建议卡入场
-    const vp1 = eOutBack(inv(11.6, 12.4, t), 1.15);
-    const vp2 = eOutBack(inv(11.85, 12.65, t), 1.15);
-    vLap.style.transform = `translate3d(${(1 - clamp(vp1)) * -36 * sc}px, 0, 0)`;
-    vTab.style.transform = `translate3d(${(1 - clamp(vp2)) * 36 * sc}px, 0, 0)`;
-
-    const cue = cueAt(s.A, t);
-    subPill.style.opacity = cue ? '1' : '0';
-    if (cue) subPill.textContent = cue.text;
+    const { I } = s, F = "'Noto Sans SC'", N = "'Bebas Neue'", GOLD = '#E9B98A', ICE = '#8FC9F5', WHITE = '#F7F2EC', MUTE = '#8E857E';
+    const T1 = 3.45, T2 = 6.72, T3 = 9.12, T4 = 11.38;
+    const mac = eInOutCubic(inv(T1 - .3, T1 + .35, t)) * (1 - eInOutCubic(inv(T2 - .3, T2 + .3, t))), tab = eInOutCubic(inv(T2 - .1, T2 + .55, t)) * (1 - eInOutCubic(inv(T4 - .38, T4 + .1, t))), fin = eInOutCubic(inv(T4 - .05, T4 + .6, t)), gone = 1 - inv(T4 - .4, T4 - .15, t);
+    const winL = smooth(T2 + .3, T2 + .8, t) * (1 - smooth(T3 - .1, T3 + .3, t)), winT = smooth(T3 + .1, T3 + .6, t) * (1 - smooth(T4 - .1, T4 + .3, t));
+    const txt = (q, x, y, z, c = WHITE, al = 'center', f = F, w = 900) => { ctx.font = `${w} ${z}px ${f}`; ctx.fillStyle = c; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; ctx.fillText(q, x, y); return ctx.measureText(q).width; };
+    const pop = (a, fn, d = .4) => { const p = eOutCubic(inv(a, a + d, t)); if (p > 0) { ctx.save(); ctx.globalAlpha *= p; ctx.translate(0, (1 - p) * 26); fn(p); ctx.restore(); } };
+    // ---------- 影棚：炭黑墙、左右两盏色光、地面 ----------
+    ctx.fillStyle = '#12100F'; ctx.fillRect(0, 0, W, H);
+    const FLOOR = LAND ? 800 : 0, lamp = (x, y, r, c, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(c, a)); g.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+    const gl = .42 + .22 * winL - .2 * winT, gt = .36 + .24 * winT - .18 * winL;
+    if (LAND) { lamp(430, 420, 760, [214, 140, 82], gl); lamp(1490, 420, 760, [74, 134, 190], gt); } else { const q = tab; lamp(lerp(540, 270, q), lerp(560, 380, q), 700, [214, 140, 82], gl); lamp(lerp(540, 810, q), lerp(1290, 380, q), 700, [74, 134, 190], gt); }
+    // ---------- 两台设备 ----------
+    const dev = (im, rf, x, base, w, a, br) => { const h = w * im.height / im.width; ctx.save(); ctx.globalAlpha = a; ctx.imageSmoothingQuality = 'high'; const sh = ctx.createRadialGradient(x, 0, 0, x, 0, w * .52); sh.addColorStop(0, 'rgba(0,0,0,.75)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); ctx.save(); ctx.translate(0, base); ctx.scale(1, .13); ctx.fillStyle = sh; ctx.fillRect(x - w, -w, w * 2, w * 2); ctx.restore(); ctx.drawImage(rf, x - w / 2, base - h * .035, w, h); ctx.filter = `brightness(${br})`; ctx.drawImage(im, x - w / 2, base - h, w, h); ctx.restore(); };
+    const e0 = eOutExpo(inv(0, 1, t)), e1 = eOutExpo(inv(.12, 1.1, t)), dr = Math.sin(t * .5) * 8, bL = 1.28 + .2 * winL - .5 * winT, bT = 1.5 + .35 * winT - .6 * winL, da = 1 - mac;
+    if (da > .01) {
+      if (LAND) {
+        const lx = lerp(lerp(490, 285, tab), 480, fin), ly = lerp(lerp(810, 700, tab), 830, fin), lw = lerp(lerp(740, 510, tab), 660, fin), rx = lerp(lerp(1430, 1630, tab), 1450, fin), rw = lerp(lerp(620, 450, tab), 520, fin), ry = lerp(lerp(810, 700, tab), 830, fin);
+        dev(I.lap, s.rl, lx - (1 - e0) * 500 + dr, ly, lw * (1 + winL * .05), da, bL); dev(I.tab, s.rt, rx + (1 - e1) * 500 - dr, ry, rw * (1 + winT * .05), da, bT);
+      } else {
+        const lx = lerp(lerp(560, 275, tab), 600, fin), ly = lerp(lerp(920, 640, tab), 880, fin), lw = lerp(lerp(760, 490, tab), 640, fin), rx = lerp(lerp(500, 815, tab), 790, fin), ry = lerp(lerp(1500, 640, tab), 1610, fin), rw = lerp(lerp(540, 420, tab), 490, fin);
+        dev(I.lap, s.rl, lx - (1 - e0) * 700 + dr, ly, lw * (1 + winL * .05), da, bL); dev(I.tab, s.rt, rx + (1 - e1) * 700 - dr, ry, rw * (1 + winT * .05), da, bT);
+      }
+    }
+    // ---------- 一：对峙 ----------
+    const o0 = 1 - eInCubic(inv(T1 - .4, T1 - .1, t));
+    if (o0 > 0) { ctx.save(); ctx.globalAlpha = o0;
+      if (LAND) { txt('轻薄本', 470, 150, 104, GOLD); txt('平板 + 手写笔', 1430, 150, 104, ICE); pop(.45, p => { ctx.save(); ctx.translate(965, 520); ctx.scale(lerp(1.8, 1, p), lerp(1.8, 1, p)); txt('VS', 0, 60, 190, WHITE, 'center', N, 400); ctx.restore(); }); }
+      else { txt('轻薄本', 70, 210, 130, GOLD, 'left'); txt('平板 + 手写笔', 1010, 1610, 116, ICE, 'right'); pop(.45, p => { ctx.save(); ctx.translate(880, 900); ctx.scale(lerp(1.8, 1, p), lerp(1.8, 1, p)); txt('VS', 0, 60, 200, WHITE, 'center', N, 400); ctx.restore(); }); }
+      ctx.restore(); }
+    // ---------- 二：微距 + 等比例厚度 ----------
+    if (mac > .001) {
+      const pane = (k, im, x, y, w, h, spec, name, col) => {
+        const off = (k ? 1 : -1) * (1 - mac), z = 1.03 + (t - T1) * .02; ctx.save(); ctx.translate(LAND ? 0 : off * W, LAND ? off * H : 0); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+        ctx.fillStyle = '#12100F'; ctx.fillRect(x, y, w, h); const ih = LAND ? h * .72 : h * .66, q = Math.max(w, ih) * z; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, ih); ctx.clip(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, x + (w - q) * (k ? .2 : .3), y + (ih - q) * (k ? .15 : .35), q, q); ctx.restore(); ctx.fillStyle = k ? 'rgba(20,34,48,.22)' : 'rgba(48,28,12,.22)'; ctx.fillRect(x, y, w, ih);
+        const g = ctx.createLinearGradient(0, y + ih * .42, 0, y + ih); g.addColorStop(0, 'rgba(18,16,15,0)'); g.addColorStop(1, '#12100F'); ctx.fillStyle = g; ctx.fillRect(x, y + ih * .42, w, ih * .58 + 2);
+        // 截面：1 毫米画成同样多的像素，两边可以直接比
+        const mm = LAND ? 13.5 : 14.5, th = spec * mm, by = y + (LAND ? 930 : 838), bw = w - (LAND ? 160 : 140), grow = eOutCubic(inv(T1 + .25 + k * .25, T1 + .95 + k * .25, t)), bx = x + (LAND ? 80 : 70);
+        const m = ctx.createLinearGradient(0, by - th, 0, by); m.addColorStop(0, '#FFF6EC'); m.addColorStop(.16, col); m.addColorStop(1, k ? '#33536D' : '#7A5535'); ctx.fillStyle = m; rr(ctx, bx, by - th, bw * grow, th, Math.min(26, th * .3)); ctx.fill();
+        ctx.fillStyle = WHITE; ctx.fillRect(bx, by - th - 14, bw * grow, 3); ctx.fillRect(bx, by + 11, bw * grow, 3);
+        pop(T1 + .45 + k * .25, () => { const y0 = by - 13.5 * 11.3 - (LAND ? 50 : 44); const ww = txt(spec.toFixed(1), bx - 6, y0, LAND ? 260 : 270, WHITE, 'left', N, 400); txt('mm', bx + ww + 14, y0, 62, col, 'left'); txt(name, x + w - (LAND ? 80 : 70), y0, 72, col, 'right'); });
+        ctx.restore();
+      };
+      const th = s.v('厚度');
+      if (LAND) { pane(0, I.lm, 0, 0, 957, H, th.laptop_val, '轻薄本', GOLD); pane(1, I.tm, 963, 0, 957, H, th.tablet_val, '平板', ICE); } else { pane(0, I.lm, 0, 0, W, 867, th.laptop_val, '轻薄本', GOLD); pane(1, I.tm, 0, 873, W, 867, th.tablet_val, '平板', ICE); ctx.save(); ctx.globalAlpha = mac; ctx.fillStyle = '#12100F'; ctx.fillRect(0, 1740, W, 180); ctx.restore(); }
+    }
+    // ---------- 三：四行参数，从中线往两边拉开 ----------
+    if (tab > .001) {
+      ctx.save(); ctx.globalAlpha = tab * gone; const b = s.v('续航'), w = s.v('重量');
+      const R = [['多窗口', '原生桌面', '受限分屏', 1, .55, 0, T2 + .1], ['续航', b.laptop_val + ' h', b.tablet_val + ' h', 1, b.tablet_val / b.laptop_val, 0, T2 + 1.15], ['重量', '1,240 g', w.tablet_val + ' g', 1, w.tablet_val / w.laptop_val, 1, T3 + .1], ['手绘批注', '需外接板', '压感手写笔', .45, 1, 1, T3 + 1.05]];
+      const cx = W / 2, hw = LAND ? 370 : 470, y0 = LAND ? 150 : 800, dy = LAND ? 188 : 205;
+      R.forEach((q, i) => { ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(cx - hw, y0 + i * dy + 20, hw * 2, LAND ? 74 : 84); });
+      R.forEach(([n, a, c, va, vc, win, at], i) => pop(at, () => { const y = y0 + i * dy, g = eOutCubic(inv(at + .1, at + .75, t)), hN = LAND ? 74 : 84, on = smooth(at + .35, at + .65, t);
+        txt(n, cx, y, LAND ? 50 : 56, WHITE); const yb = y + 20; ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(cx - hw, yb, hw * 2, hN);
+        const cl = win ? `rgba(233,185,138,${lerp(.75, .28, on)})` : GOLD, cr = win ? ICE : `rgba(143,201,245,${lerp(.75, .28, on)})`; ctx.fillStyle = cl; ctx.fillRect(cx - 3 - (hw - 3) * va * g, yb, (hw - 3) * va * g, hN); ctx.fillStyle = cr; ctx.fillRect(cx + 3, yb, (hw - 3) * vc * g, hN);
+        const f = q => /^[\d,.]+ \w$/.test(q), put = (q, x, al, dark) => { const col = dark ? '#17120E' : WHITE, z = LAND ? 70 : 80, Y = yb + hN * .84; if (!f(q)) return txt(q, x, yb + hN * .72, LAND ? 44 : 48, col, al); const [v, u] = q.split(' '); ctx.font = `400 ${z}px ${N}`; const wv = ctx.measureText(v).width; ctx.font = `900 ${z * .6}px ${F}`; const wu = ctx.measureText(u).width, xx = al === 'left' ? x : x - wv - wu - 10; txt(v, xx, Y, z, col, 'left', N, 400); txt(u, xx + wv + 10, Y - 2, z * .6, col, 'left'); }; put(a, cx - 24, 'right', !win); put(c, cx + 24, 'left', win); }));
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = tab * gone; if (LAND) { txt('轻薄本', 285, 170, 76, winT > .5 ? MUTE : GOLD); txt('平板', 1640, 170, 76, winL > .5 ? MUTE : ICE); } else { txt('轻薄本', 280, 160, 88, winT > .5 ? MUTE : GOLD); txt('平板', 815, 160, 88, winL > .5 ? MUTE : ICE); } ctx.restore();
+    }
+    // ---------- 四：各给一句 ----------
+    if (fin > .001) { ctx.save(); ctx.globalAlpha = fin;
+      if (LAND) { pop(T4 + .1, () => { txt('坐下来干活', 480, 150, 104); txt('选轻薄本', 480, 232, 58, GOLD); }); pop(T4 + .5, () => { txt('随身带着画', 1450, 150, 104); txt('选平板 + 手写笔', 1450, 232, 58, ICE); }); ctx.fillStyle = 'rgba(255,255,255,.22)'; const h = 720 * fin; ctx.fillRect(W / 2 - 1.5, 460 - h / 2, 3, h); }
+      else { pop(T4 + .1, () => { txt('坐下来干活', 70, 210, 124, WHITE, 'left'); txt('选轻薄本', 70, 306, 68, GOLD, 'left'); }); pop(T4 + .5, () => { txt('随身带着画', 70, 1070, 124, WHITE, 'left'); txt('选平板', 70, 1170, 68, ICE, 'left'); txt('+ 手写笔', 70, 1256, 68, ICE, 'left'); }); ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(70, 925, 940 * fin, 3); }
+      ctx.restore(); }
+    // 颗粒、字幕
+    ctx.fillStyle = ctx.createPattern(s.grain, 'repeat'); ctx.save(); ctx.translate(-hash1(Math.floor(t * 30)) * 200, -hash1(Math.floor(t * 30) + 9) * 200); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
+    const cg = ctx.createLinearGradient(0, H - (LAND ? 170 : 300), 0, H); cg.addColorStop(0, 'rgba(18,16,15,0)'); cg.addColorStop(.55, 'rgba(18,16,15,.86)'); cg.addColorStop(1, 'rgba(18,16,15,.95)'); ctx.fillStyle = cg; ctx.fillRect(0, H - (LAND ? 170 : 300), W, 300);
+    const c = cueAt(s.A, t); if (c) { ctx.save(); ctx.globalAlpha = eOutCubic(clamp((t - c.t0) / .2)); txt(c.text, W / 2, LAND ? H - 44 : H - 108, LAND ? 50 : 60, WHITE); ctx.restore(); }
   },
 });

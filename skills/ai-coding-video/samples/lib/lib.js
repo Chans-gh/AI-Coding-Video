@@ -553,21 +553,33 @@ function three3d(o = {}) {
   return { THREE: T, renderer, scene, camera, canvas, render() { renderer.render(scene, camera); } };
 }
 
-// 三维多重采样累积：同一帧把场景渲染 n 遍，每遍错开像素、镜头光圈上的点、快门里的时刻、主光面上的点和天光方向，在浮点缓冲里取平均，得到抗锯齿、景深、运动模糊、软阴影和环境遮蔽；采样点写死，每帧只由 t 决定。D 是 three3d() 的结果（建场景之前调用）。o：{n 遍数（默认 12）, key 主光 {pos, size 光面半径, color, intensity}, dome 天光 {color, intensity}, up 天光朝向（默认 [0,1,0]）, center、radius 阴影覆盖的范围, map 阴影图边长, ao 完全被遮处环境反射留多少, exposure, bloom, bloomAt 泛光阈值, vignette, tone 1 电影曲线 / 0 不压, shutter 快门占一帧的比例, background 底色画法}。返回 {key, dome 两盏灯, frame(t, cam) → 画布}：cam(时刻, 第几遍) 摆好物体和相机，返回 {focus 对焦距离, aperture 光圈半径}
+// 三维多重采样累积：同一帧把场景渲染 n 遍，每遍错开像素、镜头光圈上的点、快门里的时刻、主光面上的点和天光方向，在浮点缓冲里取平均，得到抗锯齿、景深、运动模糊、软阴影和环境遮蔽；采样点写死，每帧只由 t 决定。D 是 three3d() 的结果（建场景之前调用）。o：{n 遍数（默认 12）, key 主光 {pos, size 光面半径, color, intensity}, dome 天光 {color, intensity}, up 天光朝向（默认 [0,1,0]）, center、radius 阴影覆盖的范围, map 阴影图边长, soft 影子边缘再抹开多宽（场景单位，默认 0；遍数少、影子落得远时用，免得看出一层层硬边）, ao 完全被遮处环境反射留多少, exposure, bloom, bloomAt 泛光阈值, vignette, tone 1 电影曲线 / 0 不压, shutter 快门占一帧的比例, background 底色画法}。返回 {key, dome 两盏灯, frame(t, cam) → 画布}：cam(时刻, 第几遍) 摆好物体和相机，返回 {focus 对焦距离, aperture 光圈半径}
 function accum3d(D, o = {}) {
   const T = D.THREE, R = D.renderer, n = o.n || 12, w = D.canvas.width, h = D.canvas.height, V = (a) => new T.Vector3(...a);
   if (!T.ShaderChunk.__aicv) {                       // 第 2 盏平行光（天光）的阴影另存一份当环境遮蔽，环境反射按它压暗
     T.ShaderChunk.__aicv = 1; const C = T.ShaderChunk;
     C.lights_fragment_begin = 'float aicvAO = 1.0, aicvS = 1.0;\n' + C.lights_fragment_begin.replace(
       /directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \].*? : 1\.0);/,
-      'aicvS = $1; directLight.color *= aicvS;\n#if UNROLLED_LOOP_INDEX == 1\n aicvAO = aicvS;\n#endif');
+      (m, a) => `aicvS = ${o.soft ? a.replace('getShadow(', 'aicvSoft(') : a}; directLight.color *= aicvS;\n#if UNROLLED_LOOP_INDEX == 1\n aicvAO = aicvS;\n#endif`);
+    if (o.soft) C.shadowmap_pars_fragment += `
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+float aicvSoft(sampler2D m, vec2 sz, float si, float b, float r, vec4 c){
+  c.xyz /= c.w; vec3 a = dFdx(c.xyz), d = dFdy(c.xyz); float det = a.x * d.y - a.y * d.x;
+  if (c.x < 0. || c.x > 1. || c.y < 0. || c.y > 1. || c.z > 1.) return 1.;
+  vec2 g = abs(det) > 1e-12 ? vec2(d.y * a.z - a.y * d.z, a.x * d.z - d.x * a.z) / det : vec2(0.); g *= min(1., 1.5 / max(length(g), 1e-6));
+  float ph = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2831853, s = 0.;
+  for (int i = 0; i < 8; i++) { float q = sqrt((float(i) + .5) / 8.), w = float(i) * 2.3999632 + ph; vec2 u = vec2(cos(w), sin(w)) * q * r / sz; s += step(c.z + b + dot(g, u), texture2D(m, c.xy + u).r); }
+  return mix(1., s / 8., si);
+}
+#endif
+`;
     C.lights_fragment_end += `\nreflectedLight.indirectDiffuse *= mix(${(o.ao ?? .12).toFixed(3)}, 1.0, aicvAO); reflectedLight.indirectSpecular *= mix(${(o.ao ?? .12).toFixed(3)}, 1.0, aicvAO);\n`;
   }
   R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.BasicShadowMap;
   const c = V(o.center || [0, 0, 0]), rad = o.radius || 10, up = V(o.up || [0, 1, 0]).normalize();
   const mkL = (q) => {
     const L = new T.DirectionalLight(q.color || '#fff', q.intensity ?? 1); L.castShadow = true;
-    L.shadow.mapSize.set(o.map || 2048, o.map || 2048); L.shadow.bias = o.bias ?? -.0008; L.shadow.normalBias = o.normalBias ?? rad * .002;
+    L.shadow.mapSize.set(o.map || 2048, o.map || 2048); L.shadow.bias = o.bias ?? -.0008; L.shadow.normalBias = o.normalBias ?? rad * .002; if (o.soft) L.shadow.radius = o.soft / (2 * rad) * (o.map || 2048);
     const s = L.shadow.camera; s.left = s.bottom = -rad; s.right = s.top = rad; s.near = .1; s.far = rad * 6;
     D.scene.add(L, L.target); return L;
   };

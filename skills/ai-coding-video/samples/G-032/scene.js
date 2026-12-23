@@ -1,269 +1,120 @@
-// G-032 MG 科学原理动画：Kurzgesagt 风格反渗透净水原理，以手写 SVG 装置底图叠加确定性分子物理运动、0.6 MPa 液压活塞推压、1000× 圆形微观放大镜纳米筛分剖面与三步机制总结
-// 素材：生图（手写 SVG 装置底图）；语音合成（青水温润男声公开音色）；配乐 CC0
+// G-032 MG 科学原理动画：深海蓝底的平面矢量水箱，活塞把水压向反渗透膜，圆形放大镜推到膜上看水分子挤过去、盐离子被挡下，再退回来看浓水排走
+// 素材：生图（助手手写的水箱 SVG）；语音合成（旁白）；配乐 CC0
 scene({
   id: 'G-032',
   name: 'MG 科学原理动画',
   dur: 15,
-  still: 9.2,
-  dom: true,
-  fonts: ['Noto Sans SC', 'JetBrains Mono'],
+  still: 10.4,
+  fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'"],
+  text: '自来水怎样变成纯净水泵加压把推向反渗透膜这层只有约纳米厚没筛网那的圆孔分子能从缝隙里挤过去大部溶解盐被挡下随浓排走不是放大示意',
 
   async init() {
-    const sc = SHORT / 1080;
-    const A = await loadAssets();
-
-    STAGE.innerHTML = '';
-    STAGE.style.background = 'radial-gradient(circle at 50% 35%, #0e2444 0%, #071326 58%, #040a16 100%)';
-    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
-    STAGE.style.color = '#f8fafc';
-    STAGE.style.overflow = 'hidden';
-
-    const glow = el('div', {
-      style: {
-        position: 'absolute', inset: '-15%', pointerEvents: 'none',
-        background: 'radial-gradient(circle at 50% 45%, rgba(34,211,238,0.16) 0%, rgba(52,211,153,0.08) 42%, transparent 70%)',
-      },
-    });
-
-    const padX = (LAND ? 70 : 40) * sc;
-    const topBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 34 : 60) * sc}px`,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: '30',
-      },
-    });
-    const hl = el('div', {}, topBar);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#22d3ee', letterSpacing: '0.12em', fontWeight: '800' } }, hl, 'SCIENCE MECHANISM · REVERSE OSMOSIS');
-    el('div', { style: { fontSize: `${(LAND ? 34 : 34) * sc}px`, fontWeight: '900', marginTop: `${3 * sc}px` } }, hl, '反渗透净水：盐水如何变直饮纯水？');
-
-    const gaugePill = el('div', {
-      style: {
-        padding: `${8 * sc}px ${18 * sc}px`, borderRadius: '999px',
-        background: 'rgba(34,211,238,0.14)', border: '1.5px solid rgba(34,211,238,0.45)',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${18 * sc}px`, fontWeight: '800', color: '#67e8f9',
-      },
-    }, topBar, 'P = 0.00 MPa');
-
-    // 主 MG 装置舞台（手写 ro_diagram.svg 底图 + 同步动态粒子与活塞 SVG 叠加层）
-    const diagW = (LAND ? 1420 : 980) * sc;
-    const diagH = diagW * 0.5;
-    const stageBox = el('div', {
-      style: {
-        position: 'absolute', left: `${(W - diagW) / 2}px`,
-        top: `${LAND ? 132 * sc : 270 * sc}px`,
-        width: `${diagW}px`, height: `${diagH}px`,
-        borderRadius: `${24 * sc}px`, overflow: 'visible',
-      },
-    });
-
-    // 载入原创手写矢量底图
-    el('img', {
-      src: asset('ro_diagram.svg'),
-      style: { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.55))' },
-    }, stageBox);
-
-    // 同步 960x480 坐标系动态 SVG 层（活塞、水位、水分子/盐离子粒子、压力箭头）
-    const svg = el('svg:svg', {
-      viewBox: '0 0 960 480',
-      style: { position: 'absolute', inset: '0', width: '100%', height: '100%', overflow: 'visible' },
-    }, stageBox);
-
-    // 右侧动态纯水水位抬升
-    const pureLevel = el('svg:rect', { x: '496', y: '390', width: '392', height: '10', rx: '10', fill: '#10b981', opacity: '0.28' }, svg);
-
-    // 左侧高压活塞与向下推力箭头
-    const pistonG = el('svg:g', {}, svg);
-    el('svg:rect', { x: '246', y: '2', width: '44', height: '112', rx: '8', fill: '#94a3b8' }, pistonG);
-    el('svg:rect', { x: '74', y: '106', width: '388', height: '26', rx: '8', fill: '#e2e8f0', stroke: '#38bdf8', 'stroke-width': '3' }, pistonG);
-    const arrowG = el('svg:g', { opacity: '0' }, pistonG);
-    [150, 268, 386].forEach(ax => {
-      el('svg:path', { d: `M ${ax} 142 L ${ax} 184 M ${ax - 12} 170 L ${ax} 186 L ${ax + 12} 170`, stroke: '#fbbf24', 'stroke-width': '5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, arrowG);
-    });
-
-    // 腔室与半透膜标签
-    const mkLbl = (x, y, txt, col, sz = 18) => el('svg:text', {
-      x, y, fill: col, 'font-size': sz, 'font-weight': '800', 'font-family': 'Noto Sans SC', 'text-anchor': 'middle',
-    }, svg, txt);
-    mkLbl(268, 438, '原水高压腔（盐水 + 杂质）', '#7dd3fc', 19);
-    mkLbl(692, 438, '纯水渗透腔（直饮纯水）', '#6ee7b7', 19);
-    mkLbl(480, 56, 'RO 半透膜 · 孔径 0.0001 μm', '#22d3ee', 20);
-
-    // 确定性分子粒子池
-    const R = mulberry32(2026032);
-    const waters = Array.from({ length: 28 }, (_, i) => {
-      const c = el('svg:circle', { r: '7', fill: '#38bdf8', stroke: '#e0f2fe', 'stroke-width': '2' }, svg);
-      return { el: c, x0: 95 + R() * 340, y0: 155 + R() * 225, spd: 0.25 + R() * 0.45, phase: R() * 6.28, passAt: 3.4 + (i / 28) * 5.2 };
-    });
-    const salts = Array.from({ length: 14 }, (_, i) => {
-      const g = el('svg:g', {}, svg);
-      el('svg:circle', { r: '14', fill: '#f97316', stroke: '#ffedd5', 'stroke-width': '2.5' }, g);
-      el('svg:text', { y: '5', fill: '#fff', 'font-size': '11', 'font-weight': '800', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, g, i % 2 ? 'Cl⁻' : 'Na⁺');
-      return { el: g, x0: 110 + R() * 310, y0: 165 + R() * 205, phase: R() * 6.28, bounceAt: 4.0 + R() * 3.5 };
-    });
-    const impurities = Array.from({ length: 5 }, () => {
-      const c = el('svg:circle', { r: '18', fill: '#a855f7', stroke: '#f3e8ff', 'stroke-width': '2.5', opacity: '0.9' }, svg);
-      return { el: c, x0: 115 + R() * 280, y0: 180 + R() * 175, phase: R() * 6.28 };
-    });
-
-    // ================= 1000× 圆形微观纳米放大镜（7.4-11.5s 浮现） =================
-    const lensSz = (LAND ? 460 : 470) * sc;
-    const lens = el('div', {
-      style: {
-        position: 'absolute', left: '50%', top: LAND ? '51%' : '54%',
-        width: `${lensSz}px`, height: `${lensSz}px`, marginLeft: `${-lensSz / 2}px`, marginTop: `${-lensSz / 2}px`,
-        borderRadius: '50%', background: 'radial-gradient(circle, #0c2240 0%, #061224 100%)',
-        border: `${5 * sc}px solid #22d3ee`,
-        boxShadow: `0 0 0 ${10 * sc}px rgba(34,211,238,0.14), 0 ${30 * sc}px ${90 * sc}px rgba(0,0,0,0.8)`,
-        overflow: 'hidden', zIndex: '28', opacity: '0', transform: 'scale(0.5)',
-      },
-    });
-    const lensSvg = el('svg:svg', { viewBox: '0 0 400 400', style: { width: '100%', height: '100%' } }, lens);
-    // 纳米膜壁与精确孔道
-    el('svg:rect', { x: '184', y: '0', width: '32', height: '150', fill: '#155e75', stroke: '#22d3ee', 'stroke-width': '3' }, lensSvg);
-    el('svg:rect', { x: '184', y: '250', width: '32', height: '150', fill: '#155e75', stroke: '#22d3ee', 'stroke-width': '3' }, lensSvg);
-    el('svg:text', { x: '200', y: '44', fill: '#67e8f9', 'font-size': '18', 'font-weight': '800', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, lensSvg, '1000× NANO ZOOM');
-    el('svg:text', { x: '200', y: '138', fill: '#a5f3fc', 'font-size': '14', 'font-weight': '700', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, lensSvg, '0.0001 μm 孔道');
-
-    const lensH2O = [0, 1, 2].map(i => {
-      const g = el('svg:g', {}, lensSvg);
-      el('svg:circle', { r: '17', fill: '#38bdf8', stroke: '#e0f2fe', 'stroke-width': '3' }, g);
-      el('svg:text', { y: '5', fill: '#082f49', 'font-size': '12', 'font-weight': '900', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, g, 'H₂O');
-      return g;
-    });
-    const lensSalt = el('svg:g', {}, lensSvg);
-    el('svg:circle', { r: '36', fill: '#f97316', stroke: '#ffedd5', 'stroke-width': '4' }, lensSalt);
-    el('svg:text', { y: '6', fill: '#fff', 'font-size': '16', 'font-weight': '900', 'font-family': 'JetBrains Mono', 'text-anchor': 'middle' }, lensSalt, 'Na⁺ 截留');
-    el('svg:text', { x: '200', y: '312', fill: '#6ee7b7', 'font-size': '15', 'font-weight': '800', 'font-family': 'Noto Sans SC', 'text-anchor': 'middle' }, lensSvg, 'H₂O 0.28 nm 穿过 ✓');
-    el('svg:text', { x: '200', y: '338', fill: '#fcd34d', 'font-size': '15', 'font-weight': '800', 'font-family': 'Noto Sans SC', 'text-anchor': 'middle' }, lensSvg, '水合盐离子 0.72 nm 拦截 ✕');
-
-    // ================= 末段三步总结 + 简化边界卡（11.5-15.0s） =================
-    const endBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        bottom: `${(LAND ? 100 : 184) * sc}px`, zIndex: '32', opacity: '0',
-        display: 'flex', flexDirection: 'column', gap: `${12 * sc}px`,
-      },
-    });
-    const stepRow = el('div', { style: { display: 'grid', gridTemplateColumns: LAND ? 'repeat(3, 1fr)' : '1fr', gap: `${14 * sc}px` } }, endBar);
-    [
-      ['01 高压驱动', '0.6 MPa 克服自然渗透压', '#fbbf24'],
-      ['02 纳米筛分', '仅水分子穿过 0.0001 μm 孔道', '#22d3ee'],
-      ['03 浓水排出', '拦截盐离子与杂质冲走防堵', '#f97316'],
-    ].forEach(([hd, bd, col]) => {
-      const c = el('div', {
-        style: {
-          padding: `${16 * sc}px ${20 * sc}px`, borderRadius: `${14 * sc}px`,
-          background: 'rgba(11,23,42,0.94)', border: `1.5px solid ${col}66`,
-          boxShadow: `0 ${14 * sc}px ${36 * sc}px rgba(0,0,0,0.55)`,
-        },
-      }, stepRow);
-      el('div', { style: { fontSize: `${21 * sc}px`, fontWeight: '900', color: col } }, c, hd);
-      el('div', { style: { fontSize: `${17 * sc}px`, color: '#cbd5e1', marginTop: `${4 * sc}px` } }, c, bd);
-    });
-    el('div', {
-      style: {
-        padding: `${8 * sc}px ${18 * sc}px`, borderRadius: `${8 * sc}px`,
-        background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.22)',
-        fontSize: `${15 * sc}px`, color: '#94a3b8', textAlign: 'center',
-      },
-    }, endBar, '科学简化边界：分子尺寸与膜孔比例为教学放大示意，实际净水伴随废水比、回收率与膜通量衰减。');
-
-    // 字幕与署名
-    const subWrap = el('div', {
-      style: { position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 26 : 64) * sc}px`, display: 'flex', justifyContent: 'center', zIndex: '40' },
-    });
-    const subPill = el('div', {
-      style: {
-        padding: `${11 * sc}px ${26 * sc}px`, borderRadius: `${12 * sc}px`,
-        background: 'rgba(4,10,22,0.9)', border: '1px solid rgba(34,211,238,0.28)',
-        fontSize: `${(LAND ? 29 : 33) * sc}px`, fontWeight: '700', color: '#f8fafc', textAlign: 'center',
-      },
-    }, subWrap);
-    el('div', { style: { position: 'absolute', right: `${24 * sc}px`, bottom: `${10 * sc}px`, fontSize: `${14 * sc}px`, color: 'rgba(148,163,184,0.62)' } }, STAGE, credits(A));
-
-    return { A, sc, glow, stageBox, gaugePill, pistonG, arrowG, pureLevel, waters, salts, impurities, lens, lensH2O, lensSalt, endBar, subPill };
+    const A = await loadAssets(), svg = await loadImage('ro_diagram.svg');
+    // 膜：缠在一起的高分子链，分前后两层，水分子从中间穿
+    const layer = (seed, n, cols, dark) => {
+      const c = mk(620, 1900), g = c.getContext('2d'), R = mulberry32(seed); g.lineCap = g.lineJoin = 'round';
+      for (let i = 0; i < n; i++) {
+        const p = []; let x = 150 + R() * 320, y = R() * 1900, a = R() * TAU;
+        for (let k = 0; k < 26; k++) { p.push([x, y]); a += (R() - .5) * 1.5; x += Math.cos(a) * 30; y += Math.sin(a) * 30; if (x < 140) { x = 140; a = R() - .5; } if (x > 480) { x = 480; a = Math.PI + R() - .5; } }
+        const w = 24 + R() * 10; const st = (q, z) => { g.strokeStyle = q; g.lineWidth = z; g.beginPath(); g.moveTo(...p[0]); for (let k = 1; k < 25; k++) g.quadraticCurveTo(...p[k], (p[k][0] + p[k + 1][0]) / 2, (p[k][1] + p[k + 1][1]) / 2); g.stroke(); };
+        st(dark, w + 9); st(cols[i % cols.length], w); g.save(); g.translate(-3, -4); st('rgba(255,255,255,.2)', w * .22); g.restore();
+      }
+      return c;
+    };
+    return { A, svg, back: layer(5, 46, ['#B4622A', '#C7742F', '#A65524'], '#6E3216'), front: layer(11, 15, ['#F5A742', '#FFBE5C', '#EC9433'], '#8A4519') };
   },
 
   draw(ctx, t, s) {
-    const { sc, glow, stageBox, gaugePill, pistonG, arrowG, pureLevel, waters, salts, impurities, lens, lensH2O, lensSalt, endBar, subPill } = s;
+    const F = "'Noto Sans SC'", NAVY = '#07203F', WAT = '#4CC9F5', NA = '#FF8A3D', CL = '#B06BFF', PURE = '#7BE8E0';
+    // ---------- 深海背景：三层起伏的水体 + 光束 ----------
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#12608F'); bg.addColorStop(.5, '#0C3F6E'); bg.addColorStop(1, '#07264C'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = .07; ctx.fillStyle = '#BFF3FF'; for (let i = 0; i < 5; i++) { const x = W * (.1 + i * .22) + Math.sin(t * .4 + i) * 30; ctx.beginPath(); ctx.moveTo(x, -10); ctx.lineTo(x + 90, -10); ctx.lineTo(x + 330, H); ctx.lineTo(x - 60, H); ctx.fill(); } ctx.restore();
+    ['#0F4C7C', '#0B3C68', '#082E56'].forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 24) ctx.lineTo(x, H * (.7 + k * .1) + Math.sin(x * .0042 + k * 2 + t * (.35 + k * .1)) * 34); ctx.lineTo(W, H); ctx.fill(); });
+    for (let i = 0; i < 26; i++) { const v = .02 + hash1(i) * .03, y = H * (1.05 - ((t * v + hash1(i + 40)) % 1.1)), r = 4 + hash1(i + 9) * 11; ctx.strokeStyle = 'rgba(190,240,255,.28)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W * hash1(i + 70) + Math.sin(t + i) * 12, y, r, 0, TAU); ctx.stroke(); }
 
-    glow.style.transform = `translate3d(${Math.sin(t * 0.5) * 45 * sc}px, ${Math.cos(t * 0.4) * 28 * sc}px, 0)`;
+    // ---------- 图形件 ----------
+    const h2o = (x, y, r, a = 0, c = WAT) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#EAFBFF'; for (const q of [-.75, .75]) { ctx.beginPath(); ctx.arc(Math.sin(q) * r * 1.02, -Math.cos(q) * r * 1.02, r * .52, 0, TAU); ctx.fill(); } ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.arc(-r * .32, -r * .1, r * .24, 0, TAU); ctx.fill(); ctx.restore(); };
+    const ion = (x, y, r, na, sh = 0) => { if (sh) for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + t * .5; h2o(x + Math.cos(a) * r * 1.62, y + Math.sin(a) * r * 1.62, r * .44, a - Math.PI / 2, '#2FA8DC'); } ctx.fillStyle = na ? NA : CL; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.arc(x - r * .32, y - r * .36, r * .24, 0, TAU); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `900 ${r * .84}px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(na ? 'Na⁺' : 'Cl⁻', x + r * .04, y + r * .06); };
+    const txt = (q, x, y, z, c = '#fff', al = 'center') => { ctx.font = `900 ${z}px ${F}`; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.strokeStyle = NAVY; ctx.lineWidth = z * .2; ctx.strokeText(q, x, y); ctx.fillStyle = c; ctx.fillText(q, x, y); };
+    const show = (a, b, fn) => { const p = eOutBack(inv(a, a + .45, t), 1.2) * (1 - eInCubic(inv(b, b + .3, t))); if (p > .01) { ctx.save(); ctx.globalAlpha = Math.min(1, p * 1.4); fn(p); ctx.restore(); } };
 
-    // 活塞下压与实时压力表读数 (2.4s -> 6.8s: 0.00 -> 0.60 MPa)
-    const pressP = eInOutCubic(inv(2.2, 6.8, t));
-    const mpa = (0.60 * pressP).toFixed(2);
-    gaugePill.textContent = `P = ${mpa} MPa${pressP > 0.5 ? ' · 克服渗透压' : ''}`;
-    gaugePill.style.borderColor = pressP > 0.5 ? '#fbbf24' : 'rgba(34,211,238,0.45)';
-    gaugePill.style.color = pressP > 0.5 ? '#fde68a' : '#67e8f9';
+    // ---------- 水箱 ----------
+    const X0 = LAND ? 270 : 70, X1 = LAND ? 1650 : 1010, Y0 = LAND ? 250 : 480, Y1 = LAND ? 850 : 1430, MX = W / 2, MW = LAND ? 34 : 30, OX = MX, OY = (Y0 + Y1) / 2 + (LAND ? -40 : -20);
+    const zin = eInOutCubic(inv(4.75, 5.7, t)) * (1 - eInOutCubic(inv(12.75, 13.55, t))), press = eInOutCubic(inv(1.95, 3.3, t)), flow = Math.max(0, t - 2.9), out = eInOutCubic(inv(12.9, 13.7, t));
+    const PY = lerp(Y0 + 34, Y0 + (LAND ? 150 : 230), press + .28 * inv(4, 13, t)), lvl = lerp(Y1 - 30, Y0 + (LAND ? 200 : 330), eOutCubic(inv(2.9, 13.6, t)));
+    ctx.save(); ctx.translate(OX, OY); ctx.scale(1 + zin * .5, 1 + zin * .5); ctx.translate(-OX, -OY);
+    // 接管：左上进水、左下排浓水、右下出纯水
+    const PH = LAND ? 64 : 66, pipes = [[-400, X0 + 20, Y0 + (LAND ? 310 : 430), '#2FA8DC'], [-400, X0 + 20, Y1 - 90, '#E0692B'], [X1 - 20, W + 400, Y1 - 90, '#3FC9C4']];
+    for (const [a, b, y, c] of pipes) { ctx.fillStyle = '#DCEEF7'; ctx.fillRect(a, y - PH / 2 - 9, b - a, PH + 18); ctx.fillStyle = c; ctx.fillRect(a, y - PH / 2, b - a, PH); ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(a, y - PH / 2 + 8, b - a, 10); }
+    // 箱体
+    const box = (x0, y0, x1, y1, r, c) => { ctx.fillStyle = c; rr(ctx, x0, y0, x1 - x0, y1 - y0, r); ctx.fill(); };
+    box(X0 - 20, Y0 - 20, X1 + 20, Y1 + 20, 64, '#DCEEF7'); box(X0, Y0, X1, Y1, 46, '#0A2E55');
+    ctx.save(); rr(ctx, X0, Y0, X1 - X0, Y1 - Y0, 46); ctx.clip();
+    const lg = ctx.createLinearGradient(0, Y0, 0, Y1); lg.addColorStop(0, '#1E88C4'); lg.addColorStop(1, '#125C96'); ctx.fillStyle = lg; ctx.fillRect(X0, PY, MX - X0, Y1);
+    ctx.fillStyle = '#35B9BE'; ctx.beginPath(); ctx.moveTo(MX, Y1); for (let x = MX; x <= X1 + 10; x += 20) ctx.lineTo(x, lvl + Math.sin(x * .02 + t * 3) * 8); ctx.lineTo(X1 + 10, Y1); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); for (let x = MX; x <= X1 + 10; x += 20) ctx.lineTo(x, lvl + Math.sin(x * .02 + t * 3) * 8); for (let x = X1 + 10; x >= MX; x -= 20) ctx.lineTo(x, lvl + 12 + Math.sin(x * .02 + t * 3) * 8); ctx.fill();
+    // 左腔粒子：活塞压下后都往膜的方向挤；收尾时盐离子跟着浓水往左下出口走
+    const lw = MX - X0 - MW, lh = Y1 - PY, R1 = LAND ? 19 : 21, R2 = LAND ? 33 : 36;
+    const wander = (i, k) => [.5 + .47 * Math.sin(t * (.35 + hash1(i + k) * .5) + hash1(i * 3 + k) * TAU), .5 + .45 * Math.sin(t * (.3 + hash1(i * 2 + k) * .5) + hash1(i * 5 + k) * TAU)];
+    for (let i = 0; i < 26; i++) { const [a, b] = wander(i, 1); h2o(X0 + 40 + a * (lw - 70), PY + 50 + b * (lh - 100), R1, t * .6 + i); }
+    const salt = [...Array(12).keys()].map(i => { const [a, b] = wander(i, 60), g = eInOutCubic(inv(12.8 + i * .13, 14.3 + i * .13, t)), x = X0 + 60 + a * (lw - 110), y = PY + 70 + b * (lh - 140); return [lerp(x, X0 - 330, g), lerp(y, Y1 - 90, eOutCubic(Math.min(1, g * 2.2))), i % 2 === 0]; });
+    salt.forEach(p => ion(p[0], p[1], R2, p[2]));
+    // 穿过膜的水分子
+    for (let i = 0; i < 24; i++) { const a = 2.9 + i * .42, q = inv(a, a + 1.1, t); if (q <= 0) continue; const y0 = lerp(PY + 90, Y1 - 60, hash1(i + 11)), ty = Math.max(lvl + 50, lerp(lvl, Y1, .15 + .75 * hash1(i + 21))), dx = 60 + hash1(i + 31) * (X1 - MX - 130), e = eInOutCubic(q); const x = lerp(MX - 90, MX + dx, e), y = lerp(y0, ty, eInCubic(q)); h2o(x + Math.sin(t * .8 + i) * 14 * q, Math.min(Y1 - 34, y + Math.sin(t * .7 + i * 2) * 12 * q), R1, t * .5 + i, '#2B8FD9'); }
+    ctx.fillStyle = '#6E3216'; ctx.fillRect(MX - MW, Y0, MW * 2, Y1 - Y0); ctx.drawImage(s.back, 140, 0, 340, 1900, MX - MW, Y0, MW * 2, Y1 - Y0); ctx.drawImage(s.front, 140, 0, 340, 1900, MX - MW, Y0, MW * 2, Y1 - Y0);
+    ctx.restore();
+    salt.forEach(p => { if (p[0] < X0 + 30) ion(p[0], Y1 - 90, R2 * .86, p[2]); });
+    // 活塞（手写 SVG：活塞头和推杆）
+    ctx.save(); ctx.beginPath(); ctx.rect(X0 + 4, -900, MX - MW - X0 - 6, Y1 + 900); ctx.clip(); const pw = MX - MW - X0 - 8, ph = pw * 700 / 640; for (const [a, w, c] of [[268, 104, '#B9D3E2'], [268, 34, '#E9F5FB'], [346, 26, '#93B6CA']]) { ctx.fillStyle = c; ctx.fillRect(X0 + 4 + a * pw / 640, PY - ph - 900, w * pw / 640, 912); } ctx.drawImage(s.svg, X0 + 4, PY - ph + 6, pw, ph); ctx.restore();
+    // 压力箭头
+    const ar = press * (1 - zin); if (ar > .01) for (let k = 0; k < 3; k++) { const u = (t * 1.3 + k / 3) % 1, x = MX - MW - 210 + u * 120, y = lerp(PY + 130, Y1 - 130, k / 2); ctx.save(); ctx.globalAlpha = ar * Math.sin(u * Math.PI); ctx.fillStyle = '#FFE066'; ctx.beginPath(); ctx.moveTo(x, y - 17); ctx.lineTo(x + 52, y - 17); ctx.lineTo(x + 52, y - 42); ctx.lineTo(x + 100, y); ctx.lineTo(x + 52, y + 42); ctx.lineTo(x + 52, y + 17); ctx.lineTo(x, y + 17); ctx.fill(); ctx.restore(); }
+    ctx.restore();
+    // 腔体名字
+    const lb = (1 - zin), ly = LAND ? Y0 - 48 : Y0 - 70;
+    if (lb > .02) { ctx.save(); ctx.globalAlpha = lb; const z = LAND ? 60 : 68; show(-1, 12.7, () => txt('自来水', LAND ? X0 + 110 : X0 + 105, Y1 + (LAND ? 92 : 120), z, '#BDEBFF')); show(3.1, 99, () => txt('纯净水', LAND ? X1 - 110 : X1 - 105, Y1 + (LAND ? 92 : 120), z, PURE)); show(13.3, 99, () => txt('浓水', LAND ? X0 + 110 : X0 + 80, Y1 + (LAND ? 92 : 120), z, '#FFB27A')); ctx.restore(); }
+    show(.7, 2.5, p => { ctx.translate((MX + X1) / 2, (Y0 + Y1) / 2 + (LAND ? 120 : 150)); ctx.scale(p, p); ctx.rotate(Math.sin(t * 3) * .05); txt('?', 0, 0, LAND ? 420 : 520, '#FFE066'); });
+    show(2.15, 4.7, () => txt('加压', (MX + X1) / 2 + (LAND ? 0 : 0), LAND ? Y0 + 150 : Y0 + 210, LAND ? 120 : 130, '#FFE066'));
 
-    pistonG.setAttribute('transform', `translate(0, ${(pressP * 44).toFixed(1)})`);
-    arrowG.setAttribute('opacity', (pressP * (0.6 + 0.4 * Math.sin(t * 9))).toFixed(2));
-
-    // 右侧纯水水位抬升
-    const fillP = eInOutCubic(inv(3.5, 11.2, t));
-    const ph = 18 + 235 * fillP;
-    pureLevel.setAttribute('y', (398 - ph).toFixed(1));
-    pureLevel.setAttribute('height', ph.toFixed(1));
-
-    // 水分子穿越 RO 膜动画（确定性）
-    waters.forEach(w => {
-      const pass = eInOutCubic(inv(w.passAt, w.passAt + 1.5, t));
-      const x = lerp(w.x0, 520 + ((w.x0 * 1.7) % 340), pass) + Math.sin(t * 3 + w.phase) * 9;
-      const y = clamp(w.y0 + pressP * 26 + Math.cos(t * 2.6 + w.phase) * 11, 165, 385);
-      w.el.setAttribute('cx', x.toFixed(1));
-      w.el.setAttribute('cy', y.toFixed(1));
-      w.el.setAttribute('fill', pass > 0.55 ? '#34d399' : '#38bdf8');
-    });
-
-    // 橙色盐离子撞膜弹回并向浓水排口汇流
-    salts.forEach(st => {
-      const hit = Math.sin(clamp(inv(st.bounceAt, st.bounceAt + 1.4, t)) * Math.PI);
-      const drain = eInOutCubic(inv(7.0, 12.5, t));
-      const bx = lerp(st.x0, 444, hit * 0.85);
-      const x = lerp(bx, 95 + (st.x0 % 140), drain) + Math.sin(t * 2.5 + st.phase) * 8;
-      const y = clamp(lerp(st.y0 + pressP * 28, 355, drain * 0.72) + Math.cos(t * 2.2 + st.phase) * 10, 175, 382);
-      st.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-    });
-
-    // 紫色大分子杂质截留
-    impurities.forEach(im => {
-      const x = clamp(im.x0 + Math.sin(t * 1.8 + im.phase) * 26, 100, 425);
-      const y = clamp(im.y0 + pressP * 32 + Math.cos(t * 1.5 + im.phase) * 14, 185, 372);
-      im.el.setAttribute('cx', x.toFixed(1));
-      im.el.setAttribute('cy', y.toFixed(1));
-    });
-
-    // 1000× 圆形纳米放大镜 (7.3s 弹出 -> 11.4s 收回)
-    const lIn = eOutBack(inv(7.3, 8.1, t), 1.2);
-    const lOut = 1 - smooth(11.1, 11.7, t);
-    const lv = clamp(lIn) * lOut;
-    lens.style.opacity = clamp(inv(7.3, 7.7, t) * lOut).toFixed(3);
-    lens.style.transform = `scale(${lerp(0.45, 1.0, lv).toFixed(3)})`;
-    stageBox.style.filter = lv > 0.1 ? `brightness(${lerp(1, 0.48, lv).toFixed(2)})` : 'none';
-
-    // 放大镜内分子动画
-    lensH2O.forEach((g, i) => {
-      const p = ((t * 0.55 + i * 0.33) % 1);
-      const lx = lerp(55, 345, p);
-      const ly = 200 + Math.sin(p * Math.PI * 2 + i) * 16;
-      g.setAttribute('transform', `translate(${lx.toFixed(1)}, ${ly.toFixed(1)})`);
-    });
-    const bounce = Math.abs(Math.sin(t * 3.4));
-    const sx = lerp(142, 92, bounce);
-    lensSalt.setAttribute('transform', `translate(${sx.toFixed(1)}, ${(200 + Math.sin(t * 2.2) * 24).toFixed(1)})`);
-
-    // 末段总结卡（同时将上方装置优雅微缩上移，避免任何文字重叠）
-    const eb = eOutCubic(inv(11.6, 12.3, t));
-    endBar.style.opacity = eb.toFixed(3);
-    endBar.style.transform = `translate3d(0, ${(1 - eb) * 32 * sc}px, 0)`;
-    if (LAND) {
-      stageBox.style.transform = `translate3d(0, ${(-68 * eb * sc).toFixed(1)}px, 0) scale(${lerp(1, 0.84, eb).toFixed(3)})`;
-    } else {
-      stageBox.style.transform = `translate3d(0, ${(-55 * eb * sc).toFixed(1)}px, 0) scale(${lerp(1, 0.92, eb).toFixed(3)})`;
+    // ---------- 放大镜 ----------
+    if (zin > .02) {
+      const Rr = (LAND ? 425 : 490) * eOutBack(zin, .6), cx = MX, cy = LAND ? 450 : 850, K = Rr / 425;
+      ctx.fillStyle = `rgba(4,22,46,${.62 * zin})`; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(2,12,28,.45)'; ctx.beginPath(); ctx.arc(cx + 14, cy + 22, Rr + 24, 0, TAU); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, TAU); ctx.clip(); ctx.translate(cx, cy); ctx.scale(K, K);
+      ctx.fillStyle = '#1B7DB8'; ctx.fillRect(-430, -430, 430, 860); ctx.fillStyle = '#35B9BE'; ctx.fillRect(0, -430, 430, 860);
+      const BW = 128, dy = -((t - 5) * 7);
+      ctx.fillStyle = '#6E3216'; ctx.beginPath(); ctx.moveTo(-BW, -440); for (let y = -440; y <= 440; y += 20) ctx.lineTo(-BW + Math.sin(y * .03) * 9, y); for (let y = 440; y >= -440; y -= 20) ctx.lineTo(BW + Math.sin(y * .027 + 2) * 9, y); ctx.fill();
+      ctx.drawImage(s.back, -248, -700 + dy, 496, 1520);
+      // 水分子：靠近膜变慢，在缝里拐着弯挤过去
+      for (let i = 0; i < 15; i++) {
+        const u = ((t - 5) / 4.6 + i / 15 + 1) % 1, y0 = -330 + hash1(i + 5) * 660; const x = u < .3 ? lerp(-460, -150, eOutCubic(u / .3)) : u < .75 ? lerp(-150, 150, (u - .3) / .45) : lerp(150, 470, eInCubic((u - .75) / .25)), ins = clamp((150 - Math.abs(x)) / 40);
+        h2o(x, y0 + Math.sin(x * .045 + i) * (14 + 24 * ins), 25 + 0 * ins, t * .8 + i);
+      }
+      ctx.drawImage(s.front, -248, -720 + dy * 1.25, 496, 1520);
+      // 裹着水的离子：撞上膜弹回来
+      for (let i = 0; i < 4; i++) { const ph = (t * .42 + i * .27) % 1, hit = Math.abs(Math.sin(ph * Math.PI)), y = [-255, -80, 105, 275][i] + Math.sin(t * .7 + i * 2) * 14; ion(lerp(-385 + (i % 3) * 14, -200, hit), y, 36, i % 2 === 0, 1); }
+      // 挡下的瞬间：红色弹痕
+      const blk = smooth(11.2, 11.5, t); if (blk > 0) { ctx.strokeStyle = `rgba(255,92,74,${blk})`; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); for (let y = -400; y <= lerp(-400, 400, eOutCubic(inv(11.2, 11.8, t))); y += 16) ctx.lineTo(-BW - 12 + Math.sin(y * .03) * 9, y); ctx.stroke(); }
+      ctx.restore();
+      ctx.lineWidth = 22; ctx.strokeStyle = '#DCEEF7'; ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, TAU); ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = '#7FB6D2'; ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, Rr - 13), 0, TAU); ctx.stroke();
+      // 厚度标尺：贴在膜的两边
+      show(5.75, 7.45, p => { const y = cy - 40, w = BW * K; ctx.strokeStyle = '#FFE066'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - w, y - 50); ctx.lineTo(cx - w, y + 50); ctx.moveTo(cx + w, y - 50); ctx.lineTo(cx + w, y + 50); ctx.moveTo(cx - w * p, y); ctx.lineTo(cx + w * p, y); ctx.stroke(); });
+      if (LAND) {
+        show(5.8, 7.45, () => { txt('约 150 纳米', 1658, 440, 84, '#FFE066'); txt('膜的有效层', 1640, 530, 52); });
+        show(7.75, 9.05, p => sieve(1640, 380, 150, p)); show(7.75, 9.05, () => txt('不是筛网', 1640, 650, 80, '#FFE066'));
+        show(9.3, 11.1, () => { txt('水分子', 1640, 430, 100, '#8FE3FF'); txt('挤过缝隙', 1640, 540, 80); });
+        show(11.35, 12.75, () => { txt('溶解盐', 280, 430, 100, '#FFB27A'); txt('大部分挡下', 280, 540, 76); });
+        show(5.8, 12.6, () => txt('放大示意', 280, 860, 40, '#A9CFE4'));
+      } else {
+        show(5.8, 7.45, () => { txt('约 150 纳米', W / 2, 220, 128, '#FFE066'); txt('膜的有效层', W / 2, 308, 60); });
+        show(7.75, 9.05, p => { sieve(250, 190, 120, p); txt('不是筛网', 690, 235, 124, '#FFE066'); });
+        show(9.3, 11.1, () => { txt('水分子', W / 2, 200, 128, '#8FE3FF'); txt('挤过缝隙', W / 2, 310, 86); });
+        show(11.35, 12.75, () => { txt('溶解盐', W / 2, 200, 128, '#FFB27A'); txt('大部分挡下', W / 2, 310, 86); });
+        show(5.8, 12.6, () => txt('放大示意', W / 2, 1450, 46, '#A9CFE4'));
+      }
     }
-
-    const cue = cueAt(s.A, t);
-    subPill.style.opacity = cue ? '1' : '0';
-    if (cue) subPill.textContent = cue.text;
+    function sieve(x, y, r, p) { ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.fillStyle = '#DCEEF7'; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); ctx.fillStyle = '#0B3C68'; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i * i + j * j < 7) { ctx.beginPath(); ctx.arc(i * r * .36, j * r * .36, r * .12, 0, TAU); ctx.fill(); } const q = eOutCubic(inv(8.1, 8.45, t)); ctx.strokeStyle = '#FF5C4A'; ctx.lineWidth = r * .17; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-r * .85, -r * .85); ctx.lineTo(lerp(-r * .85, r * .85, q), lerp(-r * .85, r * .85, q)); if (q > 0) ctx.stroke(); ctx.restore(); }
+    // ---------- 字幕 ----------
+    const c = cueAt(s.A, t); if (c) { ctx.save(); ctx.globalAlpha = eOutCubic(clamp((t - c.t0) / .2)); txt(c.text, W / 2, LAND ? H - 48 : H - 230, LAND ? 58 : 68); ctx.restore(); }
   },
 });
