@@ -198,7 +198,7 @@ def run(a):
         if not steps:
             sys.exit("还没跑过第一步")
         prev = json.loads(steps[-1].read_text(encoding="utf-8"))
-        if prev["is_error"]:
+        if prev["is_error"] and not a.go_on:
             sys.exit(f"上一步 {prev['step']} 没跑成，先处理再接着跑")
     elif work.exists():
         sys.exit(f"{work} 已存在")
@@ -254,7 +254,7 @@ def run(a):
     with tarfile.open(out / "workspace.tar.gz", "w:gz") as t:
         t.add(work, arcname="video", filter=lambda ti: None if set(Path(ti.name).parts) & (SKIP_DIRS | {".claude"}) or ti.name.startswith(("video/samples/out", "video/samples/lib", "video/samples/tools", "video/samples/remotion")) else ti)
     cum = res.get("total_cost_usd") or 0
-    summ = {"case": a.case, "step": a.step, "how": "接着上一步的对话" if prev else "全新的对话",
+    summ = {"case": a.case, "step": a.step, "how": "上一步中途断了，同一对话接着做" if a.go_on else "接着上一步的对话" if prev else "全新的对话",
             "time": time.strftime("%Y-%m-%d %H:%M %z", time.localtime(t0)), "session_id": res.get("session_id"),
             "is_error": bool(rc or res.get("is_error") or not res), "subtype": res.get("subtype"), "exit": rc,
             "minutes": round(wall / 60, 1), "turns": res.get("num_turns"),
@@ -311,6 +311,7 @@ def main():
     ap.add_argument("case"), ap.add_argument("step", nargs="?"), ap.add_argument("prompt", nargs="?")
     ap.add_argument("--next", action="store_true"), ap.add_argument("--cap", type=float, default=5)
     ap.add_argument("--sample", help="按样片规格做，写样片编号，如 G-052（只在第一步写）"), ap.add_argument("--credits", type=float, default=0)
+    ap.add_argument("--go-on", action="store_true", help="配合 --next：上一步因额度等原因中途断了，接着做完")
     ap.add_argument("--compare", nargs=2, metavar=("第一版", "第二版"))
     a = ap.parse_args()
     if a.compare:
