@@ -1,0 +1,27 @@
+{
+ "case": "E10-extinguisher",
+ "step": "1b",
+ "how": "上一步中途断了，同一对话接着做",
+ "time": "2026-12-23 08:13 +0000",
+ "session_id": "eea88eee-a086-4775-a104-d00cac2cf469",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 5.5,
+ "turns": 36,
+ "cost_usd": 2.996,
+ "session_cost_usd": 5.888,
+ "cap_usd": 8.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "+ samples/G-056/G-056-16x9.jpg",
+  "+ samples/G-056/G-056-16x9.mp4",
+  "+ samples/G-056/G-056-9x16.jpg",
+  "+ samples/G-056/G-056-9x16.mp4",
+  "~ samples/G-056/scene.js",
+  "~ samples/G-056/sound.py",
+  "+ 成片/v1/灭火器怎么用-横屏16x9.mp4",
+  "+ 成片/v1/灭火器怎么用-竖屏9x16.mp4"
+ ],
+ "credits": 0
+}
