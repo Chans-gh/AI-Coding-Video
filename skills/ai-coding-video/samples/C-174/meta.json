@@ -1,5 +1,12 @@
 {
   "en_name": "Rain on the window",
-  "en_how": "One hand-written GLSL fragment shader: city lights are scattered in grid cells and drawn as large out-of-focus discs; still droplets and big drops sliding along wavy paths each compute a surface normal and sample a sharp, inverted copy of the lights, leaving a trail of beads and clearing the fog.",
-  "tech": ["WebGL2", "GLSL", "Playwright", "ffmpeg"]
+  "en_how": "Hundreds of droplets are simulated once at a fixed step: they grow, slide, swallow one another and leave wet tracks, and each frame looks up its moment. WebGL2 adds the droplets into a thickness field, derives normals and refracts a sharp, inverted copy of the street, while lamps, cars and windows laid out in perspective blur into discs. Three shots: the rainy street, one big drop close up, and a lamplit sill indoors.",
+  "tech": [
+    "WebGL2",
+    "GLSL",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+  ],
+  "multi_shot": true
 }
