@@ -1,0 +1,34 @@
+{
+ "cap": 8.0,
+ "used_step": 4,
+ "rows": [
+  {
+   "id": "river",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "pour",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "market",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "concert",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  }
+ ]
+}
