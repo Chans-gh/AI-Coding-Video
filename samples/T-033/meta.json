@@ -1,5 +1,10 @@
 {
-  "en_name": "Product hands-on comparison review",
-  "en_how": "Studio split-stage hardware comparison of an ultrabook laptop vs a tablet with stylus using studio cutout views, macro detail crops, laser caliper thickness gauges, CSV-driven spec rows, and a balanced two-column verdict with explicit limitations.",
-  "tech": ["HTML/CSS", "SVG", "Playwright", "ffmpeg"]
+  "en_name": "Hands-on product comparison",
+  "en_how": "A bright photo studio: macro photos open the film as a split screen, then two machines modelled at true scale are compared by action instead of a table: ground-level side view with a second tablet stacked on the first for thickness, windows flying out of the laptop screen for multitasking, two scales for weight, and a stylus marking up a sketch on the tablet.",
+  "tech": [
+    "Three.js",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+  ]
 }

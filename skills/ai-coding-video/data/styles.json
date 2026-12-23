@@ -9243,7 +9243,7 @@
    "file": "styles/generated.md",
    "layer": "generated",
    "image": "images/G-032.jpg",
-   "prompt": "用「MG 科学原理动画」：采用深海蓝高对比 Kurzgesagt 矢量科普美学，以手写 SVG 反渗透装置底图搭配代码驱动的确定性分子粒子运动——提出盐水变直饮纯水问题，液压活塞下压至 0.6 MPa 克服渗透压推动水分子穿过 0.0001 微米半透膜并拦截橙色盐离子，随后推入 1000× 圆形微观放大镜展示纳米级孔径筛分，片尾给出三步机制总结与简化示意边界。",
+   "prompt": "用「MG 科学原理动画」：浅白底、水蓝和珊瑚色，把一台厨下净水器立体剖开，镜头一路钻进去：水龙头、加压水泵、卷起来的膜、膜的断面，直到缠在一起的高分子网络。膜不画成带圆孔的筛网，而是致密薄层：水分子在缝隙里一步步挤过去，裹着水的盐离子进不来，随浓水流走。最后一口气退回整机，纯水和浓水从两根管分开出去。厚度等数字注明来源，粒子标为放大示意。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -9258,14 +9258,16 @@
    ],
    "fit": "物理与化学机制科普、工艺流程动画、独立知识短片",
    "verified": [
-    "HTML/CSS",
+    "Three.js",
     "SVG",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "HTML/CSS",
+    "Three.js",
     "SVG",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
@@ -9276,8 +9278,8 @@
    "pack": null,
    "refs": [
     {
-     "label": "AI Coding Video",
-     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+     "label": "Wang 等 2023，Science Advances",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10104469"
     }
    ]
   },
@@ -9383,7 +9385,7 @@
    "file": "styles/generated.md",
    "layer": "generated",
    "image": "images/G-035.jpg",
-   "prompt": "用「数字人口播与知识图解」：基于原创写实数字人形象参考图生成两段首尾衔接的音画同生半身讲解镜头，直接使用视频自带原声对白而非后期配音，实现全片 15 秒自然口型同步；开场全屏抛出核心问题，随后优雅收束为口播+图解双分屏，另一侧同步展开动态 SVG 知识图解（自注意力机制 Q/K/V 词元矩阵与加权贝塞尔脉冲连线），配静音可读高亮字幕与三步总结卡。",
+   "prompt": "用「数字人口播与知识图解」：先生成一段原创讲师半身口播，声音和口型同时生成，再把人物抠出来站进深绿黑板的图解里。例句拆成一张张纸卡绕在人物身边，按讲解依次贴上 Q、K、V 标签；讲师抬手时，一条黄色粗弧线从代词连到它指的那个词，线越粗权重越大，权重写明示意。竖版重排卡片，不让手和脸挡住关键词。字幕压在讲台边沿，关键词加下划线。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -9399,16 +9401,12 @@
    ],
    "fit": "AI 数字人知识博主、课程概念讲解口播、企业虚拟讲师短视频",
    "verified": [
-    "HTML/CSS",
     "Canvas 2D",
-    "SVG",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "HTML/CSS",
     "Canvas 2D",
-    "SVG",
     "Playwright",
     "ffmpeg"
    ],
@@ -9521,7 +9519,7 @@
    "file": "styles/generated.md",
    "layer": "generated",
    "image": "images/G-038.jpg",
-   "prompt": "用「同脚本三画风独立对照演绎」：不改变任何事实与脚本内容（城市雨水花园削减 65% 地表径流），连续展示同一核心科普脚本的三种完全独立视觉表现方法——第一段纯矢量扁平信息图（SVG 剖面与动态数据流）、第二段手工分层纸艺微缩插画（立体卡纸光影与手写体注记）、第三段写实建筑生态影像（阳光雨后生态草沟视频叠玻璃遥测 HUD），底部常驻对照条清晰标出「同事实脚本 · 仅替换视觉表达」。",
+   "prompt": "用「同脚本三画风独立对照演绎」：同一份脚本、同一套构图画三遍：扁平矢量、分层纸艺、写实影像，人行道、花丛和土层的位置对齐。镜头始终跟着同一滴雨往下落，每次换画风都由这滴雨完成：雨滴放大成镜片，里面先露出下一个世界，再铺满画面。扁平段讲雨流进花园，纸艺段讲根系和土层让水渗下去，写实段给出有出处的实测数字，结尾三个世界并排，同一滴雨穿过三格。第一帧就有画面，不放标题页。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -9558,8 +9556,8 @@
    "pack": null,
    "refs": [
     {
-     "label": "AI Coding Video",
-     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+     "label": "USGS SIR 2010-5077",
+     "url": "https://pubs.usgs.gov/sir/2010/5077/"
     }
    ]
   },
@@ -11240,7 +11238,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-029.jpg",
-   "prompt": "用「企业经营汇报」：采用 Bloomberg/发布会级深色毛玻璃与 CSS 3D 连续镜头调度，由模拟季度经营 CSV 驱动 4 幕平滑转场——巨型琥珀金营收数字钩子配左色条 KPI 玻璃卡、SVG 渐变季度柱状图与项目进度甘特双盘、3D 推近聚焦 Q3 毛利悬崖红框预警、下季三阶行动路线卡；配青水沉稳高管公开音色与广播级字幕。",
+   "prompt": "用「企业经营汇报」：把一本摊开的纸质年报放在奶油色桌面上，四个季度的营收从印好的格子里长成四座纸楼，楼高按 CSV 里的数算，楼上亮灯的窗数等于留存率。镜头贴着书页走：先看全年最高的一座，再绕到毛利回落的那一季，楼角按跌幅切掉一块；下一季计划以朱红砖块补回缺口。宋体大标题印在纸上，字幕压在纸边，数字与旁白同时出现。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11254,14 +11252,14 @@
    ],
    "fit": "企业季度/年度经营总结、业务复盘简报、管理层汇报开场",
    "verified": [
-    "HTML/CSS",
-    "SVG",
+    "Three.js",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "HTML/CSS",
-    "SVG",
+    "Three.js",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
@@ -11328,7 +11326,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-031.jpg",
-   "prompt": "用「软件功能发布录屏」：以 Apple/Linear 发布会级渐变大字开场，3D 透视俯仰飞入 Playwright 真实录制的高颜值 SaaS 演示工作台（含侧栏、火花折线卡与流光主按钮）；逐帧确定性播放录屏并随真实点击平滑推近 1.7 倍叠加矢量光标与双环涟漪，收尾退后虚化浮现双栏实测结果与明确能力边界。",
+   "prompt": "用「软件功能发布录屏」：先写一个能真操作的演示页面，用脚本点一遍并逐帧录成 2K 高清，桌面布局和手机布局各录一份，横竖版各用各的录屏，不裁切不放大。录屏做成一块悬在浅桃色影棚里的白色薄板，镜头只跟关键动作：导入、排序、找到最慢的一行、导出；最慢那行从屏幕里抬起来，导出的文件飞到镜头前。大字只说用户能得到什么，不写制作说明。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11343,16 +11341,14 @@
    ],
    "fit": "SaaS 新版本发布、工具软件实操宣讲、功能边界透明说明",
    "verified": [
-    "HTML/CSS",
+    "Three.js",
     "Canvas 2D",
-    "SVG",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "HTML/CSS",
+    "Three.js",
     "Canvas 2D",
-    "SVG",
     "Playwright",
     "ffmpeg"
    ],
@@ -11419,7 +11415,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-033.jpg",
-   "prompt": "用「实物使用与对比测评」：以暗铝质感双机展台对峙开场，导入两款授权无标实物多视角图（轻薄笔记本与平板手写笔），通过 CSS 3D 镜头推拉依次呈现双机 3/4 视角展台、侧面激光卡尺实测厚度对照与微距工艺特写、CSV 驱动的五维客观参数对比表与胜出标记，收尾给出双栏适用人群与产品局限声明。",
+   "prompt": "用「实物使用与对比测评」：浅灰白摄影棚加信号橙，开场两张微距照片左右对开，随后两台机器按真实尺寸建模登场。每个差别用一个动作证明：贴地侧看并叠上第二台比厚度，多个窗口从屏幕飞出看多任务，放上两台秤比重量，手写笔当场在平板上批注。规格从表格读，超大黑体数字直接立在机器旁边，结尾给两句谁该选哪台。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11432,16 +11428,16 @@
     "批注与前后对比",
     "数据可视化"
    ],
-   "fit": "数码与消费品横评、同条件实测对比、客观选购指南",
+   "fit": "数码与消费品横评、两款产品逐项对比、选购指南",
    "verified": [
-    "HTML/CSS",
-    "SVG",
+    "Three.js",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
-    "HTML/CSS",
-    "SVG",
+    "Three.js",
+    "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
@@ -11735,7 +11731,7 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-040.jpg",
-   "prompt": "用「长访谈多主题切片短视频」：基于一段 54 秒公共领域宇航员访谈长素材及其逐词时间轴与人脸追踪轨迹，顶部全景波形条标出三段完整保留上下文的主题切片（历史跨度 / 时代转折 / 开放协作），下方同步播放对应实拍原声片段并配实时双语高亮字幕与上下文完整性徽标，直观呈现「一次转录、多条不失真拆条」的播客与访谈生产方法。",
+   "prompt": "用「长访谈多主题切片短视频」：亮黄底上铺一条长胶片，画格取自访谈原片，波形印在片边。剪刀沿话题的起止点剪下三段，分别落进三台手机，讲到哪一段哪台就推近并播放该段原声，其余两台静音等待。三段字幕各用一种样式：逐词点亮的粗体、报纸标题条、手写贴纸，都带中英对照。每段保留整句话，人物画面只按人脸轨迹取景，不改动；结尾三台并排同时播放。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
@@ -11783,27 +11779,28 @@
    "file": "styles/footage.md",
    "layer": "footage",
    "image": "images/T-041.jpg",
-   "prompt": "用「PPT/PDF 课程转视频」：以 50 页真实港交所上市公司业绩公告（腾讯控股 2026 Q3 业绩公布，0700.HK）为例，先由脚本提炼 5 页核心财务与运营单页并导出精确表格行与段落像素坐标；代码层开场将多页文档以扑克扇形动态展开并重组为三步精读课程大纲，随后在双栏教学舞台中随新闻主播中文旁白逐页翻动、平滑微距缩放聚焦关键财务行，以正片叠底荧光笔涂抹和错峰红框标签精准划出原文依据，另一侧同步驱动分部营收增速柱图、剔除新 AI 投入后的 Non-IFRS 利润还原桥（含 P.03 Hy4/WorkBuddy 生态实锤卡）与单季资本开支 5 倍飙升柱图，结尾汇总三步课程笔记与出处标注。",
+   "prompt": "用「PPT/PDF 课程转视频」：把公开报告的原页放在桌面上，不重排不改写。镜头一次不断地从封面移到时间表、燃料表和结论页，先用荧光笔划出原文所在的一行，再让这些数字从纸面立起来长成图表：下降过程的时间轴与五次报警、燃料装了多少用了多少、还能悬停几秒。每个数字能在同一画面里找到出处行，角上写报告名和页码。",
    "theme": "",
    "media_fit": null,
    "media_family": null,
    "content_type": "企业培训和课件",
    "materials": [
-    "照片",
-    "数据"
+    "照片"
    ],
    "techniques": [
     "文稿转片",
     "批注与前后对比",
     "数据可视化"
    ],
-   "fit": "财报与研报 PDF 课程化精读、PPT 培训课件自动转讲解视频、长文档结构化拆解与企业内训",
+   "fit": "公开报告和论文精读、PPT 或 PDF 课件转讲解视频、长文档拆解与企业内训",
    "verified": [
+    "Three.js",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
    ],
    "suggested": [
+    "Three.js",
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
@@ -11815,8 +11812,8 @@
    "pack": null,
    "refs": [
     {
-     "label": "AI Coding Video",
-     "url": "https://github.com/Chans-gh/AI-Coding-Video"
+     "label": "NASA《Apollo 11 Mission Report》",
+     "url": "https://ntrs.nasa.gov/citations/19700008096"
     }
    ]
   },

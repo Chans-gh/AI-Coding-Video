@@ -1,13 +1,15 @@
-"""G-032 MG 科学原理动画：青水温润男声旁白 + CC0 轻快科普配乐 + 活塞加压、放大镜弹出与总结提示音"""
+"""G-032 MG 科学原理动画：旁白 + CC0 配乐，另加几下跟着镜头走的提示音（每钻进一层一声扫频，分子段几下水滴）"""
 from pathlib import Path
-from synth import assets, bell, impact, tick, whoosh
+from synth import assets, bell, impact, whoosh
 
 
 def score(m):
-    assets(m, Path(__file__).parent, music=0.22, duck=0.42, voice=0.95)
-    m.put(whoosh(m, 0.5, 220, 1400), 2.3, 0.16)
-    for k in range(5):
-        m.put(tick(m, 2400), 4.0 + k * 0.55, 0.1)
-    m.put(whoosh(m, 0.45, 300, 2600), 7.3, 0.18)
-    m.put(impact(m), 7.7, 0.18)
-    m.put(bell(880, 0.8), 11.7, 0.14)
+    assets(m, Path(__file__).parent, music=0.20, duck=0.42, voice=0.95)
+    m.put(whoosh(m, 0.8, 200, 1100), 1.7, 0.13)     # 从台面下到机壳里
+    m.put(whoosh(m, 0.6, 260, 2200), 4.6, 0.16)     # 钻进膜卷
+    m.put(impact(m), 5.05, 0.12)
+    m.put(whoosh(m, 0.6, 320, 2800), 7.2, 0.16)     # 钻进聚酰胺层
+    m.put(impact(m), 7.65, 0.12)
+    for k, f in enumerate((1175, 1319, 1568)):      # 水分子落到膜下
+        m.put(bell(f, 0.35), 9.6 + k * 0.45, 0.06)
+    m.put(whoosh(m, 0.6, 2400, 300), 12.7, 0.13)    # 退回来

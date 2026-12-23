@@ -603,17 +603,17 @@
 ![MG 科学原理动画](../images/G-032.jpg)
 
 ```text
-用「MG 科学原理动画」：采用深海蓝高对比 Kurzgesagt 矢量科普美学，以手写 SVG 反渗透装置底图搭配代码驱动的确定性分子粒子运动——提出盐水变直饮纯水问题，液压活塞下压至 0.6 MPa 克服渗透压推动水分子穿过 0.0001 微米半透膜并拦截橙色盐离子，随后推入 1000× 圆形微观放大镜展示纳米级孔径筛分，片尾给出三步机制总结与简化示意边界。
+用「MG 科学原理动画」：浅白底、水蓝和珊瑚色，把一台厨下净水器立体剖开，镜头一路钻进去：水龙头、加压水泵、卷起来的膜、膜的断面，直到缠在一起的高分子网络。膜不画成带圆孔的筛网，而是致密薄层：水分子在缝隙里一步步挤过去，裹着水的盐离子进不来，随浓水流走。最后一口气退回整机，纯水和浓水从两根管分开出去。厚度等数字注明来源，粒子标为放大示意。
 ```
 
 - 内容类型：知识科普讲解
 - 素材：生图 · 语音合成
 - 技术类型：生成矢量与动效素材 · 语音合成驱动
 - 适合：物理与化学机制科普、工艺流程动画、独立知识短片
-- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 技术（已验证）：Three.js · SVG · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/G-032/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-032)
-- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
-- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+- 技术（建议）：Three.js · SVG · Canvas 2D · Playwright · ffmpeg
+- 参考：[Wang 等 2023，Science Advances](https://pmc.ncbi.nlm.nih.gov/articles/PMC10104469)
 
 <a id="G-033"></a>
 
@@ -660,16 +660,16 @@
 ![数字人口播与知识图解](../images/G-035.jpg)
 
 ```text
-用「数字人口播与知识图解」：基于原创写实数字人形象参考图生成两段首尾衔接的音画同生半身讲解镜头，直接使用视频自带原声对白而非后期配音，实现全片 15 秒自然口型同步；开场全屏抛出核心问题，随后优雅收束为口播+图解双分屏，另一侧同步展开动态 SVG 知识图解（自注意力机制 Q/K/V 词元矩阵与加权贝塞尔脉冲连线），配静音可读高亮字幕与三步总结卡。
+用「数字人口播与知识图解」：先生成一段原创讲师半身口播，声音和口型同时生成，再把人物抠出来站进深绿黑板的图解里。例句拆成一张张纸卡绕在人物身边，按讲解依次贴上 Q、K、V 标签；讲师抬手时，一条黄色粗弧线从代词连到它指的那个词，线越粗权重越大，权重写明示意。竖版重排卡片，不让手和脸挡住关键词。字幕压在讲台边沿，关键词加下划线。
 ```
 
 - 内容类型：口播 / 数字人
 - 素材：生图 · 生视频
 - 技术类型：数字人口播 · 音画同生视频 · 图生视频与首尾帧
 - 适合：AI 数字人知识博主、课程概念讲解口播、企业虚拟讲师短视频
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/G-035/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-035)
-- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
 <a id="G-036"></a>
@@ -717,7 +717,7 @@
 ![同脚本三画风独立对照演绎](../images/G-038.jpg)
 
 ```text
-用「同脚本三画风独立对照演绎」：不改变任何事实与脚本内容（城市雨水花园削减 65% 地表径流），连续展示同一核心科普脚本的三种完全独立视觉表现方法——第一段纯矢量扁平信息图（SVG 剖面与动态数据流）、第二段手工分层纸艺微缩插画（立体卡纸光影与手写体注记）、第三段写实建筑生态影像（阳光雨后生态草沟视频叠玻璃遥测 HUD），底部常驻对照条清晰标出「同事实脚本 · 仅替换视觉表达」。
+用「同脚本三画风独立对照演绎」：同一份脚本、同一套构图画三遍：扁平矢量、分层纸艺、写实影像，人行道、花丛和土层的位置对齐。镜头始终跟着同一滴雨往下落，每次换画风都由这滴雨完成：雨滴放大成镜片，里面先露出下一个世界，再铺满画面。扁平段讲雨流进花园，纸艺段讲根系和土层让水渗下去，写实段给出有出处的实测数字，结尾三个世界并排，同一滴雨穿过三格。第一帧就有画面，不放标题页。
 ```
 
 - 内容类型：知识科普讲解
@@ -727,7 +727,7 @@
 - 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/G-038/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-038)
 - 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
-- 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+- 参考：[USGS SIR 2010-5077](https://pubs.usgs.gov/sir/2010/5077/)
 
 <a id="G-039"></a>
 

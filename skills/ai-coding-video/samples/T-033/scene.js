@@ -1,308 +1,185 @@
-// T-033 实物使用与对比测评：暗铝双机展台对峙，导入无标轻薄本与平板手写笔多视角去底图与微距图，通过 CSS 3D 镜头推拉呈现展台对峙、激光卡尺厚度实测、CSV 客观五维横评与双栏适用人群/局限建议
-// 素材：照片（维护者自有实物多视角图）；数据（同条件模拟实测参数）；旁白（青水精英青年公开音色）；配乐 CC0
+// T-033 实物使用与对比测评：浅灰摄影棚里两台按真实尺寸建的三维机器——侧面比厚度、窗口从屏幕里飞出来、上秤比重量、手写笔在屏上批注；微距照片直接融进棚景
+// 素材：照片（两台设备的侧面、微距图，用作建模参照和细节特写）；数据（参数 CSV）；旁白；配乐 CC0
 scene({
   id: 'T-033',
   name: '实物使用与对比测评',
-  dur: 15,
-  still: 5.4,
-  dom: true,
-  fonts: ['Noto Sans SC', 'JetBrains Mono'],
+  dur: 14.4,
+  still: 5.6,
+  libs: ['three'],
+  fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 30px 'Noto Sans SC'"],
+  text: '移动办公选轻薄本还是平板加手写笔同条件对比厚度毫米强在多窗口与续航胜在便携手绘批注按场景不盲选一台两叠小时克键盘铰链镜头笔尖写长文开多个随身带看图改稿整天不插电了一半还能mhg',
 
   async init() {
-    const sc = SHORT / 1080;
-    const A = await loadAssets();
-    const specs = parseCSV(await loadText('compare_specs.csv'));
+    const A = await loadAssets(), rows = parseCSV(await loadText('compare_specs.csv'));
+    const val = k => rows.find(r => r.metric.includes(k));
+    const spec = { w: val('重量'), th: val('厚度'), bat: val('续航') };
+    const ph = { lm: await loadImage('laptop_macro.jpg'), tm: await loadImage('tablet_macro.jpg') };
+    const D = three3d({ fov: 24, near: .3, far: 80 }), T = D.THREE;
+    const acc = accum3d(D, { n: +(Q.get('n') || 10), key: { pos: [-5, 8, 5], size: 3.4, color: '#fffaf2', intensity: 1.9 }, dome: { color: '#f1f5ff', intensity: 1.15 }, center: [0, .4, 0], radius: 6.5, map: 2048, ao: .3, exposure: .92, bloom: .12, bloomAt: 1.3, vignette: .1, shutter: .4, tone: .5, bias: -.0005, normalBias: .006 });
+    studioEnv(D, { top: '#ffffff', mid: '#dfe2e6', floor: '#cfd0d0', bottom: '#b8b8b6', bars: [[.2, .1, 1, '#ffffff'], [.7, .05, .9, '#ffffff']] });
+    D.scene.environmentIntensity = .75;
+    const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .4, metalness: 0, ...o });
+    // 无缝背景：地面 + 弧面 + 墙
+    const pr = []; for (let i = 0; i <= 40; i++) { const u = i / 40; if (u < .4) pr.push([lerp(16, -5, u / .4), 0]); else if (u < .75) { const a = (u - .4) / .35 * Math.PI / 2; pr.push([-5 - Math.sin(a) * 5, 5 - Math.cos(a) * 5]); } else pr.push([-10, 5 + (u - .75) / .25 * 16]); }
+    const cg = new T.BufferGeometry(), cv = [], ci = []; pr.forEach(([z, y]) => cv.push(-40, y, z, 40, y, z)); for (let i = 0; i < 40; i++) ci.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+    cg.setAttribute('position', new T.Float32BufferAttribute(cv, 3)); cg.setIndex(ci); cg.computeVertexNormals();
+    const cyc = new T.Mesh(cg, std('#E4E3DF', { roughness: .92, side: T.DoubleSide, envMapIntensity: .55 })); cyc.receiveShadow = true; D.scene.add(cyc); D.scene.background = new T.Color('#E4E3DF');
 
-    STAGE.innerHTML = '';
-    STAGE.style.background = 'radial-gradient(circle at 22% 35%, #231d19 0%, #0d1118 46%, #070a10 100%)';
-    STAGE.style.fontFamily = '"Noto Sans SC", sans-serif';
-    STAGE.style.color = '#f8fafc';
-    STAGE.style.overflow = 'hidden';
-
-    // 左右双色影棚氛围光（左香槟暖金 / 右冷灰冰蓝）
-    const glowL = el('div', {
-      style: {
-        position: 'absolute', left: '-10%', top: '10%', width: '55%', height: '80%', pointerEvents: 'none',
-        background: 'radial-gradient(circle, rgba(217,170,115,0.18) 0%, transparent 65%)',
-      },
-    });
-    const glowR = el('div', {
-      style: {
-        position: 'absolute', right: '-10%', top: '10%', width: '55%', height: '80%', pointerEvents: 'none',
-        background: 'radial-gradient(circle, rgba(56,189,248,0.16) 0%, transparent 65%)',
-      },
-    });
-
-    const padX = (LAND ? 72 : 42) * sc;
-    const topBar = el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`, top: `${(LAND ? 36 : 62) * sc}px`,
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: '30',
-      },
-    });
-    const hLeft = el('div', {}, topBar);
-    el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#d4a373', letterSpacing: '0.12em', fontWeight: '700' } }, hLeft, 'HARDWARE COMPARISON · SAME-CONDITION BENCH');
-    el('div', { style: { fontSize: `${(LAND ? 34 : 34) * sc}px`, fontWeight: '900', marginTop: `${3 * sc}px` } }, hLeft, '轻薄本 vs 平板+手写笔 · 实物横评');
-
-    const phaseTag = el('div', {
-      style: {
-        padding: `${7 * sc}px ${16 * sc}px`, borderRadius: '999px',
-        background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.2)',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#e2e8f0', fontWeight: '700',
-      },
-    }, topBar, '01 / 04 · 外观对峙');
-
-    // 3D 摄像机舞台
-    const vp = el('div', { style: { position: 'absolute', inset: '0', perspective: `${1500 * sc}px` } });
-    const cam = el('div', { style: { position: 'absolute', inset: '0', transformStyle: 'preserve-3d' } }, vp);
-    const stageTop = (LAND ? 132 : 182) * sc;
-    const stageBot = (LAND ? 124 : 194) * sc;
-    const mkL = () => el('div', {
-      style: {
-        position: 'absolute', left: `${padX}px`, right: `${padX}px`,
-        top: `${stageTop}px`, bottom: `${stageBot}px`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'center',
-      },
-    }, cam);
-
-    // ================= 1. 双机 3D 展台对峙 =================
-    const L1 = mkL();
-    const vsGrid = el('div', {
-      style: {
-        position: 'relative', display: 'grid', gridTemplateColumns: LAND ? '1fr 1fr' : '1fr',
-        gap: `${26 * sc}px`, height: '100%', alignItems: 'center',
-      },
-    }, L1);
-    const mkStageCard = (title, sub, imgFile, accent, tag) => {
-      const c = el('div', {
-        style: {
-          height: '100%', borderRadius: `${24 * sc}px`, padding: `${28 * sc}px`,
-          background: 'linear-gradient(160deg, rgba(22,27,38,0.92), rgba(11,14,22,0.88))',
-          border: `1.5px solid ${accent}44`, boxShadow: `0 ${30 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
-          display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center',
-          position: 'relative', overflow: 'hidden',
-        },
-      }, vsGrid);
-      const top = el('div', { style: { width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, c);
-      el('div', { style: { fontSize: `${26 * sc}px`, fontWeight: '900', color: '#f8fafc' } }, top, title);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${15 * sc}px`, color: accent, padding: `${4 * sc}px ${12 * sc}px`, borderRadius: '999px', background: `${accent}1c`, border: `1px solid ${accent}55`, fontWeight: '700' } }, top, tag);
-      const img = el('img', {
-        src: asset(imgFile),
-        style: {
-          maxWidth: '82%', maxHeight: LAND ? '68%' : '58%', objectFit: 'contain',
-          filter: `drop-shadow(0 ${28 * sc}px ${36 * sc}px rgba(0,0,0,0.75))`,
-        },
-      }, c);
-      el('div', { style: { fontSize: `${19 * sc}px`, color: '#cbd5e1', fontWeight: '600' } }, c, sub);
-      return { c, img };
+    const sh = o => { o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); return o; };
+    // 圆角板：平面圆角 r，厚 h，边缘倒角 b（建在 xz 平面，底面 y=0）
+    const slab = (w, d, h, r, b, mat) => {
+      const s = new T.Shape(), x = w / 2 - b, y = d / 2 - b, q = Math.max(.001, r - b);
+      s.moveTo(-x + q, -y); s.lineTo(x - q, -y); s.absarc(x - q, -y + q, q, -Math.PI / 2, 0); s.lineTo(x, y - q); s.absarc(x - q, y - q, q, 0, Math.PI / 2); s.lineTo(-x + q, y); s.absarc(-x + q, y - q, q, Math.PI / 2, Math.PI); s.lineTo(-x, -y + q); s.absarc(-x + q, -y + q, q, Math.PI, Math.PI * 1.5);
+      const g = new T.ExtrudeGeometry(s, { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 14 }); g.rotateX(-Math.PI / 2); g.translate(0, b, 0); return new T.Mesh(g, mat);
     };
-    const pLap = mkStageCard('轻薄金属本 Pro', '1,240 g · 11.3 mm · 14.5 h 续航', 'laptop_34.png', '#e5b887', 'A · LAPTOP');
-    const pTab = mkStageCard('平板 + 压感手写笔', '615 g · 5.3 mm · 10.2 h 续航', 'tablet_front.png', '#38bdf8', 'B · TABLET');
-    const vsBadge = el('div', {
-      style: {
-        position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
-        width: `${76 * sc}px`, height: `${76 * sc}px`, borderRadius: '50%',
-        background: 'linear-gradient(135deg, #f8fafc, #94a3b8)', color: '#090d16',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${28 * sc}px`, fontWeight: '900',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        boxShadow: `0 0 0 ${6 * sc}px #0b0e14, 0 ${16 * sc}px ${40 * sc}px rgba(0,0,0,0.75)`, zIndex: '10',
-      },
-    }, vsGrid, 'VS');
+    const face = (w, d, r, mat) => { const m = slab(w, d, .0012, r, .0004, mat); return m; };
+    const plane = (w, d, mat) => { const g = new T.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); return new T.Mesh(g, mat); };
+    const CH = std('#D3BFB1', { metalness: .55, roughness: .36 }), CH2 = std('#C9B4A6', { metalness: .55, roughness: .42 }), KEY = std('#3B3736', { roughness: .55 }), GLASS = std('#0b0b0d', { roughness: .12, metalness: .1 }), GRAY = std('#6E6D70', { metalness: .6, roughness: .38 }), WHITE = std('#F3F0EA', { roughness: .32 });
 
-    // ================= 2. 侧面激光卡尺厚度实测 + 微距工艺特写 =================
-    const L2 = mkL();
-    const detGrid = el('div', {
-      style: {
-        display: 'grid', gridTemplateColumns: LAND ? '1fr 1fr' : '1fr', gap: `${24 * sc}px`, height: '100%',
-      },
-    }, L2);
-    const mkDetailCol = (name, sideFile, macroFile, mmTxt, ratioPct, accent) => {
-      const col = el('div', {
-        style: {
-          borderRadius: `${22 * sc}px`, background: 'rgba(16,20,30,0.92)',
-          border: `1.5px solid ${accent}44`, padding: `${22 * sc}px`,
-          display: 'grid', gridTemplateRows: 'auto minmax(0, 1fr) minmax(0, 1.15fr)', gap: `${14 * sc}px`,
-          boxShadow: `0 ${26 * sc}px ${70 * sc}px rgba(0,0,0,0.55)`, overflow: 'hidden', minHeight: '0',
-        },
-      }, detGrid);
-      const hdr = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' } }, col);
-      el('div', { style: { fontSize: `${24 * sc}px`, fontWeight: '900' } }, hdr, name);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${28 * sc}px`, fontWeight: '800', color: accent } }, hdr, mmTxt);
-
-      // 侧面轮廓 + 激光卡尺线
-      const sideBox = el('div', {
-        style: {
-          position: 'relative', borderRadius: `${14 * sc}px`, background: 'rgba(255,255,255,0.04)',
-          border: '1px solid rgba(148,163,184,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: `${14 * sc}px`, overflow: 'hidden', minHeight: '0',
-        },
-      }, col);
-      el('img', { src: asset(sideFile), style: { maxWidth: '84%', maxHeight: '78%', objectFit: 'contain', filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.7))' } }, sideBox);
-      const calBar = el('div', {
-        style: {
-          position: 'absolute', left: `${18 * sc}px`, bottom: `${12 * sc}px`, right: `${18 * sc}px`,
-          height: `${6 * sc}px`, background: 'rgba(148,163,184,0.2)', borderRadius: '99px', overflow: 'hidden',
-        },
-      }, sideBox);
-      const calFill = el('div', { style: { height: '100%', width: '0%', background: accent, borderRadius: '99px' } }, calBar);
-
-      // 微距特写
-      const macBox = el('div', {
-        style: {
-          position: 'relative', borderRadius: `${14 * sc}px`, overflow: 'hidden',
-          border: `1px solid ${accent}44`, minHeight: '0',
-        },
-      }, col);
-      const macImg = el('img', { src: asset(macroFile), style: { width: '100%', height: '100%', objectFit: 'cover' } }, macBox);
-      el('div', {
-        style: {
-          position: 'absolute', left: `${14 * sc}px`, bottom: `${12 * sc}px`,
-          padding: `${5 * sc}px ${12 * sc}px`, borderRadius: `${8 * sc}px`,
-          background: 'rgba(7,10,16,0.82)', fontFamily: '"JetBrains Mono", monospace',
-          fontSize: `${14 * sc}px`, color: '#e2e8f0',
-        },
-      }, macBox, 'MACRO · 机身与接口工艺微距');
-      return { calFill, macImg, ratioPct };
+    // ---- 轻薄本 304 × 215 × 11.3 mm（1 单位 = 100 mm）----
+    const LW = 3.04, LD = 2.15, LH = spec.th.laptop_val / 100, BH = LH * .64, LID = LH - BH;
+    const laptop = () => {
+      const G = new T.Group(); G.add(slab(LW, LD, BH, .13, .016, CH));
+      const kz = -.36, kw = 2.62, kd = .98; const well = face(kw + .03, kd + .03, .05, std('#A99588', { metalness: .4, roughness: .5 })); well.position.set(0, BH, kz); G.add(well);
+      const R0 = [[14, .11], [14, .165], [14, .165], [13, .165], [12, .165]]; let z = kz - kd / 2;
+      const kg = {}; const key = (x, zz, w, d) => { const id = w.toFixed(3) + d.toFixed(3); kg[id] = kg[id] || rboxGeo(w, .016, d, .022, 2); const m = new T.Mesh(kg[id], KEY); m.position.set(x, BH + .008, zz); G.add(m); };
+      const unit = [[...Array(14).fill(1)], [...Array(13).fill(1), 1.5], [1.5, ...Array(13).fill(1)], [1.8, ...Array(11).fill(1), 1.8], [2.3, ...Array(10).fill(1), 2.3], [1, 1, 1, 1.25, 5, 1.25, 1, 1, 1, 1]];
+      unit.forEach((row, r) => { const h = r === 0 ? .11 : (kd - .11) / 5, sum = row.reduce((a, b) => a + b, 0), u = kw / sum; let x = -kw / 2; row.forEach(k => { key(x + k * u / 2, z + h / 2, k * u - .022, h - .022); x += k * u; }); z += h; });
+      const tp = face(1.18, .72, .05, std('#CBBBB0', { metalness: .35, roughness: .3 })); tp.position.set(0, BH, .62); G.add(tp);
+      const dots = texFrom(128, 1024, (g, w, h) => { g.fillStyle = '#D3BFB1'; g.fillRect(0, 0, w, h); g.fillStyle = '#6b5b52'; for (let y = 0; y < 64; y++) for (let x = 0; x < 8; x++) { g.beginPath(); g.arc(8 + x * 16, 8 + y * 16, 3.6, 0, TAU); g.fill(); } });
+      for (const s of [-1, 1]) { const p = plane(.1, .94, std('#ffffff', { map: dots, metalness: .4, roughness: .45 })); p.position.set(s * 1.415, BH + .0012, kz); G.add(p); const port = new T.Mesh(rboxGeo(.01, .026, .09, .004, 2), std('#1a1818')); for (const k of [0, .16]) { const q = port.clone(); q.position.set(s * (LW / 2), BH * .52, -.72 + k); G.add(q); } }
+      const hinge = new T.Mesh(new T.CylinderGeometry(.028, .028, 2.1, 20), CH2); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, BH + .004, -LD / 2 + .03); G.add(hinge);
+      const L = new T.Group(); L.position.set(0, BH + .002, -LD / 2 + .035); G.add(L);
+      const lid = slab(LW, LD - .01, LID - .004, .13, .012, CH); lid.position.set(0, .002, LD / 2 - .035); L.add(lid);
+      const bz = plane(LW - .05, LD - .06, GLASS); const bzM = face(LW - .045, LD - .055, .11, GLASS); bzM.position.set(0, -.0004, LD / 2 - .035); bzM.rotation.z = Math.PI; L.add(bzM);
+      const sc = mk(1520, 960), tx = new T.CanvasTexture(sc); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8;
+      const scr = plane(LW - .17, (LW - .17) * 960 / 1520, new T.MeshStandardMaterial({ color: '#050505', roughness: .2, emissive: '#fff', emissiveMap: tx, emissiveIntensity: 1 })); scr.rotation.z = Math.PI; scr.scale.x = 1; scr.position.set(0, -.0022, LD / 2 - .02); L.add(scr);
+      sh(G); scr.castShadow = false; return { G, L, sc, tx, scr, open: a => { L.rotation.x = -a; } };
     };
-    const dLap = mkDetailCol('轻薄本 · 实测厚度', 'laptop_side.png', 'laptop_macro.jpg', '11.3 mm', 100, '#e5b887');
-    const dTab = mkDetailCol('平板+笔 · 实测厚度', 'tablet_side.png', 'tablet_macro.jpg', '5.3 mm (-53%)', 47, '#38bdf8');
-
-    // ================= 3. CSV 驱动客观六维对比表 =================
-    const L3 = mkL();
-    const specCard = el('div', {
-      style: {
-        borderRadius: `${22 * sc}px`, background: 'rgba(16,20,30,0.94)',
-        border: '1px solid rgba(148,163,184,0.22)', padding: `${28 * sc}px ${32 * sc}px`,
-        boxShadow: `0 ${30 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
-        display: 'flex', flexDirection: 'column', gap: `${14 * sc}px`,
-      },
-    }, L3);
-    const shdr = el('div', { style: { display: 'grid', gridTemplateColumns: '1.1fr 1.1fr 1.1fr 1.2fr', paddingBottom: `${10 * sc}px`, borderBottom: '1px solid rgba(148,163,184,0.2)', fontSize: `${17 * sc}px`, color: '#94a3b8', fontWeight: '700' } }, specCard);
-    ['测评维度', '轻薄金属本', '平板 + 手写笔', '同条件测试说明'].forEach(t => el('div', {}, shdr, t));
-
-    const specRows = specs.map(r => {
-      const row = el('div', {
-        style: {
-          display: 'grid', gridTemplateColumns: '1.1fr 1.1fr 1.1fr 1.2fr', alignItems: 'center',
-          padding: `${13 * sc}px ${14 * sc}px`, borderRadius: `${12 * sc}px`,
-          background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(148,163,184,0.1)',
-          opacity: '0',
-        },
-      }, specCard);
-      el('div', { style: { fontSize: `${20 * sc}px`, fontWeight: '800', color: '#f8fafc' } }, row, r.metric);
-      const lapWin = r.winner === 'laptop';
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, fontWeight: lapWin ? '800' : '500', color: lapWin ? '#fcd34d' : '#94a3b8' } }, row, `${lapWin ? '✓ ' : ''}${r.laptop}`);
-      el('div', { style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${20 * sc}px`, fontWeight: !lapWin ? '800' : '500', color: !lapWin ? '#38bdf8' : '#94a3b8' } }, row, `${!lapWin ? '✓ ' : ''}${r.tablet}`);
-      el('div', { style: { fontSize: `${16 * sc}px`, color: '#cbd5e1' } }, row, r.note);
-      return row;
-    });
-
-    // ================= 4. 双栏适用人群与局限建议卡 =================
-    const L4 = mkL();
-    const verdGrid = el('div', {
-      style: { display: 'grid', gridTemplateColumns: LAND ? '1fr 1fr' : '1fr', gap: `${24 * sc}px` },
-    }, L4);
-    const mkVerd = (title, accent, fitList, limTxt) => {
-      const c = el('div', {
-        style: {
-          borderRadius: `${22 * sc}px`, padding: `${30 * sc}px`,
-          background: 'linear-gradient(180deg, rgba(22,27,38,0.95), rgba(12,16,24,0.92))',
-          border: `1.5px solid ${accent}66`, boxShadow: `0 ${28 * sc}px ${80 * sc}px rgba(0,0,0,0.6)`,
-        },
-      }, verdGrid);
-      el('div', { style: { fontSize: `${28 * sc}px`, fontWeight: '900', color: accent } }, c, title);
-      fitList.forEach(f => el('div', { style: { fontSize: `${21 * sc}px`, color: '#f1f5f9', marginTop: `${14 * sc}px`, fontWeight: '600' } }, c, `✓ ${f}`));
-      el('div', {
-        style: {
-          marginTop: `${22 * sc}px`, padding: `${12 * sc}px ${16 * sc}px`, borderRadius: `${10 * sc}px`,
-          background: 'rgba(244,63,94,0.14)', border: '1px solid rgba(244,63,94,0.4)',
-          fontSize: `${18 * sc}px`, color: '#fecdd3', fontWeight: '600',
-        },
-      }, c, `局限提示：${limTxt}`);
-      return c;
+    // ---- 平板 180 × 240 × 5.3 mm + 笔 ----
+    const TW = 1.8, TD = 2.4, TH = spec.th.tablet_val / 100;
+    const tablet = () => {
+      const G = new T.Group(); G.add(slab(TW, TD, TH, .15, .014, GRAY)); const gl = face(TW - .03, TD - .03, .135, GLASS); gl.position.y = TH - .0002; G.add(gl);
+      const sc = mk(960, 1320), tx = new T.CanvasTexture(sc); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8;
+      const scr = plane(TW - .16, (TW - .16) * 1320 / 960, new T.MeshStandardMaterial({ color: '#050505', roughness: .2, emissive: '#fff', emissiveMap: tx, emissiveIntensity: 1 })); scr.position.y = TH + .0016; G.add(scr);
+      const cam = new T.Mesh(new T.CylinderGeometry(.1, .1, .022, 40), GRAY); cam.position.set(.66, -.011, -.95); G.add(cam);
+      for (let k = 0; k < 6; k++) for (const s of [-1, 1]) { const h = new T.Mesh(new T.CylinderGeometry(.009, .009, .004, 12), std('#161616')); h.rotation.x = Math.PI / 2; h.position.set(s * .5 + (k - 2.5) * .045, TH / 2, TD / 2); G.add(h); }
+      sh(G); scr.castShadow = false; return { G, sc, tx };
     };
-    const vLap = mkVerd('选轻薄本 Pro · 生产力优先', '#fcd34d', ['重度代码编译、多窗口办公与双外接屏', '14.5 小时本地长续航，无需外配键盘套'], '整机 1,240 g，手持阅览与手绘批注不如平板灵活');
-    const vTab = mkVerd('选平板 + 手写笔 · 轻便创作', '#38bdf8', ['5.3 mm 超薄与 615 g 极轻随身携带', '低延迟压感笔，开箱适合手绘、PDF 批注'], '多任务桌面生态与物理接口受限，加键盘后重量接近轻薄本');
-
-    // 字幕与署名
-    const subWrap = el('div', {
-      style: { position: 'absolute', left: `${padX}px`, right: `${padX}px`, bottom: `${(LAND ? 28 : 66) * sc}px`, display: 'flex', justifyContent: 'center', zIndex: '40' },
-    });
-    const subPill = el('div', {
-      style: {
-        padding: `${11 * sc}px ${26 * sc}px`, borderRadius: `${12 * sc}px`,
-        background: 'rgba(7,10,16,0.88)', border: '1px solid rgba(148,163,184,0.24)',
-        fontSize: `${(LAND ? 29 : 33) * sc}px`, fontWeight: '700', color: '#f8fafc', textAlign: 'center',
-      },
-    }, subWrap);
-    el('div', { style: { position: 'absolute', right: `${24 * sc}px`, bottom: `${10 * sc}px`, fontSize: `${14 * sc}px`, color: 'rgba(148,163,184,0.6)' } }, STAGE, credits(A));
-
-    return { A, sc, glowL, glowR, cam, phaseTag, L1, L2, L3, L4, pLap, pTab, vsBadge, dLap, dTab, specRows, vLap, vTab, subPill };
+    const pen = () => { const G = new T.Group(), b = new T.Mesh(new T.CylinderGeometry(.044, .044, 1.42, 32), WHITE); b.position.y = .92; G.add(b); const c = new T.Mesh(new T.CylinderGeometry(.044, .014, .17, 32), WHITE); c.position.y = .125; G.add(c); const tip = new T.Mesh(new T.CylinderGeometry(.013, .004, .042, 16), std('#d9d4cb')); tip.position.y = .02; G.add(tip); const e = new T.Mesh(new T.SphereGeometry(.044, 24, 12), WHITE); e.position.y = 1.63; G.add(e); const ring = new T.Mesh(new T.CylinderGeometry(.0446, .0446, .006, 32), std('#b9b3a9')); ring.position.y = 1.45; G.add(ring); return sh(G); };
+    // ---- 秤 ----
+    const scale = () => { const G = new T.Group(); G.add(slab(3.3, 2.75, .16, .2, .03, std('#F6F5F2', { roughness: .5 }))); const top = slab(3.05, 2.05, .05, .16, .012, std('#B9BABC', { metalness: .85, roughness: .32 })); top.position.set(0, .165, -.2); G.add(top); const sc = mk(640, 150), tx = new T.CanvasTexture(sc); tx.colorSpace = T.SRGBColorSpace; const p = plane(1.7, .4, new T.MeshStandardMaterial({ color: '#0a0a0a', roughness: .25, emissive: '#fff', emissiveMap: tx, emissiveIntensity: 1.1 })); p.position.set(0, .162, 1.1); G.add(p); sh(G); return { G, sc, tx }; };
+    // ---- 飞出屏幕的窗口 ----
+    const wins = [0, 1, 2].map(k => { const c = mk(900, 620), g = c.getContext('2d'); g.fillStyle = ['#FFFFFF', '#20242C', '#FFF7EC'][k]; rr(g, 0, 0, 900, 620, 34); g.fill(); g.fillStyle = k === 1 ? '#343A46' : '#ECEBE7'; g.save(); rr(g, 0, 0, 900, 620, 34); g.clip(); g.fillRect(0, 0, 900, 66); g.restore(); ['#FF5A1F', '#F4B400', '#8D9099'].forEach((q, i) => { g.fillStyle = q; g.beginPath(); g.arc(40 + i * 36, 33, 11, 0, TAU); g.fill(); });
+      const R = mulberry32(k + 5);
+      if (k === 0) { g.fillStyle = '#17181B'; g.fillRect(50, 110, 420, 40); for (let i = 0; i < 9; i++) { g.fillStyle = '#C9CACC'; g.fillRect(50, 190 + i * 44, 300 + R() * 200, 16); } g.fillStyle = '#FF5A1F'; g.fillRect(610, 110, 240, 200); g.fillStyle = '#E4E3DF'; g.fillRect(610, 336, 240, 230); }
+      if (k === 1) for (let i = 0; i < 13; i++) { let x = 50 + (i % 4 ? 46 : 0) + (i % 3 === 2 ? 46 : 0); for (let j = 0; j < 4; j++) { const w = 40 + R() * 150; if (x + w > 850) break; g.fillStyle = ['#FF8A5B', '#8FD3A8', '#E7E8EA', '#7FB2FF'][Math.floor(R() * 4)]; g.fillRect(x, 100 + i * 39, w, 15); x += w + 18; } }
+      if (k === 2) { for (let i = 0; i < 7; i++) { const h = 90 + [40, 90, 70, 150, 190, 170, 280][i]; g.fillStyle = i === 6 ? '#FF5A1F' : '#CFC6B8'; g.fillRect(70 + i * 112, 560 - h, 78, h); } g.fillStyle = '#17181B'; g.fillRect(70, 104, 260, 34); }
+      const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(1.5, 1.5 * 620 / 900), new T.MeshStandardMaterial({ color: '#000000', emissive: '#fff', emissiveMap: tx, emissiveIntensity: .8, transparent: true, envMapIntensity: 0, map: tx, roughness: 1 })); m.castShadow = true; m.material.alphaTest = .5; D.scene.add(m); return m; });
+    const L = laptop(), P = tablet(), P2 = tablet(), N = pen(), S1 = scale(), S2 = scale(); [L.G, P.G, P2.G, N, S1.G, S2.G].forEach(o => D.scene.add(o)); [L.G, P.G, P2.G, ...wins].forEach(o => { o.rotation.order = 'YXZ'; });
+    // 笔记本桌面
+    { const g = L.sc.getContext('2d'), gr = g.createLinearGradient(0, 0, 1520, 960); gr.addColorStop(0, '#FFB089'); gr.addColorStop(.5, '#F26A3A'); gr.addColorStop(1, '#8C2F2A'); g.fillStyle = gr; g.fillRect(0, 0, 1520, 960); g.fillStyle = 'rgba(255,240,225,.35)'; g.beginPath(); g.arc(1080, 700, 420, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,250,245,.25)'; g.beginPath(); g.arc(1180, 560, 250, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(0, 0, 1520, 34); rr(g, 480, 880, 560, 60, 20); g.fill(); L.tx.needsUpdate = true; }
+    const shelf = slab(6, 1.5, .045, .02, .008, std('#F4F3F0', { roughness: .7 })); shelf.castShadow = shelf.receiveShadow = true; D.scene.add(shelf);
+    return { shelf, A, spec, ph, D, T, acc, L, P, P2, N, S1, S2, wins, LH, TH, TW, TD, LW, LD };
   },
 
   draw(ctx, t, s) {
-    const { sc, glowL, glowR, cam, phaseTag, L1, L2, L3, L4, pLap, pTab, vsBadge, dLap, dTab, specRows, vLap, vTab, subPill } = s;
+    const { D, T, acc, L, P, P2, N, S1, S2, wins, spec, LH, TH, ph } = s, OR = '#FF5A1F', INK = '#17181B', F = "'Noto Sans SC'";
+    const CUT = [1.6, 3.5, 6.75, 9.15, 11.4, 99], sh = CUT.findIndex((c, i) => t >= c && t < CUT[i + 1]), lt0 = sh < 0 ? t : t - CUT[sh];
+    if (sh < 0) {                                                            // 开场：两张微距照片对开，占满画面
+      const half = (im, x, y, w, h, fx, fy, k) => { const z = Math.max(w, h) * k, X = x + (w - z) * fx, Y = y + (h - z) * fy; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(im, X, Y, z, z); ctx.restore(); };
+      const e = eOutExpo(inv(0, .7, t)), k = 1.03 + t * .035, T1 = (q, x, y, z, a, al) => { const p = eOutCubic(inv(a, a + .35, t)); ctx.save(); ctx.globalAlpha = p; ctx.font = `900 ${z}px 'Noto Sans SC'`; ctx.fillStyle = '#fff'; ctx.textAlign = al; ctx.fillText(q, x, y + (1 - p) * 26); ctx.restore(); };
+      ctx.fillStyle = '#F0EFEB'; ctx.fillRect(0, 0, W, H);
+      if (LAND) { half(ph.lm, -(1 - e) * 160, 0, 954, H, 0, .3, k); half(ph.tm, 966 + (1 - e) * 160, 0, 954, H, 1, .3, k); T1('轻薄本', 90, 190, 124, .12, 'left'); T1('平板 + 手写笔', 1850, 520, 92, .75, 'right'); }
+      else { half(ph.lm, -(1 - e) * 160, 0, W, 954, .1, 0, k); half(ph.tm, (1 - e) * 160, 966, W, 954, .9, 0, k); T1('轻薄本', 72, 250, 150, .12, 'left'); T1('平板 + 手写笔', 1010, 1420, 96, .75, 'right'); }
+      const c0 = cueAt(s.A, t); if (c0) { ctx.font = `700 ${LAND ? 50 : 58}px 'Noto Sans SC'`; ctx.textAlign = 'center'; const w = ctx.measureText(c0.text).width, y = LAND ? H - 58 : H - 118; ctx.fillStyle = '#F0EFEB'; ctx.fillRect(W / 2 - w / 2 - 34, y - (LAND ? 58 : 68), w + 68, LAND ? 82 : 94); ctx.fillStyle = '#17181B'; ctx.fillText(c0.text, W / 2, y); }
+      return;
+    }
+    // 平板屏幕：一张产品草图，笔在上面圈改
+    const inkP = sh === 3 ? inv(.55, 1.95, lt0) : sh === 4 ? 1 : 0;
+    const paint = (sc, tx, on) => {
+      const g = sc.getContext('2d'); g.fillStyle = on ? '#FFFDF8' : '#0c0c0e'; g.fillRect(0, 0, 960, 1320); if (on) {
+        g.fillStyle = INK; g.fillRect(80, 100, 420, 42); g.fillStyle = '#C9C6BF'; for (let i = 0; i < 4; i++) g.fillRect(80, 178 + i * 38, [780, 720, 800, 460][i], 14);
+        g.strokeStyle = '#17181B'; g.lineWidth = 9; g.lineJoin = g.lineCap = 'round'; g.strokeRect(200, 470, 560, 380); g.beginPath(); g.moveTo(130, 850); g.lineTo(830, 850); g.lineTo(900, 930); g.lineTo(60, 930); g.closePath(); g.stroke(); g.fillStyle = '#F1D9CB'; g.fillRect(240, 510, 480, 300);
+        g.fillStyle = '#C9C6BF'; for (let i = 0; i < 6; i++) g.fillRect(80, 1010 + i * 38, [800, 760, 690, 800, 740, 380][i], 14); }
+      return g;
+    };
+    const mark = [...circlePts(480, 660, 400, 60, -2.4, -2.4 + TAU * 1.04).map(([x, y]) => [x, 660 + (y - 660) * .62]), ...linePts(700, 900, 860, 1160, 14, 0, 2)];
+    let tipAt = [480, 660]; { const g = paint(P.sc, P.tx, sh !== 1); if (inkP > 0) { g.strokeStyle = OR; g.lineWidth = 17; g.lineCap = g.lineJoin = 'round'; const e = drawPartial(g, mark.slice(0, 61), clamp(inkP / .75)); if (e) tipAt = e; if (inkP > .78) { const e2 = drawPartial(g, linePts(120, 1120, 640, 1120, 14, 5, 3), inv(.78, 1, inkP)); if (e2) tipAt = e2; } } P.tx.needsUpdate = true; }
+    if (!s.p2) { paint(P2.sc, P2.tx, false); P2.tx.needsUpdate = true; s.p2 = 1; }
+    const led = (S, v, u) => { const g = S.sc.getContext('2d'); g.fillStyle = '#0b0c0e'; g.fillRect(0, 0, 640, 150); g.fillStyle = '#fff'; g.font = `900 118px ${F}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(v, 520, 80); g.font = `700 64px ${F}`; g.fillText(u, 600, 92); S.tx.needsUpdate = true; };
+    if (sh === 3) { const w = eOutExpo(inv(.05, .7, lt0)); led(S1, Math.round(spec.w.laptop_val * w).toLocaleString('en-US'), 'g'); led(S2, Math.round(spec.w.tablet_val * w), 'g'); }
 
-    glowL.style.transform = `translate3d(${Math.sin(t * 0.6) * 34 * sc}px, ${Math.cos(t * 0.5) * 20 * sc}px, 0)`;
-    glowR.style.transform = `translate3d(${-Math.sin(t * 0.6) * 34 * sc}px, ${-Math.cos(t * 0.5) * 20 * sc}px, 0)`;
-
-    const cs = keyAt([
-      [0.0,  { s: 1.06, rx: 5.0, ry: -3.0 }],
-      [3.5,  { s: 1.00, rx: 0.0, ry: 1.0 }],
-      [4.4,  { s: 1.04, rx: 2.5, ry: -2.0 }],
-      [7.4,  { s: 1.00, rx: 0.0, ry: 0.5 }],
-      [8.2,  { s: 1.03, rx: 1.8, ry: 1.5 }],
-      [11.4, { s: 1.00, rx: 0.0, ry: -0.8 }],
-      [12.2, { s: 1.04, rx: 2.0, ry: 0.8 }],
-      [15.0, { s: 1.00, rx: 0.0, ry: 0.0 }],
-    ], t);
-    cam.style.transform = `scale(${cs.s}) rotateX(${cs.rx}deg) rotateY(${cs.ry}deg)`;
-
-    const vis = (a, b, c, d) => eOutCubic(inv(a, b, t)) * (1 - smooth(c, d, t));
-    const v1 = vis(0.0, 0.55, 3.5, 4.1);
-    const v2 = vis(3.6, 4.2, 7.3, 7.9);
-    const v3 = vis(7.4, 8.0, 11.3, 11.9);
-    const v4 = eOutCubic(inv(11.4, 12.1, t));
-
-    [L1, L2, L3, L4].forEach((L, idx) => {
-      const v = [v1, v2, v3, v4][idx];
-      L.style.opacity = v.toFixed(3);
-      L.style.transform = `translate3d(0, ${(1 - v) * 30 * sc}px, 0)`;
+    const cam = D.camera, set = (o, x, y, z, rx = 0, ry = 0, rz = 0) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(rx, ry, rz); };
+    const look = (tx, ty, tz, az, el, d, ox = 0, oy = 0, fov = LAND ? 24 : 30) => { cam.fov = fov; cam.position.set(tx + Math.sin(az) * Math.cos(el) * d, ty + Math.sin(el) * d, tz + Math.cos(az) * Math.cos(el) * d); cam.lookAt(tx, ty, tz); cam.setViewOffset(W, H, -ox * W, -oy * H, W, H); };
+    const all = [L.G, P.G, P2.G, N, S1.G, S2.G, ...wins];
+    { const q = sh === 1 ? 1.9 : 6.5; for (const l of [acc.key, acc.dome]) { const c = l.shadow.camera; c.left = c.bottom = -q; c.right = c.top = q; c.updateProjectionMatrix(); l.shadow.normalBias = sh === 1 ? .004 : .006; } if (sh === 1) acc.center.set(0, .2, .9); else acc.center.set(0, .4, 0); }   // 贴地特写把阴影贴图收到近处，边缘不起锯齿
+    s.shelf.visible = false;
+    acc.frame(t, x => {
+      const lt = Math.max(0, x - CUT[sh]); all.forEach(o => { o.visible = false; });
+      if (sh === 0) {                                                        // 两台机器登场：屏幕掀开，平板立起
+        const op = lerp(.35, 1.92, eInOutCubic(inv(0, .95, lt))), up = eOutBack(inv(0, .8, lt), 1.1);
+        if (LAND) { set(L.G, -1.75, 0, 0, 0, .42); set(P.G, 1.95, 1.17 * up + .02, -.1, lerp(0, 1.31, up), -.36, 0); set(N, 3.35, .05, .2, .0, 0, 0); N.rotation.set(-.12, 0, -.1); N.position.y = lerp(3.5, .05, eOutCubic(inv(.35, .9, lt))); look(.45, .95, 0, lerp(.16, -.06, smooth(0, 1.9, lt)), .2, lerp(12.6, 11.9, smooth(0, 1.9, lt)), .015, .05); }
+        else { set(L.G, -.1, 0, -1.5, 0, .4); set(P.G, .0, .8 * up + .02, 1.55, lerp(0, .72, up), -.3); set(N, 1.35, .05, 1.9); N.rotation.set(-.12, 0, -.1); N.position.y = lerp(4, .05, eOutCubic(inv(.35, .9, lt))); look(0, .75, .1, lerp(.14, -.05, smooth(0, 1.9, lt)), .52, lerp(15.6, 14.9, smooth(0, 1.9, lt)), 0, .1); }
+        L.open(op);
+      } else if (sh === 1) {                                                 // 贴地侧看：厚度占满画面
+        const d1 = lerp(.75, 0, eOutCubic(inv(.0, .5, lt))), d2 = lerp(1.2, 0, eOutCubic(inv(1.55, 2.05, lt)));
+        const sp = LAND ? 1.64 : 1.62, zoom = LAND ? .1 : .1; L.open(0);
+        set(L.G, LAND ? -sp : -1.3, LAND ? 0 : .52, 0); if (!LAND) { s.shelf.visible = true; s.shelf.position.set(-2.72, .475, .36); } set(P.G, sp - (LAND ? .56 : .92), d1, LAND ? -.12 : -.12); set(P2.G, sp - (LAND ? .56 : .92), TH + .003 + d2 + (lt < 1.5 ? 9 : 0), -.12);
+        look(LAND ? .05 : .02, .1, 1.06, lerp(.05, -.03, smooth(0, 3.2, lt)), .035, LAND ? 2.25 : 2.75, 0, LAND ? .14 : .235, LAND ? 24 : 30);
+      } else if (sh === 2) {                                                 // 多窗口：窗口从屏幕里飞出来
+        L.open(1.92); const px = LAND ? .9 : 0; set(L.G, px, 0, 0, 0, LAND ? -.5 : -.38);
+        const ry = LAND ? -.5 : -.38; const TO = LAND ? [[-1.55, 1.95, .9], [.15, 2.25, 1.0], [-.6, 1.05, 1.55]] : [[-.75, 2.1, .7], [.75, 2.55, .5], [-.1, 1.35, 1.35]];
+        wins.forEach((m, k) => { const p = eOutBack(inv(.12 + k * .2, .85 + k * .2, lt), 1.0), a = [0, 1.05, -1.2], b = TO[k]; if (p <= .001) return; const X = lerp(a[0], b[0], p), Y = lerp(a[1], b[1], p) + Math.sin(x * 1.6 + k * 2) * .02, Z = lerp(a[2], b[2], p); const c = Math.cos(ry), sn = Math.sin(ry); set(m, px + X * c + Z * sn, Y, -X * sn + Z * c, lerp(-.35, 0, p), ry, 0); m.scale.setScalar(lerp(.3, LAND ? 1.05 : .98, p)); });
+        look(LAND ? .55 : 0, LAND ? 1.12 : 1.05, .1, LAND ? lerp(-.34, -.18, smooth(0, 2.4, lt)) : lerp(-.24, -.06, smooth(0, 2.4, lt)), .24, LAND ? 10.2 : 12.6, LAND ? .13 : 0, LAND ? .05 : -.035);
+      } else if (sh === 3) {                                                 // 上秤 + 手写批注
+        const y = .22, dp = eOutCubic(inv(0, .3, lt)); L.open(0);
+        if (LAND) { set(S1.G, -2.35, 0, -1.7, 0, .16); set(L.G, -2.35, y + (1 - dp) * .5, -1.9, 0, .16); set(S2.G, 1.35, 0, .1, 0, -.08); set(P.G, 1.36, y + (1 - dp) * .5, -.12, 0, -.08 + Math.PI / 2); }
+        else { set(S1.G, -.35, 0, -2.5, 0, .12); set(L.G, -.35, y + (1 - dp) * .5, -2.7, 0, .12); set(S2.G, .15, 0, .95, 0, -.08); set(P.G, .15, y + (1 - dp) * .5, .72, 0, -.08 + Math.PI / 2); }
+        // 笔尖落在屏幕上的画点
+        const u = (tipAt[0] / 960 - .5) * (s.TW - .16), v = (tipAt[1] / 1320 - .5) * (s.TW - .16) * 1320 / 960, a = P.G.rotation.y, wx = P.G.position.x + u * Math.cos(a) + v * Math.sin(a), wz = P.G.position.z - u * Math.sin(a) + v * Math.cos(a);
+        const lift = (1 - smooth(.3, .55, lt)) * .5 + (inkP > .74 && inkP < .79 ? .1 : 0); set(N, wx, P.G.position.y + TH + lift, wz, .42, 0, -.62);
+        look(LAND ? .15 : 0, .25, LAND ? -.25 : -.45, lerp(.1, -.04, smooth(0, 2.3, lt)), LAND ? .62 : .8, LAND ? 11.6 : 14.8, 0, LAND ? .03 : .075);
+      } else {                                                               // 收尾：两台并排，各自的场景
+        L.open(1.92); if (LAND) { set(L.G, -2.3, 0, 0, 0, .34); set(P.G, 2.35, 1.17, -.1, 1.31, -.3, 0); set(N, 3.7, .05, .2); N.rotation.set(-.12, 0, -.1); look(.35, .95, 0, lerp(-.05, .05, smooth(0, 3, lt)), .17, lerp(13.4, 12.9, smooth(0, 3, lt)), 0, .09); }
+        else { set(L.G, 0, 0, -2.3, 0, .34); set(P.G, 0, .81, 2.0, .72, -.26, 0); set(N, 1.4, .05, 2.3); N.rotation.set(-.12, 0, -.1); look(0, .75, -.05, lerp(-.05, .05, smooth(0, 3, lt)), .56, lerp(17.4, 16.8, smooth(0, 3, lt)), 0, .115); }
+      }
+      cam.updateProjectionMatrix(); const d = cam.position.length(); return { focus: sh === 1 ? 1.5 : sh === 3 ? d - .2 : d, aperture: sh === 1 ? .004 : .035 };
     });
+    ctx.drawImage(D.canvas, 0, 0, W, H);
 
-    const act = t < 3.8 ? 0 : t < 7.6 ? 1 : t < 11.6 ? 2 : 3;
-    phaseTag.textContent = ['01 / 04 · 外观对峙', '02 / 04 · 厚度与微距', '03 / 04 · 客观参数表', '04 / 04 · 选购建议与局限'][act];
-
-    // 1. 实物悬浮微动
-    const bob = Math.sin(t * 2.4) * 9 * sc;
-    pLap.img.style.transform = `translate3d(0, ${bob}px, 0) scale(${lerp(0.92, 1.0, eOutCubic(inv(0, 1.0, t)))})`;
-    pTab.img.style.transform = `translate3d(0, ${-bob}px, 0) scale(${lerp(0.92, 1.0, eOutCubic(inv(0.15, 1.15, t)))})`;
-    const vsP = eOutBack(inv(0.35, 0.95, t), 1.5);
-    vsBadge.style.transform = `translate(-50%,-50%) scale(${clamp(vsP)})`;
-
-    // 2. 卡尺厚度进度与微距缓慢推镜
-    const p2 = eOutCubic(inv(4.0, 5.4, t));
-    dLap.calFill.style.width = `${dLap.ratioPct * p2}%`;
-    dTab.calFill.style.width = `${dTab.ratioPct * p2}%`;
-    const mz = lerp(1.0, 1.14, clamp(inv(3.8, 7.6, t)));
-    dLap.macImg.style.transform = `scale(${mz.toFixed(4)})`;
-    dTab.macImg.style.transform = `scale(${mz.toFixed(4)})`;
-
-    // 3. 参数表逐行滑入
-    specRows.forEach((r, i) => {
-      const rp = eOutCubic(inv(7.7 + i * 0.22, 8.35 + i * 0.22, t));
-      r.style.opacity = rp.toFixed(3);
-      r.style.transform = `translate3d(${(1 - rp) * 32 * sc}px, 0, 0)`;
-    });
-
-    // 4. 双栏建议卡入场
-    const vp1 = eOutBack(inv(11.6, 12.4, t), 1.15);
-    const vp2 = eOutBack(inv(11.85, 12.65, t), 1.15);
-    vLap.style.transform = `translate3d(${(1 - clamp(vp1)) * -36 * sc}px, 0, 0)`;
-    vTab.style.transform = `translate3d(${(1 - clamp(vp2)) * 36 * sc}px, 0, 0)`;
-
-    const cue = cueAt(s.A, t);
-    subPill.style.opacity = cue ? '1' : '0';
-    if (cue) subPill.textContent = cue.text;
+    // ---------- 文字：瑞士海报式黑体，直接站在棚景上 ----------
+    const tx = (str, x, y, sz, c = INK, al = 'left', wt = 900) => { ctx.font = `${wt} ${sz}px ${F}`; ctx.fillStyle = c; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; ctx.fillText(str, x, y); return ctx.measureText(str).width; };
+    const pop = (a, fn) => { const p = eOutCubic(inv(a, a + .4, lt0)); if (p <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, p * 1.5); ctx.translate(0, (1 - p) * 30); fn(p); ctx.restore(); };
+    const unit = (v, u, x, y, sz, c, al = 'left') => { ctx.font = `900 ${sz}px ${F}`; const w = ctx.measureText(v).width; ctx.font = `700 ${sz * .34}px ${F}`; const w2 = ctx.measureText(u).width, x0 = al === 'left' ? x : al === 'center' ? x - (w + w2 + sz * .08) / 2 : x - w - w2 - sz * .08; tx(v, x0, y, sz, c); tx(u, x0 + w + sz * .08, y, sz * .34, c, 'left', 700); };
+    if (sh === 0) {
+      if (LAND) { pop(-1, () => tx('轻薄本', 150, 190, 118)); pop(-1, () => tx('平板 + 手写笔', 1770, 190, 118, INK, 'right')); pop(.5, () => tx('？', 860, 196, 150, OR, 'center')); }
+      else { pop(-1, () => tx('轻薄本', 72, 230, 130)); pop(-1, () => tx('平板 + 手写笔', 72, 390, 130)); pop(.5, () => tx('？', 940, 392, 140, OR, 'center')); }
+    } else if (sh === 1) {
+      if (LAND) {
+        pop(.15, () => { tx('轻薄本', 150, 250, 64); unit(spec.th.laptop_val.toFixed(1), 'mm', 142, 440, 200, INK); });
+        pop(.45, () => { tx('平板', 1080, 250, 64); unit(spec.th.tablet_val.toFixed(1), 'mm', 1072, 440, 200, OR); });
+        pop(2.0, () => tx('两台平板叠起来，也没它厚', 1080, 530, 48, INK, 'left', 700));
+      } else {
+        pop(.15, () => { tx('轻薄本', 72, 300, 84); unit(spec.th.laptop_val.toFixed(1), 'mm', 60, 560, 270, INK); });
+        pop(.45, () => { tx('平板', 1008, 1040, 84, INK, 'right'); unit(spec.th.tablet_val.toFixed(1), 'mm', 1008, 1282, 250, OR, 'right'); });
+        pop(2.0, () => tx('两台平板叠起来，也没它厚', W / 2, 1630, 60, INK, 'center', 700));
+      }
+    } else if (sh === 2) {
+      const b = spec.bat, bar = (x, y, w, v, c, n, a) => pop(a, p => { ctx.fillStyle = c; ctx.fillRect(x, y, w * v / 15 * eOutCubic(inv(a, a + .8, lt0)), LAND ? 26 : 30); tx(n, x, y - 18, LAND ? 40 : 44, INK, 'left', 700); tx(v.toFixed(1) + ' h', x + w * v / 15, y - 18, LAND ? 44 : 50, c, 'right'); });
+      if (LAND) { pop(.1, () => tx('多窗口', 120, 240, 130)); pop(1.25, () => tx('续航更长', 120, 520, 84)); bar(120, 640, 560, b.laptop_val, OR, '轻薄本', 1.4); bar(120, 770, 560, b.tablet_val, '#8B8A86', '平板', 1.55); }
+      else { pop(.1, () => tx('多窗口', 72, 250, 160)); pop(1.25, () => tx('续航更长', 72, 1400, 80)); bar(72, 1490, 936, b.laptop_val, OR, '轻薄本', 1.4); bar(72, 1620, 936, b.tablet_val, '#8B8A86', '平板', 1.55); }
+    } else if (sh === 3) {
+      if (LAND) { pop(.1, () => tx('平板轻了一半', 120, 180, 112)); pop(.9, () => tx('还能随手画', 1800, 180, 112, OR, 'right')); }
+      else { pop(.1, () => tx('平板轻了一半', 72, 230, 130)); pop(.9, () => tx('还能随手画', 72, 390, 130, OR)); }
+    } else {
+      if (LAND) {
+        pop(.1, () => { tx('轻薄本', 150, 170, 92); tx('写长文、开多个窗口、整天不插电', 150, 236, 40, '#4a4a4c', 'left', 700); }); pop(.55, () => { tx('平板 + 手写笔', 1090, 170, 92, OR); tx('随身带、看图、手绘改稿', 1090, 236, 40, '#4a4a4c', 'left', 700); });
+      } else {
+        pop(.1, () => { tx('轻薄本', 72, 210, 112); tx('写长文、开多个窗口、整天不插电', 72, 284, 48, '#4a4a4c', 'left', 700); }); pop(.55, () => { tx('平板 + 手写笔', 72, 440, 112, OR); tx('随身带、看图、手绘改稿', 72, 514, 48, '#4a4a4c', 'left', 700); });
+      }
+    }
+    // 字幕：棚景地面上的一行黑字
+    const c = cueAt(s.A, t); if (c) { ctx.save(); ctx.globalAlpha = eOutCubic(clamp((t - c.t0) / .22)); tx(c.text, W / 2, LAND ? H - 58 : H - 118, LAND ? 50 : 58, INK, 'center', 700); ctx.restore(); }
   },
 });

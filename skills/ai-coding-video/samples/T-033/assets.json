@@ -58,11 +58,11 @@
   {
    "file": "assets/compare_specs.csv",
    "kind": "数据",
-   "title": "同条件实测对比参数表（模拟教学测评数据）",
+   "title": "轻薄本与平板的对比参数（本仓库构造的模拟数据，不是测量结果）",
    "source": "https://github.com/Chans-gh/AI-Coding-Video",
    "license": "MIT（本仓库构造的客观维度演示数据集）",
    "author": "AI Coding Video",
-   "credit": "参数 同条件模拟测评"
+   "credit": "参数 模拟数据"
   },
   {
    "file": "assets/vo.mp3",

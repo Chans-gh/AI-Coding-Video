@@ -1,14 +1,14 @@
-"""T-033 实物使用与对比测评：青水精英青年旁白 + CC0 科技感配乐 + 切换扫频与参数打勾音"""
+"""T-033 实物使用与对比测评：旁白 + CC0 配乐，另加几下跟着动作走的提示音（掀屏、平板落桌、窗口弹出、上秤）"""
 from pathlib import Path
-from synth import assets, bell, impact, tick, whoosh
+from synth import assets, impact, tick, whoosh
 
 
 def score(m):
     assets(m, Path(__file__).parent, music=0.20, duck=0.42, voice=0.95)
-    m.put(impact(m), 0.35, 0.26)
-    m.put(whoosh(m, 0.4, 280, 2200), 3.75, 0.15)
-    m.put(whoosh(m, 0.4, 300, 2100), 7.55, 0.15)
-    for k in range(6):
-        m.put(tick(m, 3000), 7.8 + k * 0.24, 0.1)
-    m.put(whoosh(m, 0.4, 260, 1900), 11.5, 0.14)
-    m.put(bell(988, 0.75), 12.2, 0.14)
+    m.put(whoosh(m, 0.5, 260, 1700), 1.45, 0.12)          # 照片切进影棚
+    m.put(impact(m), 3.5, 0.10)
+    m.put(tick(m, 900), 5.5, 0.22)                         # 第二台平板落到第一台上
+    for k in range(3):
+        m.put(tick(m, 1900 + k * 260), 7.1 + k * 0.2, 0.12)  # 三个窗口
+    m.put(impact(m), 9.4, 0.16)                            # 上秤
+    m.put(whoosh(m, 0.4, 300, 1500), 11.25, 0.10)

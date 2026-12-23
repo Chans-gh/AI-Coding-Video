@@ -1,29 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480">
-  <defs>
-    <linearGradient id="saltBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c4a6e" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#082f49" stop-opacity="0.92"/>
-    </linearGradient>
-    <linearGradient id="pureBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#065f46" stop-opacity="0.58"/>
-      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.86"/>
-    </linearGradient>
-    <linearGradient id="memGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
-  </defs>
-  <!-- 装置外框：左原水高压腔 / 右纯水渗透腔 -->
-  <rect x="60" y="70" width="840" height="340" rx="26" fill="#0b172a" stroke="#334155" stroke-width="5"/>
-  <rect x="70" y="130" width="396" height="270" rx="14" fill="url(#saltBg)"/>
-  <rect x="494" y="130" width="396" height="270" rx="14" fill="url(#pureBg)"/>
-  <!-- 中央 0.0001 微米半透膜 -->
-  <rect x="468" y="84" width="24" height="312" rx="6" fill="url(#memGrad)" opacity="0.22"/>
-  <line x1="480" y1="84" x2="480" y2="396" stroke="#22d3ee" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>
-  <!-- 进水与浓水排口管 -->
-  <path d="M 18 220 L 62 220 M 18 356 L 62 356 M 898 280 L 942 280" stroke="#64748b" stroke-width="16" stroke-linecap="round"/>
-  <path d="M 18 220 L 62 220" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-  <path d="M 18 356 L 62 356" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
-  <path d="M 898 280 L 942 280" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="256" viewBox="0 0 768 256">
+  <!-- 三个图标，各占 256 见方：水泵 / 纯水杯 / 浓水排走 -->
+  <g fill="none" stroke="#0E4C7A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="136" r="74"/><path d="M128 62h92v52"/><path d="M128 136c0-34 12-46 34-50M128 136c30 17 34 33 26 54M128 136c-30 17-46 13-60-4"/><circle cx="128" cy="136" r="9" fill="#0E4C7A"/>
+    <path d="M318 62h132l-16 148a12 12 0 0 1-12 10h-76a12 12 0 0 1-12-10z"/><path d="M326 126c22-16 40 14 60 0s38-10 56 0"/>
+    <path d="M552 74h96a40 40 0 0 1 40 40v84"/><path d="M660 172l28 30 28-30"/>
+  </g>
+  <g fill="#FF7A5C"><circle cx="562" cy="132" r="13"/><circle cx="606" cy="156" r="13"/><circle cx="566" cy="186" r="13"/></g>
+  <path d="M334 142c20-12 34 14 54 2s34-10 48 0l-7 62H341z" fill="#7CC8EC"/>
 </svg>

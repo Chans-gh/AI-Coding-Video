@@ -1,5 +1,9 @@
 {
   "en_name": "Digital human explainer with knowledge diagram",
-  "en_how": "AI-synthesized digital human talking-head explainer driven by two seamlessly chained native lip-synced audio-video clips (8s + 7s = 15s, no external dubbing), paired with synchronized dynamic SVG knowledge diagrams (Transformer Self-Attention Q/K/V token matrix, weighted Bezier pulse arcs, and softmax bar readouts), sound-off highlighted captions, and a 3-step closing checklist.",
-  "tech": ["HTML/CSS", "Canvas 2D", "SVG", "Playwright", "ffmpeg"]
+  "en_how": "A synthesized presenter is cut out of the clip and stands inside a green chalkboard diagram: paper word tiles of the example sentence hang around the presenter, take on Q/K/V tags, and a thick yellow arc timed to the pointing gesture ties 'it' to 'street'. Weights are marked as illustrative; the caption sits on the cream desk edge with the key term underlined.",
+  "tech": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+  ]
 }
