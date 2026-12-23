@@ -1,0 +1,13 @@
+{
+ "cap": 45.0,
+ "used": 42.0,
+ "rows": [
+  {
+   "id": "v_frozen",
+   "type": "video",
+   "model": "grok-imagine-video-1.5",
+   "credits": 7.5,
+   "ok": true
+  }
+ ]
+}
