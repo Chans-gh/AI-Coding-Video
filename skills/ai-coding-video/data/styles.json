@@ -1,5 +1,5 @@
 {
- "count": 322,
+ "count": 324,
  "styles": [
   {
    "id": "C-001",
@@ -10405,6 +10405,52 @@
    ]
   },
   {
+   "id": "G-057",
+   "class": "G",
+   "name": "单图新品上新",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-057.jpg",
+   "prompt": "用「单图新品上新」只凭一张产品图做 15 秒上新片：抠出产品，由代码推近、扫光、落进杯架，图上的像素不改。浅灰底、左对齐大字、细线和编号标签，只用一种橙色点重点。每镜讲一个卖点，都用看得见的动作演：时钟快转说保温，咖啡倒满玻璃杯的那一刻数字正好数到容量，圈出按钮说一键开盖。切镜落在 120 拍的鼓点上，结尾用四张小卡收齐卖点。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "生图"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "节拍对齐剪辑"
+   ],
+   "fit": "新品上架、电商主图视频、小店只有一张产品图时",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频",
+    "NumPy",
+    "SciPy",
+    "Pillow"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-057/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-057"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E2-cup"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -12479,6 +12525,49 @@
     {
      "label": "指令与两版成片的实跑记录",
      "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/G4-milktea-next"
+    }
+   ]
+  },
+  {
+   "id": "T-048",
+   "class": "T",
+   "name": "表情贴纸科普",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-048.jpg",
+   "prompt": "用「表情贴纸科普」把一份资料讲成 23 秒的科普短片：粗描边、放射光底色、字和图像贴纸一样弹出来，一个会冒火冒汗的辣椒宝宝从头演到尾。先抛出喝水还是喝牛奶的问题，再画小分子飞进细胞膜把通道撞开，说明辣其实是烫的感觉。实验不列步骤，让它坐在桌前把七杯饮料挨个喝过去，旁边放一块秒表，人数用小人数出来。结果排上领奖台，推测的部分盖一枚章说明还没有定论，结尾列出处。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "剪辑与字幕"
+   ],
+   "fit": "生活冷知识、实验结果解读、小红书和视频号科普",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-048/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-048"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与两版成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E4-chili"
     }
    ]
   }

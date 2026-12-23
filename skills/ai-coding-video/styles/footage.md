@@ -1,4 +1,4 @@
-# T 类：公共领域素材（47 种）
+# T 类：公共领域素材（48 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -899,3 +899,22 @@
 - 样片代码：[samples/T-047/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-047)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/G4-milktea-next)
+
+<a id="T-048"></a>
+
+## T-048 表情贴纸科普
+
+![表情贴纸科普](../images/T-048.jpg)
+
+```text
+用「表情贴纸科普」把一份资料讲成 23 秒的科普短片：粗描边、放射光底色、字和图像贴纸一样弹出来，一个会冒火冒汗的辣椒宝宝从头演到尾。先抛出喝水还是喝牛奶的问题，再画小分子飞进细胞膜把通道撞开，说明辣其实是烫的感觉。实验不列步骤，让它坐在桌前把七杯饮料挨个喝过去，旁边放一块秒表，人数用小人数出来。结果排上领奖台，推测的部分盖一枚章说明还没有定论，结尾列出处。
+```
+
+- 内容类型：知识科普讲解
+- 素材：数据
+- 技术类型：数据可视化 · 剪辑与字幕
+- 适合：生活冷知识、实验结果解读、小红书和视频号科普
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-048/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-048)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E4-chili)

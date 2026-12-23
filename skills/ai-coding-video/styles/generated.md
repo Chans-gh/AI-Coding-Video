@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（56 种）
+# G 类：AI 生成素材（57 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1070,3 +1070,22 @@
 - 样片代码：[samples/G-056/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-056)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E10-extinguisher)
+
+<a id="G-057"></a>
+
+## G-057 单图新品上新
+
+![单图新品上新](../images/G-057.jpg)
+
+```text
+用「单图新品上新」只凭一张产品图做 15 秒上新片：抠出产品，由代码推近、扫光、落进杯架，图上的像素不改。浅灰底、左对齐大字、细线和编号标签，只用一种橙色点重点。每镜讲一个卖点，都用看得见的动作演：时钟快转说保温，咖啡倒满玻璃杯的那一刻数字正好数到容量，圈出按钮说一键开盖。切镜落在 120 拍的鼓点上，结尾用四张小卡收齐卖点。
+```
+
+- 内容类型：产品广告和带货
+- 素材：生图
+- 技术类型：生图加代码动画 · 节拍对齐剪辑
+- 适合：新品上架、电商主图视频、小店只有一张产品图时
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频 · NumPy · SciPy · Pillow
+- 样片代码：[samples/G-057/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-057)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E2-cup)
