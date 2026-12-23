@@ -1,0 +1,27 @@
+{
+ "case": "E11-monster",
+ "step": "1",
+ "how": "全新的对话",
+ "time": "2026-12-23 04:42 +0000",
+ "session_id": "38a695c7-38b8-49b0-b913-e62039b621dc",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 10.1,
+ "turns": 36,
+ "cost_usd": 2.585,
+ "session_cost_usd": 2.585,
+ "cap_usd": 8.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "+ samples/C-219/C-219-16x9.jpg",
+  "+ samples/C-219/C-219-16x9.mp4",
+  "+ samples/C-219/C-219-9x16.jpg",
+  "+ samples/C-219/C-219-9x16.mp4",
+  "+ samples/C-219/meta.json",
+  "+ samples/C-219/scene.js",
+  "+ samples/C-219/sound.py",
+  "+ 成片/v1/C-219-16x9.mp4",
+  "+ 成片/v1/C-219-9x16.mp4"
+ ]
+}
