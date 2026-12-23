@@ -1,5 +1,6 @@
-# 对话流、工作目录压缩包和成片不进仓库；成片等需求方同意后放 Release
+# 对话流、工作目录压缩包和成片不进仓库；成片等需求方同意后放 Release。「上一*」是从前一条案例拷来当素材的整个工程，正本在前一条里
 */runs/*/stream.jsonl
 */runs/*/err.txt
 */runs/*/workspace.tar.gz
 */film/
+*/inputs/上一*/
