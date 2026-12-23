@@ -14,7 +14,7 @@ scene({
     const val = k => rows.find(r => r.metric.includes(k));
     const spec = { w: val('重量'), th: val('厚度'), bat: val('续航') };
     const D = three3d({ fov: 24, near: .3, far: 80 }), T = D.THREE;
-    const acc = accum3d(D, { n: +(Q.get('n') || 10), key: { pos: [-5, 8, 5], size: 3.4, color: '#fffaf2', intensity: 1.9 }, dome: { color: '#f1f5ff', intensity: 1.15 }, center: [0, .4, 0], radius: 6.5, map: 2048, ao: .3, exposure: .92, bloom: .12, bloomAt: 1.3, vignette: .1, shutter: .4, tone: .5, bias: -.0005, normalBias: .006 });
+    const acc = accum3d(D, { n: +(Q.get('n') || 10), key: { pos: [-5, 8, 5], size: 3.4, color: '#fffaf2', intensity: 1.9 }, dome: { color: '#f1f5ff', intensity: 1.15 }, center: [0, .4, 0], radius: 6.5, map: 2048, soft: .45, ao: .3, exposure: .92, bloom: .12, bloomAt: 1.3, vignette: .1, shutter: .4, tone: .5, bias: -.0005, normalBias: .006 });
     studioEnv(D, { top: '#ffffff', mid: '#dfe2e6', floor: '#cfd0d0', bottom: '#b8b8b6', bars: [[.2, .1, 1, '#ffffff'], [.7, .05, .9, '#ffffff']] });
     D.scene.environmentIntensity = .75;
     const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .4, metalness: 0, ...o });

@@ -13,7 +13,7 @@ scene({
     const A = await loadAssets(), N = JSON.parse(await loadText('release_notes.json')), file = LAND ? 'screen.mp4' : 'screen_phone.mp4';
     const rec = A.items.find(i => i.file.endsWith('/' + file)), v = await loadVideo(file), cur = rec.cursor, clicks = cur.filter((p, i) => p[3] && !(cur[i - 1] || [])[3]);
     const [PW, PH] = rec.record.size, U = 1 / 160, D = three3d({ fov: 30, near: .5, far: 80 }), T = D.THREE;
-    const acc = accum3d(D, { n: +(Q.get('n') || 6), key: { pos: [-4, 7, 9], size: 3.2, color: '#fff6ee', intensity: 1.5 }, dome: { color: '#ffeef2', intensity: 1.0 }, center: [0, 0, 0], up: [0, .3, 1], radius: 6, map: 2048, ao: .5, exposure: 1, bloom: .04, vignette: .06, shutter: .5, tone: 0, bias: -.0008, normalBias: .012 });
+    const acc = accum3d(D, { n: +(Q.get('n') || 6), key: { pos: [-4, 7, 9], size: 3.2, color: '#fff6ee', intensity: 1.5 }, dome: { color: '#ffeef2', intensity: 1.0 }, center: [0, 0, 0], up: [0, .3, 1], radius: 6, map: 2048, soft: +(Q.get('soft') || 1.1), ao: .5, exposure: 1, bloom: .04, vignette: .06, shutter: .5, tone: 0, bias: -.0008, normalBias: .012 });
     studioEnv(D, { top: '#ffffff', mid: '#ffe9df', floor: '#ffe6da', bottom: '#fbd9ca' }); D.scene.environmentIntensity = .45; D.scene.background = new T.Color('#FFE9DF');
     const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .7, ...o });
     const wall = new T.Mesh(new T.PlaneGeometry(80, 80), M('#FFE6DA', { roughness: 1, envMapIntensity: .5 })); wall.position.z = -1.5; wall.receiveShadow = true; D.scene.add(wall);

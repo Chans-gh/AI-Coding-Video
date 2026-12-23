@@ -12,7 +12,7 @@ scene({
   async init() {
     const A = await loadAssets(), ico = await loadImage('ro_diagram.svg');
     const D = three3d({ fov: 26, near: .05, far: 120 }), T = D.THREE;
-    const acc = accum3d(D, { n: +(Q.get('n') || 9), key: { pos: [-4, 7, 7], size: 3, color: '#fff8ee', intensity: 1.7 }, dome: { color: '#e8f5ff', intensity: 1.2 }, center: [0, -1, 0], radius: 7, map: 2048, ao: .72, exposure: 1.12, bloom: .14, bloomAt: 1.25, vignette: .08, shutter: .5, tone: .5, bias: -.0006, normalBias: .022 });
+    const acc = accum3d(D, { n: +(Q.get('n') || 9), key: { pos: [-4, 7, 7], size: 3, color: '#fff8ee', intensity: 1.7 }, dome: { color: '#e8f5ff', intensity: 1.2 }, center: [0, -1, 0], radius: 11, map: 2048, soft: +(Q.get('soft') || .7), ao: .72, exposure: 1.12, bloom: .14, bloomAt: 1.25, vignette: .08, shutter: .5, tone: .5, bias: -.0013, normalBias: .03 });
     studioEnv(D, { top: '#ffffff', mid: '#dcecf5', floor: '#c4dbe8', bottom: '#a9c8da', bars: [[.2, .08, 1, '#ffffff'], [.72, .05, .9, '#ffffff']] });
     D.scene.environmentIntensity = .7;
     const BG = '#DDEFF7'; D.scene.background = new T.Color(BG);
