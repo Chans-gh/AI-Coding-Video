@@ -26,7 +26,7 @@
   {
    "file": "assets/clips.json",
    "kind": "数据",
-   "title": "三段保留完整上下文的主题切片时间轴、双语逐字稿与人脸追踪轨迹",
+   "title": "三段完整句子的切点、双语逐字稿、逐词时间（按音量推算）、人脸轨迹和音量曲线",
    "source": "https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission",
    "license": "公共领域（基于 NASA 原片转录整理）",
    "author": "AI Coding Video",

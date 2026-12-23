@@ -724,9 +724,9 @@
 - 素材：生图 · 生视频 · 语音合成
 - 技术类型：生图加代码动画 · 分镜到成片编排 · 语音合成驱动
 - 适合：多风格视觉提案比稿、同脚本跨渠道风格改版教学、AI 影像表达方法对照课程
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/G-038/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-038)
-- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[USGS SIR 2010-5077](https://pubs.usgs.gov/sir/2010/5077/)
 
 <a id="G-039"></a>

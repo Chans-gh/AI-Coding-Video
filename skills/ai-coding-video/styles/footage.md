@@ -762,9 +762,9 @@
 - 素材：录像 · 数据
 - 技术类型：高光切片 · 自动改画幅 · 剪辑与字幕
 - 适合：播客与深度访谈矩阵拆条、创始人专访金句系列、发布会长录像多主题分发
-- 技术（已验证）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/T-040/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-040)
-- 技术（建议）：HTML/CSS · Canvas 2D · SVG · Playwright · ffmpeg
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[NASA](https://images.nasa.gov/details/jsc2020m000133_Bob_Behnken_shares_thoughts_of_the_future_prior_to_SpaceX_Demo-2_mission)
 
 <a id="T-041"></a>
