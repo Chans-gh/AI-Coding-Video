@@ -4,6 +4,7 @@
   "description": "样片渲染用的字体（全部是 SIL OFL 开源字体），npm install 后放在 node_modules/，不进仓库",
   "license": "MIT",
   "dependencies": {
+    "@fontsource/anton": "5.2.5",
     "@fontsource/bangers": "5.2.5",
     "@fontsource/bebas-neue": "5.2.5",
     "@fontsource/jetbrains-mono": "5.2.5",

@@ -4,7 +4,7 @@ const BT = .8243, bt = n => n * BT;
 scene({
   id: 'G-024', name: '首尾帧变装卡点', dur: 13.2, still: 11.7,
   fonts: ["900 40px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'", "400 40px 'Bebas Neue'"],
-  text: '日常通勤变装前后灰色连帽卫衣浅蓝牛仔裤白色帆布鞋燕麦色羊毛大衣黑色高领毛衣直筒长裤棕色短靴酒红小包整套到手价AI生成虚构角色¥',
+  text: '日常通勤变装前后灰色连帽卫衣浅蓝牛仔裤白色帆布鞋燕麦色羊毛大衣黑色高领毛衣直筒长裤棕色短靴酒红小包整套到手价¥',
   async init() {
     const before = await loadImage('before.jpg'), after = await loadImage('after.jpg');
     const g = mk(8, 8).getContext('2d'); g.drawImage(after, 0, 0, 40, 40, 0, 0, 8, 8);   // 底色取生成图左上角，接缝看不出来
@@ -83,10 +83,7 @@ scene({
       ctx.font = `400 ${110 * u}px 'Bebas Neue'`; ctx.fillText('¥1725', -cw / 2 + 30 * u, ch / 2 - 26 * u);
       ctx.restore();
     }
-    // 常驻：AI 生成 · 虚构角色；署名
-    ctx.font = `700 ${24 * u}px 'Noto Sans SC'`; const bw = ctx.measureText('AI 生成 · 虚构角色').width + 36 * u, bx = LAND ? fx + 24 * u : W - bw - 30 * u, by = LAND ? 30 * u : 60 * u;
-    ctx.fillStyle = 'rgba(0,0,0,.45)'; rr(ctx, bx, by, bw, 46 * u, 10 * u); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('AI 生成 · 虚构角色', bx + 18 * u, by + 24 * u);
+    // 署名
     ctx.font = `400 ${18 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(43,29,36,.6)'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(credits(s.A), W - 30 * u, H - 22 * u);
   }

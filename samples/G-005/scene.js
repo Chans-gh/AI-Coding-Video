@@ -57,7 +57,7 @@ scene({
     const c = cueAt(s.A, t);
     if (c && (t < 8 || t >= 10.6)) caption(ctx, c.text, { size: LAND ? 36 : 42, bg: null, stroke: '#111', color: '#fff', y: H - (LAND ? 60 : 140) * u });
     ctx.save(); ctx.font = `400 ${16 * u}px 'Noto Sans SC'`; ctx.fillStyle = t >= 10.6 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.45)'; ctx.textAlign = 'right';
-    ctx.fillText('原创角色 · ' + credits(s.A), W - 28 * u, H - 8 * u); ctx.restore();
+    ctx.fillText(credits(s.A), W - 28 * u, H - 8 * u); ctx.restore();
   },
 });
 

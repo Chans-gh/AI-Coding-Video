@@ -9,7 +9,7 @@ const XF = .5;   // 交叉淡化
 scene({
   id: 'G-022', name: '玻璃水果 ASMR 切割', dur: 12.5, still: 2.6,
   fonts: ["700 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'", "400 40px 'JetBrains Mono'"],
-  text: '玻璃猕猴桃紫晶苹果慢放特写戴耳机听AI生成不可能的材质',
+  text: '玻璃猕猴桃紫晶苹果慢放特写戴耳机听不可能的材质',
   async init() {
     return { A: await loadAssets(), kiwi: await loadVideo('kiwi.mp4'), apple: await loadVideo('apple.mp4'), buf: mk(720, 720) };
   },
@@ -61,10 +61,8 @@ scene({
       ctx.font = `700 ${(LAND ? 72 : 80) * u}px 'Noto Sans SC'`; ctx.fillStyle = '#fff'; ctx.fillText(nm, tx, ty + 10 * u);
     }
     ctx.globalAlpha = 1;
-    // 角标：ASMR 和 AI 生成
+    // 角标：ASMR
     ctx.font = `400 ${26 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.textAlign = 'right';
     ctx.fillText('ASMR · 戴耳机听', W - 40 * u, H - 40 * u);
-    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(0,0,0,.5)'; rr(ctx, mx + 24 * u, my + 24 * u, 150 * u, 46 * u, 10 * u); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.font = `700 ${24 * u}px 'Noto Sans SC'`; ctx.fillText('AI 生成', mx + 50 * u, my + 48 * u);
   }
 });

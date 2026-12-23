@@ -44,7 +44,7 @@ scene({
     big(ctx, t, u);
     cast(ctx, t, u);
     ctx.save(); ctx.font = `400 ${16 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('队名、选手、赛事均为虚构 · ' + credits(s.A), W - 24 * u, H - 14 * u); ctx.restore();
+    ctx.fillText(credits(s.A), W - 24 * u, H - 14 * u); ctx.restore();
   }
 });
 // 击中瞬间镜头抖一下：返回 0–1 的衰减量

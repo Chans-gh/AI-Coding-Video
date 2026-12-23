@@ -1140,8 +1140,8 @@ function caption(ctx, text, o = {}) {
   ctx.restore();
   return hh;
 }
-// 素材出处：assets.json 里每份素材的 credit 拼成一行（片尾、角落的小字署名用）
-function credits(A) { return [...new Set(A.items.map(i => i.credit).filter(Boolean))].join(' · '); }
+// 素材出处：assets.json 里每份素材的 credit 拼成一行（片尾、角落的小字署名用）；AI 生成的素材不上画面，模型和来源只记在 assets.json
+function credits(A) { return [...new Set(A.items.map(i => i.credit).filter(c => c && !/AI|随画面/.test(c)))].join(' · '); }
 
 // ---------- 完整出片的段（player.html?p=<项目>&seg=<段号>：段长和每句的时间从 timing.json 读进 SEG） ----------
 let SEG = null;   // 本段的时间 {seg, dur, vo: [{file, at, t, text, show, chars}], shots: [{t0, t1, cut}]}（格式见 Skill 的 film.md「时间」）；样片里是 null

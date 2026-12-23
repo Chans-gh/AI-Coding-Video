@@ -15,6 +15,9 @@ scene({
   draw(ctx, t, s) {
     const u = SHORT / 1080, TD = .7;
     ctx.fillStyle = '#5b3a2e'; ctx.fillRect(0, 0, W, H);
+    // 最后一页停得久：插画接着推近、整本书跟着慢慢凑近，一直动到片尾
+    const lastP = clamp((t - s.turns[1] - TD) / (13.5 - s.turns[1] - TD));
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + .04 * lastP, 1 + .04 * lastP); ctx.translate(-W / 2, -H / 2);
     // 桌面上的书：横版是摊开的两页，竖版是一页
     const bw = LAND ? W * .9 : W * .88, bh = LAND ? H * .82 : H * .8, bx = (W - bw) / 2, by = (H - bh) / 2;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 40 * u; ctx.shadowOffsetY = 14 * u;
@@ -25,7 +28,7 @@ scene({
     // 页面内容：横版左页 = 插画、右页 = 文字；竖版一页里上图下文
     const drawLeft = (i, x) => page(ctx, x, by, half, bh, u, () => {
       const m = 50 * u, iw = half - 2 * m, ih = LAND ? bh - 2 * m : iw * .75;
-      drawCover(ctx, s.img[i], x + m, by + m, iw, ih, { zoom: lerp(1, 1.04, clamp((t - (i ? s.turns[i - 1] : 0)) / 5, 0, 1)) });
+      drawCover(ctx, s.img[i], x + m, by + m, iw, ih, i === 2 ? { zoom: lerp(1.01, 1.16, lastP), fy: lerp(.5, .42, lastP) } : { zoom: lerp(1, 1.04, clamp((t - (i ? s.turns[i - 1] : 0)) / 5, 0, 1)) });
       if (!LAND) text(ctx, s.pages[i], t, x + m, by + m + ih + 150 * u, iw, u, i);
     });
     const drawRight = (i, x) => page(ctx, x, by, half, bh, u, () => text(ctx, s.pages[i], t, x + 70 * u, by + bh * .32, half - 140 * u, u, i));
@@ -60,6 +63,7 @@ scene({
       ctx.save(); ctx.globalAlpha = e; ctx.translate(LAND ? bx + bw * .75 : W / 2, LAND ? by + bh * .78 : by + bh * .9); ctx.scale(lerp(1.4, 1, eOutCubic(e)), lerp(1.4, 1, eOutCubic(e)));
       ctx.font = `400 ${(LAND ? 120 : 110) * u}px 'Ma Shan Zheng'`; ctx.fillStyle = '#b5452f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('完', 0, 0); ctx.restore();
     }
+    ctx.restore();
     ctx.save(); ctx.font = `400 ${15 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,240,220,.7)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(credits(s.A), W / 2, H - (LAND ? 14 : 40) * u); ctx.restore();
   },

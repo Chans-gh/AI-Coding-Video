@@ -77,6 +77,6 @@ scene({
     const c = cueAt(s.A, t);
     if (c) caption(ctx, c.text, LAND ? { size: 34, bg: 'rgba(16,33,63,.85)', x: W * .29, maxW: W * .5, y: H - 70 * u } : { size: 42, bg: 'rgba(16,33,63,.85)', y: H - 120 * u });
     ctx.save(); ctx.font = `400 ${16 * u}px 'Noto Sans SC'`; ctx.fillStyle = LAND ? 'rgba(16,33,63,.55)' : 'rgba(255,255,255,.6)'; ctx.textAlign = 'right';
-    ctx.fillText('原创卡通形象 · ' + credits(s.A), W - 28 * u, H - 20 * u); ctx.restore();
+    ctx.fillText(credits(s.A), W - 28 * u, H - 20 * u); ctx.restore();
   },
 });

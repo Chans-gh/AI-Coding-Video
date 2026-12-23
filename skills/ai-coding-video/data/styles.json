@@ -7633,8 +7633,8 @@
    "techniques": [],
    "fit": "技术架构科普、AI Agent 工作流拆解、系统高可用与商业链路讲解",
    "verified": [
-    "SVG",
     "HTML/CSS",
+    "SVG",
     "GSAP",
     "Playwright",
     "ffmpeg"
@@ -7674,8 +7674,8 @@
    "techniques": [],
    "fit": "上市公司财报速览、商业财经解读、季度经营复盘与运营周报视频化",
    "verified": [
-    "Skia",
     "NumPy",
+    "Skia",
     "ffmpeg"
    ],
    "suggested": [
@@ -7715,8 +7715,8 @@
    "techniques": [],
    "fit": "数码与消费品横评测评、好物导购对比、竞品方案多维打分短视频",
    "verified": [
-    "Skia",
     "NumPy",
+    "Skia",
     "ffmpeg"
    ],
    "suggested": [
