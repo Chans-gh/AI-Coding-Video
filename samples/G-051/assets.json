@@ -81,8 +81,9 @@
       "file": "assets/copy.json",
       "kind": "数据",
       "title": "画面文字和数字（卖点文案）",
-      "source": "素材/卖点表.md；上一款 450 毫升取自 素材/上一支视频/上一支的卖点表.md；品牌「拾温」为素材里的虚构品牌",
-      "license": "MIT（本仓库编写的虚构数据）"
+      "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-051",
+      "license": "MIT（本仓库编写的虚构数据）",
+      "note": "来源：素材/卖点表.md；上一款 450 毫升取自 素材/上一支视频/上一支的卖点表.md；品牌「拾温」为素材里的虚构品牌"
     }
   ],
   "synth": {

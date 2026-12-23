@@ -1,5 +1,5 @@
 // T-047 奶茶店周报：读这周和上周两张销量表，奶茶杯边涨边数出总杯数、弹出比上周涨跌，横条比出冠军，一排七杯奶茶按每天卖的杯数装满、最忙那杯加盖插吸管，热力格找出单日最高，最后三张卡片小结；数字全从表里算
-// 素材：数据（自编的两周销量 CSV，assets.json 里 kind「数据」是这周、「上周数据」拿来比，周数从文件名读）；配乐、音效来自音乐库（CC0）
+// 素材：数据（自编的两周销量 CSV，assets.json 里 「数据」是这周，标 role「上周」的那张拿来比，周数从文件名读）；配乐、音效来自音乐库（CC0）
 const C = {
   bg: '#F7F0E4', card: '#FFFBF4', ink: '#4A2E1A', soft: '#8A6A50', line: 'rgba(74,46,26,.14)',
   down: '#B8553A', car: '#B9773F', carL: '#E3C39C', carD: '#7A4A24', mat: '#6E9F4E', matL: '#DCEACB', pearl: '#3A2416',
@@ -14,14 +14,14 @@ scene({
   text: '半糖日记第周销量这一共卖出杯平均每天约哪款得最好本冠军忙什么时候单日品最高小结周末两占全天的总数比上周多少涨跌了持平是连续两',
   async init() {
     const A = await loadAssets();
-    const item = A.items.find(it => it.kind === '数据');
+    const item = A.items.find(it => it.kind === '数据' && it.role !== '上周');
     const txt = await loadText(item.file.replace(/^assets\//, ''));
     // 表里的品名每周会换：按表里的字再载一次字体
     await Promise.all(this.fonts.map(f => document.fonts.load(f, txt).catch(() => {})));
     const { days, rows } = readTable(txt);
     const total = rows.reduce((a, r) => a + r.sum, 0);
     // 上周的表：只拿总数来比涨跌，没有就不显示
-    const prevItem = A.items.find(it => it.kind === '上周数据');
+    const prevItem = A.items.find(it => it.role === '上周');
     let prev = null, prevSum = null, prevTop = null;
     if (prevItem) {
       const pr = readTable(await loadText(prevItem.file.replace(/^assets\//, ''))).rows;

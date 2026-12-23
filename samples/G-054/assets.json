@@ -2,7 +2,7 @@
   "items": [
     {
       "file": "assets/vo.mp3",
-      "kind": "旁白",
+      "kind": "语音合成",
       "model": "speech-2.8-turbo",
       "voice": "Chinese (Mandarin)_Warm_Girl",
       "text": "买完菜，还在一笔一笔手动输？小满记账新功能：拍小票。点一下相机，对着小票拍一张，每样东西和价钱自动认出来，还帮你分好了类。点「记下来」，本月支出马上更新。拍一下，账就记好了。",
@@ -96,7 +96,7 @@
       "file": "assets/demo_data.json",
       "kind": "数据",
       "title": "演示用小票与账本数字（番茄 6.80、鸡蛋 15.90、牛奶 23.50、洗衣液 32.90，合计 79.10；吃的 46.20、日用 32.90；本月支出 1,268.40 → 1,347.50），App「小满记账」界面按功能说明用代码画出，写在 scene.js 里",
-      "source": "本样片自编",
+      "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-054",
       "license": "MIT（本仓库编写的虚构数据）"
     }
   ]
