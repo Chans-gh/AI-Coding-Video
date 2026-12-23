@@ -4409,7 +4409,7 @@
    "suggested": [
     "HTML/CSS",
     "SVG",
-    "GSAP（只做包装层时）"
+    "GSAP"
    ],
    "render_code": {
     "path": "samples/C-120/",
@@ -4888,7 +4888,6 @@
    "fit": "历史叙事、城市与社会生活、连环故事",
    "verified": [
     "Canvas 2D",
-    "SVG paths",
     "Playwright",
     "ffmpeg"
    ],
@@ -7188,10 +7187,10 @@
    "file": "styles/framework.md",
    "layer": "framework",
    "image": "images/C-198.jpg",
-   "prompt": "用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页并用 HyperFrames CLI 渲染成 MP4，暗色渐变与细网格底上由 GSAP 时间轴编排大标题入场、斜向扫光掠过、三张关键指标卡片依次弹入，最后拉出巨型核心数字收尾，横竖屏自适应排版，配科技发布会节奏电子音。",
+   "prompt": "用「HyperFrames 编排发布片」风格：直接写声明式 HTML/CSS/SVG 合成页，由一条 GSAP 时间轴编排、HyperFrames CLI 逐帧渲染成 MP4。讲的就是「代码变成画面」：奶油色圆点纸底上，代码窗口一行行敲字，每敲完一行，旁边预览里就多一层（天空太阳、远山湖面、火车与高架桥、近岸松树、大标题）；预览放大到满屏动起来，扫过一道光；再斜着立起来，拆成一层层悬空的 HTML、CSS、SVG，下面时间轴的播放头同步走；随后几十格画面连成胶片斜着滚过，帧数一路数到底；最后画面装进巨型核心数字里继续跑，渲染命令走完进度条收尾。配色用青绿、朱红、明黄、奶油色加深墨绿描边，平涂矢量带硬边投影；横竖屏各排各的版式，配轻快拨弦、敲键盘和走片声。",
    "theme": "信息讲解与产品发布",
    "media_fit": "原生",
-   "media_family": "暗色科技",
+   "media_family": "扁平栅格",
    "content_type": "",
    "materials": [],
    "techniques": [],

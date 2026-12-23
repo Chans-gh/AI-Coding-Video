@@ -702,7 +702,7 @@
 - 适合：两款产品对比、排行榜、年度成绩
 - 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-120/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-120)
-- 技术（建议）：HTML/CSS · SVG · GSAP（只做包装层时）
+- 技术（建议）：HTML/CSS · SVG · GSAP
 - 参考：[code-video sports.md](https://github.com/Changroro/code-video/blob/main/references/styles/sports.md)
 
 <a id="C-123"></a>
