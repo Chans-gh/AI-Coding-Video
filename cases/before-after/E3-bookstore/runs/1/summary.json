@@ -1,0 +1,33 @@
+{
+ "case": "E3-bookstore",
+ "step": "1",
+ "how": "全新的对话",
+ "time": "2026-12-23 03:58 +0000",
+ "session_id": "a0bf716a-72e8-4581-b366-dc210fbba6af",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 12.1,
+ "turns": 54,
+ "cost_usd": 3.288,
+ "session_cost_usd": 3.288,
+ "cap_usd": 8.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "+ samples/T-045/T-045-16x9.jpg",
+  "+ samples/T-045/T-045-16x9.mp4",
+  "+ samples/T-045/T-045-9x16.jpg",
+  "+ samples/T-045/T-045-9x16.mp4",
+  "+ samples/T-045/assets.json",
+  "+ samples/T-045/assets/data.csv",
+  "+ samples/T-045/assets/drop.mp3",
+  "+ samples/T-045/assets/music.mp3",
+  "+ samples/T-045/assets/select.mp3",
+  "+ samples/T-045/assets/swish.mp3",
+  "+ samples/T-045/meta.json",
+  "+ samples/T-045/scene.js",
+  "+ samples/T-045/sound.py",
+  "+ 成片/v1/拐角书店年度小结-横屏16x9.mp4",
+  "+ 成片/v1/拐角书店年度小结-竖屏9x16.mp4"
+ ]
+}
