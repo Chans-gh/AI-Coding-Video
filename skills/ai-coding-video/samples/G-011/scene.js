@@ -1,18 +1,18 @@
 // G-011 高光慢放集锦：一段 AI 生成的扣篮镜头（虚构球员、无队标），代码剪成集锦：正常速度助跑 → 慢放起跳 → 最高点定格（背景去色、圈出球、弹出数据卡）→ 扣进的一下比分牌翻到 88、闪白 → 「本周最佳」收尾；角上一直挂着转播比分条
 // 素材：生视频；配乐 CC0。数据卡里的数字是示意
-const SEG = [ // [片中起点, 素材起点, 素材速度]
+const SPEEDS = [ // [片中起点, 素材起点, 素材速度]
   [0, 0, 1], [2.2, 2.2, .42], [5.3, 3.2, 0], [7.0, 3.2, .95], [8.7, 4.0, .4],
 ];
 const BALL = [.39, .09]; // 定格那一帧里球的位置（素材坐标 0–1）
 scene({
   id: 'G-011', name: '高光慢放集锦', dur: 11, still: 6.2,
   fonts: ["900 40px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'", "400 40px 'Bebas Neue'", "700 40px 'JetBrains Mono'"],
-  text: '红队蓝队本周最佳起跳滞空秒最高点数据为示意慢放绝杀扣篮第四节画面生成配乐',
+  text: '红队蓝队本周最佳起跳滞空秒最高点慢放绝杀扣篮第四节画面生成配乐',
   async init() { return { A: await loadAssets(), v: await loadVideo('dunk.mp4') }; },
   async draw(ctx, t, s) {
     const u = SHORT / 1080, RED = '#d7263d', GOLD = '#ffc145';
-    let k = SEG.length - 1; while (SEG[k][0] > t) k--;
-    const [t0, v0, sp] = SEG[k], vt = Math.min(v0 + (t - t0) * sp, s.v.dur - .05);
+    let k = SPEEDS.length - 1; while (SPEEDS[k][0] > t) k--;
+    const [t0, v0, sp] = SPEEDS[k], vt = Math.min(v0 + (t - t0) * sp, s.v.dur - .05);
     await s.v.at(vt);
     const frz = k === 2, slow = k === 1, zoom = slow ? lerp(1, 1.12, inv(2.2, 5.3, t)) : frz ? lerp(1.12, 1.24, eInOutCubic(inv(5.3, 7, t))) : k === 4 ? lerp(1, 1.1, inv(8.7, 11, t)) : 1;
     if (frz) ctx.filter = `saturate(${lerp(1, .15, smooth(5.3, 5.6, t))}) brightness(${lerp(1, .75, smooth(5.3, 5.6, t))})`;
@@ -48,8 +48,6 @@ scene({
         ctx.font = `400 ${84 * u}px 'Bebas Neue'`; ctx.fillStyle = '#fff'; ctx.fillText((val * eOutCubic(inv(kt, kt + .5, t))).toFixed(2), x + 30 * u, y + 128 * u);
         ctx.font = `400 ${40 * u}px 'Bebas Neue'`; ctx.fillStyle = GOLD; ctx.fillText(unit, x + 200 * u, y + 128 * u); ctx.restore();
       });
-      if (frz) { ctx.save(); ctx.globalAlpha = smooth(5.8, 6, t) * .8; ctx.font = `400 ${18 * u}px 'Noto Sans SC'`; ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-        ctx.fillText('数据为示意', W - 40 * u, H - (LAND ? 40 : 150) * u); ctx.restore(); }
     }
     // 扣进：闪白 + 轻微震屏感（白边框）
     const hit = 7.7, fh = 1 - smooth(hit, hit + .35, t);

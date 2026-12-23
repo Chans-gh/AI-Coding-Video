@@ -65,8 +65,8 @@ def make(ar):
     W, H, portrait, canvas = st.W, st.H, st.portrait, st.canvas
     fps, n_frames = FPS, int(DUR * FPS)
 
-    tf_zh = K.zh(__file__)
-    tf_mono = K.mono()
+    tf_zh = K.zh(__file__, 400)
+    tf_mono = K.mono(400)
 
     tf_display = K.display()
 

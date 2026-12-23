@@ -218,7 +218,7 @@
 - 题材：信息讲解与产品发布
 - 素材兼容：原生（暗色科技）
 - 适合：上市公司财报速览、商业财经解读、季度经营复盘与运营周报视频化
-- 技术（已验证）：Skia · NumPy · ffmpeg
+- 技术（已验证）：NumPy · Skia · ffmpeg
 - 样片代码：[samples/C-210/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-210)
 - 技术（建议）：Skia · NumPy · ffmpeg
 - 参考：[Skia](https://skia.org/) · [skia-python](https://kyamagu.github.io/skia-python/)
@@ -236,7 +236,7 @@
 - 题材：信息讲解与产品发布
 - 素材兼容：原生（暗色科技）
 - 适合：数码与消费品横评测评、好物导购对比、竞品方案多维打分短视频
-- 技术（已验证）：Skia · NumPy · ffmpeg
+- 技术（已验证）：NumPy · Skia · ffmpeg
 - 样片代码：[samples/C-211/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-211)
 - 技术（建议）：Skia · NumPy · ffmpeg
 - 参考：[Skia](https://skia.org/) · [skia-python](https://kyamagu.github.io/skia-python/)

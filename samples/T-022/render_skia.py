@@ -29,7 +29,7 @@ def make(ar):
     tf_bold = K.heavy()
     tf_mono = K.mono()
 
-    f_big = skia.Font(tf_bold, (176 if not portrait else 132) * sc)
+    f_big = skia.Font(tf_bold, (167 if not portrait else 125) * sc, 1.155, 0)   # Anton 比 Impact 窄，拉到同样的宽高
     f_big_zh = skia.Font(tf_zh, (116 if not portrait else 96) * sc)
     f_sub = skia.Font(tf_zh, 22 * sc)
     f_mono = skia.Font(tf_mono, 14 * sc)

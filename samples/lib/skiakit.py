@@ -84,9 +84,9 @@ def _face(family, subset, weight):
     return _cache[key]
 
 
-def mono():
+def mono(weight=500):
     """等宽：JetBrains Mono"""
-    return _face("jetbrains-mono", "latin", 500)
+    return _face("jetbrains-mono", "latin", weight)
 
 
 def display():
@@ -109,7 +109,7 @@ def zh(src, weight=500):
     if key not in _cache:
         chars = set(Path(src).read_text(encoding="utf-8")) | {chr(c) for c in range(32, 127)}
         parts, seen = [], set()
-        for sub in ("latin", "chinese-simplified"):
+        for sub in ("latin", "chinese-simplified", "109"):          # 109 这一份有箭头 →
             f = TTFont(FONTS / "noto-sans-sc" / "files" / f"noto-sans-sc-{sub}-{weight}-normal.woff2")
             want = {ord(c) for c in chars} & set(f.getBestCmap()) - seen
             seen |= want

@@ -53,7 +53,7 @@ scene({
     // 切点的黑场
     for (const c of [C1, C2]) { const d = 1 - Math.min(1, Math.abs(t - c) / .22); if (d > 0) { ctx.fillStyle = `rgba(0,0,0,${d})`; ctx.fillRect(0, 0, W, H); } }
     ctx.save(); ctx.font = `400 ${16 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'right';
-    ctx.fillText('虚构品牌 · ' + credits(s.A), W - 28 * u, H - 20 * u); ctx.restore();
+    ctx.fillText(credits(s.A), W - 28 * u, H - 20 * u); ctx.restore();
     grain(ctx, Math.round(t * FPS), .05);
   },
 });

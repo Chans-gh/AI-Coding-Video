@@ -1038,7 +1038,7 @@
 - 题材：信息讲解与产品发布
 - 素材兼容：原生（暗色科技）
 - 适合：技术架构科普、AI Agent 工作流拆解、系统高可用与商业链路讲解
-- 技术（已验证）：SVG · HTML/CSS · GSAP · Playwright · ffmpeg
+- 技术（已验证）：HTML/CSS · SVG · GSAP · Playwright · ffmpeg
 - 样片代码：[samples/C-209/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-209)
 - 技术（建议）：SVG · HTML/CSS · GSAP · Playwright · ffmpeg
 - 参考：[GSAP](https://gsap.com/)
