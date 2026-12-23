@@ -1,0 +1,5 @@
+# 对话流、工作目录压缩包和成片不进仓库；成片等需求方同意后放 Release
+*/runs/*/stream.jsonl
+*/runs/*/err.txt
+*/runs/*/workspace.tar.gz
+*/film/
