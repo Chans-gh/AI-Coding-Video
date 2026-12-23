@@ -1,4 +1,4 @@
-# Canvas 2D（90 种）
+# Canvas 2D（91 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [技术标签](../tags.md)
 
@@ -1609,3 +1609,21 @@
 - 技术（已验证）：Canvas 2D · Playwright · ffmpeg
 - 样片代码：[samples/C-213/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-213)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
+
+<a id="C-219"></a>
+
+## C-219 小怪兽等公交
+
+![小怪兽等公交](../images/C-219.jpg)
+
+```text
+用「毛茸茸小怪兽情绪短片」画一条 10 秒的小故事：黄昏街边，一只薄荷绿、长着两只小角的毛球怪兽蹦到站牌下等公交。先让它探头张望，再叹气、跺脚、踢石子，石子弹回来砸在头上。这时打雷下雨，把它的毛淋塌，镜头推近看它委屈的眼睛。车灯扫进来，公交车进站，它湿漉漉地跳上车，在车窗里眯眼挥手。毛、雨、表情和灯光全部由代码算出，情绪靠眼皮、嘴角和身体的压扁拉伸来演，不用文字。
+```
+
+- 题材：卡通与动漫
+- 素材兼容：闭环
+- 适合：治愈小动画、表情包角色短片、品牌吉祥物故事
+- 技术（已验证）：Canvas 2D · Python 合成音频 · Playwright · ffmpeg
+- 样片代码：[samples/C-219/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-219)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E11-monster)

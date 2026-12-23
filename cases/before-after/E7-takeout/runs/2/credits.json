@@ -1,0 +1,13 @@
+{
+ "cap": 32.0,
+ "used_step": 15.0,
+ "rows": [
+  {
+   "id": "talk",
+   "type": "video",
+   "model": "Doubao-Seedance-2.0-mini",
+   "credits": 15,
+   "ok": true
+  }
+ ]
+}

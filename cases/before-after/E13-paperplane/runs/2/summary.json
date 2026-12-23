@@ -1,0 +1,26 @@
+{
+ "case": "E13-paperplane",
+ "step": "2",
+ "how": "接着上一步的对话",
+ "time": "2026-12-23 11:44 +0000",
+ "session_id": "99953179-2ddc-4bef-815f-3e16bd838288",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 21.5,
+ "turns": 24,
+ "cost_usd": 1.223,
+ "session_cost_usd": 4.463,
+ "cap_usd": 6.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "~ samples/G-050/G-050-16x9.mp4",
+  "~ samples/G-050/G-050-9x16.mp4",
+  "~ samples/G-050/assets.json",
+  "+ samples/G-050/assets/ground_dusk.jpg",
+  "~ samples/G-050/scene.js",
+  "+ 成片/v2/G-050-16x9.mp4",
+  "+ 成片/v2/G-050-9x16.mp4"
+ ],
+ "credits": 0.0
+}

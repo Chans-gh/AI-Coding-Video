@@ -1,0 +1,12 @@
+# 美国宾州州立大学 2019 年的辣度实验（按新闻稿整理）：72 人先喝加了辣椒素的饮料，再分别喝下面 7 种，每 10 秒打一次辣度分
+# https://news.psu.edu/story/578794/2019/06/25/research/milk-best-drink-reduce-burn-chili-peppers
+# 人数,72
+# 间隔秒,10
+key,name,group
+water,水,也有一点用
+cola,可乐,表现差
+fruit,果味饮料,减得最多
+soda,气泡水,表现差
+beer,无酒精啤酒,表现差
+skim,脱脂奶,减得最多
+whole,全脂奶,减得最多

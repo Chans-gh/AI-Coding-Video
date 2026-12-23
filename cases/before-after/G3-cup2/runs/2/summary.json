@@ -1,0 +1,26 @@
+{
+ "case": "G3-cup2",
+ "step": "2",
+ "how": "接着上一步的对话",
+ "time": "2026-12-23 10:09 +0000",
+ "session_id": "065934a8-7a55-41b4-b865-2e5f682f403c",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 5.9,
+ "turns": 28,
+ "cost_usd": 1.87,
+ "session_cost_usd": 6.442,
+ "cap_usd": 6.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "~ samples/G-051/G-051-16x9.mp4",
+  "~ samples/G-051/G-051-9x16.mp4",
+  "~ samples/G-051/scene.js",
+  "~ samples/G-051/sound.py",
+  "+ 成片/v2/抽帧拼图-16x9.jpg",
+  "+ 成片/v2/抽帧拼图-9x16.jpg",
+  "+ 成片/v2/拾温随行杯-吸管款-上新-16x9.mp4",
+  "+ 成片/v2/拾温随行杯-吸管款-上新-9x16.mp4"
+ ]
+}

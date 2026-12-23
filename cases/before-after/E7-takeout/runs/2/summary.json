@@ -1,0 +1,30 @@
+{
+ "case": "E7-takeout",
+ "step": "2",
+ "how": "接着上一步的对话",
+ "time": "2026-12-23 10:18 +0000",
+ "session_id": "4d275b8d-2df4-4199-a11d-13a3505ec136",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 9.6,
+ "turns": 26,
+ "cost_usd": 1.654,
+ "session_cost_usd": 6.187,
+ "cap_usd": 7.0,
+ "skill_version": "0.42.0",
+ "files": [
+  "~ samples/G-053/G-053-16x9.jpg",
+  "~ samples/G-053/G-053-16x9.mp4",
+  "~ samples/G-053/G-053-9x16.jpg",
+  "~ samples/G-053/G-053-9x16.mp4",
+  "~ samples/G-053/assets.json",
+  "- samples/G-053/assets/mouth.json",
+  "+ samples/G-053/assets/talk.mp4",
+  "~ samples/G-053/meta.json",
+  "~ samples/G-053/scene.js",
+  "+ 成片/v2/外卖盒分类-横版16x9.mp4",
+  "+ 成片/v2/外卖盒分类-竖版9x16.mp4"
+ ],
+ "credits": 15.0
+}

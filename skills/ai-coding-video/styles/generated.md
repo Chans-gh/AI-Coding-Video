@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（50 种）
+# G 类：AI 生成素材（59 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -918,6 +918,177 @@
 - 样片代码：[samples/G-048/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-048)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[《爸，你回头》分镜与对白](https://github.com/Chans-gh/AI-Coding-Video/blob/main/samples/G-048/story.json)
+
+<a id="G-049"></a>
+
+## G-049 反转小短剧
+
+![反转小短剧](../images/G-049.jpg)
+
+```text
+用「反转小短剧」拍一条 25 秒的双人误会戏：先生成一张两人同框的剧照，后面每个镜头都照着它生成，长相、发型、衣服才能前后一致。一处场景、六个镜头：同框交代关系，道具特写埋下误会，两人各一个近景各说一句台词，开门揭晓反转，最后停在被打脸的人脸上。对白用生视频自带的原声，字幕按说话时间对齐。牌子上的字、开合的门和彩纸由代码画，配乐在反转处换曲，在尴尬处骤停。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频
+- 技术类型：角色一致性 · 图生视频与首尾帧 · 音画同生视频
+- 适合：职场喜剧短剧、反转段子、品牌剧情广告
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-049/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-049)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E12-elevator)
+
+<a id="G-050"></a>
+
+## G-050 晚霞动画短片
+
+![晚霞动画短片](../images/G-050.jpg)
+
+```text
+用「晚霞动画短片」做一条 25 秒、没有旁白的日系动画：原创少女在傍晚的天台扔出一只纸飞机，纸飞机依次飞过几处风景，落在另一扇窗前。扔出去的一下用生视频，其余用同一画风的背景图，由代码加慢推镜头、闪动的海面、交替的道口灯和飘动的头发。纸飞机由代码画，每段的飞行方向都接得上。整片光线从金色夕阳慢慢转到紫蓝黄昏，相邻镜头色温要连得住，最后只出一行字。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频
+- 技术类型：图生视频与首尾帧 · 生图加代码动画 · 分镜到成片编排
+- 适合：情绪短片、音乐短片、节日祝福动画
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-050/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-050)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E13-paperplane)
+
+<a id="G-051"></a>
+
+## G-051 系列新品上新片
+
+![系列新品上新片](../images/G-051.jpg)
+
+```text
+用「系列新品上新片」给同一系列的下一款产品做 20 秒上新：先看上一支片子的底色、字体、分栏和切镜节奏，照着它换产品。把一张产品图抠成杯身和吸管两层，由代码推近、摆动、翻吸管，图上的像素不改。容量用新旧两款的刻度对比，倒进去的饮料没过旧款那条线。讲提手时画两道刻度线标出厚度，再让产品自己离开桌面。每屏一个卖点，切镜踩在鼓点上，结尾列清卖点、价格和上市时间。
+```
+
+- 内容类型：产品广告和带货
+- 素材：生图 · 数据
+- 技术类型：生图加代码动画 · 节拍对齐剪辑
+- 适合：系列产品换款、电商主图视频、新品预热
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频 · NumPy · SciPy · Pillow
+- 样片代码：[samples/G-051/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-051)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/G3-cup2)
+
+<a id="G-052"></a>
+
+## G-052 插画新闻快讯
+
+![插画新闻快讯](../images/G-052.jpg)
+
+```text
+用「插画新闻快讯」把一条科技新闻讲给外行听：先生成三四张同一画风的社论插画，横版左字右图，竖版上下排。开头第一句先说结果，再依次讲出了什么事、怎么修好、有多远、还差什么。数据通断画成信号波形，时间画成两点连线，讲距离时让镜头跟着一束信号从地球飞出去，地球缩成小点，飞满一天才到，再反着飞回来。字幕跟旁白逐句对齐，结尾写清原文标题、网站和日期。
+```
+
+- 内容类型：新闻资讯解说
+- 素材：生图 · 语音合成
+- 技术类型：生图加代码动画 · 语音合成驱动
+- 适合：科技快讯、航天科普、机构新闻的短视频版
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-052/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-052)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E6-voyager)
+
+<a id="G-053"></a>
+
+## G-053 卡通主播讲知识
+
+![卡通主播讲知识](../images/G-053.jpg)
+
+```text
+用「卡通主播讲知识」让一个原创卡通动物当主播，25 秒讲清一条生活常识。先生成一张半身定妆图，再用它当首帧生成一段边说边比划的视频，挑出手势自然的几段往返拼接，接点藏在右边换画面的一刻，旁白结束时收成闭嘴微笑。横版主播在左、讲解卡片在右，竖版卡片在上、主播在下。卡片里用代码画实物和分类桶，讲到哪样哪样就飞进对应颜色的桶，字幕逐句对齐旁白，最后一屏汇总并写明以当地规定为准。
+```
+
+- 内容类型：口播 / 数字人
+- 素材：生图 · 生视频 · 语音合成
+- 技术类型：数字人口播 · 图生视频与首尾帧 · 语音合成驱动
+- 适合：生活常识科普、社区宣传、品牌吉祥物讲解
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · NumPy · Python 合成音频
+- 样片代码：[samples/G-053/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-053)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E7-takeout)
+
+<a id="G-054"></a>
+
+## G-054 App 新功能演示
+
+![App 新功能演示](../images/G-054.jpg)
+
+```text
+用「App 新功能演示」介绍一个还没有录屏的功能：按功能说明用代码画出整部手机和界面，先演旧办法有多麻烦，再让一个触点依次点开新功能，走完三步，步骤条跟着打勾。每次点按把镜头推近到手指按的位置，点完再拉回来，标题始终露在外面。界面动作对准合成旁白的逐字时间，最后回到首页看总数更新，用一句口号收尾。
+```
+
+- 内容类型：教程和录屏演示
+- 素材：语音合成 · 数据
+- 技术类型：语音合成驱动 · 剪辑与字幕
+- 适合：应用商店预览、功能上线通知、产品原型讲解
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-054/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-054)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E8-ledger)
+
+<a id="G-055"></a>
+
+## G-055 季节活动预热片
+
+![季节活动预热片](../images/G-055.jpg)
+
+```text
+用「季节活动预热片」给线下活动做 20 秒出头的预告：生成四张同一季节、同一地点的实景感画面，分别对应开场、主打内容、市集和傍晚演出。开头两秒内把活动名、日期和地点都写出来，日期和名字差不多醒目。代码在静图上加慢速运镜、飘落的花瓣、水面闪光和依次点亮的串灯，信息写在纸牌和吊牌上，最后一屏逐条列出时间、地点、入场方式和优惠。
+```
+
+- 内容类型：品牌宣传片
+- 素材：生图 · 数据
+- 技术类型：生图加代码动画 · 分镜到成片编排
+- 适合：市集和节庆预热、社区活动邀请、现场大屏循环播放
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-055/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-055)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E9-coffeefest)
+
+<a id="G-056"></a>
+
+## G-056 卡通安全操作培训
+
+![卡通安全操作培训](../images/G-056.jpg)
+
+```text
+用「卡通安全操作培训」教一套几步就能记住的动作：粗描边的扁平卡通办公室里，一个小人带着看完全程，画面一直留着口诀的几个字，讲到哪步亮哪个，做完打勾。先列动手前要确认的条件，再逐步特写手部动作。最容易做错的一步先演错的，打红叉，再演对的，打绿勾，差别只在一处。末尾说清拿不准时该怎么办，并列出资料出处。
+```
+
+- 内容类型：企业培训和课件
+- 素材：语音合成
+- 技术类型：语音合成驱动 · 剪辑与字幕
+- 适合：新员工入职、消防和安全培训、设备使用须知
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-056/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-056)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E10-extinguisher)
+
+<a id="G-057"></a>
+
+## G-057 单图新品上新
+
+![单图新品上新](../images/G-057.jpg)
+
+```text
+用「单图新品上新」只凭一张产品图做 15 秒上新片：抠出产品，由代码推近、扫光、落进杯架，图上的像素不改。浅灰底、左对齐大字、细线和编号标签，只用一种橙色点重点。每镜讲一个卖点，都用看得见的动作演：时钟快转说保温，咖啡倒满玻璃杯的那一刻数字正好数到容量，圈出按钮说一键开盖。切镜落在 120 拍的鼓点上，结尾用四张小卡收齐卖点。
+```
+
+- 内容类型：产品广告和带货
+- 素材：生图
+- 技术类型：生图加代码动画 · 节拍对齐剪辑
+- 适合：新品上架、电商主图视频、小店只有一张产品图时
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频 · NumPy · SciPy · Pillow
+- 样片代码：[samples/G-057/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-057)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与两版成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/E2-cup)
 
 <a id="G-058"></a>
 

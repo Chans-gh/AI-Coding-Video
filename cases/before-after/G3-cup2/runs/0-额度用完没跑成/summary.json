@@ -1,0 +1,17 @@
+{
+ "case": "G3-cup2",
+ "step": "1",
+ "how": "全新的对话",
+ "time": "2026-12-23 09:09 +0000",
+ "session_id": "62eb8149-9332-4d2d-8cf1-b3c5fe2fe742",
+ "is_error": true,
+ "subtype": "success",
+ "exit": 1,
+ "minutes": 0.0,
+ "turns": 2,
+ "cost_usd": 0.065,
+ "session_cost_usd": 0.065,
+ "cap_usd": 10.0,
+ "skill_version": "0.42.0",
+ "files": []
+}

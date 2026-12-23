@@ -1,0 +1,125 @@
+{
+ "cap": 45.0,
+ "used_step": 34.5,
+ "rows": [
+  {
+   "id": "k_wide",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [404]: {\"error\":{\"message\":\"模型不存在，请检查模型名称。 (request id: 202612231030521349928368268d9d6oEtuYqgA)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"model_not_found\"}}"
+  },
+  {
+   "id": "k_box",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [503]: {\"error\":{\"message\":\"模型服务暂时不可用，请稍后重试\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":503}}"
+  },
+  {
+   "id": "k_man",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [503]: {\"error\":{\"message\":\"模型服务暂时不可用，请稍后重试\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":503}}"
+  },
+  {
+   "id": "k_woman",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [404]: {\"error\":{\"message\":\"模型不存在，请检查模型名称。 (request id: 202612231031204933008448268d9d6j526xQvX)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"model_not_found\"}}"
+  },
+  {
+   "id": "k_door",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [503]: {\"error\":{\"message\":\"模型服务暂时不可用，请稍后重试\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":503}}"
+  },
+  {
+   "id": "k_frozen",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [503]: {\"error\":{\"message\":\"模型服务暂时不可用，请稍后重试\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":503}}"
+  },
+  {
+   "id": "k_wide",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "k_man",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "k_woman",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "k_box",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "k_door",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "k_frozen",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "v_man",
+   "type": "video",
+   "model": "grok-imagine-video-1.5",
+   "credits": 0,
+   "ok": false,
+   "error": "❌ job v_man: resolution 1080p not in 720p for grok-imagine-video-1.5"
+  },
+  {
+   "id": "v_man",
+   "type": "video",
+   "model": "grok-imagine-video-1.5",
+   "credits": 7.5,
+   "ok": true
+  },
+  {
+   "id": "v_woman",
+   "type": "video",
+   "model": "grok-imagine-video-1.5",
+   "credits": 7.5,
+   "ok": true
+  },
+  {
+   "id": "v_wide",
+   "type": "video",
+   "model": "grok-imagine-video-1.5",
+   "credits": 7.5,
+   "ok": true
+  }
+ ]
+}
