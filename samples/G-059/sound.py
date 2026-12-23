@@ -1,4 +1,4 @@
-"""G-050 讲师站进黑板图解：两段口播原声（0 秒 / 8 秒）+ 轻底乐 + 词牌贴上黑板、三张签抽出、连线锁定的轻响"""
+"""G-059 讲师站进黑板图解：两段口播原声（0 秒 / 8 秒）+ 轻底乐 + 词牌贴上黑板、三张签抽出、连线锁定的轻响"""
 from pathlib import Path
 from synth import assets, bell, tick, whoosh, woodblock
 

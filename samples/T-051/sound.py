@@ -1,4 +1,4 @@
-"""T-047 PDF 课程转视频（NASA 阿波罗 11 号任务报告）：旁白 + CC0 配乐铺底 + 抽页、荧光笔、数字立起的轻音效"""
+"""T-051 PDF 课程转视频（NASA 阿波罗 11 号任务报告）：旁白 + CC0 配乐铺底 + 抽页、荧光笔、数字立起的轻音效"""
 from pathlib import Path
 import numpy as np
 from synth import SR, fade, load

@@ -919,11 +919,11 @@
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[《爸，你回头》分镜与对白](https://github.com/Chans-gh/AI-Coding-Video/blob/main/samples/G-048/story.json)
 
-<a id="G-049"></a>
+<a id="G-058"></a>
 
-## G-049 剖开机器钻进微观
+## G-058 剖开机器钻进微观
 
-![剖开机器钻进微观](../images/G-049.jpg)
+![剖开机器钻进微观](../images/G-058.jpg)
 
 ```text
 用「剖开机器钻进微观」：浅白底、水蓝和珊瑚色，把一台厨下净水器立体剖开，镜头一路钻进去：水龙头、加压水泵、卷起来的膜、膜的断面，直到缠在一起的高分子网络。膜不画成带圆孔的筛网，而是致密薄层：水分子在缝隙里一步步挤过去，裹着水的盐离子进不来，随浓水流走。最后一口气退回整机，纯水和浓水从两根管分开出去。厚度等数字注明来源，粒子标为放大示意。
@@ -934,15 +934,15 @@
 - 技术类型：生成矢量与动效素材 · 语音合成驱动
 - 适合：家电与设备原理科普、材料和膜技术讲解、工厂工艺介绍
 - 技术（已验证）：Three.js · SVG · Canvas 2D · Playwright · ffmpeg
-- 样片代码：[samples/G-049/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-049)
+- 样片代码：[samples/G-058/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-058)
 - 技术（建议）：Three.js · SVG · Canvas 2D · Playwright · ffmpeg
 - 参考：[Wang 等 2023，Science Advances](https://pmc.ncbi.nlm.nih.gov/articles/PMC10104469)
 
-<a id="G-050"></a>
+<a id="G-059"></a>
 
-## G-050 讲师站进黑板图解
+## G-059 讲师站进黑板图解
 
-![讲师站进黑板图解](../images/G-050.jpg)
+![讲师站进黑板图解](../images/G-059.jpg)
 
 ```text
 用「讲师站进黑板图解」：先生成一段原创讲师半身口播，声音和口型同时生成，再把人物抠出来站进深绿黑板的图解里。例句拆成一张张纸卡绕在人物身边，按讲解依次贴上 Q、K、V 标签；讲师抬手时，一条黄色粗弧线从代词连到它指的那个词，线越粗权重越大，权重写明示意。竖版重排卡片，不让手和脸挡住关键词。字幕压在讲台边沿，关键词加下划线。
@@ -953,6 +953,6 @@
 - 技术类型：数字人口播 · 音画同生视频 · 图生视频与首尾帧
 - 适合：课程概念讲解口播、虚拟讲师短视频、语言与逻辑类知识图解
 - 技术（已验证）：Canvas 2D · Playwright · ffmpeg
-- 样片代码：[samples/G-050/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-050)
+- 样片代码：[samples/G-059/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-059)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)

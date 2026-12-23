@@ -843,11 +843,11 @@
 - 技术（建议）：Blender · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
-<a id="T-045"></a>
+<a id="T-049"></a>
 
-## T-045 立体纸楼年报
+## T-049 立体纸楼年报
 
-![立体纸楼年报](../images/T-045.jpg)
+![立体纸楼年报](../images/T-049.jpg)
 
 ```text
 用「立体纸楼年报」：把一本摊开的纸质年报放在奶油色桌面上，四个季度的营收从印好的格子里长成四座纸楼，楼高按 CSV 里的数算，楼上亮灯的窗数等于留存率。镜头贴着书页走：先看全年最高的一座，再绕到毛利回落的那一季，楼角按跌幅切掉一块；下一季计划以朱红砖块补回缺口。宋体大标题印在纸上，字幕压在纸边，数字与旁白同时出现。
@@ -858,15 +858,15 @@
 - 技术类型：数据可视化 · 文稿转片
 - 适合：年报和季报的开场短片、经营数据复盘、公益或机构年度总结
 - 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
-- 样片代码：[samples/T-045/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-045)
+- 样片代码：[samples/T-049/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-049)
 - 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
-<a id="T-046"></a>
+<a id="T-050"></a>
 
-## T-046 三维实物动作对比
+## T-050 三维实物动作对比
 
-![三维实物动作对比](../images/T-046.jpg)
+![三维实物动作对比](../images/T-050.jpg)
 
 ```text
 用「三维实物动作对比」：浅灰白摄影棚加信号橙，两台机器按规格表里的尺寸建模，开场先拍两个微距特写，再拉开并排登场。每个差别用一个动作证明：贴地侧看并叠上第二台比厚度，多个窗口从屏幕飞出看多任务，放上两台秤比重量，手写笔当场在平板上批注。规格从表格读，超大黑体数字直接立在机器旁边，结尾给两句谁该选哪台。
@@ -877,15 +877,15 @@
 - 技术类型：批注与前后对比 · 数据可视化
 - 适合：数码与消费品横评、两款产品逐项对比、新品卖点演示
 - 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
-- 样片代码：[samples/T-046/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-046)
+- 样片代码：[samples/T-050/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-050)
 - 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
 
-<a id="T-047"></a>
+<a id="T-051"></a>
 
-## T-047 原页长出图表的一镜讲解
+## T-051 原页长出图表的一镜讲解
 
-![原页长出图表的一镜讲解](../images/T-047.jpg)
+![原页长出图表的一镜讲解](../images/T-051.jpg)
 
 ```text
 用「原页长出图表的一镜讲解」：把公开报告的原页放在桌面上，不重排不改写。镜头一次不断地从封面移到时间表、燃料表和结论页，先用荧光笔划出原文所在的一行，再让这些数字从纸面立起来长成图表：下降过程的时间轴与五次报警、燃料装了多少用了多少、还能悬停几秒。每个数字能在同一画面里找到出处行，角上写报告名和页码。
@@ -896,6 +896,6 @@
 - 技术类型：文稿转片 · 批注与前后对比 · 数据可视化
 - 适合：公开报告和论文精读、档案与史料讲解、长文档里的关键数字拆解
 - 技术（已验证）：Three.js · Canvas 2D · Playwright · ffmpeg
-- 样片代码：[samples/T-047/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-047)
+- 样片代码：[samples/T-051/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-051)
 - 技术（建议）：Three.js · Canvas 2D · Playwright · ffmpeg
 - 参考：[NASA《Apollo 11 Mission Report》](https://ntrs.nasa.gov/citations/19700008096)

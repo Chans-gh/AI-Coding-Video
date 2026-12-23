@@ -1,4 +1,4 @@
-"""G-049 剖开机器钻进微观：旁白 + CC0 配乐，另加几下跟着镜头走的提示音（每钻进一层一声扫频，分子段几下水滴）"""
+"""G-058 剖开机器钻进微观：旁白 + CC0 配乐，另加几下跟着镜头走的提示音（每钻进一层一声扫频，分子段几下水滴）"""
 from pathlib import Path
 from synth import assets, bell, impact, whoosh
 

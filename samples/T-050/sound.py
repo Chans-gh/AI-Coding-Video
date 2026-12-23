@@ -1,4 +1,4 @@
-"""T-046 三维实物动作对比：旁白 + CC0 配乐，另加几下跟着动作走的提示音（掀屏、平板落桌、窗口弹出、上秤）"""
+"""T-050 三维实物动作对比：旁白 + CC0 配乐，另加几下跟着动作走的提示音（掀屏、平板落桌、窗口弹出、上秤）"""
 from pathlib import Path
 from synth import assets, impact, tick, whoosh
 
