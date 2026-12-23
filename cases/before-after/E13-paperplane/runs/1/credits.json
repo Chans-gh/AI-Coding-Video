@@ -1,6 +1,6 @@
 {
  "cap": 35.0,
- "used": 17.0,
+ "used_step": 17.0,
  "rows": [
   {
    "id": "roof",
