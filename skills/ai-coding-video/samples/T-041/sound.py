@@ -1,4 +1,4 @@
-"""T-041 PDF 课程转视频（NASA 阿波罗 11 号任务报告）：旁白 + CC0 配乐铺底 + 抽页、荧光笔、数字立起的轻音效"""
+"""T-041 PDF 课程转视频（NASA 阿波罗 11 号任务报告）：旁白 + CC0 配乐铺底 + 换页、数字落到讲义上的轻音效"""
 from pathlib import Path
 import numpy as np
 from synth import SR, fade, load
@@ -37,7 +37,7 @@ def score(m):
     m.put(mus * env[:, None], 0.0, 0.90)
     m.put(fade(load(a_dir / "vo.mp3"), 0.02, 0.12), 0.35, 1.00)
     swish, tick = load(a_dir / "sfx_swish.mp3"), load(a_dir / "sfx_tick.mp3")
-    for ts in (3.35, 3.6, 3.85, 11.6, 20.4, 30.5):                    # 三张纸抽出来、镜头换页
+    for ts in (2.4, 4.75, 11.1, 20.2, 30.4):                          # 抽页、换页、总结卡
         m.put(swish, ts, 0.20)
-    for ts in (6.55, 7.15, 9.35, 9.6, 9.85, 10.1, 10.35, 13.1, 16.2, 18.75, 23.0, 25.0, 28.0):   # 块立起来
+    for ts in (6.9, 8.8, 9.6, 9.82, 10.04, 10.26, 10.48, 13.0, 16.4, 19.05, 21.95, 25.9, 28.1, 29.2):   # 数字飞到讲义上落位
         m.put(tick, ts, 0.17)
