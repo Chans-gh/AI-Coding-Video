@@ -2,7 +2,7 @@
 
     python3 tools/assets.py T-001            # 补齐缺的素材（已有的不动），最后打每份的体积和合计
     python3 tools/assets.py T-001 --only assets/vo.mp3 --force   # 重做某一份
-    python3 tools/assets.py T-001 --check    # 不下载、不生成：只查文件在不在、元数据是否干净、合计是否超过对应上限（样片 20 MB、extended 样片 80 MB、风格包 10 MB）
+    python3 tools/assets.py T-001 --check    # 不下载、不生成：只查文件在不在、元数据是否干净、合计是否超过对应上限（样片 20 MB、extended 样片 80 MB、风格包 20 MB）
     python3 tools/assets.py T-001 --subs     # 不再调语音合成：用 out/gen/ 里存的逐字时间重排字幕行（改了断句规则或 show 之后）
     python3 tools/assets.py pack:news-brief  # 风格包演示片的素材（packs/<名字>/demo/assets.json）
     python3 tools/assets.py --usage          # 本机调用生成服务的次数（记在 out/gen/usage.jsonl，不进仓库）
@@ -53,7 +53,7 @@ import library
 SAMPLES = Path(__file__).resolve().parent.parent
 OUT = SAMPLES / "out"
 DL = OUT / "dl"
-PACK_LIMIT = 10_000_000
+PACK_LIMIT = 20_000_000
 SAMPLE_LIMIT = 20_000_000
 EXTENDED_LIMIT = 80_000_000
 UA = "AI-Coding-Video-sample-builder/0.1 (https://github.com/Chans-gh/AI-Coding-Video)"

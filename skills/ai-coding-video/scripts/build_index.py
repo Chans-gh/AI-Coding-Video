@@ -7,7 +7,7 @@
 数据源是 styles/*.md；data/styles.json 和 index.md 里 <!-- catalog --> 之间的目录都是生成物，不要手改。
 技术标签、题材、内容类型和素材种类的合法取值在 data/tags.json。
 C 类（纯代码）按题材分；T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，每条标出用到的素材种类。
-T、G 类做过样片的，再核对 samples/<编号>/assets.json：素材种类和条目一致、每份素材有出处和许可（或模型和提示词）、合计不超过 10 MB。
+T、G 类做过样片的，再核对 samples/<编号>/assets.json：素材种类和条目一致、每份素材有出处和许可（或模型和提示词）、合计不超过 20 MB。
 在本仓库里运行时，还把仓库根目录 samples/、packs/ 的代码同步进 Skill 的 samples/、packs/（生成物，随 Skill 一起安装），--check 时核对是否同步。
 """
 import json
@@ -34,7 +34,7 @@ BUNDLE = ('samples', 'packs')
 BUNDLE_SKIP_DIRS = {'assets', 'node_modules', 'out', '__pycache__'}
 BUNDLE_SKIP_FILES = {'samples/README.md', 'packs/README.md', 'samples/tools/mark.py', 'samples/tools/apidoc.py'}
 BUNDLE_SKIP_EXT = ('.jpg', '.jpeg', '.png', '.gif', '.webp', '.mp4', '.webm', '.mp3', '.wav')
-# 例外：风格包演示片的素材（packs/<名字>/demo/assets/）随 Skill 安装，拷出去不用下载、不用配生成服务就能出片；每个包合计不超过 10 MB
+# 例外：风格包演示片的素材（packs/<名字>/demo/assets/）随 Skill 安装，拷出去不用下载、不用配生成服务就能出片；每个包合计不超过 20 MB
 PACK_ASSET_RE = re.compile(r'packs/[^/]+/demo/assets/[^/]+$')
 SKILL_IN_REPO = 'skills/ai-coding-video/'
 CAT_START, CAT_END = '<!-- catalog:start -->', '<!-- catalog:end -->'
@@ -76,7 +76,7 @@ def repo_link(value, prefix, where, errors):
 
 def check_assets(rel, where, kinds, errors, materials=None):
     """T、G 类样片（rel = samples/<编号>/）和它的风格包演示片（packs/<名字>/demo/）的 assets.json：
-    每份素材的种类、出处、许可或模型和提示词，文件存在，合计不超过 10 MB；materials 给了就核对和条目的「素材」一致"""
+    每份素材的种类、出处、许可或模型和提示词，文件存在，合计不超过 20 MB；materials 给了就核对和条目的「素材」一致"""
     d = os.path.join(REPO_ROOT, rel)
     p = os.path.join(d, 'assets.json')
     if not os.path.isdir(os.path.join(REPO_ROOT, 'samples')):
