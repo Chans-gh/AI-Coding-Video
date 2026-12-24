@@ -207,10 +207,11 @@ function stopwatch(ctx, x, y, r, t) {
   ctx.beginPath(); ctx.arc(0, 0, 7, 0, TAU); ctx.fillStyle = C.ink; ctx.fill();
   ctx.restore();
 }
-// 横版布局：竖版里以 (sx, sy) 为中心的一组东西，缩放 k 后放到 (dx, dy)；竖版原样画
-function blk(ctx, sx, sy, dx, dy, k, fn) {
+// 横版布局：以 (sx, sy) 为中心的一组东西，缩放 k 后放到 (dx, dy)；竖版整组下移 py、绕画面中线放大 pk 倍，把上下摆匀
+function blk(ctx, sx, sy, dx, dy, k, fn, py = 0, pk = 1) {
   ctx.save();
   if (LAND) { ctx.translate(dx, dy); ctx.scale(k, k); ctx.translate(-sx, -sy); }
+  else { ctx.translate(540, sy + py); ctx.scale(pk, pk); ctx.translate(-540, -sy); }
   fn(); ctx.restore();
 }
 // 从 assets/drinks.csv 读进来：饮料名、结果分组、人数、打分间隔
@@ -223,25 +224,25 @@ const SCENES = [
     blk(ctx, 540, 290, 960, 135, .95, () => {
     pop(ctx, t, .25, 540, 230, () => txt(ctx, '吃完辣', 0, 0, 84, C.ink, { stroke: '#fff' }), .35, -.3);
     pop(ctx, t, .55, 540, 345, () => txt(ctx, '喝水还是喝牛奶？', 0, 0, 92, C.red, { stroke: '#fff' }), .4, .3);
-    });
+    }, 30);
     blk(ctx, 540, 760, 960, 630, .9, () => {
     const drop = eOutBack(inv(0, .45, t), 1.4);
     chili(ctx, 540, lerp(-300, 760, drop), 1.05, 'hot', t);
-    });
+    }, 110, 1.12);
     const cy = 1280;
     // 两杯饮料分站两边
     blk(ctx, 280, 1360, 430, 640, 1.3, () => {
     pop(ctx, t, 1.05, 280, cy, () => { ctx.scale(1.35, 1.35); cup(ctx, 'water', t, 'ok'); });
-    });
+    }, 230, 1.08);
     blk(ctx, 800, 1360, 1490, 640, 1.3, () => {
     pop(ctx, t, 1.25, 800, cy, () => { ctx.scale(1.35, 1.35); cup(ctx, 'whole', t, 'ok'); });
-    });
+    }, 230, 1.08);
     blk(ctx, 280, 1360, 430, 640, 1.3, () => {
     pop(ctx, t, 1.05, 280, cy + 165, () => txt(ctx, '水', 0, 0, 56, C.ink, { stroke: '#fff' }));
-    });
+    }, 230, 1.08);
     blk(ctx, 800, 1360, 1490, 640, 1.3, () => {
     pop(ctx, t, 1.25, 800, cy + 165, () => txt(ctx, '牛奶', 0, 0, 56, C.ink, { stroke: '#fff' }));
-    });
+    }, 230, 1.08);
     blk(ctx, 540, 1280, 960, 960, .85, () => {
     pop(ctx, t, 1.5, 540, cy, () => {
       ctx.rotate(Math.sin(t * 20) * .06 * (t > 1.6 && t < 2.0 ? 1 : 0) - .12);
@@ -249,7 +250,7 @@ const SCENES = [
       ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
       txt(ctx, 'VS', 0, 4, 76, '#fff', { stroke: C.ink, sw: 10 });
     }, .3);
-    });
+    }, 230, 1.08);
   },
   // 2 辣是「烫」：辣椒素打开 TRPV1
   (ctx, t) => {
@@ -259,7 +260,7 @@ const SCENES = [
       const sh = t > .6 && t < 1.4 ? Math.sin(t * 60) * 5 : 0;
       txt(ctx, '是「烫」的感觉！', sh, 0, 108, C.red, { stroke: '#fff', sw: 22 });
     }, .45, -.2);
-    });
+    }, 30);
     // 细胞膜和 TRPV1 通道
     blk(ctx, 540, 920, 640, 610, .85, () => {
     const mA = smooth(1.0, 1.4, t);
@@ -308,7 +309,7 @@ const SCENES = [
         txt(ctx, '好烫！', 0, 2, 64, C.red);
       }, .3);
     }
-    });
+    }, 90);
     blk(ctx, 540, 1475, 1390, 880, .95, () => {
     pop(ctx, t, 1.8, 540, 1390, () => txt(ctx, '辣椒素会打开一个叫 TRPV1 的感受器', 0, 0, 46, C.ink, { stroke: '#fff', sw: 8 }), .35);
     pop(ctx, t, 2.1, 540, 1450, () => txt(ctx, '它本来是用来感觉「烫」的', 0, 0, 46, C.ink, { stroke: '#fff', sw: 8 }), .35);
@@ -318,7 +319,7 @@ const SCENES = [
       txt(ctx, '发现它的科学家获 2021 年', 40, -22, 36, C.ink);
       txt(ctx, '诺贝尔生理学或医学奖', 40, 24, 36, C.red);
     }, .4);
-    });
+    }, 140);
   },
   // 3 实验
   (ctx, t) => {
@@ -340,7 +341,7 @@ const SCENES = [
         txt(ctx, '人', 125, 30, 80, C.ink, { stroke: '#fff' });
       }, .3);
     }
-    });
+    }, 60, 1.06);
     // 辣椒宝宝坐在桌前，把 7 杯饮料挨个喝过去
     blk(ctx, 540, 1230, 1400, 690, .92, () => {
     const kinds = KINDS;
@@ -354,7 +355,7 @@ const SCENES = [
     // 桌子
     pop(ctx, t, 1.3, 540, 1230, () => {
       ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
-      for (const lx of [-420, 400]) { ctx.fillStyle = '#B8743C'; ctx.fillRect(lx, 40, 22, 250); ctx.strokeRect(lx, 40, 22, 250); }
+      for (const lx of [-468, 446]) { ctx.fillStyle = '#B8743C'; ctx.fillRect(lx, 40, 22, 250); ctx.strokeRect(lx, 40, 22, 250); }
       rr(ctx, -490, -30, 980, 34, 10); ctx.fillStyle = '#E0A060'; ctx.fill(); ctx.stroke();
       rr(ctx, -470, 2, 940, 42, 8); ctx.fillStyle = '#C9844A'; ctx.fill(); ctx.stroke();
     }, .35);
@@ -374,10 +375,10 @@ const SCENES = [
         if (two) { txt(ctx, lb.slice(0, lb.length - 2), 0, 0, 30, C.ink, { stroke: '#fff', sw: 6 }); txt(ctx, lb.slice(-2), 0, 36, 30, C.ink, { stroke: '#fff', sw: 6 }); }
         else txt(ctx, lb, 0, 0, 30, C.ink, { stroke: '#fff', sw: 6 });
       }, .3);
-    });
+    }, 180);
     // 秒表 + 打分
-    pop(ctx, t, 1.6, 300, 1470, () => stopwatch(ctx, 0, 0, 58, t), .35);
-    pop(ctx, t, 1.7, 385, 1475, () => txt(ctx, `每 ${EVERY} 秒打一次分`, 0, 0, 56, C.red, { align: 'left', stroke: '#fff', sw: 10 }), .35);
+    pop(ctx, t, 1.6, 215, 1470, () => stopwatch(ctx, 0, 0, 58, t), .35);
+    pop(ctx, t, 1.7, 300, 1475, () => txt(ctx, `每 ${EVERY} 秒打一次辣度分`, 0, 0, 56, C.red, { align: 'left', stroke: '#fff', sw: 10 }), .35);
     });
   },
   // 4 结果
@@ -385,7 +386,7 @@ const SCENES = [
     blk(ctx, 540, 270, 960, 130, .92, () => {
     pop(ctx, t, .2, 540, 215, () => { pill(ctx, 0, 0, 200, 76, C.ink, null); txt(ctx, '结果', 0, 2, 44, '#fff'); });
     pop(ctx, t, .4, 540, 325, () => txt(ctx, '每一种都能减轻辣', 0, 0, 84, C.ink, { stroke: '#fff' }), .4, -.2);
-    });
+    }, 30);
     blk(ctx, 540, 680, 510, 620, .92, () => {
     // 冠军组
     pop(ctx, t, .8, 540, 470, () => {
@@ -398,7 +399,7 @@ const SCENES = [
       const x = 250 + i * 290, hop = Math.abs(Math.sin((t - 1.4) * 5 + i)) * 18 * (t > 1.4 ? 1 : 0);
       pop(ctx, t, 1.1 + i * .15, x, 700 - hop, () => { ctx.scale(1.15, 1.15); cup(ctx, k, t, 'happy', i); }, .4);
       pop(ctx, t, 1.1 + i * .15, x, 830, () => txt(ctx, LABEL[k], 0, 0, 44, C.ink, { stroke: '#fff', sw: 8 }), .4);
-    });
+    }, 110, 1.06);
     for (let k = 0; k < 8; k++) {                 // 闪光
       const a = inv(1.5 + k * .08, 1.9 + k * .08, t); if (a <= 0) continue;
       const tw = .6 + .4 * Math.sin(t * 8 + k);
@@ -420,7 +421,7 @@ const SCENES = [
       txt(ctx, '表现差', 0, 145, 44, C.red);
     }, .4);
     pop(ctx, t, 2.5, 800, 1420, () => txt(ctx, '可乐 · 啤酒 · 气泡水', 0, 0, 32, C.ink, { stroke: '#fff', sw: 6 }), .3);
-    });
+    }, 240);
   },
   // 5 为什么：可能是蛋白质
   (ctx, t) => {
@@ -431,7 +432,7 @@ const SCENES = [
     pop(ctx, t, .35, 750, 470, () => txt(ctx, '全脂奶', 0, 0, 46, C.ink, { stroke: '#fff', sw: 8 }));
     pop(ctx, t, .55, 540, 330, () => txt(ctx, '≈', 0, 0, 140, C.red, { stroke: '#fff', sw: 16 }), .35);
     pop(ctx, t, .7, 540, 580, () => txt(ctx, '两种效果差不多', 0, 0, 58, C.ink, { stroke: '#fff', sw: 10 }), .35);
-    });
+    }, 90, 1.12);
     blk(ctx, 540, 1090, 1390, 540, .98, () => {
     pop(ctx, t, 1.2, 540, 720, () => txt(ctx, '所以研究者推测，起作用的', 0, 0, 50, C.ink, { stroke: '#fff', sw: 8 }), .35);
     pop(ctx, t, 1.35, 540, 790, () => txt(ctx, '更可能是：', 0, 0, 50, C.ink, { stroke: '#fff', sw: 8 }), .35);
@@ -456,7 +457,7 @@ const SCENES = [
       txt(ctx, '这是推测，还没有定论', 0, 3, 50, C.red);
       ctx.restore();
     }
-    });
+    }, 210);
   },
   // 6 结尾 + 出处
   (ctx, t) => {
@@ -476,7 +477,7 @@ const SCENES = [
         ctx.fillStyle = '#FF5C7A'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
       }
     }
-    });
+    }, 80, 1.15);
     blk(ctx, 540, 1215, 1380, 570, .95, () => {
     pop(ctx, t, .5, 540, 960, () => txt(ctx, '吃辣以后，来杯牛奶', 0, 0, 92, C.red, { stroke: '#fff', sw: 20 }), .45, -.2);
     pop(ctx, t, .75, 540, 1070, () => txt(ctx, '比喝水更管用', 0, 0, 60, C.ink, { stroke: '#fff', sw: 10 }), .35);
@@ -488,7 +489,7 @@ const SCENES = [
       txt(ctx, '美国宾州州立大学新闻 · 2019 年 6 月 25 日', -430, 46, 32, C.ink, { align: 'left' });
       txt(ctx, 'news.psu.edu', -430, 90, 28, C.gray, { align: 'left', w: 400 });
     }, .4);
-    });
+    }, 170);
   },
 ];
 
@@ -508,7 +509,7 @@ function drawFrame(ctx, t) {
 scene({
   id: 'T-048', name: '吃辣后喝什么', dur: DUR, still: 15.4,
   fonts: ["900 40px 'Noto Sans SC'", "400 40px 'Noto Sans SC'"],
-  text: '吃完辣喝水还是喝牛奶？VS辣，其实不是味道「烫」的感觉！TRPV1辣椒素好会打开一个叫受器它本来用发现科学家获2021年诺贝尔生理或医奖2019 · 美国宾州立大做过次实验人每秒打分0123456789结果种都能减轻得最多有点带气表差可乐啤酒泡≈两效所以研究者推测起作更是：里蛋白质脂肪这没定论以后，来杯比管资料出处网新闻稿月日nobelprize.orgnews.psu.edu',
+  text: '吃完辣喝水还是喝牛奶？VS辣，其实不是味道「烫」的感觉！TRPV1辣椒素好会打开一个叫受器它本来用发现科学家获2021年诺贝尔生理或医奖2019 · 美国宾州立大做过次实验人每秒打一次辣度分0123456789结果种都能减轻得最多有点带气表差可乐啤酒泡≈两效所以研究者推测起作更是：里蛋白质脂肪这没定论以后，来杯比管资料出处网新闻稿月日nobelprize.orgnews.psu.edu',
   async init() {
     const txt = await loadText('drinks.csv'), rows = parseCSV(txt);
     const meta = k => Number(txt.match(new RegExp('# ' + k + ',(\\d+)'))[1]);

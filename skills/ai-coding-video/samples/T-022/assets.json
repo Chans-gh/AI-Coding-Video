@@ -17,6 +17,35 @@
    "license": "CC0 1.0（美国国防部影像，衍生遮罩）",
    "author": "本仓库 T-017/pose.py 计算",
    "credit": "遮罩 本仓库计算（MediaPipe）"
+  },
+  {
+   "file": "assets/music.mp3",
+   "kind": "配乐",
+   "title": "Cinematic percussion loop",
+   "source": "https://opengameart.org/content/cinematic-percussion-loop",
+   "download": "https://opengameart.org/sites/default/files/Cinematic%20percussion%20loop%202.wav",
+   "license": "CC0 1.0",
+   "author": "Marwan Antonios",
+   "credit": "鼓乐 Marwan Antonios（CC0）",
+   "note": "太鼓循环，约每 0.56 秒一个重拍；从 0.21 秒起用，重拍落在两次大字升起处",
+   "prep": {
+    "ss": 0.21,
+    "t": 9
+   }
+  },
+  {
+   "file": "assets/boom.mp3",
+   "kind": "音效",
+   "title": "Muffled Distant Explosion",
+   "source": "https://opengameart.org/content/muffled-distant-explosion",
+   "download": "https://opengameart.org/sites/default/files/NenadSimic%20-%20Muffled%20Distant%20Explosion.wav",
+   "license": "CC0 1.0",
+   "author": "NenadSimic",
+   "credit": "重音 NenadSimic（CC0）",
+   "note": "两次大字升起",
+   "prep": {
+    "t": 3
+   }
   }
  ]
 }

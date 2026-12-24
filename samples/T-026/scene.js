@@ -523,7 +523,7 @@ scene({
       const cards = [
         { src: chImg, tag: '01 · 2026-02 施工', sub: '干地航道成型', fy: 0.55 },
         { src: await vid.at(clamp(2.2 + dt * 1.1, 0, vid.dur - 0.1)), tag: '02 · 2026-08 实船', sub: '马道枢纽 5000T', fy: 0.54 },
-        { src: origImg, tag: '03 · 2026-10 通航', sub: '平塘江口起点', fy: 0.44 },
+        { src: origImg, tag: '03 · 2026-10-04 拍摄', sub: '平塘江口起点', fy: 0.44 },
       ];
 
       // 顶部 3 枚实景证据卡（含持续播放的第 2 号实拍录像帧！）
@@ -573,26 +573,27 @@ scene({
       facts.forEach(([title, desc], i) => {
         const pop = inv(0.15 + i * 0.18, 0.30 + i * 0.18, dt);
         if (pop <= 0) return;
-        const iy = sumY + (LAND ? 34 : 26) * u + i * (LAND ? 92 : 78) * u;
+        const iy = sumY + (LAND ? 34 : 56) * u + i * (LAND ? 92 : 158) * u;
         const ix = marginX + (LAND ? 34 : 24) * u;
         ctx.save(); ctx.globalAlpha = pop;
-        ctx.fillStyle = RED; ctx.fillRect(ix, iy + 2 * u, 30 * u, 30 * u);
-        ctx.fillStyle = TXT; ctx.font = `700 ${22 * u}px 'JetBrains Mono'`;
+        const bs = (LAND ? 30 : 44) * u, tx = ix + (LAND ? 44 : 66) * u;
+        ctx.fillStyle = RED; ctx.fillRect(ix, iy + 2 * u, bs, bs);
+        ctx.fillStyle = TXT; ctx.font = `700 ${(LAND ? 22 : 32) * u}px 'JetBrains Mono'`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('✓', ix + 15 * u, iy + 17 * u);
-        ctx.textAlign = 'left'; ctx.font = `700 ${(LAND ? 28 : 26) * u}px 'Noto Sans SC'`;
-        ctx.fillText(title, ix + 44 * u, iy + 16 * u);
-        ctx.fillStyle = SEC; ctx.font = `500 ${(LAND ? 21 : 19) * u}px 'Noto Sans SC'`;
-        ctx.fillText(desc, ix + 44 * u, iy + 50 * u);
+        ctx.fillText('✓', ix + bs / 2, iy + 2 * u + bs / 2);
+        ctx.textAlign = 'left'; ctx.font = `700 ${(LAND ? 28 : 42) * u}px 'Noto Sans SC'`;
+        ctx.fillText(title, tx, iy + (LAND ? 16 : 24) * u);
+        ctx.fillStyle = SEC; ctx.font = `500 ${(LAND ? 21 : 32) * u}px 'Noto Sans SC'`;
+        ctx.fillText(desc, tx, iy + (LAND ? 50 : 80) * u);
         ctx.restore();
       });
 
       // 右列（横屏右侧 / 竖屏下方）：关键工程时间轴
       const tlX = LAND ? marginX + contentW * 0.60 : marginX + 24 * u;
-      const tlY = LAND ? sumY + 38 * u : sumY + 272 * u;
+      const tlY = LAND ? sumY + 38 * u : sumY + 550 * u;
       const tlW = LAND ? contentW * 0.36 : contentW - 48 * u;
       ctx.fillStyle = SEC;
-      ctx.font = `700 ${(LAND ? 19 : 18) * u}px 'JetBrains Mono'`;
+      ctx.font = `700 ${(LAND ? 19 : 26) * u}px 'JetBrains Mono'`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       ctx.fillText('工程节点 · MILESTONES', tlX, tlY);
 
@@ -602,50 +603,36 @@ scene({
         ['2026-08', '5000T 实船过闸试验'],
         ['2026-09', '全线正式通航'],
       ];
-      if (LAND) {
-        const lineX = tlX + 12 * u;
-        const y0 = tlY + 42 * u, y1 = tlY + 222 * u;
-        ctx.strokeStyle = LINE; ctx.lineWidth = 2 * u;
-        ctx.beginPath(); ctx.moveTo(lineX, y0); ctx.lineTo(lineX, y1); ctx.stroke();
-        const progY = lerp(y0, y1, eOutCubic(inv(0.3, 1.4, dt)));
-        ctx.strokeStyle = RED;
-        ctx.beginPath(); ctx.moveTo(lineX, y0); ctx.lineTo(lineX, progY); ctx.stroke();
-        miles.forEach(([yr, ev], i) => {
-          const my = lerp(y0, y1, i / 3);
-          const lit = progY >= my - 2;
-          ctx.fillStyle = lit ? RED : LINE;
-          ctx.beginPath(); ctx.arc(lineX, my, 6 * u, 0, TAU); ctx.fill();
-          ctx.fillStyle = lit ? TXT : SEC;
-          ctx.font = `700 ${21 * u}px 'JetBrains Mono'`;
-          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.fillText(`${yr}  ${ev}`, lineX + 22 * u, my);
-        });
-      } else {
-        const y0 = tlY + 46 * u;
-        ctx.strokeStyle = LINE; ctx.lineWidth = 2 * u;
-        ctx.beginPath(); ctx.moveTo(tlX, y0); ctx.lineTo(tlX + tlW, y0); ctx.stroke();
-        const progX = lerp(tlX, tlX + tlW, eOutCubic(inv(0.3, 1.4, dt)));
-        ctx.strokeStyle = RED;
-        ctx.beginPath(); ctx.moveTo(tlX, y0); ctx.lineTo(progX, y0); ctx.stroke();
-        miles.forEach(([yr, ev], i) => {
-          const mx = lerp(tlX + 24 * u, tlX + tlW - 24 * u, i / 3);
-          const lit = progX >= mx - 4;
-          ctx.fillStyle = lit ? RED : LINE;
-          ctx.beginPath(); ctx.arc(mx, y0, 6 * u, 0, TAU); ctx.fill();
-          ctx.fillStyle = lit ? TXT : SEC;
-          ctx.font = `700 ${19 * u}px 'JetBrains Mono'`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-          ctx.fillText(yr, mx, y0 + 14 * u);
-          ctx.font = `500 ${17 * u}px 'Noto Sans SC'`;
-          ctx.fillText(ev.slice(0, 6), mx, y0 + 38 * u);
-        });
-      }
+      const lineX = tlX + 12 * u;
+      const y0 = tlY + (LAND ? 42 : 72) * u, y1 = tlY + (LAND ? 222 : 390) * u;
+      ctx.strokeStyle = LINE; ctx.lineWidth = (LAND ? 2 : 3) * u;
+      ctx.beginPath(); ctx.moveTo(lineX, y0); ctx.lineTo(lineX, y1); ctx.stroke();
+      const progY = lerp(y0, y1, eOutCubic(inv(0.3, 1.4, dt)));
+      ctx.strokeStyle = RED;
+      ctx.beginPath(); ctx.moveTo(lineX, y0); ctx.lineTo(lineX, progY); ctx.stroke();
+      miles.forEach(([yr, ev], i) => {
+        const my = lerp(y0, y1, i / 3);
+        const lit = progY >= my - 2;
+        ctx.fillStyle = lit ? RED : LINE;
+        ctx.beginPath(); ctx.arc(lineX, my, (LAND ? 6 : 9) * u, 0, TAU); ctx.fill();
+        ctx.fillStyle = lit ? TXT : SEC;
+        ctx.font = `700 ${(LAND ? 21 : 34) * u}px 'JetBrains Mono'`;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(`${yr}  ${ev}`, lineX + (LAND ? 22 : 36) * u, my);
+      });
 
       // 底部出处署名（完整标注 CC BY 4.0 与 CC0 作者）
       ctx.fillStyle = SEC;
-      ctx.font = `700 ${(LAND ? 17 : 15) * u}px 'JetBrains Mono'`;
+      ctx.font = `700 ${(LAND ? 17 : 20) * u}px 'JetBrains Mono'`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-      ctx.fillText(credits(s.A), marginX + (LAND ? 34 : 24) * u, sumY + sumH - 14 * u);
+      // 一行放不下就在两份素材之间换行，署名不断开、不出框
+      const crX = marginX + (LAND ? 34 : 24) * u, crW = contentW - 2 * (crX - marginX);
+      const crLines = credits(s.A).split(' · ').reduce((L, c) => {
+        const one = L.length ? L[L.length - 1] + ' · ' + c : c;
+        if (L.length && ctx.measureText(one).width <= crW) L[L.length - 1] = one; else L.push(c);
+        return L;
+      }, []);
+      crLines.forEach((l, i) => ctx.fillText(l, crX, sumY + sumH - 14 * u - (crLines.length - 1 - i) * 30 * u));
     }
 
     // 底部 Kokoro 旁白字幕

@@ -39,8 +39,8 @@ scene({
     const P = (x, y) => [fx + fw / 2 + (x - .5) * fw * z, fy + fh * .4 + (y - .4) * fh * z];
     const tag = (txt, price, x, y, side, n, col) => {
       const a = eOutBack(inv(bt(n), bt(n) + .25, t)); if (a <= 0) return;
-      const [px, py] = P(x, y), lx = px + side * (LAND ? 170 : 70) * u, ly = py;
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lerp(px, lx, a), ly); ctx.stroke();
+      const [px, py] = P(x, y), lx = px + side * (LAND ? 170 : 70) * u, ly = Math.min(py, H - 86 * u);   // 靠底的签不低于署名行上方，引线斜着接过去
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lerp(px, lx, a), lerp(py, ly, a)); ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 8 * u, 0, TAU); ctx.fill();
       ctx.save(); ctx.translate(lx, ly); ctx.scale(a, a);
       ctx.font = `700 ${30 * u}px 'Noto Sans SC'`; const w1 = ctx.measureText(txt).width;
