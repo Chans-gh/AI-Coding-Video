@@ -54,7 +54,7 @@ scene({
     const tx = cx0 + 150 + Math.sin(t * 1.3) * 20, ty = cy0 - 120 + Math.cos(t * 1.1) * 14; const lk = eInOutCubic(inv(.4, 1.8, t)), sz = lerp(260, 70, lk);
     ctx.strokeStyle = lk >= 1 ? OR : C; ctx.shadowColor = ctx.strokeStyle; ctx.lineWidth = 5;
     for (let k = 0; k < 4; k++) { ctx.save(); ctx.translate(tx, ty); ctx.rotate(k * Math.PI / 2 + (1 - lk) * 1.5); ctx.beginPath(); ctx.moveTo(-sz, -sz + 36); ctx.lineTo(-sz, -sz); ctx.lineTo(-sz + 36, -sz); ctx.stroke(); ctx.restore(); }
-    if (lk >= 1 && (f >> 2) % 2 === 0) { ctx.fillStyle = OR; ctx.font = "700 40px 'JetBrains Mono'"; ctx.fillText('TARGET LOCKED', tx - 150, ty - 110); }
+    if (lk >= 1 && (f >> 2) % 4 !== 3) { ctx.fillStyle = OR; ctx.font = "700 40px 'JetBrains Mono'"; ctx.fillText('TARGET LOCKED', LAND ? tx + 160 : tx - 32, ty - 232); }
     ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + 150, ty - 170); ctx.lineTo(tx + 280, ty - 170); ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = ctx.strokeStyle; ctx.font = "700 26px 'JetBrains Mono'"; ctx.fillText(`ID-${(4096 + Math.floor(t * 30) * 7).toString(16).toUpperCase()}`, tx + 160, ty - 182);
     ctx.restore();

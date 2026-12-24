@@ -126,7 +126,7 @@ function room(ctx, t) {
   const ball = (x, y, r, c) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = c; ctx.fill(); inkUp(ctx); };
   const g = fl + (LAND ? 120 : 130), g2 = LAND ? g : 1740;
   // 墙上的镜子
-  const mk = eOutElastic(inv(.05, .65, t)), mx = LAND ? 745 : 770, my = LAND ? 270 : 420; ctx.save(); ctx.translate(mx, my); ctx.scale(mk * k, mk * k);
+  const mk = eOutElastic(inv(.05, .65, t)), mx = LAND ? 1400 : 770, my = LAND ? 285 : 420; ctx.save(); ctx.translate(mx, my); ctx.scale(mk * k, mk * k);
   ctx.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * TAU, r = 150 + Math.sin(a * 9 + t * 3) * 15; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fillStyle = PNK; ctx.fill(); inkUp(ctx);
   ball(0, 0, 104, '#D9F3FF'); ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 98, 0, TAU); ctx.clip(); ctx.fillStyle = '#fff'; ctx.rotate(-.7); const gl = ((t * 160) % 420) - 210; ctx.fillRect(gl, -120, 26, 240); ctx.fillRect(gl + 44, -120, 10, 240); ctx.restore(); ctx.restore();
   // 斜臂书架
