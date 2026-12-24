@@ -1,9 +1,10 @@
 {
   "en_name": "Paper-cut lightbox",
-  "en_how": "Six cut-paper layers with drop shadows sway with depth-based parallax inside a lit box; window holes let the warm light through.",
+  "en_how": "Pre-baked card layers with lit edges, thickness and cast shadows drop into a wooden light box one by one. The camera then flies through the moon gate, pines and pagoda into the paper sun, which is a hole onto a second, moonlit box with lanterns rising.",
   "tech": [
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
-  ]
+  ],
+  "multi_shot": true
 }
