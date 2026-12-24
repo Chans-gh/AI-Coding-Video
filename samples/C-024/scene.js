@@ -20,7 +20,7 @@ scene({
     const gold = (y0, y1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#8C6B1F'); g.addColorStop(.35, '#F7DD8A'); g.addColorStop(.6, '#C39A3A'); g.addColorStop(1, '#F2D27A'); return g; };
     const cx = 540;
     // 构图：竖屏沿用原版；横屏整座拱门上移居中，两边空处加两根阶梯顶的金色壁柱
-    const dx = (W - 1080) / 2, dy = LAND ? -250 : 160;
+    const k0 = LAND ? .93 : 1, dx = W / 2 - 540 * k0, dy = LAND ? -174 : 190;
     if (LAND) {
       ctx.strokeStyle = gold(0, H); ctx.lineWidth = 4;
       for (const x of [200, W - 200]) for (let j = 0; j < 3; j++) {
@@ -29,7 +29,7 @@ scene({
       }
     }
     if (!LAND) { scallops(ctx, 0, 0, W, 400, t); scallops(ctx, 0, 1500, W, H - 1500, t); ctx.fillStyle = '#0B0A08'; ctx.fillRect(0, 400, W, 1100); ctx.strokeStyle = gold(390, 1510); ctx.lineWidth = 5; [404, 420, 1480, 1496].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }); }
-    ctx.save(); ctx.translate(dx, dy);
+    ctx.save(); ctx.translate(dx, dy); ctx.scale(k0, k0);
     ctx.save(); ctx.beginPath(); ctx.rect(90, 520, 900, 740); ctx.clip();
     ctx.strokeStyle = 'rgba(230,195,106,.35)'; ctx.lineWidth = 3;
     for (let k = 0; k <= 36; k++) { const a = Math.PI + k / 36 * Math.PI; ctx.beginPath(); ctx.moveTo(cx, 1250); ctx.lineTo(cx + Math.cos(a) * 1200, 1250 + Math.sin(a) * 1200); ctx.stroke(); }
@@ -37,7 +37,7 @@ scene({
     // stepped frame
     const steps = [[90, 520, 900], [150, 470, 780], [220, 420, 640], [300, 370, 480]];
     ctx.lineWidth = 5; ctx.strokeStyle = gold(360, 1260);
-    const framePath = () => { ctx.beginPath(); ctx.moveTo(90, 1260); steps.forEach(([x, y, w], i) => { ctx.lineTo(x, y + 50); ctx.lineTo(x, y); if (i < 3) ctx.lineTo(steps[i + 1][0], y); }); ctx.lineTo(780, 370); [...steps].reverse().forEach(([x, y, w], i) => { ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + 50); if (i < 3) ctx.lineTo(x + w + ([60, 70, 80][i] ?? 0), y + 50); }); ctx.lineTo(990, 1260); };
+    const framePath = () => { ctx.beginPath(); ctx.moveTo(90, 1260); steps.forEach(([x, y, w], i) => { ctx.lineTo(x, y + 50); ctx.lineTo(x, y); if (i < 3) ctx.lineTo(steps[i + 1][0], y); }); ctx.lineTo(780, 370); [...steps].reverse().forEach(([x, y, w], i) => { ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + 50); if (i < 3) ctx.lineTo(x + w + ([80, 70, 60][i] ?? 0), y + 50); }); ctx.lineTo(990, 1260); };
     framePath(); ctx.stroke();
     // tower
     ctx.fillStyle = '#0B0A08'; ctx.strokeStyle = gold(420, 1260); ctx.lineWidth = 4;
