@@ -100,11 +100,11 @@ function valley(s, t, f, hue) {
     const u = (x / cols - .5) * (LAND ? 2.4 : 1.35); let top = rows, prev = 0;
     for (let z = 1.2; z < 34; z *= 1.045) {
       const wx = u * z + cam, wz = z + t * 9, va = Math.abs(wx - Math.sin(wz * .16) * 2.2 * (z / 20)), h = Math.min(5.5, Math.pow(Math.max(0, va - 1.1), 1.15) * (.35 + .85 * fbm(wx * .45, wz * .45, 3))) - .1, y = Math.floor(hz + (2 - h) / z * rows * .62 + u * bank * rows * .5);
-      if (y < top) { const lit = clamp(1.3 - z / 36) * (.6 + .5 * clamp((h - prev) * 2.2 + .5)), grid = Math.floor(wz * 1.3) % 2 === 0; const ch = h < .02 ? (grid ? '=' : '-') : h > 3.6 ? '^' : h - prev > .18 ? '/' : h - prev < -.18 ? '\\' : grid ? '#' : '+'; for (let q = Math.max(0, y); q < top; q++) { C[q * cols + x] = q === y ? ch : grid ? ch : ':'; L[q * cols + x] = lit * (q === y ? 1 : .62); } top = Math.max(0, y); }
+      if (y < top) { const lit = clamp(1.3 - z / 36) * (.6 + .5 * clamp((h - prev) * 2.2 + .5)), grid = Math.floor(wz * 1.3) % 2 === 0; const ch = h < .02 ? (grid ? '=' : '-') : h > 3.6 ? '^' : h - prev > .18 ? '/' : h - prev < -.18 ? '\\' : grid ? '#' : '+'; for (let q = Math.max(0, y); q < top; q++) { C[q * cols + x] = q === y ? ch : grid ? ch : ':'; L[q * cols + x] = Math.min(1, lit * (q === y ? 1 : .62)); } top = Math.max(0, y); }
       prev = h;
     }
   }
-  const r0 = LAND ? 3 : 5; S.put(r0, 4, type('$ fly --theme amber', t + .1, 50), 1); S.put(r0 + 2, 4, `ALT ${String(120 + Math.floor(40 * Math.sin(t * 3))).padStart(4, '0')}  SPD ${String(840 + Math.floor(t * 60)).padStart(4, '0')}`, .8);
+  const r0 = LAND ? 3 : 5; for (let q = -1; q < 4; q++) S.put(r0 + q, 0, ' '.repeat(29), 0); S.put(r0, 4, type('$ fly --theme amber', t + .1, 50), 1); S.put(r0 + 2, 4, `ALT ${String(120 + Math.floor(40 * Math.sin(t * 3))).padStart(4, '0')}  SPD ${String(840 + Math.floor(t * 60)).padStart(4, '0')}`, .8);
   const c = Math.floor(cols / 2), r = Math.floor(rows * (LAND ? .62 : .58)); S.put(r, c - 9, '<----==[ + ]==---->', 1.2 > 1 ? .98 : 1); S.put(r + 1, c - 2, '\\_|_/', .98); S.flush();
 }
 
@@ -118,7 +118,7 @@ function hello(s, t, f) {
     const sp = 34 + hash1(x * 7) * 40, o = hash1(x * 3 + 1) * .55, head = (t - o) * sp * (rows / 60), end = 1 - inv(.95, 1.35, t);
     for (let y = 0; y < rows; y++) {
       const i = y * cols + x, v = d[i * 4] / 255, on = v > .45 && head > y;
-      if (on) { const a = (head - y) / rows; C[i] = P[Math.floor(hash2(x, y + (a < .3 ? T : 0)) * P.length)]; L[i] = a < .06 ? 2 : .8 + .2 * Math.sin(x * .12 + y * .1 - t * 7); continue; }
+      if (on) { const a = (head - y) / rows; const Q = a < .3 ? P : '#%&@$8#@'; C[i] = Q[Math.floor(hash2(x, y + (a < .3 ? T : 0)) * Q.length)]; L[i] = a < .06 ? 2 : .8 + .2 * Math.sin(x * .12 + y * .1 - t * 7); continue; }
       const per = rows * 1.25, u = ((head - y) % per + per) % per, tail = 14 + hash1(x) * 14; if (head > y && u < tail && end > 0) { C[i] = P[Math.floor(hash2(x, y + T) * P.length)]; L[i] = (u < 1 ? .8 : .42 * (1 - u / tail)) * end; }
     }
   }
