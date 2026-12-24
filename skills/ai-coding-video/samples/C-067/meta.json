@@ -1,9 +1,10 @@
 {
   "en_name": "Demoscene",
-  "en_how": "A per-pixel tunnel in a low-res buffer (XOR texture by distance and angle, cycling palette) under copper bars, a chrome logo and a sine scroller.",
+  "en_how": "Four classic demo effects computed in a low-resolution buffer: an XOR tunnel with copper bars, a bouncing translucent solid over a checkerboard, a rotozoomer with twisters, and pixel fire with a dot sphere morphing into a torus.",
   "tech": [
     "Canvas 2D",
     "Playwright",
     "ffmpeg"
-  ]
+  ],
+  "multi_shot": true
 }

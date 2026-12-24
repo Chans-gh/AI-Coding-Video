@@ -80,13 +80,13 @@ scene({
     }
   },
   draw(ctx, t, s, f) {
-    const st = Math.floor(t * 8); if (t < T3) { this.sheet(ctx, t, s); grain(ctx, st, .35); return; }
+    const st = Math.floor(t * 8); if (t < T3) { this.sheet(ctx, t, s); grain(ctx, st, .16); return; }
     // 缩成印张：一叠刚印好的，最上面这张带裁切线、套准标记和色标
     const g = s.out.getContext('2d'); this.sheet(g, t, s); const p = eInOutCubic(inv(0, .55, t - T3)), z = lerp(1, LAND ? .72 : .74, p), w = W * z, h = H * z, m = 74 * p; ctx.drawImage(s.desk, 0, 0, W, H); ctx.translate(W / 2, H / 2 - (LAND ? 0 : 20 * p)); ctx.rotate(-.022 * p);
     for (let i = 4; i >= 0; i--) { ctx.save(); ctx.rotate(p * (i ? (hash1(i * 3) - .5) * .11 : 0)); ctx.translate(p * i * (hash1(i) - .5) * 26, p * i * 7); ctx.shadowColor = 'rgba(30,50,40,.35)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 10; ctx.fillStyle = i ? '#EAE2D2' : '#F4EDE0'; ctx.fillRect(-w / 2 - m, -h / 2 - m, w + 2 * m, h + 2 * m); ctx.restore(); }
     ctx.drawImage(s.out, -w / 2, -h / 2, w, h); if (p > .5) { ctx.globalAlpha = inv(.5, 1, p); ctx.strokeStyle = ctx.fillStyle = '#0078BF'; ctx.lineWidth = 3; const X = w / 2, Y = h / 2; ctx.beginPath(); for (const a of [-1, 1]) for (const b of [-1, 1]) { ctx.moveTo(a * X, b * (Y + 14)); ctx.lineTo(a * X, b * (Y + 52)); ctx.moveTo(a * (X + 14), b * Y); ctx.lineTo(a * (X + 52), b * Y); } ctx.stroke();
       for (const [x, y] of [[0, -Y - 37], [-X - 37, 0], [X + 37, 0]]) for (const [c, o] of [['#FFE800', 3], ['#FF48B0', -2], ['#0078BF', 0]]) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = c; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(x + o, y + o, 13, 0, TAU); ctx.moveTo(x - 23 + o, y + o); ctx.lineTo(x + 23 + o, y + o); ctx.moveTo(x + o, y - 23 + o); ctx.lineTo(x + o, y + 23 + o); ctx.stroke(); ctx.restore(); }
       ctx.save(); ctx.globalCompositeOperation = 'multiply'; [['#FFE800'], ['#FF48B0'], ['#0078BF'], ['#FFE800', '#FF48B0'], ['#FFE800', '#0078BF'], ['#FF48B0', '#0078BF']].forEach((c, i) => c.forEach(q => { ctx.fillStyle = q; ctx.fillRect(-X + 60 + i * 52, Y + 18, 44, 36); })); ctx.restore(); ctx.font = "700 34px 'JetBrains Mono'"; ctx.textAlign = 'right'; ctx.fillText('3 / 120', X - 60, Y + 49); }
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.textAlign = 'left'; grain(ctx, st, .3);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.textAlign = 'left'; grain(ctx, st, .15);
   }
 });

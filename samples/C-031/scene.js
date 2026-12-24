@@ -42,7 +42,7 @@ scene({
     e = ein(.6); ctx.beginPath(); ctx.arc(P.dot[0], lerp(-100, P.dot[1], e), 62, 0, TAU); ctx.fillStyle = blk; ctx.fill();
     e = ein(.7); ctx.strokeStyle = red; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(P.ln[0], P.ln[1]); ctx.lineTo(lerp(P.ln[0], P.ln[2], e), P.ln[1]); ctx.stroke();
     // headline
-    e = ein(.9, .45); ctx.fillStyle = blk; const hs = LAND ? 250 : 350; ctx.font = `${hs}px 'Bebas Neue'`;
+    e = ein(.9, .45); ctx.fillStyle = blk; const hs = LAND ? 250 : 334; ctx.font = `${hs}px 'Bebas Neue'`;
     ctx.save(); ctx.beginPath(); ctx.rect(P.hd[0] - 10, P.hd[1] - hs * .96, 1000, hs * 1.04); ctx.clip(); ctx.fillText('BAUHAUS', P.hd[0], lerp(P.hd[1] + hs * 1.1, P.hd[1], e)); ctx.restore();
     ctx.font = `${LAND ? 44 : 58}px 'Bebas Neue'`; ctx.fillStyle = red; ctx.globalAlpha = ein(1.2); ctx.fillText('1919 — WEIMAR — FORM · COLOUR · GRID', ...P.sub); ctx.globalAlpha = 1;
   }
