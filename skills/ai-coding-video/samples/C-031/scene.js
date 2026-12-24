@@ -98,9 +98,9 @@ function machine(ctx, t) {
 // ③ 点、线、面
 function pointLine(ctx, t, s) {
   ctx.fillStyle = BLU; ctx.fillRect(0, 0, W, H);
-  const A = LAND ? [560, 310] : [270, 420], B = LAND ? [1010, 860] : [820, 1130], w = SHORT * .055;
+  const A = LAND ? [560, 310] : [250, 420], B = LAND ? [1010, 860] : [330, 1090], w = SHORT * .055;
   const e1 = eOutBack(inv(0, .28, t), 2.4), e2 = eInOutCubic(inv(.5, .85, t)), e3 = eInOutCubic(inv(1, 1.35, t)), fin = eInCubic(inv(1.62, 1.875, t));
-  const V = LAND ? [620, -330] : [160, 420], B2_ = [lerp(A[0], B[0], e2), lerp(A[1], B[1], e2)];
+  const V = LAND ? [700, -200] : [610, 170], B2_ = [lerp(A[0], B[0], e2), lerp(A[1], B[1], e2)];
   // 面：线向一侧平移扫出来
   if (e3 > 0) { const k = e3; ctx.fillStyle = YEL; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(B[0] + V[0] * k, B[1] + V[1] * k); ctx.lineTo(A[0] + V[0] * k, A[1] + V[1] * k); ctx.fill();
     ctx.strokeStyle = BLU; ctx.lineWidth = 5; for (let i = 1; i < 9; i++) { const u = i / 9; if (u > k) break; ctx.beginPath(); ctx.moveTo(A[0] + V[0] * u, A[1] + V[1] * u); ctx.lineTo(B[0] + V[0] * u, B[1] + V[1] * u); ctx.globalAlpha = .35 * (1 - fin); ctx.stroke(); } ctx.globalAlpha = 1; }
@@ -108,7 +108,7 @@ function pointLine(ctx, t, s) {
   ctx.fillStyle = CRM; ctx.beginPath(); ctx.arc(...A, w * 1.35 * e1, 0, TAU); ctx.fill();
   if (e2 > 0) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(...B2_, w * 1.35, 0, TAU); ctx.fill(); }
   // 字：从裁切框里升起
-  const C = LAND ? [['点', 'PUNKT', 110, 420, .08], ['线', 'LINIE', 330, 960, .58], ['面', 'FLÄCHE', 1330, 1010, 1.05]] : [['点', 'PUNKT', 560, 440, .08], ['线', 'LINIE', 90, 1080, .58], ['面', 'FLÄCHE', 90, 1700, 1.05]], fs = LAND ? 270 : 290;
+  const C = LAND ? [['点', 'PUNKT', 110, 420, .08], ['线', 'LINIE', 330, 960, .58], ['面', 'FLÄCHE', 1330, 1010, 1.05]] : [['点', 'PUNKT', 560, 440, .08], ['线', 'LINIE', 90, 1510, .58], ['面', 'FLÄCHE', 540, 1760, 1.05]], fs = LAND ? 270 : 290;
   C.forEach(([zh, de, x, y, d], i) => { const e = eOutExpo(inv(d, d + .4, t)); if (e <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(x - 10, y - fs * .92, fs * 2.4, fs * 1.08); ctx.clip(); ctx.fillStyle = [CRM, CRM, YEL][i]; ctx.font = `900 ${fs}px 'Noto Sans SC'`; ctx.fillText(zh, x, y + (1 - e) * fs * 1.1); ctx.font = `${fs * .27}px 'Bebas Neue'`; ctx.fillStyle = i === 2 ? CRM : YEL; if (LAND && !i) { ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(x, y + 10, 400, fs * .4); ctx.clip(); ctx.font = `${fs * .3}px 'Bebas Neue'`; ctx.fillStyle = YEL; ctx.fillText(de, x + 10, y + fs * .36 + (1 - e) * 90); } else ctx.fillText(de, x + fs * 1.08, y + fs * .09 + (1 - e) * fs * 1.1); ctx.restore(); });
   if (fin > 0) { ctx.fillStyle = CRM; const n = LAND ? 8 : 5, m = LAND ? 5 : 9, c = LAND ? 240 : 216; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const k = eInOutCubic(inv(0, .6, fin * 1.6 - (i / n + j / m) * .5)); if (k <= 0) continue; const x = (i + .5) * c, y = (j + .5) * c + (LAND ? -60 : -12); ctx.fillRect(x - c * k / 2 - 1, y - c * k / 2 - 1, c * k + 2, c * k + 2); } }
 }

@@ -27,13 +27,13 @@ scene({
     // 竖屏 80×70 格；横屏 120×40 格，日志在左、甜甜圈在右
     const cols = LAND ? 120 : 80, rows = LAND ? 40 : 70, cw = W / cols, ch = H / rows;
     const Lg = LAND ? { log: 4, bar: 10, cur: 12, bin0: 16, bin1: 37, binW: 52, ox: 86, oy: 20, y0: 2, y1: 39, k: .8 }
-                    : { log: 11, bar: 49, cur: 51, bin0: 54, bin1: 68, binW: 70, ox: 40, oy: 32, y0: 18, y1: 48, k: 1 };
+                    : { log: 5, bar: 49, cur: 52, bin0: 56, bin1: 68, binW: 70, ox: 40, oy: 32, y0: 18, y1: 48, k: 1 };
     const grid = Array.from({ length: rows }, () => new Array(cols).fill(' '));
     const lum = Array.from({ length: rows }, () => new Float32Array(cols).fill(.85));
-    const put = (r, c, str, l = .85) => { for (let i = 0; i < str.length && c + i < cols; i++) { if (r >= 0 && r < rows && c + i >= 0) { grid[r][c + i] = str[i]; lum[r][c + i] = l; } } };
+    const bigs = [], put = (r, c, str, l = .85, b = 1) => { if (b > 1) { bigs.push([r, c, str, l]); return; } for (let i = 0; i < str.length && c + i < cols; i++) { if (r >= 0 && r < rows && c + i >= 0) { grid[r][c + i] = str[i]; lum[r][c + i] = l; } } };
     const logs = ['$ render --style ascii --fps 30', '[ ok ] glyph atlas ........... 12 glyphs', '[ ok ] mesh: torus  R=2.0  r=1.0', `[ .. ] rasterizing frame ${String(Math.floor(t * 30)).padStart(4, '0')}/0090`];
     let chars = Math.floor(t * 95);
-    logs.forEach((l, i) => { const n = clamp(chars, 0, l.length); chars -= l.length + 6; put(Lg.log + i, 3, l.slice(0, n), i === 0 ? 1 : .7); });
+    logs.forEach((l, i) => { const n = clamp(chars, 0, l.length); chars -= l.length + 6; put(Lg.log + i * (LAND ? 1 : 2.2), 3, l.slice(0, n), i === 0 ? 1 : .8, BIG); });
     // donut
     const A = 1 + t * 1.6, B = .5 + t * .9, cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
     const zb = {}, oy = Lg.oy, ox = Lg.ox; const L = '.,-~:;=!*#$@';
@@ -47,23 +47,26 @@ scene({
         if (y >= Lg.y0 && y < Lg.y1 && x >= 0 && x < cols && D > (zb[k] || 0)) { zb[k] = D; grid[y][x] = L[Math.max(N, 0)]; lum[y][x] = .35 + .65 * Math.max(N, 0) / 11; }
       }
     }
-    const pct = Math.floor(clamp(t / 2.8) * 100), bar = Math.floor(pct / 100 * 40);
-    put(Lg.bar, 3, `[${'#'.repeat(bar)}${'.'.repeat(40 - bar)}] ${String(pct).padStart(3)}%`, .9);
-    put(Lg.cur, 3, '> _'.slice(0, (f % 16 < 8) ? 3 : 2), 1);
+    const pct = Math.floor(clamp(t / 2.8) * 100), bn = LAND ? 40 : 30, bar = Math.floor(pct / 100 * bn);
+    put(Lg.bar, 3, `[${'#'.repeat(bar)}${'.'.repeat(bn - bar)}] ${String(pct).padStart(3)}%`, .9, BIG);
+    put(Lg.cur, 3, '> _'.slice(0, (f % 16 < 8) ? 3 : 2), 1, BIG);
     for (let r = Lg.bin0; r < Lg.bin1; r++) { let str = ''; for (let c = 0; c < Lg.binW; c++) str += hash2(c, r + Math.floor(t * 12)) > .5 ? (hash2(c * 3, r) > .5 ? '1' : '0') : ' '; put(r, 3, str, .25); }
     const g = s.buf.getContext('2d'); g.fillStyle = '#021006'; g.fillRect(0, 0, W, H);
     g.font = `700 ${Math.round(ch * .82)}px 'JetBrains Mono'`; g.textBaseline = 'top';
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const k = grid[r][c]; if (k !== ' ') { g.fillStyle = `rgba(70,255,120,${lum[r][c]})`; g.fillText(k, c * cw + 1, r * ch + 2 + dy); } }
+    g.font = `700 ${Math.round(ch * .82 * BIG)}px 'JetBrains Mono'`; for (const [r, c, str, l] of bigs) { g.fillStyle = `rgba(70,255,120,${l})`; for (let i = 0; i < str.length; i++) g.fillText(str[i], (c + i * BIG) * cw + 1, r * ch + 2 + dy); }
   }
 });
 const Z1 = 3, Z2 = 5.625, Z3 = 7.5;
+const BIG = LAND ? 1 : 1.75;                                              // 竖屏命令行用终端的「双倍字」，手机上才看得清
 const RAMP = " .`:,;-~+=o*x%#&8@";
 // 字符屏：cols×rows 格，put 写字，tone 把一张小灰度画布翻成字符
 function screen(s, cols, rows, hue = '70,255,120') {
   const cw = W / cols, ch = H / rows, C = new Array(cols * rows).fill(' '), L = new Float32Array(cols * rows);
-  const S = { cols, rows, C, L, put(r, c, str, l = .85) { for (let i = 0; i < str.length; i++) { const x = c + i; if (r >= 0 && r < rows && x >= 0 && x < cols) { C[r * cols + x] = str[i]; L[r * cols + x] = l; } } },
+  const bigs = [], S = { cols, rows, C, L, big(r, c, str, l = .85) { if (BIG === 1) return S.put(r, c, str, l); for (let y = Math.floor(r); y < r + BIG; y++) for (let x = Math.floor(c); x < c + str.length * BIG; x++) if (y >= 0 && y < rows && x < cols) C[y * cols + x] = ' '; bigs.push([r, c, str, l]); }, put(r, c, str, l = .85) { for (let i = 0; i < str.length; i++) { const x = c + i; if (r >= 0 && r < rows && x >= 0 && x < cols) { C[r * cols + x] = str[i]; L[r * cols + x] = l; } } },
     tone(fn, o = {}) { const k = s.tone; k.width = cols; k.height = rows; const g = k.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#000'; g.fillRect(0, 0, cols, rows); g.setTransform(cols / W, 0, 0, rows / H, 0, 0); fn(g); g.setTransform(1, 0, 0, 1, 0, 0); const d = g.getImageData(0, 0, cols, rows).data; for (let i = 0; i < cols * rows; i++) { const v = d[i * 4] / 255; if (v < .04) continue; C[i] = RAMP[Math.min(RAMP.length - 1, Math.floor(v * RAMP.length))]; L[i] = .4 + .6 * v; } },
-    flush(dy = 0) { const g = s.buf.getContext('2d'); g.font = `700 ${Math.round(Math.min(ch * .86, cw * 1.6))}px 'JetBrains Mono'`; g.textBaseline = 'top'; for (let i = 0; i < cols * rows; i++) if (C[i] !== ' ') { g.fillStyle = L[i] > 1 ? '#E8FFF0' : `rgba(${hue},${L[i]})`; g.fillText(C[i], (i % cols) * cw + 1, Math.floor(i / cols) * ch + 2 + dy); } } };
+    flush(dy = 0) { const g = s.buf.getContext('2d'); g.font = `700 ${Math.round(Math.min(ch * .86, cw * 1.6))}px 'JetBrains Mono'`; g.textBaseline = 'top'; for (let i = 0; i < cols * rows; i++) if (C[i] !== ' ') { g.fillStyle = L[i] > 1 ? '#E8FFF0' : `rgba(${hue},${L[i]})`; g.fillText(C[i], (i % cols) * cw + 1, Math.floor(i / cols) * ch + 2 + dy); }
+      g.font = `700 ${Math.round(Math.min(ch * .86, cw * 1.6) * BIG)}px 'JetBrains Mono'`; for (const [r, c, str, l] of bigs) { g.fillStyle = `rgba(${hue},${l})`; for (let i = 0; i < str.length; i++) g.fillText(str[i], (c + i * BIG) * cw + 1, r * ch + 2 + dy); } } };
   return S;
 }
 const type = (str, t, v = 40) => str.slice(0, Math.max(0, Math.floor(t * v)));
@@ -85,9 +88,9 @@ function cat(s, t, f, dy) {
     g.fillStyle = G(225); [-1, 1].forEach(d => { g.beginPath(); g.ellipse(d * 92, LAND ? 420 : 640, 66, 40, 0, 0, TAU); g.fill(); });
   });
   const r0 = LAND ? 3 : 5;
-  S.put(r0, 4, type('$ cat cat.txt', t - .1), 1);
+  S.big(r0, 4, type('$ cat cat.txt', t - .1), 1);
   if (LAND) { ['size    1.2K', 'lines   42', 'mood    curious'].forEach((l, i) => S.put(r0 + 3 + i * 2, 4, type(l, t - .5 - i * .2), .6)); const m = t > 1.3; if (m) ['+-----------+', '|   meow.   |', '+---------+-+', '           \\\\'].forEach((l, i) => S.put(13 + i, 33, l, 1)); }
-  else { S.put(r0 + 3, 4, type('size 1.2K   lines 75   mood curious', t - .5), .6); if (t > 1.3) ['+-----------+', '|   meow.   |', '+----+------+', '     \\\\'].forEach((l, i) => S.put(14 + i, 46, l, 1)); }
+  else { S.big(r0 + 2.6, 4, type('size 1.2K   lines 75   mood curious', t - .5), .75); if (t > 1.3) ['+-----------+', '|   meow.   |', '+----+------+', '     \\\\'].forEach((l, i) => S.big(12.5 + i * BIG, 49, l, 1)); }
   S.flush(dy);
 }
 
@@ -104,7 +107,7 @@ function valley(s, t, f, hue) {
       prev = h;
     }
   }
-  const r0 = LAND ? 3 : 5; for (let q = -1; q < 4; q++) S.put(r0 + q, 0, ' '.repeat(29), 0); S.put(r0, 4, type('$ fly --theme amber', t + .1, 50), 1); S.put(r0 + 2, 4, `ALT ${String(120 + Math.floor(40 * Math.sin(t * 3))).padStart(4, '0')}  SPD ${String(840 + Math.floor(t * 60)).padStart(4, '0')}`, .8);
+  const r0 = LAND ? 3 : 5; for (let q = -1; q < 3 + BIG; q++) S.put(r0 + q, 0, ' '.repeat(LAND ? 29 : 40), 0); S.big(r0, 4, type('$ fly --theme amber', t + .1, 50), 1); S.big(r0 + (LAND ? 2 : 2.6), 4, `ALT ${String(120 + Math.floor(40 * Math.sin(t * 3))).padStart(4, '0')}  SPD ${String(840 + Math.floor(t * 60)).padStart(4, '0')}`, .8);
   const c = Math.floor(cols / 2), r = Math.floor(rows * (LAND ? .62 : .58)); S.put(r, c - 9, '<----==[ + ]==---->', 1.2 > 1 ? .98 : 1); S.put(r + 1, c - 2, '\\_|_/', .98); S.flush();
 }
 
@@ -122,6 +125,6 @@ function hello(s, t, f) {
       const per = rows * 1.25, u = ((head - y) % per + per) % per, tail = 14 + hash1(x) * 14; if (head > y && u < tail && end > 0) { C[i] = P[Math.floor(hash2(x, y + T) * P.length)]; L[i] = (u < 1 ? .8 : .42 * (1 - u / tail)) * end; }
     }
   }
-  const r = LAND ? 43 : 71; if (t > 1) { S.put(r, Math.floor(cols / 2) - 13, type('$ echo "hello, world" ', t - 1, 60) + (f % 10 < 6 ? '_' : ''), 1); }
-  if (t > 1.5) S.put(r + 2, Math.floor(cols / 2) - 13, type('$ shutdown now', t - 1.5, 60), .8); S.flush();
+  const r = LAND ? 43 : 71; if (t > 1) { S.big(r, Math.floor(cols / 2 - 13 * BIG), type('$ echo "hello, world" ', t - 1, 60) + (f % 10 < 6 ? '_' : ''), 1); }
+  if (t > 1.5) S.big(r + (LAND ? 2 : 3), Math.floor(cols / 2 - 13 * BIG), type('$ shutdown now', t - 1.5, 60), .8); S.flush();
 }

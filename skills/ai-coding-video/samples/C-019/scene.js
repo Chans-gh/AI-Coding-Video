@@ -69,7 +69,7 @@ scene({
     L.save(); L.globalCompositeOperation = 'destination-out'; const R = mulberry32(k * 99 + st % 3); for (let i = 0; i < 1600; i++) L.fillRect(R() * W, R() * H, 2 + R() * 3, 2 + R() * 3); L.restore(); return s.L;
   },
   sheet(ctx, t, s) {
-    const tt = stepT(t, 12), st = Math.floor(t * 8); ctx.drawImage(s.paper, 0, 0, W, H); const st0 = [0, T1, T2];
+    const tt = stepT(t, 12), st = Math.floor(t * 6); ctx.drawImage(s.paper, 0, 0, W, H); const st0 = [0, T1, T2];
     for (const k of [0, 1, 2]) {
       const ox = (hash2(st, k * 7) - .5) * 13, oy = (hash2(k * 5, st) - .5) * 13; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .92;
       // 换景：同一色的旧版推出去、新版紧跟着进来；黄往左、粉往上、蓝往右，依次错开
@@ -80,7 +80,7 @@ scene({
     }
   },
   draw(ctx, t, s, f) {
-    const st = Math.floor(t * 8); if (t < T3) { this.sheet(ctx, t, s); grain(ctx, st, .16); return; }
+    const st = Math.floor(t * 6); if (t < T3) { this.sheet(ctx, t, s); grain(ctx, st, .16); return; }
     // 缩成印张：一叠刚印好的，最上面这张带裁切线、套准标记和色标
     const g = s.out.getContext('2d'); this.sheet(g, t, s); const p = eInOutCubic(inv(0, .55, t - T3)), z = lerp(1, LAND ? .72 : .74, p), w = W * z, h = H * z, m = 74 * p; ctx.drawImage(s.desk, 0, 0, W, H); ctx.translate(W / 2, H / 2 - (LAND ? 0 : 20 * p)); ctx.rotate(-.022 * p);
     for (let i = 4; i >= 0; i--) { ctx.save(); ctx.rotate(p * (i ? (hash1(i * 3) - .5) * .11 : 0)); ctx.translate(p * i * (hash1(i) - .5) * 26, p * i * 7); ctx.shadowColor = 'rgba(30,50,40,.35)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 10; ctx.fillStyle = i ? '#EAE2D2' : '#F4EDE0'; ctx.fillRect(-w / 2 - m, -h / 2 - m, w + 2 * m, h + 2 * m); ctx.restore(); }
