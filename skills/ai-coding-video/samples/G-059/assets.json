@@ -2,12 +2,26 @@
  "items": [
   {
    "file": "assets/avatar_ref.jpg",
+   "library": "character/real-female-b2#portrait",
    "kind": "生图",
-   "model": "character-asset",
-   "prompt": "Original realistic digital instructor reference portrait: woman with long blonde hair in a tailored white blazer suit on clean studio backdrop, cropped from multi-view character sheet as consistency anchor.",
-   "license": "原创数字人角色资产，随本仓库按 MIT 发布",
-   "credit": "数字人形象 原创写实角色资产",
-   "edit": "从原创多视角定妆表裁出正面半身参考图并去掉元数据"
+   "model": "asset-library",
+   "prompt": "【角色】写实女B2：年轻女性，浅金色及腰长直发、中分；白色西装套装：单排扣西装外套、内搭白色吊带、高腰阔腿西裤；白色平底鞋。照片级写实，真实皮肤质感。",
+   "license": "维护者自行生成，授权本仓库公开收录并用于样片制作。",
+   "credit": "资产库 · 写实女B2",
+   "library_sources": [
+    {
+     "id": "character/real-female-b2#portrait",
+     "version": "v1",
+     "sha256": "ca7cf8b4a81319056a97265767506524011a5581e9750fed3c3af6a563aa51be",
+     "crop": [
+      14,
+      10,
+      376,
+      728
+     ]
+    }
+   ],
+   "edit": "从资产库母版按 portrait 预设裁出正面半身，存成 JPG 并去掉元数据；母版的原始生成模型和参数库里没有记录，不推测"
   },
   {
    "file": "assets/avatar_p1.mp4",

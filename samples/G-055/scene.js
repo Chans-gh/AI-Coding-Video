@@ -19,6 +19,14 @@ scene({
   text: TXT,
 
   async init() {
+    // 活动信息全部从 assets/info.json 读，换活动只改这份数据
+    const raw = await loadText('info.json'), info = JSON.parse(raw);
+    await Promise.all(["900 40px 'Noto Serif SC'", "400 40px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "900 40px 'Noto Sans SC'", "400 40px 'Ma Shan Zheng'"]
+      .map(f => document.fonts.load(f, raw + TXT + '♪♫').catch(() => {})));
+    const [, shops, shopText] = info.items[0].match(/^(\d+)\s*(.*)$/);
+    const night = info.items[3].match(/^(.*?的)(.*)$/);
+    Object.assign(info, { shops: +shops, shopText, night: night.slice(1), cupRow: info.cup.split(/ (.*)/) });
+
     const [river, pour, market, concert] = await Promise.all(
       ['river.jpg', 'pour.jpg', 'market.jpg', 'concert.jpg'].map(loadImage));
 
@@ -45,7 +53,7 @@ scene({
     const s0 = Math.max(bg.width / river.width, bg.height / river.height) * 1.15;
     bx.drawImage(river, (bg.width - river.width * s0) * .55, (bg.height - river.height * s0) * .55, river.width * s0, river.height * s0);
 
-    return { river, pour, market, concert, lights: lights.slice(0, 90), bg };
+    return { info, river, pour, market, concert, lights: lights.slice(0, 90), bg };
   },
 
   draw(ctx, t, s) {
@@ -163,21 +171,21 @@ function shotRiver(ctx, lt, d, s, sc) {
 
   // 片名
   ctx.fillStyle = C.ink; ctx.font = font(big, 'Noto Serif SC', 900);
-  riseText(ctx, '河岸咖啡节', W / 2, yb, inv(.1, .8, lt), { align: 'center', track: 14 * sc });
+  riseText(ctx, s.info.name, W / 2, yb, inv(.1, .8, lt), { align: 'center', track: 14 * sc });
   // 樱粉短线
   const lp = eOutCubic(inv(.6, 1.2, lt));
   ctx.strokeStyle = C.sakura; ctx.lineWidth = 5 * sc; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(W / 2 - 120 * sc * lp, yb + 42 * sc); ctx.lineTo(W / 2 + 120 * sc * lp, yb + 42 * sc); ctx.stroke();
   // 日期：和片名一样醒目
   ctx.fillStyle = C.green; ctx.font = font((LAND ? 124 : 112) * sc, 'Noto Serif SC', 900);
-  riseText(ctx, '4月18日—19日', W / 2, yb + 175 * sc, inv(.4, 1.1, lt), { align: 'center', step: .25 });
+  riseText(ctx, s.info.date, W / 2, yb + 175 * sc, inv(.4, 1.1, lt), { align: 'center', step: .25 });
   // 地点：定位图标 + 青石河滨公园
   const pp = inv(.8, 1.4, lt);
   if (pp > 0) {
     ctx.save(); ctx.globalAlpha *= clamp(pp * 1.8);
     const pe = eOutCubic(pp), py = yb + 288 * sc + (1 - pe) * 24 * sc;
     ctx.font = font(76 * sc, 'Noto Sans SC', 900);
-    const label = '青石河滨公园', tw = ctx.measureText(label).width, ir = 30 * sc, gap = 18 * sc;
+    const label = s.info.place, tw = ctx.measureText(label).width, ir = 30 * sc, gap = 18 * sc;
     const x0 = W / 2 - (tw + ir * 2 + gap) / 2;
     ctx.fillStyle = C.sakura; ctx.beginPath(); ctx.arc(x0 + ir, py - 26 * sc, ir, 0, TAU); ctx.fill();
     icon(ctx, 'pin', x0 + ir, py - 26 * sc, ir * .55, sc, lt);
@@ -187,7 +195,7 @@ function shotRiver(ctx, lt, d, s, sc) {
   }
   // 手写口号
   ctx.fillStyle = C.coffee; ctx.font = font(70 * sc, 'Ma Shan Zheng', 400);
-  riseText(ctx, '周末，去河边喝一杯', W / 2, yb + 392 * sc, inv(1.3, 2.6, lt), { align: 'center', step: .35 });
+  riseText(ctx, s.info.slogan, W / 2, yb + 392 * sc, inv(1.3, 2.6, lt), { align: 'center', step: .35 });
 }
 
 // ---------- 分镜 2：手冲 + 40 家小咖啡馆 ----------
@@ -224,15 +232,15 @@ function shotPour(ctx, lt, d, s, sc) {
   const cw = LAND ? 640 * sc : 820 * sc, ch = 300 * sc;
   const cx = LAND ? W * .05 : (W - cw) / 2, cy = LAND ? H * .1 : H * .1;
   card(ctx, cx, cy, cw, ch, inv(.2, .9, lt), sc);
-  const n = Math.round(40 * eOutCubic(inv(.4, 1.6, lt)));
+  const n = Math.round(s.info.shops * eOutCubic(inv(.4, 1.6, lt)));
   ctx.save(); ctx.globalAlpha *= clamp(inv(.3, .7, lt));
   ctx.fillStyle = C.coffee; ctx.font = font(150 * sc, 'Noto Serif SC', 900);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   const nx = cx + 50 * sc, ny = cy + 168 * sc;
   ctx.fillText(String(n), nx, ny);
-  const nw = ctx.measureText('40').width;
+  const nw = ctx.measureText(String(s.info.shops)).width;
   ctx.fillStyle = C.ink; ctx.font = font(58 * sc, 'Noto Sans SC', 700);
-  ctx.fillText('家小咖啡馆', nx + nw + 22 * sc, ny - 8 * sc);
+  ctx.fillText(s.info.shopText, nx + nw + 22 * sc, ny - 8 * sc);
   ctx.restore();
   // 手冲比赛：第二行在拍点上弹出
   const hp = inv(2.1, 2.7, lt);
@@ -240,11 +248,11 @@ function shotPour(ctx, lt, d, s, sc) {
     ctx.save(); ctx.globalAlpha *= clamp(hp * 2);
     const bx = cx + 50 * sc, by = cy + 205 * sc, s2 = .7 + .3 * eOutBack(hp);
     ctx.font = font(46 * sc, 'Noto Sans SC', 700);
-    const tw = ctx.measureText('手冲比赛').width;
+    const tw = ctx.measureText(s.info.items[1]).width;
     ctx.translate(bx, by + 30 * sc); ctx.scale(s2, s2);
     ctx.fillStyle = C.sakura; rr(ctx, 0, -30 * sc, tw + 90 * sc, 64 * sc, 32 * sc); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(32 * sc, 2 * sc, 9 * sc, 0, TAU); ctx.fill();
-    ctx.textBaseline = 'middle'; ctx.fillText('手冲比赛', 58 * sc, 3 * sc);
+    ctx.textBaseline = 'middle'; ctx.fillText(s.info.items[1], 58 * sc, 3 * sc);
     ctx.restore();
   }
 }
@@ -283,7 +291,7 @@ function shotMarket(ctx, lt, d, s, sc) {
   ctx.strokeStyle = 'rgba(122,82,54,.45)'; ctx.setLineDash([10 * sc, 8 * sc]); ctx.lineWidth = 2.5 * sc;
   rr(ctx, -tw / 2 + 18 * sc, str + 56 * sc, tw - 36 * sc, th - 74 * sc, 8 * sc); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle = C.ink; ctx.font = font((LAND ? 100 : 112) * sc, 'Noto Serif SC', 900);
-  riseText(ctx, '旧物集市', 0, str + th * .62, inv(.6, 1.3, lt), { align: 'center', track: 6 * sc });
+  riseText(ctx, s.info.items[2], 0, str + th * .62, inv(.6, 1.3, lt), { align: 'center', track: 6 * sc });
   ctx.fillStyle = C.coffee; ctx.font = font(52 * sc, 'Ma Shan Zheng', 400);
   riseText(ctx, '在河边慢慢逛', 0, str + th * .87, inv(1.3, 2.2, lt), { align: 'center', step: .3 });
   ctx.restore();
@@ -335,9 +343,9 @@ function shotConcert(ctx, lt, d, s, sc) {
   ctx.save();
   ctx.shadowColor = 'rgba(40,20,30,.55)'; ctx.shadowBlur = 24 * sc;
   ctx.fillStyle = C.dusk; ctx.font = font(64 * sc, 'Ma Shan Zheng', 400);
-  riseText(ctx, '傍晚的', tx, ty, inv(.3, 1.0, lt), { align: 'center' });
+  riseText(ctx, s.info.night[0], tx, ty, inv(.3, 1.0, lt), { align: 'center' });
   ctx.fillStyle = '#FFF8EC'; ctx.font = font(120 * sc, 'Noto Serif SC', 900);
-  riseText(ctx, '河边音乐会', tx, ty + 140 * sc, inv(.7, 1.6, lt), { align: 'center', track: 8 * sc });
+  riseText(ctx, s.info.night[1], tx, ty + 140 * sc, inv(.7, 1.6, lt), { align: 'center', track: 8 * sc });
   ctx.restore();
 }
 
@@ -349,17 +357,17 @@ function shotInfo(ctx, lt, d, s, sc) {
   ctx.fillStyle = 'rgba(251,246,236,0.62)'; ctx.fillRect(0, 0, W, H);
 
   const rows = [
-    ['cal', '4月18日—19日', '10:00—20:00'],
-    ['pin', '青石河滨公园', '东门进'],
-    ['tic', '免费入场', ''],
-    ['cup', '自带杯子', '每杯减 5 元'],
+    ['cal', s.info.date, s.info.time],
+    ['pin', s.info.place, s.info.gate],
+    ['tic', s.info.free, ''],
+    ['cup', ...s.info.cupRow],
   ];
   // 标题
   const tx = LAND ? W * .29 : W / 2, ty = LAND ? H * .47 : H * .18;
   ctx.fillStyle = C.ink; ctx.font = font((LAND ? 128 : 124) * sc, 'Noto Serif SC', 900);
-  riseText(ctx, '河岸咖啡节', tx, ty, inv(.05, .7, lt), { align: 'center', track: 10 * sc, step: .3 });
+  riseText(ctx, s.info.name, tx, ty, inv(.05, .7, lt), { align: 'center', track: 10 * sc, step: .3 });
   ctx.fillStyle = C.coffee; ctx.font = font(66 * sc, 'Ma Shan Zheng', 400);
-  riseText(ctx, '周末，去河边喝一杯', tx, ty + 120 * sc, inv(.3, 1.1, lt), { align: 'center', step: .3 });
+  riseText(ctx, s.info.slogan, tx, ty + 120 * sc, inv(.3, 1.1, lt), { align: 'center', step: .3 });
   // 两侧淡绿柳枝线（轻微摆动，片尾停留时也在动）
   ctx.save(); ctx.strokeStyle = 'rgba(110,154,82,.5)'; ctx.lineWidth = 3 * sc;
   for (let j = 0; j < 7; j++) {

@@ -8,7 +8,7 @@
    "license": "MIT（本仓库编写的虚构数据）",
    "author": "本仓库",
    "credit": "数据 本样片自编",
-   "from": "素材/年度数据.csv",
+   "from": "cases/before-after/E3-bookstore/inputs/年度数据.csv",
    "note": "书店、数据均为虚构；画面上不标注"
   },
   {
