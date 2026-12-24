@@ -157,6 +157,6 @@ scene({
     ctx.fillStyle = `rgba(0,0,0,${.03 + .07 * hash1(fr * 11)})`; ctx.fillRect(0, 0, W, H);
     for (let k = 0; k < 3; k++) if (hash1(fr * 7 + k * 31) > .45) { const x = hash1(Math.floor(fr / 5) * 13 + k * 77) * W; ctx.fillStyle = k % 2 ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.28)'; ctx.fillRect(x + (hash1(fr + k) - .5) * 6, 0, 2.5, H); }
     for (let k = 0; k < 9; k++) { ctx.fillStyle = k % 3 ? 'rgba(15,12,10,.6)' : 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(hash2(fr, k) * W, hash2(k, fr + 9) * H, 2 + hash2(fr, k + 40) * 5, 2 + hash2(fr, k + 60) * 3, k, 0, TAU); ctx.fill(); }
-    grain(ctx, fr, .36); vignette(ctx, .55, .5);
+    grain(ctx, fr, .17); vignette(ctx, .55, .5);
   }
 });
