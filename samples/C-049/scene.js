@@ -157,11 +157,11 @@ function tunnel49(ctx, t, s, f) {
   for (let k = 0; k <= N; k++) {                                                             // 一圈圈拱壁，亮暗两色交替
     const z = .55 + k - off / 2 * 1 + .0, z2 = Math.max(.3, z), { r } = sec(z2), odd = (k + Math.floor((u * 9 + u * u * 1.5) / 2)) % 2;
     ctx.fillStyle = odd ? '#4A2168' : '#3A1656'; ctx.beginPath(); ctx.ellipse(vx, vy, r, r * ry * .9, 0, Math.PI, 0); ctx.lineTo(vx + r, vy + r * .5); ctx.lineTo(vx - r, vy + r * .5); ctx.fill();
-    ctx.fillStyle = odd ? '#241034' : '#1D0B2B'; poly(ctx, ctx.fillStyle, [[vx - r, vy + r * .5], [vx + r, vy + r * .5], [vx + r * 9, H * 3], [vx - r * 9, H * 3]]);
+    ctx.fillStyle = odd ? '#241034' : '#1D0B2B'; poly(ctx, ctx.fillStyle, [[vx - r, vy + r * .5], [vx + r, vy + r * .5], [vx + r * 9, vy + r * 4.5], [vx + r * 9, H + r], [vx - r * 9, H + r], [vx - r * 9, vy + r * 4.5]]);
     ctx.save(); ctx.shadowColor = '#FFA46B'; ctx.shadowBlur = 20; ctx.strokeStyle = '#FFD890'; ctx.lineWidth = clamp(r * .035, 2, 26);
     for (const sx of [-1, 1]) { const a = sx < 0 ? Math.PI * 1.24 : Math.PI * 1.76; ctx.beginPath(); ctx.ellipse(vx, vy, r * .985, r * ry * .885, 0, a - .1, a + .1); ctx.stroke(); } ctx.restore();
-    if (odd) for (const sx of [-.33, .33]) { const r2 = F / (z2 + .55); poly(ctx, '#FFE49B', [[vx + sx * r - r * .012, vy + r * .5], [vx + sx * r + r * .012, vy + r * .5], [vx + sx * r2 + r2 * .012, vy + r2 * .5], [vx + sx * r2 - r2 * .012, vy + r2 * .5]]); }
   }
+  for (let k = N; k >= 0; k--) { const z2 = Math.max(.3, .55 + k - off / 2), r = F / z2; if ((k + Math.floor((u * 9 + u * u * 1.5) / 2)) % 2) for (const sx of [-.33, .33]) { const r2 = F / (z2 + .55); poly(ctx, '#FFE49B', [[vx + sx * r - r * .012, vy + r * .5], [vx + sx * r + r * .012, vy + r * .5], [vx + sx * r2 + r2 * .012, vy + r2 * .5], [vx + sx * r2 - r2 * .012, vy + r2 * .5]]); } }
   // 出口
   const er = lerp(34, LONG * .9, ex) * UU ** .5; ctx.save(); ctx.shadowColor = '#FFF0CC'; ctx.shadowBlur = 80; ctx.fillStyle = '#FFF6DC'; ctx.beginPath(); ctx.ellipse(vx, vy, er, er * ry * .9, 0, Math.PI, 0); ctx.lineTo(vx + er, vy + er * .45); ctx.lineTo(vx - er, vy + er * .45); ctx.fill(); ctx.restore();
   // 速度线：从消失点往外
