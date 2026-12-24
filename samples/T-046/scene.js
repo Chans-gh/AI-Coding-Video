@@ -369,9 +369,10 @@ function shotGrid(ctx, lt, d, s, u) {
       const isMax = i === s.mx.r && j === s.mx.c;
       const x = gx + j * cw + cw / 2, y = ry + labH + ch / 2;
       const cwi = (cw - 10 * u) * p, chi = (ch - 10 * u) * p;
-      ctx.fillStyle = isMax ? mixHex(heat(k), C.mat, eOutCubic(hl)) : heat(k);
+      const cell = isMax ? mixHex(heat(k), C.mat, eOutCubic(hl)) : heat(k);
+      ctx.fillStyle = cell;
       rr(ctx, x - cwi / 2, y - chi / 2, cwi, chi, 14 * u); ctx.fill();
-      if (p > .6) txt(ctx, String(v), x, y + 3 * u, { px: Math.min(52 * u, ch * .55), w: 400, f: FB, align: 'center', base: 'middle', color: k > .45 || (isMax && hl > .5) ? '#fff' : C.carD });
+      if (p > .6) txt(ctx, String(v), x, y + 3 * u, { px: Math.min(52 * u, ch * .55), w: 400, f: FB, align: 'center', base: 'middle', color: inkOn(cell) });
     }
   }
   // 单日最高：描边一圈一圈地呼吸，下面说明
@@ -395,6 +396,10 @@ function shotGrid(ctx, lt, d, s, u) {
   }
 }
 function heat(k) { return k < .5 ? mixHex('#F1E0C8', C.carL, k * 2) : mixHex(C.carL, C.carD, (k - .5) * 2); }
+// 格子里的字按底色挑：白字对比够 3:1（大号字的标准）用白字，浅格子用墨色
+function lum(c) { return toRGB(c).slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); }
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function inkOn(bg) { return contrast(bg, '#ffffff') >= 3 ? '#ffffff' : C.ink; }
 function toRGB(c) { return c[0] === '#' ? hex2rgb(c) : c.match(/[\d.]+/g).slice(0, 3).map(Number); }
 function mixHex(a, b, k) { const A = toRGB(a), B = toRGB(b); return rgba(A.map((v, i) => Math.round(lerp(v, B[i], clamp(k)))), 1); }
 

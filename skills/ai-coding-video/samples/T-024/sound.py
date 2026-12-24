@@ -1,11 +1,14 @@
-"""T-024 文献与财报 3D 荧光笔扫读：沉稳调查纪录片底噪、荧光笔划纸轻响与批注弹出提示"""
-from synth import pad, tick, pluck, bell, hz
+"""T-024 文献与财报 3D 荧光笔扫读：CC0 调查片配乐，每道荧光笔一声纸面摩擦，批注弹出一声翻页，出处见 assets.json"""
+from pathlib import Path
+
+from synth import fade, load
+
+A = Path(__file__).resolve().parent / "assets"
 
 
 def score(m):
-    m.put(pad([hz(45), hz(52), hz(57)], m.dur, cutoff=850), 0.0, .20)
-    for t0 in [1.2, 2.0, 5.2, 6.0]:
-        for k in range(6):
-            m.put(tick(m, 1600 + k * 140), t0 + k * 0.11, .12)
-    m.put(pluck(hz(72), 0.35), 1.6, .18)
-    m.put(bell(hz(76), 1.0), 5.4, .18)
+    m.put(fade(load(A / "music.mp3", 0, m.dur), .4, .8), 0, .34)
+    for t in (1.2, 2.0, 5.2, 6.0):             # 四道荧光笔
+        m.put(load(A / "stroke.mp3"), t, .6, -.15)
+    for t in (1.6, 5.4):                       # 两张批注卡；翻页声的响点在素材 0.21 秒处
+        m.put(load(A / "flip.mp3"), t - .12, .6, -.3)

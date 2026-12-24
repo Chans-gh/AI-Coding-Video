@@ -1,10 +1,13 @@
-"""G-027 穿物一镜到底微距穿越：深邃科幻铺底、穿入液面俯冲重击与微观世界揭晓和弦"""
-from synth import pad, kick, bell, hz
+"""G-027 穿物一镜到底微距穿越：CC0 钢琴氛围曲，前段悬停、重音落在穿入液面，叠水声和低频冲击，揭晓时一声铃，出处见 assets.json"""
+from pathlib import Path
+
+from synth import fade, load
+
+A = Path(__file__).resolve().parent / "assets"
 
 
 def score(m):
-    m.put(pad([hz(38), hz(45), hz(50)], m.dur, cutoff=900), 0.0, .24)
-    m.put(kick(m), 3.60, .48)
-    m.put(bell(hz(74), 1.4), 3.65, .22)
-    for idx, note in enumerate([69, 74, 78, 81]):
-        m.put(bell(hz(note), 1.3), 5.20 + idx * 0.14, .18)
+    m.put(fade(load(A / "music.mp3", 0, m.dur), .5, 1.0), 0, .6)
+    m.put(load(A / "splash.mp3"), 3.52, .45)   # 穿入液面
+    m.put(load(A / "boom.mp3"), 3.60, .4)
+    m.put(load(A / "ding.mp3"), 5.15, .2)      # 「穿入微观星云之城」

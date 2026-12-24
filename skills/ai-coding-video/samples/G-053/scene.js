@@ -186,8 +186,15 @@ function bin(ctx, x, y, color, label, lid = 0, sc = 1) {
   ctx.beginPath(); ctx.moveTo(-w / 2, -h); ctx.lineTo(w / 2, -h); ctx.lineTo(w / 2 - 18, 0); ctx.lineTo(-w / 2 + 18, 0); ctx.closePath();
   ctx.fillStyle = color; ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(-w / 2 + 14, -h + 20, 26, h - 40);
-  rr(ctx, -w / 2 + 26, -h * .62, w - 52, 74, 14); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
-  if (label) txt(ctx, label, 0, -h * .62 + 39, Math.max(44, 43 / sc), color, 900, 'center');
+  // 标签：白底最宽到桶身边缘内侧，字号按量出来的字宽缩到放得下，左右各留 13
+  const maxL = w - 36; let size = Math.max(44, 43 / sc), lw = w - 52;
+  if (label) {
+    ctx.font = `900 ${size}px 'Noto Sans SC'`;
+    size *= Math.min(1, (maxL - 26) / ctx.measureText(label).width); ctx.font = `900 ${size}px 'Noto Sans SC'`;
+    lw = Math.max(lw, ctx.measureText(label).width + 26);
+  }
+  rr(ctx, -lw / 2, -h * .62, lw, 74, 14); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+  if (label) txt(ctx, label, 0, -h * .62 + 39, size, color, 900, 'center');
   // 盖子：绕左后角翻开
   ctx.save(); ctx.translate(-w / 2 - 8, -h); ctx.rotate(-lid * .55);
   rr(ctx, 0, -30, w + 16, 34, 12); ctx.fillStyle = shade(color, -.18); ctx.fill();

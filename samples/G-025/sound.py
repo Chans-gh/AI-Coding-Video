@@ -1,10 +1,13 @@
-"""G-025 实拍产品 AI 换景重打光：高端商片氛围铺底、扫光切入提示与光影流转和弦"""
-from synth import pad, kick, pluck, bell, hz
+"""G-025 实拍产品 AI 换景重打光：CC0 轻钢琴，乐句进入和扫风落在扫光起点，扫光到头、转入霓虹各一声铃，出处见 assets.json"""
+from pathlib import Path
+
+from synth import fade, load
+
+A = Path(__file__).resolve().parent / "assets"
 
 
 def score(m):
-    m.put(pad([hz(43), hz(50), hz(55)], m.dur, cutoff=1000), 0.0, .22)
-    m.put(kick(m), 1.60, .36)
-    m.put(bell(hz(74), 1.1), 1.62, .20)
-    m.put(pluck(hz(79), 0.35), 3.10, .20)
-    m.put(bell(hz(81), 1.2), 5.60, .18)
+    m.put(fade(load(A / "music.mp3", 0, m.dur), .5, .9), 0, .46)
+    m.put(load(A / "sweep.mp3"), 1.55, .3)     # 扫光起
+    m.put(load(A / "ding.mp3"), 3.05, .22)     # 扫光到头
+    m.put(load(A / "ding.mp3"), 5.75, .16)     # 过半，转入霓虹雨夜

@@ -380,7 +380,15 @@ function shotInfo(ctx, lt, d, s, sc) {
   ctx.restore();
 
   // 信息行
-  const rw = LAND ? 760 * sc : 900 * sc, rh = LAND ? 128 * sc : 172 * sc, gap = LAND ? 24 * sc : 44 * sc;
+  const rh = LAND ? 128 * sc : 172 * sc, gap = LAND ? 24 * sc : 44 * sc;
+  // 条宽按最长一行的文字算：先加宽，加到画边还不够就四行一起缩字号
+  const fA = LAND ? 50 : 60, fB = LAND ? 44 : 50, padL = rh + 10 * sc, padR = rh * .36, ab = 26 * sc;
+  const textW = rows.map(([, a, b], i) => {
+    ctx.font = font(fA * sc, 'Noto Sans SC', 700); const aw = ctx.measureText(a).width;
+    ctx.font = font(fB * sc, 'Noto Sans SC', i === 3 ? 900 : 400); return aw + (b ? ab + ctx.measureText(b).width : 0);
+  });
+  const need = Math.max(...textW), maxW = LAND ? W * .47 - 70 * sc : W - 80 * sc;
+  const rw = clamp(padL + need + padR, (LAND ? 760 : 900) * sc, maxW), fk = Math.min(1, (rw - padL - padR) / need);
   const rx = LAND ? W * .53 : (W - rw) / 2;
   const ry0 = LAND ? (H - (rh * 4 + gap * 3)) / 2 : H * .34;
   rows.forEach(([ic, a, b], i) => {
@@ -398,13 +406,13 @@ function shotInfo(ctx, lt, d, s, sc) {
     ctx.fillStyle = i === 2 ? C.sakura : C.green; ctx.beginPath(); ctx.arc(icx, icy, ir, 0, TAU); ctx.fill();
     icon(ctx, ic, icx, icy, ir * .55, sc, lt);
     ctx.fillStyle = C.ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.font = font((LAND ? 50 : 60) * sc, 'Noto Sans SC', 700);
-    const ax = rx + rh + 10 * sc;
+    ctx.font = font(fA * fk * sc, 'Noto Sans SC', 700);
+    const ax = rx + padL;
     ctx.fillText(a, ax, icy + 2 * sc);
     if (b) {
       const aw = ctx.measureText(a).width;
-      ctx.fillStyle = i === 3 ? '#C9566F' : C.coffee; ctx.font = font((LAND ? 44 : 50) * sc, 'Noto Sans SC', i === 3 ? 900 : 400);
-      ctx.fillText(b, ax + aw + 26 * sc, icy + 3 * sc);
+      ctx.fillStyle = i === 3 ? '#C9566F' : C.coffee; ctx.font = font(fB * fk * sc, 'Noto Sans SC', i === 3 ? 900 : 400);
+      ctx.fillText(b, ax + aw + ab * fk, icy + 3 * sc);
     }
     ctx.restore();
   });

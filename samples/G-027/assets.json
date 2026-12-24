@@ -27,6 +27,54 @@
    "ref": "assets/start.jpg",
    "license": "AI 生成，随本仓库按 MIT 发布",
    "credit": "画面 AI 生成"
+  },
+  {
+   "file": "assets/music.mp3",
+   "kind": "配乐",
+   "title": "Starfield Romance",
+   "source": "https://opengameart.org/content/starfield-romance-%E2%80%93-cc0-ambient-emotional-space-theme-yoiyami-blue-series-%E2%80%93-no3",
+   "download": "https://opengameart.org/sites/default/files/starfield_romance1.wav",
+   "license": "CC0 1.0",
+   "author": "Yoiyami",
+   "credit": "配乐 Yoiyami（CC0）",
+   "note": "从 12.8 秒起用：前段渐弱悬停，重音落在穿入液面处",
+   "prep": {"ss": 12.8, "t": 9}
+  },
+  {
+   "file": "assets/splash.mp3",
+   "kind": "音效",
+   "title": "100 CC0 SFX：splash_01.ogg",
+   "source": "https://opengameart.org/content/100-cc0-sfx",
+   "download": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+   "license": "CC0 1.0",
+   "author": "rubberduck",
+   "credit": "水声 rubberduck（CC0）",
+   "note": "穿入液面",
+   "prep": {"member": "splash_01.ogg"}
+  },
+  {
+   "file": "assets/boom.mp3",
+   "kind": "音效",
+   "title": "Muffled Distant Explosion",
+   "source": "https://opengameart.org/content/muffled-distant-explosion",
+   "download": "https://opengameart.org/sites/default/files/NenadSimic%20-%20Muffled%20Distant%20Explosion.wav",
+   "license": "CC0 1.0",
+   "author": "NenadSimic",
+   "credit": "重音 NenadSimic（CC0）",
+   "note": "穿入液面的低频冲击",
+   "prep": {"t": 3}
+  },
+  {
+   "file": "assets/ding.mp3",
+   "kind": "音效",
+   "title": "Bell dings/chimes：bell_ding3.wav",
+   "source": "https://opengameart.org/content/bell-dingschimes",
+   "download": "https://opengameart.org/sites/default/files/bell_ding3.wav",
+   "license": "CC0 1.0",
+   "author": "PWL",
+   "credit": "铃音 PWL（CC0）",
+   "note": "微观世界揭晓",
+   "prep": {}
   }
  ]
 }
