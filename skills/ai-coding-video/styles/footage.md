@@ -980,6 +980,8 @@
 
 ## T-052 不出镜旁白解说
 
+![不出镜旁白解说](../images/T-052.jpg)
+
 ```text
 用「不出镜旁白解说」：全片没有主持人，也没有人对着镜头说话，只靠一条旁白带着真实录像往前讲。开头两句先摆出反差，再抛出一个具体的小问题；中间按步骤回答，说到什么就切到什么，剪辑点落在每句话的开头；录像铺满全屏，字幕逐句跟着念，屏上只留一个会变的关键数字和「第几步」的刻度；结尾用一句话把前面几步合成一个答案，最后留一个安静的长镜头。竖版重新取景，让主体始终在画面里。
 ```
@@ -988,6 +990,8 @@
 - 素材：录像
 - 技术类型：剪辑与字幕
 - 适合：不想露脸的知识短视频、纪实录像解说、课程导入片段
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-052/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-052)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[NASA 猎户座舱内再入录像](https://images.nasa.gov/details/GP011149) · [NASA 溅落录像](https://images.nasa.gov/details/KSC-20260410-MH-JBP01-0001-Artemis_II_Splashdown_GSS_Visual_60fps-M19183)
 

@@ -56,7 +56,7 @@ scene({
     // 压暗：给字让位，不盖住主体
     const shade = (y0, y1, a, b) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(5,7,11,${a})`); g.addColorStop(1, `rgba(5,7,11,${b})`); ctx.fillStyle = g; ctx.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
     shade(0, 330 * u, .55, 0);
-    if (LAND) shade(H - 380 * u, H, 0, .82); else shade(FH - 260 * u, FH + 2, 0, 1);
+    if (LAND) shade(H - 380 * u, H, 0, i === 1 ? .5 : .82); else shade(FH - 260 * u, FH + 2, 0, 1);
 
     const txt = (str, x, y, size, col, o = {}) => {
       ctx.save(); ctx.font = `${o.w || 900} ${size}px ${o.f || "'Noto Sans SC'"}`; ctx.textAlign = o.align || 'left'; ctx.globalAlpha *= o.a ?? 1;
@@ -112,7 +112,7 @@ scene({
       rows.forEach((r, n) => {
         const y = LAND ? H - 74 * u - (rows.length - 1 - n) * z * 1.35 : 1560 * u + (n - (rows.length - 1) / 2) * z * 1.38;
         const segs = r.replace(/，$/, '').split(new RegExp(`(${KEY.join('|')})`)).filter(Boolean); ctx.font = `900 ${z}px 'Noto Sans SC'`;
-        let x = W / 2 - segs.reduce((a, g) => a + ctx.measureText(g).width, 0) / 2;
+        let x = LAND && i === 1 ? L : W / 2 - segs.reduce((a, g) => a + ctx.measureText(g).width, 0) / 2;   // 横版第 2 镜飞船在正下方，字幕靠左让开
         for (const g of segs) x += txt(g, x, y, z, KEY.includes(g) ? ACC : '#fff');
       });
     }
