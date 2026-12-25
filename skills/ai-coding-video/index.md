@@ -15,7 +15,7 @@
 ## 风格目录
 
 <!-- catalog:start -->
-共 331 种（纯代码 219 种，公共领域素材 53 种，AI 生成素材 59 种），其中 331 种已有样片。点名字跳到条目。
+共 333 种（纯代码 219 种，公共领域素材 55 种，AI 生成素材 59 种），其中 333 种已有样片。点名字跳到条目。
 
 | 题材 | 风格 |
 |---|---|
@@ -42,8 +42,8 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 音乐 MV | [T-006 轨道 MV](styles/footage.md#T-006)（录像、照片） · [T-043 黑板跟谱](styles/footage.md#T-043)（数据） | [G-006 无限放大拼贴](styles/generated.md#G-006)（生图） |
 | 新闻资讯解说 | [T-007 卫星地图简报](styles/footage.md#T-007)（照片、数据） · [T-024 文献与财报 3D 荧光笔扫读](styles/footage.md#T-024)（照片） · [T-027 立体地图解说](styles/footage.md#T-027)（照片、数据） · [T-028 字幕新闻](styles/footage.md#T-028)（录像、照片、数据） · [T-038 新闻更正与持续事件追踪](styles/footage.md#T-038)（数据） | [G-007 插画新闻解说](styles/generated.md#G-007)（生图、语音合成） · [G-052 插画新闻快讯](styles/generated.md#G-052)（生图、语音合成） |
 | 纪录片和纪实 | [T-008 档案灯箱](styles/footage.md#T-008)（照片） · [T-013 发射多机位同步](styles/footage.md#T-013)（录像、数据） · [T-026 视觉调查](styles/footage.md#T-026)（录像、照片、数据） | [G-008 伪纪录片](styles/generated.md#G-008)（生图、生视频、语音合成） |
-| 教程和录屏演示 | [T-009 活体录屏](styles/footage.md#T-009)（录屏） · [T-030 代码运行与调试讲解](styles/footage.md#T-030)（数据） · [T-031 软件功能发布录屏](styles/footage.md#T-031)（录屏、数据） | [G-009 俯拍步骤教程](styles/generated.md#G-009)（生图） · [G-047 正误对比与纠错教学](styles/generated.md#G-047)（生视频、数据） · [G-054 App 新功能演示](styles/generated.md#G-054)（语音合成、数据） |
-| 旅行和城市 | [T-010 延时城市交响](styles/footage.md#T-010)（录像、照片、数据） · [T-021 环绕实景重建](styles/footage.md#T-021)（录像、数据） · [T-025 曲线变速卡点混剪](styles/footage.md#T-025)（录像） | [G-010 旅行手账 vlog](styles/generated.md#G-010)（生视频、语音合成） · [G-026 历史人物第一视角自拍 Vlog](styles/generated.md#G-026)（生图、生视频、语音合成） |
+| 教程和录屏演示 | [T-009 活体录屏](styles/footage.md#T-009)（录屏） · [T-030 代码运行与调试讲解](styles/footage.md#T-030)（数据） · [T-031 软件功能发布录屏](styles/footage.md#T-031)（录屏、数据） · [T-055 真人动手教程](styles/footage.md#T-055)（录像） | [G-009 俯拍步骤教程](styles/generated.md#G-009)（生图） · [G-047 正误对比与纠错教学](styles/generated.md#G-047)（生视频、数据） · [G-054 App 新功能演示](styles/generated.md#G-054)（语音合成、数据） |
+| 旅行和城市 | [T-010 延时城市交响](styles/footage.md#T-010)（录像、照片、数据） · [T-021 环绕实景重建](styles/footage.md#T-021)（录像、数据） · [T-025 曲线变速卡点混剪](styles/footage.md#T-025)（录像） · [T-054 手机随手拍剪成片](styles/footage.md#T-054)（录像） | [G-010 旅行手账 vlog](styles/generated.md#G-010)（生视频、语音合成） · [G-026 历史人物第一视角自拍 Vlog](styles/generated.md#G-026)（生图、生视频、语音合成） |
 | 体育赛事 | [T-011 体育战术板](styles/footage.md#T-011)（照片） | [G-011 高光慢放集锦](styles/generated.md#G-011)（生视频） |
 | 儿童绘本动画 | [T-012 绘本翻页](styles/footage.md#T-012)（照片） | [G-012 水彩绘本朗读](styles/generated.md#G-012)（生图、语音合成） |
 | 企业培训和课件 | [T-014 讲义转片](styles/footage.md#T-014)（照片、数据） · [T-037 研究报告与制度文档转视频](styles/footage.md#T-037)（照片、数据） · [T-039 企业岗位 SOP 操作与纠错培训](styles/footage.md#T-039)（录屏、数据） · [T-041 PPT/PDF 课程转视频](styles/footage.md#T-041)（照片） · [T-051 原页长出图表的一镜讲解](styles/footage.md#T-051)（照片） | [G-017 情景安全演练](styles/generated.md#G-017)（生图、语音合成） · [G-046 实拍岗位操作培训](styles/generated.md#G-046)（生视频、数据） · [G-056 卡通安全操作培训](styles/generated.md#G-056)（语音合成） |
@@ -54,7 +54,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 建筑与室内设计 | [T-044 户型图转室内漫游](styles/footage.md#T-044)（数据、三维模型、录像） | — |
 | 健康和运动指导 | [T-017 体操骨骼示范](styles/footage.md#T-017)（录像、数据） · [T-022 文字穿插主体景深](styles/footage.md#T-022)（录像、数据） | [G-020 拉伸跟练](styles/generated.md#G-020)（生图、生视频、语音合成） |
 
-按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（53） · [G 类：AI 生成素材](styles/generated.md)（59）
+按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（55） · [G 类：AI 生成素材](styles/generated.md)（59）
 <!-- catalog:end -->
 
 ## 按题材选风格

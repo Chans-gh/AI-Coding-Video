@@ -1,5 +1,5 @@
 {
- "count": 331,
+ "count": 333,
  "styles": [
   {
    "id": "C-001",
@@ -12865,6 +12865,82 @@
      "url": "https://nmaahc.si.edu/object/nmaahc_2012.155.9"
     }
    ]
+  },
+  {
+   "id": "T-054",
+   "class": "T",
+   "name": "手机随手拍剪成片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-054.jpg",
+   "prompt": "用「手机随手拍剪成片」：把几段手机随手拍的短录像剪成一条十几秒的小片。先挑一条有明显拍子的轻音乐，量出每分钟多少拍，所有切点都落在拍子上；安静的画面停四五拍，热闹的画面一拍切一段。开头先定住一格，第二拍再动起来。镜头里的动作带转场：往上抬头，下一个画面就从上面接下来；低头，就从下面接上来。几段统一调色，保留手抖和街头原声，不加滤镜外框和贴纸。每个画面最多两行大字，用拍的人自己的口气，最后一句回应第一句。竖拍素材做横版时不裁切，三格并排，其中一格换成取自画面的纯色、专门放字。车牌、门牌和路名逐帧遮掉。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "旅行和城市",
+   "materials": [
+    "录像"
+   ],
+   "techniques": [
+    "剪辑与字幕",
+    "节拍对齐剪辑"
+   ],
+   "fit": "散步和周末日常、旅行碎片合集、宠物和街头小事",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "OpenCV"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-054/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-054"
+   },
+   "pack": null,
+   "refs": []
+  },
+  {
+   "id": "T-055",
+   "class": "T",
+   "name": "真人动手教程",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-055.jpg",
+   "prompt": "用「真人动手教程」：把一条从头拍到尾的动手录像剪成 7 步以内的跟做教程。先放一眼成品，再从第一步讲起；每步只留手上动作最关键的两三秒，把画面重新框到手和工具上。浅色字板固定在一边，写大号步骤数字、两个字的步骤名和一句怎么判断做对了；容易做错的地方换成橙色单独提醒。关键动作做前后定格并排，圈出差别；看不清的小地方用放大镜拉出来。用量和时间只写原片里能确认的，没有就写判断方法。保留倒料、机器和水声，配乐在机器响的时候让低。最后停在成品上，把所有步骤列一遍，方便截图。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "教程和录屏演示",
+   "materials": [
+    "录像"
+   ],
+   "techniques": [
+    "剪辑与字幕",
+    "批注与前后对比"
+   ],
+   "fit": "做饭和冲咖啡、手工和维修、器材使用说明",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "OpenCV"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-055/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-055"
+   },
+   "pack": null,
+   "refs": []
   }
  ]
 }
