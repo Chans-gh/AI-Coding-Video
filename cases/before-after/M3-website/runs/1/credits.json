@@ -1,0 +1,13 @@
+{
+ "cap": 3.0,
+ "used_step": 1,
+ "rows": [
+  {
+   "id": "vo",
+   "type": "tts",
+   "model": "speech-2.8-turbo",
+   "credits": 1,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "cap": 6.0,
+ "used_step": 3,
+ "rows": [
+  {
+   "id": "vo",
+   "type": "tts",
+   "model": "speech-2.8-turbo",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "map",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "sheet",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  }
+ ]
+}

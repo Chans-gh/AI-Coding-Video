@@ -1,0 +1,31 @@
+{
+ "case": "M5-detail",
+ "step": "1",
+ "how": "全新的对话",
+ "time": "2026-12-25 07:23 +0000",
+ "session_id": "5d369b01-da3d-4f70-8eea-66792f2c0b62",
+ "is_error": false,
+ "subtype": "success",
+ "exit": 0,
+ "minutes": 13.8,
+ "turns": 46,
+ "cost_usd": 3.138,
+ "session_cost_usd": 3.138,
+ "cap_usd": 8.0,
+ "skill_version": "0.44.0",
+ "files": [
+  "+ samples/T-059/T-059-16x9.jpg",
+  "+ samples/T-059/T-059-16x9.mp4",
+  "+ samples/T-059/T-059-9x16.jpg",
+  "+ samples/T-059/T-059-9x16.mp4",
+  "+ samples/T-059/assets.json",
+  "+ samples/T-059/assets/music.mp3",
+  "+ samples/T-059/assets/vo.mp3",
+  "+ samples/T-059/meta.json",
+  "+ samples/T-059/scene.js",
+  "+ samples/T-059/sound.py",
+  "+ 成片/v1/T-059-横版.mp4",
+  "+ 成片/v1/T-059-竖版.mp4"
+ ],
+ "credits": 1
+}
