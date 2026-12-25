@@ -70,7 +70,7 @@ description_en: "A style library for videos made frame by frame in code: a hundr
 
 ## 怎么查（按顺序，不要一上来读全部）
 
-1. **不知道用哪种** → 先分清三类：画面全部由代码算出（C 类）、用真实素材（T 类）、用 AI 生成素材（G 类）。用户说了要做哪种视频（口播、带货、MV、新闻……）就先查 `index.md` 的「按内容类型」表，T、G 两列对照着给；要纯代码的，在其余索引表（题材、业务用途、受众、情绪、平台与格式、素材与条件）里各找对应的一行，几张表里重复出现的是首选。若要**以 C 类为主并局部穿插真实/AI 素材**，先查 [index.md「C 类为主 + 穿插真实/AI 素材」](index.md#c-hybrid-media) 或 `data/styles.json` 的 `media_fit`（优先选 `原生`，`条件` 须受控融合，`闭环` 禁止开媒体槽）。给用户 2–3 个候选并说明理由。
+1. **不知道用哪种，或用户给了一份材料** → 有材料的（简历、菜单、官网网址、录像……）先查 `index.md` 开头的「按手上的材料找样片」，对上了就推荐那支，动手前确认表里写的那一点。没对上再分清三类：画面全部由代码算出（C 类）、用真实素材（T 类）、用 AI 生成素材（G 类）。用户说了要做哪种视频（口播、带货、MV、新闻……）就先查 `index.md` 的「按内容类型」表，T、G 两列对照着给；要纯代码的，在其余索引表（题材、业务用途、受众、情绪、平台与格式、制作条件）里各找对应的一行，几张表里重复出现的是首选。若要**以 C 类为主并局部穿插真实/AI 素材**，先查 [index.md「C 类为主 + 穿插真实/AI 素材」](index.md#c-hybrid-media) 或 `data/styles.json` 的 `media_fit`（优先选 `原生`，`条件` 须受控融合，`闭环` 禁止开媒体槽）。给用户 2–3 个候选并说明理由。
 2. **已知风格名或编号** → 在 `index.md` 的「风格目录」里找到编号（如 `C-013`、`T-007`），打开对应的 `styles/*.md`（C 类按技术分文件，T 类在 `styles/footage.md`，G 类在 `styles/generated.md`），按锚点 `#C-013` 定位条目。
 3. **要写完整提示词或渲染代码** → 读 `prompting.md`：8 个控制要点、通用模板、制作路径、示例、常见翻车与对策。
 4. **要按技术筛选**（例如“只用 SVG”“要 Three.js 的”）→ 读 `tags.md` 和 `data/styles.json`，每条有 `id / name / theme / media_fit / media_family / content_type / materials / fit / prompt / layer / suggested / verified / render_code / pack / refs`（C 类有 `theme`、`media_fit`、`media_family`，T、G 类有 `content_type` 和 `materials`）。
@@ -96,8 +96,8 @@ description_en: "A style library for videos made frame by frame in code: a hundr
 新增或修改风格的步骤见 [README.md](README.md) 的「维护」。改完必须运行并通过：
 
 ```bash
-python3 scripts/build_index.py          # 由 styles/*.md 生成 data/styles.json 和 index.md 的风格目录
+python3 scripts/build_index.py          # 由 styles/*.md 生成 data/styles.json 和 index.md 的风格目录、材料表
 python3 scripts/build_index.py --check  # 编号、标签、图片、链接、目录一致性
 ```
 
-编号只增不改；`data/styles.json` 和风格目录是生成物，不要手改。
+编号只增不改；`data/styles.json`、风格目录和材料表是生成物，不要手改。

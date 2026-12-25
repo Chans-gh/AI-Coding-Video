@@ -249,6 +249,33 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; }
 .steps h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
 .steps p { margin: 0; font-size: 14.5px; color: var(--muted); }
 
+/* 按手上的材料找样片：材料按钮沿用筛选条的样式 */
+.hero-mat { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--accent); text-decoration: none; }
+.hero-mat:hover { text-decoration: underline; }
+.mat-pick { display: grid; gap: 12px; }
+@media (min-width: 561px) { .mat-pick .filter { padding-left: 88px; } .mat-pick .flab { width: 80px; margin-left: -88px; } }
+.mat-pick .filter button { font-size: 14px; padding: 9px 14px; }
+.mat-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; padding: 24px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 76px; }
+.mat-panel[hidden] { display: none; }
+.mat-shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.mat-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--screen); cursor: zoom-in; }
+.mat-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mat-tri { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(11, 14, 19, .72); color: #fff; font-size: 16px; line-height: 48px; text-indent: 3px; }
+.mat-play:hover .mat-tri, .mat-play:focus-visible .mat-tri { background: var(--mark); }
+.mat-when { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.mat-name { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 2px; font-size: 15px; line-height: 1.4; }
+.mat-name code { flex: none; font-weight: 700; font-size: 13px; color: var(--muted); }
+.mat-more { font-size: 13px; }
+.mat-tips h3 { margin: 0; font-size: 20px; line-height: 1.4; }
+.mat-lab { margin: 16px 0 4px; font: 700 12px/1.4 var(--mono); color: var(--muted); }
+.mat-say { margin: 0 0 10px; font-size: 16px; }
+.mat-check { margin: 0; font-size: 14px; }
+@media (max-width: 900px) { .mat-panel { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 560px) {
+  .mat-panel { padding: 16px; }
+  .mat-shots { grid-auto-flow: row; }
+}
+
 /* gallery */
 .gal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .gal-head .sec-lede { margin-bottom: 0; }

@@ -4,7 +4,7 @@
 --font-packages 打出要用的字体包和版本（版本取 samples/package.json），发布时只装这几个。
 index.html、fonts/、media/ 都是生成物，不进仓库，发布时在 CI 里生成。
 
-读 Skill 的 data/styles.json 和 samples/ 里已渲染的样片，把 src/index.html 填好写成 site/index.html，
+读 Skill 的 data/styles.json、data/by-material.json 和 samples/ 里已渲染的样片，把 src/index.html 填好写成 site/index.html，
 把样片视频和静帧拷进 site/media/，再由 small.py 出卡片用的小版（site/media/s/），按页面实际用到的字把字体裁成小文件放进 site/fonts/。
 页面里的数字（风格总数、样片数、各题材数量）都在这里算，不要手改 index.html。
 需要：samples/ 下先 npm install（字体来自 @fontsource；环境变量 FONTSRC 可指向别处的 @fontsource 目录），Python 装 fontTools 和 brotli。
@@ -258,6 +258,50 @@ def gallery(styles, ids):
       </div>
     </dialog>''')
     return "\n".join(out)
+
+
+def material_html(styles, ids):
+    """「按手上的材料找样片」：读 Skill 的 data/by-material.json。上面按组排材料按钮，下面每种材料一块（样片、可以这么说、动手前确认），
+    由 site.js 切换；also（想全用代码画的 C 类）只在 Skill 的表里列，页面不放"""
+    groups = json.loads((SKILL / "data" / "by-material.json").read_text(encoding="utf-8"))["groups"]
+    by, rows, panels = {s["id"]: s for s in styles}, [], []
+    for g in groups:
+        btns = []
+        for it in g["items"]:
+            first, k = not panels, it["key"]
+            btns.append(f'<button type="button" data-mat="{k}" aria-controls="mat-{k}" aria-pressed="{str(first).lower()}">{both(it["name"], it["en"])}</button>')
+            shots = []
+            for x in it["samples"]:
+                sid = x["id"]
+                if sid not in ids:
+                    sys.exit(f"by-material.json「{it['name']}」：{sid} 没有做好的样片")
+                name = both(by[sid]["name"], meta(sid).get("en_name") or by[sid]["name"])
+                when = f'<p class="mat-when">{both(x["when"], x["when_en"])}</p>' if x.get("when") else ""
+                shots.append(f'''          <div class="mat-shot">
+            {when}<button type="button" class="mat-play" data-id="{sid}" aria-label="放大播放 {sid} / Play {sid} large"><img src="media/s/{sid}-16x9.jpg" alt="" loading="lazy"><span class="mat-tri" aria-hidden="true">▶</span></button>
+            <p class="mat-name"><code>{sid}</code><b>{name}</b></p>
+            <a class="mat-more" href="#{sid}">{both("看样片说明和提示词", "Details and prompt")}</a>
+          </div>''')
+            panels.append(f'''      <div class="mat-panel" id="mat-{k}" data-mat="{k}"{"" if first else " hidden"}>
+        <div class="mat-shots">
+{chr(10).join(shots)}
+        </div>
+        <div class="mat-tips">
+          <h3>{both(it["name"], it["en"])}</h3>
+          <p class="mat-lab">{both("可以这么说", "What to say")}</p>
+          <p class="mat-say" id="say-{k}">{both(it["say"], it["say_en"])}</p>
+          <button type="button" class="copy" data-copy="say-{k}">{both("复制", "Copy")}</button>
+          <p class="mat-lab">{both("动手前确认", "Check first")}</p>
+          <p class="mat-check">{both(it["check"], it["check_en"])}</p>
+        </div>
+      </div>''')
+        rows.append(f'      <div class="filter" role="group" aria-label="{esc(g["name"])} / {esc(g["en"])}"><span class="flab">{both(g["name"], g["en"])}</span>{"".join(btns)}</div>')
+    return f'''    <div class="mat-pick">
+{chr(10).join(rows)}
+    </div>
+    <div class="mat-panels">
+{chr(10).join(panels)}
+    </div>'''
 
 
 def pack_accents(n):
@@ -647,7 +691,7 @@ def main():
     tpl = (HERE / "src" / "index.html").read_text(encoding="utf-8")
     fills = {
         "{{VERSION}}": VERSION, "{{REPO}}": REPO, "{{N_STYLES}}": str(len(styles)), "{{N_SAMPLES}}": str(len(ids)), "{{N_PACKS}}": str(len(packs)), "{{PACKS}}": packs_html(packs),
-        "{{GALLERY}}": gallery(styles, ids),
+        "{{GALLERY}}": gallery(styles, ids), "{{MATERIAL}}": material_html(styles, ids),
         "{{N_C}}": str(sum(s["id"][0] == "C" for s in styles)), "{{N_T}}": str(sum(s["id"][0] == "T" for s in styles)),
         "{{N_G}}": str(sum(s["id"][0] == "G" for s in styles)),
         "{{HERO}}": hero_html(styles), "{{TEMPLATE}}": template_html(), "{{CASES}}": cases_html(styles),
