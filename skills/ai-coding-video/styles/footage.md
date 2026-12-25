@@ -1,4 +1,4 @@
-# T 类：公共领域素材（59 种）
+# T 类：公共领域素材（61 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1127,3 +1127,41 @@
 - 样片代码：[samples/T-059/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-059)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M5-detail)
+
+<a id="T-060"></a>
+
+## T-060 书架式简历自我介绍
+
+![书架式简历自我介绍](../images/T-060.jpg)
+
+```text
+用「书架式简历自我介绍」把一页简历做成 41 秒的求职自我介绍：先看应聘的岗位，只留有关的三四件事，其余不讲。选一个跟本人经历有关的东西贯穿全片，这里是书：书脊拼出名字，书页打卡，一格格书涂出复购率。每个数字都按真实数量一个个画出来，群有多少就画多少个气泡，人有多少就画多少个点。第一人称旁白，全程字幕；「协助」「参与」照原样写，不说成「负责」。不出现人脸，电话和住址不放，结尾只留应聘岗位和邮箱。
+```
+
+- 内容类型：品牌宣传片
+- 素材：数据
+- 技术类型：文稿转片 · 数据可视化
+- 适合：求职邮件附件、个人主页、竞聘和转岗介绍
+- 技术（已验证）：Canvas 2D · ffmpeg
+- 样片代码：[samples/T-060/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-060)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N3-resume)
+
+<a id="T-061"></a>
+
+## T-061 顾客好评情景短片
+
+![顾客好评情景短片](../images/T-061.jpg)
+
+```text
+用「顾客好评情景短片」把几张好评截图做成 15 秒短片：不翻截图，把产品图里的商品抠出来当主角，让同一件商品连着走过每位顾客说的场景，他说保温就从清晨走到深夜，他说不漏就倒着塞进包里。原话跟着动作一句句出现，关键词划线，逐字照抄，不改字也不拼接；只取前半句会变成断章取义的好评就不用。头像、昵称、订单号一律不出现，也不写进代码。不编评分和销量，最后落商品名和规格。
+```
+
+- 内容类型：产品广告和带货
+- 素材：照片 · 数据
+- 技术类型：抠像合成 · 文稿转片
+- 适合：电商商品页和店铺首页、口碑投放素材、门店评价展示
+- 技术（已验证）：Canvas 2D · OpenCV · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-061/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-061)
+- 技术（建议）：Canvas 2D · OpenCV · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews)

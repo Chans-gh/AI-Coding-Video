@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（60 种）
+# G 类：AI 生成素材（62 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1146,3 +1146,41 @@
 - 样片代码：[samples/G-060/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-060)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M1-notice)
+
+<a id="G-061"></a>
+
+## G-061 价目表变活动片
+
+![价目表变活动片](../images/G-061.jpg)
+
+```text
+用「价目表变活动片」把一张套餐价目表做成 15 秒活动片：头两秒只说优惠和日期。每个套餐一屏，一边是照菜单内容生成的菜品图，碗数、杯数对得上，热气用代码画；另一边的价格牌踩着拍子落下，把第一份、第二份、两份一共、省多少当场算给人看。再用真实月历逐个圈出能用的日子，每条限制和正文一样大，逐条上屏，最后是店名、地址和营业时间。价格、日期、规则全部由代码排字，照价目表一个不改，不加表里没有的「限量」「原价」；结尾滑回开头，店里电视可以循环放。
+```
+
+- 内容类型：美食
+- 素材：生图 · 数据
+- 技术类型：生图加代码动画
+- 适合：餐馆套餐上新、周末和节日优惠、门店电视循环播放
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-061/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-061)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N1-menu)
+
+<a id="G-062"></a>
+
+## G-062 深夜一碗朋友圈短片
+
+![深夜一碗朋友圈短片](../images/G-062.jpg)
+
+```text
+用「深夜一碗朋友圈短片」给一段朋友圈文案配 10 秒画面：不念文案，也不把文案打在画面上，只补文字没说出来的感觉。先生成一张手绘厚涂的场景，拆成前后几层，按真实透视重新摆开，镜头像人一样走过去、坐下、低头凑近。变化只有几处：两边窗灯一盏盏灭掉，只剩一只灯泡；碗口冒热气，凑近时糊了一下眼镜再慢慢清楚。人物只留背影，画面上最多几个字。声音以脚步、锅里的咕嘟、拉凳子这些环境声为主，配乐很轻。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图
+- 技术类型：生图加代码动画
+- 适合：朋友圈和小红书的个人日常、有情绪的短文案、店铺故事
+- 技术（已验证）：WebGL2 · GLSL · Canvas 2D · Python 合成音频 · ffmpeg
+- 样片代码：[samples/G-062/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-062)
+- 技术（建议）：WebGL2 · GLSL · Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N2-moments)

@@ -1,5 +1,5 @@
 {
- "count": 338,
+ "count": 342,
  "styles": [
   {
    "id": "C-001",
@@ -10578,6 +10578,93 @@
    ]
   },
   {
+   "id": "G-061",
+   "class": "G",
+   "name": "价目表变活动片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-061.jpg",
+   "prompt": "用「价目表变活动片」把一张套餐价目表做成 15 秒活动片：头两秒只说优惠和日期。每个套餐一屏，一边是照菜单内容生成的菜品图，碗数、杯数对得上，热气用代码画；另一边的价格牌踩着拍子落下，把第一份、第二份、两份一共、省多少当场算给人看。再用真实月历逐个圈出能用的日子，每条限制和正文一样大，逐条上屏，最后是店名、地址和营业时间。价格、日期、规则全部由代码排字，照价目表一个不改，不加表里没有的「限量」「原价」；结尾滑回开头，店里电视可以循环放。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "美食",
+   "materials": [
+    "生图",
+    "数据"
+   ],
+   "techniques": [
+    "生图加代码动画"
+   ],
+   "fit": "餐馆套餐上新、周末和节日优惠、门店电视循环播放",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-061/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-061"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N1-menu"
+    }
+   ]
+  },
+  {
+   "id": "G-062",
+   "class": "G",
+   "name": "深夜一碗朋友圈短片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-062.jpg",
+   "prompt": "用「深夜一碗朋友圈短片」给一段朋友圈文案配 10 秒画面：不念文案，也不把文案打在画面上，只补文字没说出来的感觉。先生成一张手绘厚涂的场景，拆成前后几层，按真实透视重新摆开，镜头像人一样走过去、坐下、低头凑近。变化只有几处：两边窗灯一盏盏灭掉，只剩一只灯泡；碗口冒热气，凑近时糊了一下眼镜再慢慢清楚。人物只留背影，画面上最多几个字。声音以脚步、锅里的咕嘟、拉凳子这些环境声为主，配乐很轻。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图"
+   ],
+   "techniques": [
+    "生图加代码动画"
+   ],
+   "fit": "朋友圈和小红书的个人日常、有情绪的短文案、店铺故事",
+   "verified": [
+    "WebGL2",
+    "GLSL",
+    "Canvas 2D",
+    "Python 合成音频",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "WebGL2",
+    "GLSL",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-062/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-062"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N2-moments"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -13159,6 +13246,93 @@
     {
      "label": "指令与成片的实跑记录",
      "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M5-detail"
+    }
+   ]
+  },
+  {
+   "id": "T-060",
+   "class": "T",
+   "name": "书架式简历自我介绍",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-060.jpg",
+   "prompt": "用「书架式简历自我介绍」把一页简历做成 41 秒的求职自我介绍：先看应聘的岗位，只留有关的三四件事，其余不讲。选一个跟本人经历有关的东西贯穿全片，这里是书：书脊拼出名字，书页打卡，一格格书涂出复购率。每个数字都按真实数量一个个画出来，群有多少就画多少个气泡，人有多少就画多少个点。第一人称旁白，全程字幕；「协助」「参与」照原样写，不说成「负责」。不出现人脸，电话和住址不放，结尾只留应聘岗位和邮箱。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "文稿转片",
+    "数据可视化"
+   ],
+   "fit": "求职邮件附件、个人主页、竞聘和转岗介绍",
+   "verified": [
+    "Canvas 2D",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-060/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-060"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N3-resume"
+    }
+   ]
+  },
+  {
+   "id": "T-061",
+   "class": "T",
+   "name": "顾客好评情景短片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-061.jpg",
+   "prompt": "用「顾客好评情景短片」把几张好评截图做成 15 秒短片：不翻截图，把产品图里的商品抠出来当主角，让同一件商品连着走过每位顾客说的场景，他说保温就从清晨走到深夜，他说不漏就倒着塞进包里。原话跟着动作一句句出现，关键词划线，逐字照抄，不改字也不拼接；只取前半句会变成断章取义的好评就不用。头像、昵称、订单号一律不出现，也不写进代码。不编评分和销量，最后落商品名和规格。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "抠像合成",
+    "文稿转片"
+   ],
+   "fit": "电商商品页和店铺首页、口碑投放素材、门店评价展示",
+   "verified": [
+    "Canvas 2D",
+    "OpenCV",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "OpenCV",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-061/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-061"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews"
     }
    ]
   }
