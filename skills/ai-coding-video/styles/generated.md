@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（59 种）
+# G 类：AI 生成素材（60 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1127,3 +1127,22 @@
 - 样片代码：[samples/G-059/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-059)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[AI Coding Video](https://github.com/Chans-gh/AI-Coding-Video)
+
+<a id="G-060"></a>
+
+## G-060 剪纸立体书通知
+
+![剪纸立体书通知](../images/G-060.jpg)
+
+```text
+用「剪纸立体书通知」把一页通知拍成 15 秒短片：先生成一张层层卡纸叠出的活动场地全景和一组同画风的剪纸贴纸，再用代码把贴纸立在景里，像翻开的立体书。镜头跟着当天的行程走：开头两秒日期和地点最大，接着集合时间和地点，再沿一条画出来的路线依次弹出活动项目，最后是报名截止时间和在手机上怎么报。日期、时间、地点全部由代码排字，一个字不改原文；最后一段一直留着活动日期和地点，不开声音也看得懂。旁白像同事说话，不念公告。
+```
+
+- 内容类型：企业培训和课件
+- 素材：生图 · 语音合成
+- 技术类型：生图加代码动画 · 语音合成驱动
+- 适合：公司团建和活动通知、班级和社区告知、前台电视和工作群
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-060/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-060)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M1-notice)

@@ -1,4 +1,4 @@
-# T 类：公共领域素材（55 种）
+# T 类：公共领域素材（59 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1051,3 +1051,79 @@
 - 样片代码：[samples/T-055/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-055)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：维护者自摄的第一人称录像
+
+<a id="T-056"></a>
+
+## T-056 景点照片走近式短片
+
+![景点照片走近式短片](../images/T-056.jpg)
+
+```text
+用「景点照片走近式短片」把同一个地方的几张照片连成一段走过去的路，不做一张张翻的相册。先按远近排顺序，主体几乎一直在画面里；把主体从照片里抠出一层，云在后面慢慢移，标题字从它身后走出来。镜头之间用照片里的东西接：树叶掠过、主体轮廓变成一扇窗、主体不动只换周围。中段把几张照片并排拼在一起，结尾从底部一路仰到顶，落地名和一句短话。切点对着音乐的拍子，只裁切、调色、分层，不重画、不放大到发虚，全片文字不超过三处。
+```
+
+- 内容类型：旅行和城市
+- 素材：照片
+- 技术类型：照片运镜 · 抠像合成 · 节拍对齐剪辑
+- 适合：景点和城市宣传、门店和民宿照片、旅行照片合集
+- 技术（已验证）：Canvas 2D · WebGL2 · GLSL · Pillow · NumPy · SciPy · Playwright · ffmpeg
+- 样片代码：[samples/T-056/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-056)
+- 技术（建议）：Canvas 2D · WebGL2 · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M2-photos)
+
+<a id="T-057"></a>
+
+## T-057 官网变品牌宣传片
+
+![官网变品牌宣传片](../images/T-057.jpg)
+
+```text
+用「官网变品牌宣传片」只凭一个网址做 30 秒品牌片：先读官网，挑出最能说明公司做什么的四五件事，每个数字记下出自哪一页。开头演客户的麻烦，纸张越堆越高，再被吸进官网真实的搜索框，弹出真实的课程卡；之后一条取自标志的藤蔓一镜到底，依次长出服务对象、业务范围和发展年份。大数字用点阵铺开，写明一个点代表多少，最后所有点聚成标志，下面是网址。标志和网页部件用原样截图，其余画面用品牌色重画；不出现人物照片，不写官网没有的承诺。
+```
+
+- 内容类型：品牌宣传片
+- 素材：照片
+- 技术类型：文稿转片 · 剪辑与字幕
+- 适合：公司品牌介绍、官网首屏视频、招商和展会开场
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-057/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-057)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M3-website)
+
+<a id="T-058"></a>
+
+## T-058 多选题式 App 宣传片
+
+![多选题式 App 宣传片](../images/T-058.jpg)
+
+```text
+用「多选题式 App 宣传片」介绍整个 App，而不是一个功能：开头出一道题，四个选项就是用户最关心的四个问题。每个选项的圆圈放大成一整屏色块，讲一个答案；官方截图裁成斜放的手机和浮起的卡片，手指点按、模式切换、圆环走数用代码画在截图上。讲完一项打一个勾，四个勾打满后落「答案：全选」，再合成 App 图标，接应用商店的搜索词。功能说法和截图只取官方页面，会员专享的功能保留标记。
+```
+
+- 内容类型：产品广告和带货
+- 素材：照片
+- 技术类型：剪辑与字幕 · 文稿转片
+- 适合：应用商店预览、App 拉新广告、学习和工具类产品介绍
+- 技术（已验证）：HTML/CSS · SVG · Playwright · ffmpeg
+- 样片代码：[samples/T-058/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-058)
+- 技术（建议）：HTML/CSS · SVG · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M4-app)
+
+<a id="T-059"></a>
+
+## T-059 长详情页变介绍片
+
+![长详情页变介绍片](../images/T-059.jpg)
+
+```text
+用「长详情页变介绍片」把一张很长的商品详情页讲成 28 秒：先替观众挑，只留三个最能打消顾虑的卖点，其余不放。开头画出他的处境，一张日程表被一件件事占满；一条金线从乱团里拉直，把课程卡切成三级台阶，再绕成手机外的 24 小时表盘、两期保障的 8 字，最后环住落版。原图太小就只当内容依据，文字和图形全部重画。有条件的承诺把条件写在同一屏；价格不放。
+```
+
+- 内容类型：产品广告和带货
+- 素材：照片
+- 技术类型：文稿转片 · 剪辑与字幕
+- 适合：课程和服务介绍、电商详情页转视频、招生和咨询落地页
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-059/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-059)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M5-detail)

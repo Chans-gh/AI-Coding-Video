@@ -1,5 +1,5 @@
 {
- "count": 333,
+ "count": 338,
  "styles": [
   {
    "id": "C-001",
@@ -10535,6 +10535,49 @@
    ]
   },
   {
+   "id": "G-060",
+   "class": "G",
+   "name": "剪纸立体书通知",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-060.jpg",
+   "prompt": "用「剪纸立体书通知」把一页通知拍成 15 秒短片：先生成一张层层卡纸叠出的活动场地全景和一组同画风的剪纸贴纸，再用代码把贴纸立在景里，像翻开的立体书。镜头跟着当天的行程走：开头两秒日期和地点最大，接着集合时间和地点，再沿一条画出来的路线依次弹出活动项目，最后是报名截止时间和在手机上怎么报。日期、时间、地点全部由代码排字，一个字不改原文；最后一段一直留着活动日期和地点，不开声音也看得懂。旁白像同事说话，不念公告。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "生图",
+    "语音合成"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "语音合成驱动"
+   ],
+   "fit": "公司团建和活动通知、班级和社区告知、前台电视和工作群",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-060/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-060"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M1-notice"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -12941,6 +12984,183 @@
    },
    "pack": null,
    "refs": []
+  },
+  {
+   "id": "T-056",
+   "class": "T",
+   "name": "景点照片走近式短片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-056.jpg",
+   "prompt": "用「景点照片走近式短片」把同一个地方的几张照片连成一段走过去的路，不做一张张翻的相册。先按远近排顺序，主体几乎一直在画面里；把主体从照片里抠出一层，云在后面慢慢移，标题字从它身后走出来。镜头之间用照片里的东西接：树叶掠过、主体轮廓变成一扇窗、主体不动只换周围。中段把几张照片并排拼在一起，结尾从底部一路仰到顶，落地名和一句短话。切点对着音乐的拍子，只裁切、调色、分层，不重画、不放大到发虚，全片文字不超过三处。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "旅行和城市",
+   "materials": [
+    "照片"
+   ],
+   "techniques": [
+    "照片运镜",
+    "抠像合成",
+    "节拍对齐剪辑"
+   ],
+   "fit": "景点和城市宣传、门店和民宿照片、旅行照片合集",
+   "verified": [
+    "Canvas 2D",
+    "WebGL2",
+    "GLSL",
+    "Pillow",
+    "NumPy",
+    "SciPy",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "WebGL2",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-056/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-056"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M2-photos"
+    }
+   ]
+  },
+  {
+   "id": "T-057",
+   "class": "T",
+   "name": "官网变品牌宣传片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-057.jpg",
+   "prompt": "用「官网变品牌宣传片」只凭一个网址做 30 秒品牌片：先读官网，挑出最能说明公司做什么的四五件事，每个数字记下出自哪一页。开头演客户的麻烦，纸张越堆越高，再被吸进官网真实的搜索框，弹出真实的课程卡；之后一条取自标志的藤蔓一镜到底，依次长出服务对象、业务范围和发展年份。大数字用点阵铺开，写明一个点代表多少，最后所有点聚成标志，下面是网址。标志和网页部件用原样截图，其余画面用品牌色重画；不出现人物照片，不写官网没有的承诺。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "照片"
+   ],
+   "techniques": [
+    "文稿转片",
+    "剪辑与字幕"
+   ],
+   "fit": "公司品牌介绍、官网首屏视频、招商和展会开场",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-057/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-057"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M3-website"
+    }
+   ]
+  },
+  {
+   "id": "T-058",
+   "class": "T",
+   "name": "多选题式 App 宣传片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-058.jpg",
+   "prompt": "用「多选题式 App 宣传片」介绍整个 App，而不是一个功能：开头出一道题，四个选项就是用户最关心的四个问题。每个选项的圆圈放大成一整屏色块，讲一个答案；官方截图裁成斜放的手机和浮起的卡片，手指点按、模式切换、圆环走数用代码画在截图上。讲完一项打一个勾，四个勾打满后落「答案：全选」，再合成 App 图标，接应用商店的搜索词。功能说法和截图只取官方页面，会员专享的功能保留标记。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "照片"
+   ],
+   "techniques": [
+    "剪辑与字幕",
+    "文稿转片"
+   ],
+   "fit": "应用商店预览、App 拉新广告、学习和工具类产品介绍",
+   "verified": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "HTML/CSS",
+    "SVG",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-058/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-058"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M4-app"
+    }
+   ]
+  },
+  {
+   "id": "T-059",
+   "class": "T",
+   "name": "长详情页变介绍片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-059.jpg",
+   "prompt": "用「长详情页变介绍片」把一张很长的商品详情页讲成 28 秒：先替观众挑，只留三个最能打消顾虑的卖点，其余不放。开头画出他的处境，一张日程表被一件件事占满；一条金线从乱团里拉直，把课程卡切成三级台阶，再绕成手机外的 24 小时表盘、两期保障的 8 字，最后环住落版。原图太小就只当内容依据，文字和图形全部重画。有条件的承诺把条件写在同一屏；价格不放。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "照片"
+   ],
+   "techniques": [
+    "文稿转片",
+    "剪辑与字幕"
+   ],
+   "fit": "课程和服务介绍、电商详情页转视频、招生和咨询落地页",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-059/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-059"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/M5-detail"
+    }
+   ]
   }
  ]
 }
