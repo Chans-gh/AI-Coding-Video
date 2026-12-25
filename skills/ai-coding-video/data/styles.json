@@ -4888,6 +4888,7 @@
    "fit": "历史叙事、城市与社会生活、连环故事",
    "verified": [
     "Canvas 2D",
+    "SVG",
     "Playwright",
     "ffmpeg"
    ],
