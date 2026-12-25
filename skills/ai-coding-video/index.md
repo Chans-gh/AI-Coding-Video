@@ -15,7 +15,7 @@
 ## 风格目录
 
 <!-- catalog:start -->
-共 329 种（纯代码 219 种，公共领域素材 51 种，AI 生成素材 59 种），其中 329 种已有样片。点名字跳到条目。
+共 331 种（纯代码 219 种，公共领域素材 53 种，AI 生成素材 59 种），其中 329 种已有样片。点名字跳到条目。
 
 | 题材 | 风格 |
 |---|---|
@@ -34,9 +34,9 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 
 | 内容类型 | T 类：公共领域素材 | G 类：AI 生成素材 |
 |---|---|---|
-| 知识科普讲解 | [T-001 数据实体化](styles/footage.md#T-001)（照片、数据） · [T-023 实拍物体追踪呼出标注](styles/footage.md#T-023)（录像、数据） · [T-034 三维结构与机制讲解](styles/footage.md#T-034)（三维模型、数据） · [T-048 表情贴纸科普](styles/footage.md#T-048)（数据） | [G-001 编辑部纸拼贴讲解](styles/generated.md#G-001)（生图、语音合成） · [G-031 搞笑历史卡通](styles/generated.md#G-031)（生图、语音合成） · [G-032 MG 科学原理动画](styles/generated.md#G-032)（生图、语音合成） · [G-038 同脚本三画风独立对照演绎](styles/generated.md#G-038)（生图、生视频、语音合成） · [G-058 剖开机器钻进微观](styles/generated.md#G-058)（生图、语音合成） |
+| 知识科普讲解 | [T-001 数据实体化](styles/footage.md#T-001)（照片、数据） · [T-023 实拍物体追踪呼出标注](styles/footage.md#T-023)（录像、数据） · [T-034 三维结构与机制讲解](styles/footage.md#T-034)（三维模型、数据） · [T-048 表情贴纸科普](styles/footage.md#T-048)（数据） · [T-052 不出镜旁白解说](styles/footage.md#T-052)（录像） | [G-001 编辑部纸拼贴讲解](styles/generated.md#G-001)（生图、语音合成） · [G-031 搞笑历史卡通](styles/generated.md#G-031)（生图、语音合成） · [G-032 MG 科学原理动画](styles/generated.md#G-032)（生图、语音合成） · [G-038 同脚本三画风独立对照演绎](styles/generated.md#G-038)（生图、生视频、语音合成） · [G-058 剖开机器钻进微观](styles/generated.md#G-058)（生图、语音合成） |
 | 口播 / 数字人 | [T-002 口播剪辑 + 花字](styles/footage.md#T-002)（录像） · [T-035 真人口播与知识图解](styles/footage.md#T-035)（录像、数据） | [G-002 虚拟主播口播](styles/generated.md#G-002)（生图、生视频、语音合成） · [G-035 数字人口播与知识图解](styles/generated.md#G-035)（生图、生视频） · [G-042 生活知识口播与 B-roll 混剪](styles/generated.md#G-042)（生视频） · [G-043 职场观点多景别情境讲解](styles/generated.md#G-043)（生视频） · [G-053 卡通主播讲知识](styles/generated.md#G-053)（生图、生视频、语音合成） · [G-059 讲师站进黑板图解](styles/generated.md#G-059)（生图、生视频） |
-| 产品广告和带货 | [T-003 复古产品广告](styles/footage.md#T-003)（照片、录像） · [T-033 实物使用与对比测评](styles/footage.md#T-033)（照片、数据） · [T-050 三维实物动作对比](styles/footage.md#T-050)（数据） | [G-003 电影感产品广告](styles/generated.md#G-003)（生图、生视频） · [G-015 三维产品展台](styles/generated.md#G-015)（生图、三维模型） · [G-024 首尾帧变装卡点](styles/generated.md#G-024)（生图、生视频） · [G-025 实拍产品 AI 换景重打光](styles/generated.md#G-025)（生图、生视频） · [G-051 系列新品上新片](styles/generated.md#G-051)（生图、数据） · [G-057 单图新品上新](styles/generated.md#G-057)（生图） |
+| 产品广告和带货 | [T-003 复古产品广告](styles/footage.md#T-003)（照片、录像） · [T-033 实物使用与对比测评](styles/footage.md#T-033)（照片、数据） · [T-050 三维实物动作对比](styles/footage.md#T-050)（数据） · [T-053 老产品复古广告](styles/footage.md#T-053)（照片） | [G-003 电影感产品广告](styles/generated.md#G-003)（生图、生视频） · [G-015 三维产品展台](styles/generated.md#G-015)（生图、三维模型） · [G-024 首尾帧变装卡点](styles/generated.md#G-024)（生图、生视频） · [G-025 实拍产品 AI 换景重打光](styles/generated.md#G-025)（生图、生视频） · [G-051 系列新品上新片](styles/generated.md#G-051)（生图、数据） · [G-057 单图新品上新](styles/generated.md#G-057)（生图） |
 | 品牌宣传片 | [T-004 倒计时分屏](styles/footage.md#T-004)（录像、照片、数据） · [T-018 照片深景推镜](styles/footage.md#T-018)（照片、数据） | [G-004 大字品牌片](styles/generated.md#G-004)（生视频） · [G-027 穿物一镜到底微距穿越](styles/generated.md#G-027)（生图、生视频） · [G-036 虚构品牌定位与场景宣传片](styles/generated.md#G-036)（生图、生视频、语音合成） · [G-037 活动宣传与会后回顾双版联展](styles/generated.md#G-037)（生图、语音合成） · [G-044 企业综合宣传片](styles/generated.md#G-044)（照片、生视频） · [G-055 季节活动预热片](styles/generated.md#G-055)（生图、数据） |
 | 短剧 / 动漫剧 / 故事 | [T-005 默片字幕卡重剪](styles/footage.md#T-005)（录像） | [G-005 动漫短剧分镜](styles/generated.md#G-005)（生图、生视频、语音合成） · [G-016 分镜表短片](styles/generated.md#G-016)（生图、生视频、语音合成） · [G-021 伪监控录像](styles/generated.md#G-021)（生图、生视频） · [G-023 水果拟人小剧场](styles/generated.md#G-023)（生图、生视频、语音合成） · [G-028 实景转粘土定格微缩重绘](styles/generated.md#G-028)（生图、生视频） · [G-029 文字闪切](styles/generated.md#G-029)（生图） · [G-030 黑白漫画分格](styles/generated.md#G-030)（生图） · [G-033 双人写实剧情短剧](styles/generated.md#G-033)（生图、生视频） · [G-034 原创二维动漫连续叙事](styles/generated.md#G-034)（生图、生视频、语音合成） · [G-039 沉浸式短剧发布宣传片](styles/generated.md#G-039)（生图、生视频、语音合成） · [G-040 影视剧片尾曲与滚动演职员表](styles/generated.md#G-040)（生视频） · [G-048 聊天对话式短剧](styles/generated.md#G-048)（生图） · [G-049 反转小短剧](styles/generated.md#G-049)（生图、生视频） · [G-050 晚霞动画短片](styles/generated.md#G-050)（生图、生视频） |
 | 音乐 MV | [T-006 轨道 MV](styles/footage.md#T-006)（录像、照片） · [T-043 黑板跟谱](styles/footage.md#T-043)（数据） | [G-006 无限放大拼贴](styles/generated.md#G-006)（生图） |
@@ -54,7 +54,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 建筑与室内设计 | [T-044 户型图转室内漫游](styles/footage.md#T-044)（数据、三维模型、录像） | — |
 | 健康和运动指导 | [T-017 体操骨骼示范](styles/footage.md#T-017)（录像、数据） · [T-022 文字穿插主体景深](styles/footage.md#T-022)（录像、数据） | [G-020 拉伸跟练](styles/generated.md#G-020)（生图、生视频、语音合成） |
 
-按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（51） · [G 类：AI 生成素材](styles/generated.md)（59）
+按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（53） · [G 类：AI 生成素材](styles/generated.md)（59）
 <!-- catalog:end -->
 
 ## 按题材选风格
