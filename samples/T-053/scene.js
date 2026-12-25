@@ -55,7 +55,7 @@ scene({
       ctx.fillStyle = col; ctx.fillText(str, x, y); ctx.restore();
     };
     const pop = (lt, b = 0, d = .3) => eOutBack(clamp((stepT(lt, 15) - b * BT) / d), 1.3);
-    const wob = Math.sin(Math.floor(t * 6) * 2.1) * .003;
+    const wob = Math.sin(Math.floor(t * 3) * 2.1) * .003;
     // 产品：下面一层错开的平涂影子，上面是网点图。返回把图上比例坐标换成画面坐标的函数
     const product = (img, cx, cy, w, rot, shadow, sc = 1) => {
       const h = w * img.height / img.width;
@@ -210,8 +210,8 @@ scene({
       ctx.fillStyle = [0, INK.gold, INK.red, INK.cream, INK.gold, INK.red][i]; ctx.beginPath(); ctx.arc(x, y, r + 46 * u, 0, TAU); ctx.fill();
       ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip(); shots[i](lt); ctx.restore();
     } else shots[i](lt);
-    // 纸和油墨：纸纹正片叠底，少量掉墨
+    // 纸和油墨：纸纹正片叠底，少量掉墨；印刷镜头的颗粒印在纸上不跳动，只有开场暗场是逐格跳的胶片颗粒
     if (i > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .8; ctx.drawImage(s.paper, 0, 0, W, H); ctx.restore(); ctx.save(); ctx.globalAlpha = .55; ctx.drawImage(s.wear, 0, 0, W, H); ctx.restore(); }
-    grain(ctx, Math.floor(t * 12), i ? .16 : .34); vignette(ctx, i ? .16 : .4, .5);
+    grain(ctx, i ? 5 : Math.floor(t * 8), i ? .16 : .22); vignette(ctx, i ? .16 : .4, .5);
   }
 });
