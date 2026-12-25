@@ -38,10 +38,10 @@ scene({
     STAGE.style.color = '#f8fafc';
     STAGE.style.overflow = 'hidden';
 
-    // 电影主画幅窗口：横屏 2.39:1 宽银幕遮幅；竖屏 9:16 电影竖屏构图
+    // 电影主画幅窗口：横屏 2.39:1 宽银幕遮幅；竖屏大画框 + 下方字幕区
     const barH = LAND ? Math.round(H * 0.125) : 0;
-    const frameTop = LAND ? barH : Math.round(170 * sc);
-    const frameBot = LAND ? barH : Math.round(290 * sc);
+    const frameTop = LAND ? barH : Math.round(176 * sc);
+    const frameBot = LAND ? barH : Math.round(320 * sc);
     const frameBox = el('div', {
       style: {
         position: 'absolute',
@@ -57,7 +57,7 @@ scene({
       },
     });
 
-    const cw = LAND ? 1280 : 720, ch = LAND ? 540 : 960;
+    const cw = LAND ? 1920 : 1024, ch = LAND ? 810 : 1424;
     const vcan = el('canvas', {
       width: String(cw), height: String(ch),
       style: { width: '100%', height: '100%', display: 'block' },
@@ -98,9 +98,9 @@ scene({
     const anomalyCard = el('div', {
       style: {
         position: 'absolute',
-        left: `${(LAND ? 34 : 24) * sc}px`,
-        top: `${(LAND ? 28 : 24) * sc}px`,
-        padding: `${12 * sc}px ${18 * sc}px`,
+        left: `${(LAND ? 40 : 28) * sc}px`,
+        ...(LAND ? { top: `${36 * sc}px` } : { bottom: `${32 * sc}px` }),      // 竖屏放左下，不压头发和脸
+        padding: `${16 * sc}px ${24 * sc}px`,
         borderRadius: `${12 * sc}px`,
         background: 'rgba(15, 23, 42, 0.84)',
         backdropFilter: 'blur(12px)',
@@ -113,41 +113,12 @@ scene({
     el('div', {
       style: {
         display: 'flex', alignItems: 'center', gap: `${8 * sc}px`,
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${13 * sc}px`, fontWeight: '800', color: '#fb7185',
+        fontFamily: '"JetBrains Mono", monospace', fontSize: `${(LAND ? 24 : 30) * sc}px`, fontWeight: '800', color: '#fb7185',
       },
-    }, anomalyCard, '● AUDIT LOG · 02:41:09 · 1 UNRESOLVED');
+    }, anomalyCard, '● 审计日志 02:41:09');
     el('div', {
-      style: { fontSize: `${16 * sc}px`, fontWeight: '600', color: '#f1f5f9', marginTop: `${4 * sc}px` },
-    }, anomalyCard, '异常鉴权请求待溯源 · 下集待续');
-
-    // 右下角角色定妆锚点对照
-    const anchorDock = el('div', {
-      style: {
-        position: 'absolute',
-        right: `${(LAND ? 28 : 20) * sc}px`,
-        bottom: `${(LAND ? 22 : 20) * sc}px`,
-        display: 'flex', alignItems: 'center', gap: `${10 * sc}px`,
-        padding: `${8 * sc}px ${12 * sc}px`,
-        borderRadius: `${14 * sc}px`,
-        background: 'rgba(7, 11, 20, 0.76)',
-        backdropFilter: 'blur(12px)',
-        border: '1px solid rgba(255,255,255,0.14)',
-      },
-    }, frameBox);
-    function makeThumb(src, name, accent) {
-      const box = el('div', { style: { display: 'flex', alignItems: 'center', gap: `${8 * sc}px`, opacity: '0.55' } }, anchorDock);
-      el('img', {
-        src, style: {
-          width: `${38 * sc}px`, height: `${38 * sc}px`, borderRadius: '999px',
-          objectFit: 'cover', objectPosition: '50% 18%', border: `2px solid ${accent}`,
-        },
-      }, box);
-      el('div', { style: { fontSize: `${13 * sc}px`, fontWeight: '700', color: '#e2e8f0' } }, box, name);
-      return { box };
-    }
-    const thumbA = makeThumb(asset('ref_a.jpg'), '林浅', '#38bdf8');
-    el('div', { style: { width: '1px', height: `${24 * sc}px`, background: 'rgba(255,255,255,0.18)' } }, anchorDock);
-    const thumbB = makeThumb(asset('ref_b.jpg'), '苏岚', '#f59e0b');
+      style: { fontSize: `${(LAND ? 30 : 40) * sc}px`, fontWeight: '700', color: '#f1f5f9', marginTop: `${4 * sc}px` },
+    }, anomalyCard, '异常请求 1 条，来源不明');
 
     // 顶部影院信息栏
     const topBar = el('div', {
@@ -155,32 +126,17 @@ scene({
         position: 'absolute',
         left: `${(LAND ? 46 : 30) * sc}px`,
         right: `${(LAND ? 46 : 30) * sc}px`,
-        top: `${(LAND ? 24 : 44) * sc}px`,
-        height: `${(LAND ? barH - 48 : 96) * sc}px`,
+        top: `${(LAND ? 0 : 40) * sc}px`,
+        height: LAND ? `${barH}px` : `${110 * sc}px`,
         display: 'flex',
-        flexDirection: LAND ? 'row' : 'column',
         justifyContent: 'space-between',
-        alignItems: LAND ? 'center' : 'stretch',
+        alignItems: 'center',
         gap: `${10 * sc}px`,
         zIndex: '20',
       },
     });
-    const topLeft = el('div', { style: { display: 'flex', alignItems: 'center', gap: `${14 * sc}px` } }, topBar);
-    const epTag = el('div', {
-      style: {
-        padding: `${5 * sc}px ${12 * sc}px`, borderRadius: `${6 * sc}px`,
-        background: 'rgba(56,189,248,0.16)', border: '1px solid rgba(56,189,248,0.45)',
-        fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, fontWeight: '800', color: '#7dd3fc',
-      },
-    }, topLeft, 'EP01 · 场次一');
-    const sceneMeta = el('div', {
-      style: { fontSize: `${(LAND ? 20 : 21) * sc}px`, fontWeight: '700', color: '#e2e8f0', letterSpacing: '0.03em' },
-    }, topLeft, '《雨夜灰度》 · 23:40 玻璃会议室');
-
-    const topRight = el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: LAND ? 'flex-end' : 'flex-start', gap: `${14 * sc}px` } }, topBar);
-    const tcEl = el('div', {
-      style: { fontFamily: '"JetBrains Mono", monospace', fontSize: `${14 * sc}px`, color: '#94a3b8' },
-    }, topRight, 'SHOT 1A · 原声同生');
+    el('div', { style: { fontFamily: '"Noto Serif SC", serif', fontSize: `${(LAND ? 34 : 52) * sc}px`, fontWeight: '900', color: '#f8fafc', letterSpacing: '0.06em' } }, topBar, '《雨夜灰度》');
+    const sceneMeta = el('div', { style: { fontSize: `${(LAND ? 28 : 36) * sc}px`, fontWeight: '700', color: '#7dd3fc', letterSpacing: '0.03em' } }, topBar, '');
 
     // 底部电影字幕区
     const subWrap = el('div', {
@@ -188,22 +144,22 @@ scene({
         position: 'absolute',
         left: `${(LAND ? 72 : 34) * sc}px`,
         right: `${(LAND ? 72 : 34) * sc}px`,
-        bottom: `${(LAND ? 16 : 54) * sc}px`,
-        height: `${(LAND ? barH - 26 : 204) * sc}px`,
+        bottom: `${(LAND ? 6 : 50) * sc}px`,
+        height: LAND ? `${barH - 8 * sc}px` : `${250 * sc}px`,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
-        gap: `${10 * sc}px`, zIndex: '20',
+        gap: `${(LAND ? 2 : 10) * sc}px`, zIndex: '20',
       },
     });
     const spkLine = el('div', {
       style: {
-        fontSize: `${15 * sc}px`, fontWeight: '700', letterSpacing: '0.08em', color: '#7dd3fc',
+        fontSize: `${(LAND ? 26 : 34) * sc}px`, fontWeight: '700', letterSpacing: '0.08em', color: '#7dd3fc',
       },
     }, subWrap, '林浅 · 技术负责人');
     const capText = el('div', {
       style: {
         fontFamily: '"Noto Serif SC", "Noto Sans SC", serif',
-        fontSize: `${(LAND ? 29 : 31) * sc}px`,
-        fontWeight: '700', lineHeight: '1.35', textAlign: 'center',
+        fontSize: `${(LAND ? 46 : 56) * sc}px`,
+        fontWeight: '700', lineHeight: '1.35', textAlign: 'center', whiteSpace: 'pre-line',
         color: '#f8fafc', textShadow: '0 2px 14px rgba(0,0,0,0.85)',
         maxWidth: '94%',
       },
@@ -218,7 +174,7 @@ scene({
 
     this.ctx = {
       vidA, vidB, vidS2, vctx, cw, ch, drawCover, drops, rainSvg, sunFlare,
-      anomalyCard, thumbA, thumbB, epTag, sceneMeta, tcEl, spkLine, capText, progFill, cues,
+      anomalyCard, sceneMeta, spkLine, capText, progFill, cues,
     };
   },
 
@@ -231,47 +187,29 @@ scene({
     if (t < 5.0) {
       const p = clamp(t / 5.0, 0, 1);
       const f = await videoAt(s.vidA, t, { mode: 'clamp' });
-      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.04, -p * 8, 0, 0.5, 0.18);
+      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.04, -p * 8, 0, LAND ? 0.5 : 0.44, 0.18);
       s.rainSvg.style.opacity = '0.24';
       s.sunFlare.style.opacity = '0';
-      s.epTag.textContent = 'EP01 · 场次一';
-      s.epTag.style.background = 'rgba(56,189,248,0.16)';
-      s.epTag.style.borderColor = 'rgba(56,189,248,0.45)';
-      s.epTag.style.color = '#7dd3fc';
-      s.sceneMeta.textContent = '《雨夜灰度》 · 23:40 玻璃会议室';
-      s.tcEl.textContent = 'SHOT 1A · 正打 · 原声同生';
-      s.thumbA.box.style.opacity = '1';
-      s.thumbB.box.style.opacity = '0.42';
+      s.sceneMeta.textContent = '02:30 · 玻璃会议室';
+      s.sceneMeta.style.color = '#7dd3fc';
     } else if (t < 10.0) {
       const lt = t - 5.0;
       const p = clamp(lt / 5.0, 0, 1);
       const f = await videoAt(s.vidB, lt, { mode: 'clamp' });
-      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.04, p * 8, 0, 0.5, 0.14);
+      s.drawCover(s.vctx, f, s.cw, s.ch, 1.02 + p * 0.04, p * 8 * (LAND ? 1 : -1), 0, LAND ? 0.5 : 0.6, 0.14);
       s.rainSvg.style.opacity = '0.24';
       s.sunFlare.style.opacity = '0';
-      s.epTag.textContent = 'EP01 · 场次一';
-      s.epTag.style.background = 'rgba(56,189,248,0.16)';
-      s.epTag.style.borderColor = 'rgba(56,189,248,0.45)';
-      s.epTag.style.color = '#7dd3fc';
-      s.sceneMeta.textContent = '《雨夜灰度》 · 23:40 玻璃会议室';
-      s.tcEl.textContent = 'SHOT 1B · 反打 · 原声同生';
-      s.thumbA.box.style.opacity = '0.42';
-      s.thumbB.box.style.opacity = '1';
+      s.sceneMeta.textContent = '02:30 · 玻璃会议室';
+      s.sceneMeta.style.color = '#7dd3fc';
     } else {
       const lt = t - 10.0;
       const p = clamp(lt / 5.0, 0, 1);
       const f = await videoAt(s.vidS2, lt, { mode: 'clamp' });
-      s.drawCover(s.vctx, f, s.cw, s.ch, 1.015 + p * 0.045, 0, -p * 4, 0.5, 0.12);
+      s.drawCover(s.vctx, f, s.cw, s.ch, 1.015 + p * 0.045, 0, -p * 4, LAND ? 0.5 : 0.54, 0.12);
       s.rainSvg.style.opacity = '0';
       s.sunFlare.style.opacity = String(0.65 + 0.25 * Math.sin(t * 1.4));
-      s.epTag.textContent = 'EP02 · 场次二';
-      s.epTag.style.background = 'rgba(245,158,11,0.18)';
-      s.epTag.style.borderColor = 'rgba(245,158,11,0.5)';
-      s.epTag.style.color = '#fcd34d';
-      s.sceneMeta.textContent = '《雨夜灰度》 · 06:10 清晨落地窗';
-      s.tcEl.textContent = 'SHOT 02 · 双人原声延续';
-      s.thumbA.box.style.opacity = t < 12.55 ? '1' : '0.68';
-      s.thumbB.box.style.opacity = t >= 12.55 ? '1' : '0.68';
+      s.sceneMeta.textContent = '06:10 · 清晨落地窗';
+      s.sceneMeta.style.color = '#fcd34d';
     }
 
     if (t < 10.0) {
@@ -289,7 +227,7 @@ scene({
     const active = s.cues.find(c => t >= c.t0 && t < c.t1) || (t < 5 ? s.cues[0] : t < 10 ? s.cues[1] : t < 12.55 ? s.cues[2] : s.cues[3]);
     s.spkLine.textContent = `${active.who} · ${active.title}`;
     s.spkLine.style.color = active.color;
-    s.capText.textContent = active.text;
-    s.capText.style.opacity = (t >= active.t0 - 0.15 && t <= active.t1 + 0.15) ? '1' : '0.35';
+    s.capText.textContent = LAND ? active.text : active.text.replace(/，(?=[^，]{7,}$)/, '，\n');      // 竖屏按意思断行
+    s.spkLine.style.opacity = s.capText.style.opacity = (t >= active.t0 - 0.15 && t <= active.t1 + 0.15) ? '1' : '0';
   },
 });
