@@ -2781,6 +2781,16 @@
    "bytes": 5329080,
    "sha256": "9e163f4f0c03706d9de40b12f254fd95727b8e9a26dda72e93c6d665ebde3555"
   },
+  "G-060-16x9.mp4": {
+   "path": "samples/G-060/G-060-16x9.mp4",
+   "bytes": 14329893,
+   "sha256": "b89946deea16d0cbed7c5814e6e801e87a6bd3279ad00cefa5f6bc1792c9088b"
+  },
+  "G-060-9x16.mp4": {
+   "path": "samples/G-060/G-060-9x16.mp4",
+   "bytes": 12024379,
+   "sha256": "a56079ce86465411ad21cbb075adcc621f591fdd059fc63038ad3e0c7ed58106"
+  },
   "T-001-16x9.mp4": {
    "path": "samples/T-001/T-001-16x9.mp4",
    "bytes": 2648480,
@@ -3330,6 +3340,46 @@
    "path": "samples/T-055/T-055-9x16.mp4",
    "bytes": 32064677,
    "sha256": "0f6c38386d116139191934823c669e2c9cb02f115dc95534c63116ac68daf2b5"
+  },
+  "T-056-16x9.mp4": {
+   "path": "samples/T-056/T-056-16x9.mp4",
+   "bytes": 14338385,
+   "sha256": "193fe4bf66d9aa3b85f34575ee7242f24e3c59a3741ca492c0a6ecc8d4a423ca"
+  },
+  "T-056-9x16.mp4": {
+   "path": "samples/T-056/T-056-9x16.mp4",
+   "bytes": 10946366,
+   "sha256": "17a3597604bbcacde45b3ff06c923100c01b551919b4a2fcb00f9357c5c60733"
+  },
+  "T-057-16x9.mp4": {
+   "path": "samples/T-057/T-057-16x9.mp4",
+   "bytes": 12519418,
+   "sha256": "08e78559bdcced1ca02d5c89b9a0c4dae77bf54710141dab2443846f8bdf5d7b"
+  },
+  "T-057-9x16.mp4": {
+   "path": "samples/T-057/T-057-9x16.mp4",
+   "bytes": 12223822,
+   "sha256": "1da0c45dc5c56f293402722be0a17dea73707cda95ebe497d6102499f9ce2ce3"
+  },
+  "T-058-16x9.mp4": {
+   "path": "samples/T-058/T-058-16x9.mp4",
+   "bytes": 5915141,
+   "sha256": "338e2ad99f115931b6852f851c23c96d0bffc9f37f73d648f1d644a7dc314e85"
+  },
+  "T-058-9x16.mp4": {
+   "path": "samples/T-058/T-058-9x16.mp4",
+   "bytes": 6258230,
+   "sha256": "f4ae660ce1f5949b5f8df2431cfa57cfa1c436a2b5b9929b0a13a9e5a403e8f1"
+  },
+  "T-059-16x9.mp4": {
+   "path": "samples/T-059/T-059-16x9.mp4",
+   "bytes": 8828267,
+   "sha256": "248ac08d4fb261211e36d52d30e36d4f724129ef5ed35ec978a4bcbcdce04fb7"
+  },
+  "T-059-9x16.mp4": {
+   "path": "samples/T-059/T-059-9x16.mp4",
+   "bytes": 8309325,
+   "sha256": "609c91d2dec70873e5da8305a20de01fe006730ad59cbf009a8a005fe9045f44"
   },
   "case-course-first-video-mid.mp4": {
    "path": "cases/course-first-video/media/course-first-video-mid.mp4",
