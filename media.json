@@ -3311,6 +3311,26 @@
    "bytes": 13924662,
    "sha256": "ef09a63c0f87b5701ff437f78a877beba8861f55a357041a728dba48a959ed77"
   },
+  "T-054-16x9.mp4": {
+   "path": "samples/T-054/T-054-16x9.mp4",
+   "bytes": 11263620,
+   "sha256": "bdef2dc50b678f8249c717b41e8ec9c1920e18b31b4f0a821bc739d48545543c"
+  },
+  "T-054-9x16.mp4": {
+   "path": "samples/T-054/T-054-9x16.mp4",
+   "bytes": 12749244,
+   "sha256": "22e303c7e9cabb29227bc06a778a5ebad5e018ffdf30b3040e19acc06900affe"
+  },
+  "T-055-16x9.mp4": {
+   "path": "samples/T-055/T-055-16x9.mp4",
+   "bytes": 32522385,
+   "sha256": "45aeb7151172ff0311a99d03ac1f115c7fb850d0ab26136a9a6f3174df3db194"
+  },
+  "T-055-9x16.mp4": {
+   "path": "samples/T-055/T-055-9x16.mp4",
+   "bytes": 32064677,
+   "sha256": "0f6c38386d116139191934823c669e2c9cb02f115dc95534c63116ac68daf2b5"
+  },
   "case-course-first-video-mid.mp4": {
    "path": "cases/course-first-video/media/course-first-video-mid.mp4",
    "bytes": 23365589,
