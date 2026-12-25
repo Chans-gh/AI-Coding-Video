@@ -82,7 +82,11 @@ def scaffold(work, sid, credits):
         shutil.copy(HERE / "gen_client.py", work / "samples/gen_client.py")
     gen = (HERE / "项目约定-生成.md").read_text(encoding="utf-8").replace("{算力}", f"{credits:g}") if credits else "这一支没有开生成服务，不要生图、生视频、合成旁白。\n"
     txt = (HERE / "项目约定.md").read_text(encoding="utf-8")
-    (work / "CLAUDE.md").write_text(txt.replace("{规格}", SPEC[sid[0]]).replace("{生成}", gen).replace("{编号}", sid), encoding="utf-8")
+    case = HERE / work.parent.name                 # 案例目录里可放「规格.txt」（换掉这一类的默认规格）和「约定.md」（本条的例外，接在最后）
+    spec = (case / "规格.txt").read_text(encoding="utf-8").strip() if (case / "规格.txt").exists() else SPEC[sid[0]]
+    if (case / "约定.md").exists():
+        gen += "\n" + (case / "约定.md").read_text(encoding="utf-8")
+    (work / "CLAUDE.md").write_text(txt.replace("{规格}", spec).replace("{生成}", gen).replace("{编号}", sid), encoding="utf-8")
 
 
 def price(job):
