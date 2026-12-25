@@ -951,7 +951,7 @@
 - 题材：手绘与绘画
 - 素材兼容：条件（纸面档案）
 - 适合：历史叙事、城市与社会生活、连环故事
-- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 技术（已验证）：Canvas 2D · SVG · Playwright · ffmpeg
 - 样片代码：[samples/C-133/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/C-133)
 - 技术（建议）：Canvas 2D · p5.js
 - 参考：[huashu 风格卡 38_giotto](https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/38_giotto.md) · [huashu 风格卡 39_piero](https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/39_piero.md) · [huashu 风格卡 43_lorenzetti](https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/43_lorenzetti.md)

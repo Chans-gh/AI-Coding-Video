@@ -63,7 +63,8 @@
     "grok_mode": "reference-to-video"
    },
    "license": "AI 生成，随本仓库按 MIT 发布",
-   "credit": "画面 AI 音画同生（参考图生视频）"
+   "credit": "画面 AI 音画同生（参考图生视频）",
+   "edit": "头发偏棕，和场次二的金发对不上；用头发分割蒙版只给头发调色，脸、衣服和背景不动"
   },
   {
    "file": "assets/scene1_b.mp3",
