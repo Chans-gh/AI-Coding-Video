@@ -1,6 +1,6 @@
 {
  "cap": 30.0,
- "used": 22.5,
+ "used_step": 22.5,
  "rows": [
   {
    "id": "arena",
