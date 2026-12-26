@@ -1,0 +1,29 @@
+{
+ "cap": 4.0,
+ "used_step": 3,
+ "rows": [
+  {
+   "id": "story",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "wedding",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [503]: {\"error\":{\"message\":\"模型服务暂时不可用，请稍后重试\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":503}}"
+  },
+  {
+   "id": "wedding",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [404]: {\"error\":{\"message\":\"模型不存在，请检查模型名称。 (request id: 202612261241498990804228268d9d6l150NNM8)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"model_not_found\"}}"
+  }
+ ]
+}
