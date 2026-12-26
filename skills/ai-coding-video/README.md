@@ -8,7 +8,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| [`index.md`](index.md) | 风格目录（C 类按题材，T、G 类按内容类型）+ 选风格索引表（题材、业务用途、受众、情绪、平台与格式、素材与条件） |
+| [`index.md`](index.md) | 风格目录（C 类按题材，T、G 类按内容类型）+ 按手上的材料找样片 + 选风格索引表（题材、业务用途、受众、情绪、平台与格式、制作条件） |
 | [`styles/`](styles/) | 风格条目。C 类按「画在哪」分文件：Canvas 2D、WebGL、SVG 与 HTML/CSS、终端字符、外部程序、视频框架；T 类在 `footage.md`，G 类在 `generated.md` |
 | [`tags.md`](tags.md) | 技术标签体系：7 层标签各是什么、怎么标 |
 | [`prompting.md`](prompting.md) | 提示词怎么写（8 个要点 + 通用模板）、制作路径、示例、常见翻车与对策 |
@@ -23,8 +23,9 @@
 | [`CHANGELOG.md`](CHANGELOG.md) | 更新记录 |
 | [`images/`](images/) | 样片缩略图，文件名 = 风格编号（只有做过样片的风格才有） |
 | [`data/styles.json`](data/styles.json) | 所有风格的机器可读索引（生成物，不要手改） |
+| [`data/by-material.json`](data/by-material.json) | 「按手上的材料找样片」的正本：每种材料对应的样片、一句指令、动手前要确认的事（中英）；`index.md` 的表和介绍页都从它生成 |
 | [`data/tags.json`](data/tags.json) | 技术标签、题材、内容类型、素材种类的合法取值 |
-| [`scripts/build_index.py`](scripts/build_index.py) | 生成 `styles.json` 和风格目录，并做完整性自检 |
+| [`scripts/build_index.py`](scripts/build_index.py) | 生成 `styles.json`、风格目录和材料表，并做完整性自检 |
 | [`scripts/check_storyboard.py`](scripts/check_storyboard.py) | 完整出片的通用检查：分镜脚本和逐字稿对得上、样式、分镜、全片统一、事实的出处；`--ready` 查用户确认过了，`--table` 打印段落表和分镜表，见 [film.md「检查」](film.md#检查) |
 | [`scripts/check_plan.py`](scripts/check_plan.py) | 接策划时的检查：认交接格式和状态，查分镜脚本、逐字稿的段号和事实编号，格式 3 起另查约束 `rule`、素材能不能送生成、说法和形式，格式 4 再查画面认领（`view`）、制作条件和原句，格式 5（`scripts/plan5.py`）再查 `say`、红线、信息去向、版式查表、下游回报，带 `--timing` 查配音后的时间，通用的部分调 `check_storyboard.py`；离线测试在 `scripts/tests/`（`python3 -m unittest discover -s scripts/tests`），`build_index.py --check` 一并跑 |
 
@@ -47,7 +48,7 @@ T 类、G 类按内容类型分（用户要做哪种视频），两类共用 `da
 | 风格演示 | 0 级 选样式 → 1 级 出样片（通常 3–5 秒，官方多镜头样片可到 10 秒） → 2 级 风格包 | 下面 1–6、[`making.md`](making.md) |
 | 完整出片 | 定内容 → 分段、分镜与样式 → 逐字稿 → 用户确认 → 典型样片（含配音） → 渲染整片 | [`film.md`](film.md)；有策划时另读 [`storyboard.md`](storyboard.md) |
 
-1. **不知道用哪种**：知道要做哪种视频（口播、带货、MV……）就看 [`index.md`](index.md) 的「按内容类型」表；要纯代码的，在其余索引表里各找对应的一行，几张表里重复出现的风格就是首选。
+1. **不知道用哪种**：手上已经有材料（简历、菜单、官网、录像……）的，先看 [`index.md`](index.md) 的「按手上的材料找样片」；知道要做哪种视频（口播、带货、MV……）就看 [`index.md`](index.md) 的「按内容类型」表；要纯代码的，在其余索引表里各找对应的一行，几张表里重复出现的风格就是首选。
 2. **已经知道风格名**：在 [`index.md`](index.md) 的「风格目录」里点名字，跳到条目。
 3. **取提示词**：复制条目里的那句风格提示词，填进 [`prompting.md`](prompting.md) 的通用模板；按条目的技术标签选制作路径。
 4. **配声音**：先在 [`sound.md`](sound.md) 按题材定配乐，再按用途挑旁白音色。
@@ -93,7 +94,7 @@ T 类、G 类按内容类型分（用户要做哪种视频），两类共用 `da
 
 2. 做了样片的条目，标题下面的缩略图和「技术（已验证）」「样片代码」两行（做了风格包的再加「风格包」一行）由 `samples/tools/mark.py` 写，不用手写。缩略图存成 `images/<编号>.jpg`（JPEG，宽 640 以内，100 KB 以内），必须由本仓库的代码渲染。样片和风格包的代码在仓库里 Skill 文件夹之外，所以写成 GitHub 链接，Skill 单独装进别的项目也能点开；仓库地址只在 `scripts/build_index.py` 的 `CODE_BASE` 里改。
 
-3. 需要的话，把它补进 [`index.md`](index.md) 的索引表。
+3. 需要的话，把它补进 [`index.md`](index.md) 的索引表；适合某种现成材料的，补进 [`data/by-material.json`](data/by-material.json)（`index.md` 的材料表由它生成，不手改）。
 4. 改文件标题里的「（N 种）」，在 [`CHANGELOG.md`](CHANGELOG.md) 记一行。
 5. 运行自检，通过后再提交：
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """风格库的生成与自检。只用 Python 标准库；路径一律相对于本脚本所在位置。
 
-    python3 scripts/build_index.py           # 由 styles/*.md 生成 data/styles.json 和 index.md 的风格目录
+    python3 scripts/build_index.py           # 由 styles/*.md 生成 data/styles.json 和 index.md 的风格目录，由 data/by-material.json 生成 index.md 的材料表
     python3 scripts/build_index.py --check   # 只校验、不写文件；有问题时退出码为 1
 
 数据源是 styles/*.md；data/styles.json 和 index.md 里 <!-- catalog --> 之间的目录都是生成物，不要手改。
+「按手上的材料找样片」的正本是 data/by-material.json，index.md 里 <!-- by-material --> 之间的表和介绍页（site/build.py）都从它生成。
 技术标签、题材、内容类型和素材种类的合法取值在 data/tags.json。
 C 类（纯代码）按题材分；T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，每条标出用到的素材种类。
 T、G 类做过样片的，再核对 samples/<编号>/assets.json：素材种类和条目一致、每份素材有出处和许可（或模型和提示词）、合计不超过 20 MB。
@@ -23,6 +24,7 @@ TAGS_MD_PATH = os.path.join(ROOT, 'tags.md')
 TECH_START, TECH_END = '<!-- techniques:start -->', '<!-- techniques:end -->'
 TAGS_PATH = os.path.join(ROOT, 'data', 'tags.json')
 INDEX_PATH = os.path.join(ROOT, 'index.md')
+MATERIAL_PATH = os.path.join(ROOT, 'data', 'by-material.json')
 # 样片代码、风格包放在仓库里 Skill 文件夹之外；条目里写成指向 GitHub 的链接，Skill 单独装进别的项目也能点开。
 # 仓库地址只记在这里，samples/tools/mark.py 从这里取。
 CODE_BASE = 'https://github.com/Chans-gh/AI-Coding-Video/tree/main/'
@@ -38,6 +40,7 @@ BUNDLE_SKIP_EXT = ('.jpg', '.jpeg', '.png', '.gif', '.webp', '.mp4', '.webm', '.
 PACK_ASSET_RE = re.compile(r'packs/[^/]+/demo/assets/[^/]+$')
 SKILL_IN_REPO = 'skills/ai-coding-video/'
 CAT_START, CAT_END = '<!-- catalog:start -->', '<!-- catalog:end -->'
+MAT_START, MAT_END = '<!-- by-material:start -->', '<!-- by-material:end -->'
 MEDIA_START, MEDIA_END = '<!-- media-compat:start -->', '<!-- media-compat:end -->'
 
 ENTRY_RE = re.compile(r'<a id="([CTG]-\d{3})"></a>\s*\n\s*\n## ([CTG]-\d{3}) (.+?)\n(.*?)(?=\n<a id="[CTG]-\d{3}"></a>|\Z)', re.S)
@@ -317,6 +320,45 @@ def media_compat_table(styles, tags):
     return '\n'.join(out)
 
 
+def material_table(styles, errors):
+    """「按手上的材料找样片」：data/by-material.json → index.md 的表；编号不存在、没有样片、缺字段都报错"""
+    by, seen, w0 = {r['id']: r for r in styles}, set(), 'data/by-material.json'
+    out = ['| 手上有什么 | 看哪支样片 | 可以这么说 | 动手前确认 |', '|---|---|---|---|']
+
+    def link(sid, where):
+        r = by.get(sid)
+        if not r:
+            errors.append(f'{where}: 编号 {sid} 不存在')
+            return sid
+        if not r['image']:
+            errors.append(f'{where}: {sid} 还没有样片')
+        return f'[{sid} {r["name"]}]({r["file"]}#{sid})'
+
+    for g in json.load(open(MATERIAL_PATH, encoding='utf-8'))['groups']:
+        for k in ('name', 'en', 'items'):
+            if not g.get(k):
+                errors.append(f'{w0}: 有一组缺 {k}')
+        for it in g.get('items', []):
+            where = f'{w0}「{it.get("name") or it.get("key")}」'
+            miss = [k for k in ('key', 'name', 'en', 'samples', 'say', 'say_en', 'check', 'check_en') if not it.get(k)]
+            if miss:
+                errors.append(f'{where}: 缺 {"、".join(miss)}')
+                continue
+            for k in ('key', 'name'):
+                if it[k] in seen:
+                    errors.append(f'{where}: {k}「{it[k]}」重复')
+                seen.add(it[k])
+            cells = []
+            for x in it['samples']:
+                if len(it['samples']) > 1 and not (x.get('when') and x.get('when_en')):
+                    errors.append(f'{where}: 有几支样片时，每支都要写 when、when_en（什么情况看这支）')
+                cells.append(link(x.get('id'), where) + (f'（{x["when"]}）' if x.get('when') else ''))
+            if it.get('also'):
+                cells.append('想全用代码画：' + ' · '.join(link(x, where) for x in it['also']))
+            out.append(f'| {it["name"]} | {"<br>".join(cells)} | {it["say"]} | {it["check"]} |')
+    return '\n'.join(out)
+
+
 def coverage(styles, tags):
     """T/G 技术类型 × 条目 × 样片 × 难度（从条目算出来）"""
     out = ['| 类型 | 难度 | 条目 | 有样片 |', '|---|---|---|---|']
@@ -536,6 +578,12 @@ def main():
         head, rest = new_index.split(MEDIA_START, 1)
         _, tail = rest.split(MEDIA_END, 1)
         new_index = f'{head}{MEDIA_START}\n{media_compat_table(styles, tags)}\n{MEDIA_END}{tail}'
+    if MAT_START not in new_index or MAT_END not in new_index:
+        errors.append('index.md: 缺少「按手上的材料找样片」的起止标记')
+    else:
+        head, rest = new_index.split(MAT_START, 1)
+        _, tail = rest.split(MAT_END, 1)
+        new_index = f'{head}{MAT_START}\n{material_table(styles, errors)}\n{MAT_END}{tail}'
     tmd = open(TAGS_MD_PATH, encoding='utf-8').read()
     if TECH_START not in tmd or TECH_END not in tmd:
         errors.append('tags.md: 缺少技术类型表的起止标记')
@@ -550,7 +598,7 @@ def main():
         if not os.path.exists(JSON_PATH) or open(JSON_PATH, encoding='utf-8').read() != data:
             errors.append('data/styles.json 不是最新的：先运行 python3 scripts/build_index.py')
         if new_index != index:
-            errors.append('index.md 的风格目录或素材兼容速查表不是最新的：先运行 python3 scripts/build_index.py')
+            errors.append('index.md 的风格目录、材料表或素材兼容速查表不是最新的：先运行 python3 scripts/build_index.py')
     else:
         open(JSON_PATH, 'w', encoding='utf-8').write(data)
         open(INDEX_PATH, 'w', encoding='utf-8').write(new_index)

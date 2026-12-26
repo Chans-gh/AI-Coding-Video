@@ -22,6 +22,8 @@ cd site && python3 -m http.server   # 本地预览 http://localhost:8000
 
 页面最底下的「真实应用」一节由 `build.py` 的 `cases_html()` 从 `cases/<名字>/case.json` 生成（设计见 [cases/README.md](../cases/README.md#介绍页模块)）：`status` 是「完成」、成片和封面登记在 `media.json`、每段有实际起止的案例放播放器，其余只出一张「制作中」的卡片。卡片只加载封面 `media/case-<名字>.jpg`，点开才加载中版 `case-<名字>-mid.mp4`；「下载原版 1080p」直接链接到 GitHub Release「media」里的 `case-<名字>.mp4`。案例的成片不出小版。整支汇总里的「用时和用量」读 `log.md` 末尾「## 汇总」下的表。
 
+「手上有什么？直接找样片」一节由 `build.py` 的 `material_html()` 从 Skill 的 `data/by-material.json` 生成（和 Skill 的 `index.md` 同一份正本），改对应关系只改那个文件。点画面在放大弹窗里播，只在这种材料的几支里翻，不动样片区的筛选。
+
 卡片上的「技术」一行：C 类取 `styles.json` 的 `verified`（技术标签，点了按技术筛），T、G 类取 `techniques`，中英文名来自 `tags.json` 的 `techniques`；T、G 类下面另有「素材」一行（`materials`）。C 类技术标签不是英文的，英文名登记在 `tags.json` 的 `tags_en`。T、G 类的顶部筛选另有一排「技术」（`site.js` 的 `qtech`，只露出当前类型的技术类型）。卡片描述只露两行，放不下的才显示「更多」，鼠标移上去（触屏上点一下）浮出全文。
 
 版本号和日期写在 `build.py` 的 `VERSION`。推到 `main` 后由 `.github/workflows/pages.yml` 发布到 GitHub Pages（仓库设置里 Pages 的来源选 GitHub Actions）：先 `build.py --page` 按最新的 Skill 数据和样片生成页面和字体，再拷静帧并从 Release「media」下载视频，缓存并运行 `small.py` 增量生成 `media/s/` 与 `media/m/`，且在 CI 中自动清理 `media/` 根目录冗余原版副本（仅保留 `s/`、`m/`、案例中版/封面与 `og:image`），原版 1080p 母带由 Release 直链提供下载。需要 ffmpeg（本地没有时 `small.py` 用 imageio-ffmpeg 自带的）。

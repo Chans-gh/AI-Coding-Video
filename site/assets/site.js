@@ -1,4 +1,4 @@
-// 介绍页的交互：语言切换、现场画的小样、类型切换、画幅切换、风格包换色、样片筛选和分页、停下才播、放大播放、声音、时间轴、复制。没有任何外部依赖。
+// 介绍页的交互：语言切换、按材料找样片、现场画的小样、类型切换、画幅切换、风格包换色、样片筛选和分页、停下才播、放大播放、声音、时间轴、复制。没有任何外部依赖。
 (function () {
   const root = document.documentElement;
   const store = {
@@ -236,7 +236,8 @@
   if (!toHash()) apply();
 
   // 放大播放：在当前筛选结果里前后翻，关掉时翻到最后看的那支所在的页
-  let cur = null;
+  let cur = null, only = null;   // only：从「按手上的材料找样片」点开时，只在这种材料的几支里翻，不动下面的筛选
+  const lbList = () => only || matched();
   function lbShow(c) {
     cur = c;
     const id = c.id, ar = root.dataset.ar;
@@ -251,7 +252,7 @@
       dl.download = `${id}-${ar}.mp4`;
     }
   }
-  function lbStep(d) { const l = matched(), i = l.indexOf(cur); lbShow(l[(i + d + l.length) % l.length]); }
+  function lbStep(d) { const l = lbList(), i = l.indexOf(cur); lbShow(l[(i + d + l.length) % l.length]); }
   // 卡片描述：只露两行，放不下的才显示「更多」；鼠标移到「更多」上浮出全文，移出卡片描述区收起；触屏上点「更多」开关，点别处收起
   function fitHow() {
     cards.forEach(c => {
@@ -281,10 +282,15 @@
   if (document.fonts) document.fonts.ready.then(fitHow);
   cardsEl.addEventListener('click', e => {
     const b = e.target.closest('.open'); if (!b) return;
-    vids.forEach(stop); cards.forEach(muteCard);
-    lbShow(b.closest('.card'));
-    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+    lbOpen(b.closest('.card'), null);
   });
+  function lbOpen(c, list) {
+    only = list;
+    lb.querySelectorAll('.lb-prev, .lb-next').forEach(b => { b.hidden = lbList().length < 2; });
+    vids.forEach(stop); cards.forEach(muteCard);
+    lbShow(c);
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }
   lb.querySelector('.lb-prev').addEventListener('click', () => lbStep(-1));
   lb.querySelector('.lb-next').addEventListener('click', () => lbStep(1));
   lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
@@ -295,11 +301,26 @@
   });
   lb.addEventListener('close', () => {
     lv.pause(); lv.removeAttribute('src'); lv.load();
+    if (only) { only = null; poke(); return; }
     const k = Math.floor(matched().indexOf(cur) / PAGE);
     if (cur && k !== state.page) { state.page = k; apply(); }
     if (cur) cur.scrollIntoView({ block: 'nearest' });
     poke();
   });
+
+  // 按手上的材料找样片：点一种材料换下面那块；手机上那块在屏幕外时滚过去
+  const matBtns = document.querySelectorAll('.mat-pick button'), matPanels = document.querySelectorAll('.mat-panel');
+  matBtns.forEach(b => b.addEventListener('click', () => {
+    matBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    matPanels.forEach(p => { p.hidden = p.dataset.mat !== b.dataset.mat; });
+    const p = document.getElementById('mat-' + b.dataset.mat);
+    if (p.getBoundingClientRect().top > window.innerHeight * .6) p.scrollIntoView({ block: 'start' });
+  }));
+  matPanels.forEach(p => p.addEventListener('click', e => {
+    const b = e.target.closest('.mat-play'), a = e.target.closest('.mat-more');
+    if (b) lbOpen(document.getElementById(b.dataset.id), Array.from(p.querySelectorAll('.mat-play'), x => document.getElementById(x.dataset.id)));
+    else if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); toHash(); }   // 同一个链接再点一次，浏览器不发 hashchange
+  }));
 
   // 现场画的小样：一支 4 秒的新品开场，三层叠起来。bg 代表 AI 生成的背景，photo 代表你拍的产品照片（页面不放外来图片，两层都用代码画的图形代替），code 是代码画的标题和评分
   const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
