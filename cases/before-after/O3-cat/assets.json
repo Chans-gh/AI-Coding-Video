@@ -1,0 +1,32 @@
+{
+ "items": [
+  {
+   "file": "inputs/坐着.jpg",
+   "source": "https://wordpress.org/photos/photo/7596b13099/",
+   "download": "https://pd.w.org/2026/12/7596b1309945248c5.96113399.jpg",
+   "license": "CC0 1.0",
+   "author": "fabianuq"
+  },
+  {
+   "file": "inputs/侧面.jpg",
+   "source": "https://wordpress.org/photos/photo/9496b21975/",
+   "download": "https://pd.w.org/2026/12/9496b219754b756f6.80889670.jpg",
+   "license": "CC0 1.0",
+   "author": "fabianuq"
+  },
+  {
+   "file": "inputs/躺沙发.jpg",
+   "source": "https://wordpress.org/photos/photo/9166b2196f/",
+   "download": "https://pd.w.org/2026/12/9166b2196f95a6440.11635904.jpg",
+   "license": "CC0 1.0",
+   "author": "fabianuq"
+  },
+  {
+   "file": "inputs/背影.jpg",
+   "source": "https://wordpress.org/photos/photo/3766b204f3/",
+   "download": "https://pd.w.org/2026/12/3766b204f3695a554.62999594.jpg",
+   "license": "CC0 1.0",
+   "author": "fabianuq"
+  }
+ ]
+}
