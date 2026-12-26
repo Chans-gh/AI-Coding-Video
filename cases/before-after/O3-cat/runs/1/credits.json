@@ -1,0 +1,49 @@
+{
+ "cap": 30.0,
+ "used": 22.5,
+ "rows": [
+  {
+   "id": "arena",
+   "type": "image",
+   "model": "gemini-3.1-flash-image-preview",
+   "credits": 1,
+   "ok": false,
+   "error": "❌ 任务失败!\n❌ 任务失败: image gen failed: AIMS 图片生成失败: AIMS API 错误 [404]: {\"error\":{\"message\":\"模型不存在，请检查模型名称。 (request id: 202612261240452164659758268d9d6T04Z9n5a)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"model_not_found\"}}"
+  },
+  {
+   "id": "arena",
+   "type": "image",
+   "model": "Doubao-Seedream-4.5",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "vo",
+   "type": "tts",
+   "model": "speech-2.8-turbo",
+   "credits": 1,
+   "ok": true
+  },
+  {
+   "id": "flop",
+   "type": "video",
+   "model": "Doubao-Seedance-2.0-mini",
+   "credits": 7.5,
+   "ok": true
+  },
+  {
+   "id": "champ",
+   "type": "video",
+   "model": "Doubao-Seedance-2.0-mini",
+   "credits": 6,
+   "ok": true
+  },
+  {
+   "id": "flop",
+   "type": "video",
+   "model": "Doubao-Seedance-2.0-mini",
+   "credits": 6,
+   "ok": true
+  }
+ ]
+}
