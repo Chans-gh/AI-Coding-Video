@@ -74,12 +74,12 @@ scene({
     // 岩画
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(s.hands, 0, 0);
-    const pb = Math.floor(t * 6) % 3, pd = (Math.floor(t * 6) + 1) % 3, bx = LAND ? W * .4 : W * .5, by = LAND ? H * .5 : H * .5, dx = LAND ? W * .74 : W * .58, dy = LAND ? H * .3 : H * .27;
+    const pb = Math.floor(t * 6) % 3, pd = (Math.floor(t * 6) + 1) % 3, bx = LAND ? W * .4 : W * .5, by = LAND ? H * .5 : H * .47, dx = LAND ? W * .74 : W * .58, dy = LAND ? H * .3 : H * .23;
     const B = s.bison[pb], D = s.deer[pd], drift = -t * 6 * u;
     ctx.globalAlpha = .9; ctx.drawImage(B, bx - B.width / 2 + drift, by - B.height * .45); ctx.drawImage(D, dx - D.width / 2 + drift * 1.4, dy - D.height * .45); ctx.globalAlpha = 1;
     // 火把：从左下进来，走到中间偏右
-    const q = eInOutCubic(inv(0, 4.6, t)), fx = W * lerp(LAND ? .08 : .15, LAND ? .62 : .7, q) + 30 * u * Math.sin(t * 1.7), fy = H * (LAND ? .82 : .86) - 40 * u * Math.sin(t * 1.3);
-    const fl = .82 + .18 * noise1(t * 9) + .06 * Math.sin(t * 31), R = SHORT * .85 * fl;
+    const q = eInOutCubic(inv(0, 4.6, t)), fx = W * lerp(LAND ? .08 : .15, LAND ? .62 : .7, q) + 30 * u * Math.sin(t * 1.7), fy = H * (LAND ? .82 : lerp(.82, .7, q)) - 40 * u * Math.sin(t * 1.3);
+    const fl = .82 + .18 * noise1(t * 9) + .06 * Math.sin(t * 31), R = SHORT * (LAND ? .85 : 2.1) * fl;      // 竖屏火把举高、照得更远，主体野牛一直在亮处
     const w = s.w, h = s.h, g = s.lm.getContext('2d'); if (!s.lid) s.lid = g.createImageData(w, h);
     const d = s.lid.data, N = s.N, lx = fx / 2, ly = fy / 2, lz = 160 * u, rr2 = (R / 2) * (R / 2);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -98,7 +98,7 @@ scene({
     }
     for (let k = 0; k < 14; k++) { const ph = (t * .9 + hash1(k)) % 1, sx = fx + (hash1(k + 9) - .5) * 80 * u + Math.sin(ph * 6 + k) * 15 * u, sy = fy - 40 * u - ph * 300 * u; ctx.fillStyle = `rgba(255,190,90,${(1 - ph) * .8})`; ctx.fillRect(sx, sy, 3 * u, 3 * u); }
     ctx.globalCompositeOperation = 'source-over';
-    ctx.save(); ctx.translate(fx, fy); ctx.rotate(.25); const tg = ctx.createLinearGradient(-20 * u, 0, 20 * u, 0); tg.addColorStop(0, '#120A06'); tg.addColorStop(.4, '#4A2E18'); tg.addColorStop(1, '#0E0805'); ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(-24 * u, -10 * u); ctx.lineTo(24 * u, -10 * u); ctx.lineTo(14 * u, H * .3); ctx.lineTo(-14 * u, H * .3); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 3 * u; for (const y of [20, 50]) { ctx.beginPath(); ctx.moveTo(-22 * u, y * u); ctx.lineTo(22 * u, (y + 8) * u); ctx.stroke(); } ctx.restore();
+    ctx.save(); ctx.translate(fx, fy); ctx.rotate(.25); const tg = ctx.createLinearGradient(-20 * u, 0, 20 * u, 0); tg.addColorStop(0, '#120A06'); tg.addColorStop(.4, '#4A2E18'); tg.addColorStop(1, '#0E0805'); ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(-24 * u, -10 * u); ctx.lineTo(24 * u, -10 * u); ctx.lineTo(14 * u, H * (LAND ? .3 : .36)); ctx.lineTo(-14 * u, H * (LAND ? .3 : .36)); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 3 * u; for (const y of [20, 50]) { ctx.beginPath(); ctx.moveTo(-22 * u, y * u); ctx.lineTo(22 * u, (y + 8) * u); ctx.stroke(); } ctx.restore();
     vignette(ctx, .6, .35); grain(ctx, f, .12);
   }
 });

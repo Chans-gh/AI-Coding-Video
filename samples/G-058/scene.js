@@ -131,6 +131,13 @@ scene({
     });
     ctx.drawImage(D.canvas, 0, 0, W, H);
 
+    // 竖屏分子段：标题和字幕底下垫一层水色，分子在字后面淡出
+    if (!LAND) {
+      const veil = (p, y0, y1, a) => { if (p <= 0) return; const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(226,242,250,${a})`); g.addColorStop(.72, `rgba(226,242,250,${a})`); g.addColorStop(1, 'rgba(226,242,250,0)'); ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = g; ctx.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); ctx.restore(); };
+      const on = Math.max(smooth(5.2, 5.5, t) * (1 - smooth(6.85, 7.05, t)), smooth(7.85, 8.2, t) * (1 - smooth(12.75, 12.95, t)));
+      veil(on, 0, 500, .93); veil(on, H, H - 280, .9);
+    }
+
     // ---------- 标注 ----------
     const pj = (x, y, z) => { const p = new T.Vector3(x, y, z).project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
     const tx = (q0, x, y, z, c = NV, al = 'left', wt = 900, st = 0) => { ctx.font = `${wt} ${z}px ${F}`; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; if (st) { ctx.lineJoin = 'round'; ctx.lineWidth = st; ctx.strokeStyle = '#F4FBFE'; ctx.strokeText(q0, x, y); } ctx.fillStyle = c; ctx.fillText(q0, x, y); };

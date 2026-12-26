@@ -35,16 +35,23 @@ scene({
     } else {
       // 世界城市灯点：等距圆柱投影，按人口从大到小依次亮起
       const k = inv(9.8, 13.0, t), n = Math.floor(k * s.cities.length);
-      const mw = LAND ? W * .9 : W * .96, mh = mw / 2, ox = (W - mw) / 2, oy = LAND ? H * .5 - mh / 2 + 30 * u : H * .5 - mh / 2;
-      const P = (lon, lat) => [ox + (lon + 180) / 360 * mw, oy + (90 - lat) / 180 * mh];
+      const mw = W * .9, mh = mw / 2, ox = (W - mw) / 2, oy = H * .5 - mh / 2 + 30 * u;
+      // 竖屏：地图从大西洋剪开，西半球在上、东半球在下，每度的像素大一倍多，占满画面
+      const DG = 5 * u, HS = [[-172, -20, 330 * u], [-20, 180, 960 * u]];
+      const P = LAND ? (lon, lat) => [ox + (lon + 180) / 360 * mw, oy + (90 - lat) / 180 * mh]
+        : (lon, lat) => { const [a, b, y] = HS[lon < -20 ? 0 : 1]; return [W / 2 + (lon - (a + b) / 2) * DG, y + (70 - lat) * DG]; };
       ctx.strokeStyle = 'rgba(255,197,107,.08)'; ctx.lineWidth = 1;
-      for (let lo = -180; lo <= 180; lo += 30) { ctx.beginPath(); ctx.moveTo(...P(lo, 90)); ctx.lineTo(...P(lo, -90)); ctx.stroke(); }
-      for (let la = -60; la <= 90; la += 30) { ctx.beginPath(); ctx.moveTo(...P(-180, la)); ctx.lineTo(...P(180, la)); ctx.stroke(); }
+      if (!LAND) for (const [a, b, y] of HS) {
+        const x = v => W / 2 + (v - (a + b) / 2) * DG, L = (...p) => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.stroke(); };
+        for (let lo = Math.ceil(a / 20) * 20; lo <= b; lo += 20) L(x(lo), y, x(lo), y + 120 * DG);
+        for (let la = 60; la >= -40; la -= 20) L(x(a), y + (70 - la) * DG, x(b), y + (70 - la) * DG);
+      } else for (let lo = -180; lo <= 180; lo += 30) { ctx.beginPath(); ctx.moveTo(...P(lo, 90)); ctx.lineTo(...P(lo, -90)); ctx.stroke(); }
+      if (LAND) for (let la = -60; la <= 90; la += 30) { ctx.beginPath(); ctx.moveTo(...P(-180, la)); ctx.lineTo(...P(180, la)); ctx.stroke(); }
       let total = 0;
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       s.cities.forEach((c, i) => {
         if (i > n) return;
-        const a = clamp(k * s.cities.length - i), [x, y] = P(c.lon, c.lat), r = Math.sqrt(c.pop_max / 1e6) * 5 * u * (LAND ? 1 : .8);
+        const a = clamp(k * s.cities.length - i), [x, y] = P(c.lon, c.lat), r = Math.sqrt(c.pop_max / 1e6) * 5 * u * (LAND ? 1 : 1.15);
         total += c.pop_max * a;
         const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, `rgba(255,214,140,${.9 * a})`); g.addColorStop(.25, `rgba(255,160,60,${.45 * a})`); g.addColorStop(1, 'rgba(255,120,30,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, 7); ctx.fill();
@@ -52,20 +59,20 @@ scene({
         ctx.fillStyle = `rgba(255,248,230,${a * tw})`; ctx.beginPath(); ctx.arc(x, y, 2.2 * u, 0, 7); ctx.fill();
       });
       ctx.restore();
-      ctx.save(); ctx.font = `400 ${(LAND ? 18 : 16) * u}px 'Bebas Neue'`; ctx.fillStyle = 'rgba(255,230,190,.85)';
+      ctx.save(); ctx.font = `400 ${(LAND ? 18 : 28) * u}px 'Bebas Neue'`; ctx.fillStyle = 'rgba(255,230,190,.85)';
       s.cities.slice(0, 8).forEach((c, i) => { if (i <= n) { const [x, y] = P(c.lon, c.lat); ctx.globalAlpha = clamp(k * s.cities.length - i); ctx.fillText(c.name.toUpperCase(), x + 8 * u, y - 8 * u); } });
       ctx.restore();
       const e = smooth(9.9, 10.4, t);
       ctx.save(); ctx.globalAlpha = e; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-      ctx.font = `900 ${(LAND ? 60 : 64) * u}px 'Noto Sans SC'`; ctx.fillText(`${Math.min(n + 1, s.cities.length)} 座城市`, W / 2, LAND ? H * .14 : H * .25);
-      const ny = LAND ? H * .88 : H * .74, num = (total / 1e8).toFixed(1);
-      ctx.font = `400 ${72 * u}px 'Bebas Neue'`; const nw = ctx.measureText(num).width;
-      ctx.font = `900 ${40 * u}px 'Noto Sans SC'`; const lw = ctx.measureText(' 亿人').width;
+      ctx.font = `900 ${(LAND ? 60 : 92) * u}px 'Noto Sans SC'`; ctx.fillText(`${Math.min(n + 1, s.cities.length)} 座城市`, W / 2, LAND ? H * .14 : 220 * u);
+      const ny = LAND ? H * .88 : H - 190 * u, NZ = LAND ? 1 : 1.5, num = (total / 1e8).toFixed(1);
+      ctx.font = `400 ${72 * NZ * u}px 'Bebas Neue'`; const nw = ctx.measureText(num).width;
+      ctx.font = `900 ${40 * NZ * u}px 'Noto Sans SC'`; const lw = ctx.measureText(' 亿人').width;
       ctx.textAlign = 'left'; ctx.fillStyle = '#ffc56b';
-      ctx.font = `400 ${72 * u}px 'Bebas Neue'`; ctx.fillText(num, W / 2 - (nw + lw) / 2, ny);
-      ctx.font = `900 ${40 * u}px 'Noto Sans SC'`; ctx.fillText(' 亿人', W / 2 - (nw + lw) / 2 + nw, ny);
-      ctx.font = `400 ${18 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'center';
-      ctx.fillText('都市区人口，Natural Earth 估算', W / 2, (LAND ? H * .88 : H * .74) + 36 * u);
+      ctx.font = `400 ${72 * NZ * u}px 'Bebas Neue'`; ctx.fillText(num, W / 2 - (nw + lw) / 2, ny);
+      ctx.font = `900 ${40 * NZ * u}px 'Noto Sans SC'`; ctx.fillText(' 亿人', W / 2 - (nw + lw) / 2 + nw, ny);
+      ctx.font = `400 ${(LAND ? 18 : 26) * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'center';
+      ctx.fillText('都市区人口，Natural Earth 估算', W / 2, ny + (LAND ? 36 : 54) * u);
       ctx.restore();
     }
     // 镜头之间的光带扫过

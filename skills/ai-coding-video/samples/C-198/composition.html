@@ -133,9 +133,10 @@ const LN = [...document.querySelectorAll('#code .ln')].map(l => ({ el: l, ch: [.
 const KEY = '写网页，出成片'; $('#title').innerHTML = [...KEY].map(c => `<b>${c}</b>`).join('');
 
 // 拆层
+const TT = LAND ? { l: 90, t: 100, fs: 156 } : { l: 40, t: 210, fs: 142 };   // 大标题的位置和字号：横屏收在太阳左边
 const CARD = LAND ? { w: 1000, h: 562, l: 330, t: 120 } : { w: 640, h: 1138, l: 220, t: 180 };
 css('#rig', { left: px(CARD.l), top: px(CARD.t), width: px(CARD.w), height: px(CARD.h) });
-$('#rig').innerHTML = [0, 1, 2, 3].map(i => `<div class="layer ${i ? 'clear' : ''}" id="ly${i}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"></svg></div>`).join('') + `<div class="layer clear" id="ly4"><div class="abs head" style="left:${(LAND ? 110 : 40) / W * 100}%;top:${(LAND ? 92 : 210) / H * 100}%;font-size:${(LAND ? 176 : 142) * CARD.w / W}px;color:#17332f">${KEY}</div></div>`;
+$('#rig').innerHTML = [0, 1, 2, 3].map(i => `<div class="layer ${i ? 'clear' : ''}" id="ly${i}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"></svg></div>`).join('') + `<div class="layer clear" id="ly4"><div class="abs head" style="left:${TT.l / W * 100}%;top:${TT.t / H * 100}%;font-size:${TT.fs * CARD.w / W}px;color:#17332f">${KEY}</div></div>`;
 const TG = [['CSS', '天空与太阳', '#c98500'], ['SVG', '远山与湖面', '#1f8f86'], ['SVG', '火车与高架桥', '#d63f1b'], ['SVG', '近岸松树', '#0b443d'], ['HTML', '标题文字', '#17332f']];
 $('#tags').innerHTML = TG.map(([a, b, c], i) => `<div class="tag" id="tg${i}"><em style="background:${c}">${a}</em>${b}</div>`).join('');
 // 时间轴面板
@@ -164,7 +165,7 @@ function paint(t) {
   // 二、预览窗放大成整屏
   const ex = sm(2.25, 2.85, t), lv = t < c2; show('#live', lv); if (lv) { const B = { l: lerp(PV.l, 0, ex), t: lerp(PV.t, 0, ex), w: lerp(PV.w, W, ex), h: lerp(PV.h, H, ex) }; css('#live', { left: px(B.l), top: px(B.t), width: px(B.w), height: px(B.h), borderRadius: px(26 * (1 - ex)), borderWidth: px(3 * (1 - ex)), boxShadow: `${14 * (1 - ex)}px ${16 * (1 - ex)}px 0 #17332f` }); const s = $('#liveSvg'); s.setAttribute('viewBox', `0 0 ${N(B.w)} ${N(B.h)}`); s.innerHTML = poster(B.w, B.h, p, KIN.map(a => clamp((t - a) / .5)));
     // 标题：小窗里先出现，再跟着长到整屏大小
-    const f0 = LAND ? 92 : 104, f1 = LAND ? 176 : 142, fs = lerp(f0, f1, ex); show('#title', t > 1.3); css('#title', { left: px(B.l + lerp(44, LAND ? 110 : 40, ex)), top: px(B.t + lerp(44, LAND ? 92 : 210, ex)), fontSize: px(fs), color: '#17332f' }); [...$('#title').children].forEach((b, i) => { const v = back((t - 1.34 - i * .045) / .3), hop = Math.max(0, Math.sin((t - 3.0 - i * .06) / .34 * Math.PI)) * (t > 3.0 + i * .06 && t < 3.34 + i * .06 ? 1 : 0); css(b, { transform: `translateY(${(1 - v) * 70 - hop * 26}px) scale(${Math.max(.01, v)})`, opacity: v > .05 ? 1 : 0 }); }); } else show('#title', false);
+    const f0 = LAND ? 62 : 104, f1 = TT.fs, fs = lerp(f0, f1, ex); show('#title', t > 1.3); css('#title', { left: px(B.l + lerp(LAND ? 40 : 44, TT.l, ex)), top: px(B.t + lerp(44, TT.t, ex)), fontSize: px(fs), color: '#17332f' }); [...$('#title').children].forEach((b, i) => { const v = back((t - 1.34 - i * .045) / .3), hop = Math.max(0, Math.sin((t - 3.0 - i * .06) / .34 * Math.PI)) * (t > 3.0 + i * .06 && t < 3.34 + i * .06 ? 1 : 0); css(b, { transform: `translateY(${(1 - v) * 70 - hop * 26}px) scale(${Math.max(.01, v)})`, opacity: v > .05 ? 1 : 0 }); }); } else show('#title', false);
   // 三、拆层
   const e3 = t >= c2 && t < c3 + .02; show('#explode', e3); if (e3) { const q = t - c2, a = sm(0, .55, q), b = sm(.35, 1.05, q) * (1 - sm(1.95, 2.33, q)), z = (LAND ? 150 : 150) * b, big = W / CARD.w, fit = lerp(big, 1, a), rk = (LAND ? { x: 50, z: -26 } : { x: 54, z: -32 });
     const ox = lerp((W / 2) - (CARD.l + CARD.w / 2), 0, a), oy = lerp((H / 2) - (CARD.t + CARD.h / 2), 0, a); css('#rig', { transform: `translate(${ox - (LAND ? 0 : 34) * b}px, ${oy + (LAND ? 70 : 185) * b}px) scale(${fit * lerp(1, LAND ? .76 : .74, b)}) rotateX(${rk.x * b}deg) rotateZ(${(rk.z - q * 3.5) * b}deg)` });

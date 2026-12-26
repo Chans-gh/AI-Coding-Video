@@ -96,9 +96,9 @@ void main(){
       }
       x.restore();
       const sq = smooth(2.0, 2.5, t);
-      x.save(); x.globalAlpha = sq; x.font = `700 ${Math.round(44 * u)}px 'Noto Sans SC'`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.save(); x.globalAlpha = sq; x.font = `700 ${Math.round((LAND ? 44 : 54) * u)}px 'Noto Sans SC'`; x.textAlign = 'center'; x.textBaseline = 'middle';
       if (x.letterSpacing !== undefined) x.letterSpacing = `${24 * u}px`;
-      x.shadowColor = '#3FE0FF'; x.shadowBlur = 20 * u; x.fillStyle = '#B8F6FF'; x.fillText('霓 虹 夜 行', cx, ty - fs * .58); x.restore();
+      x.shadowColor = '#3FE0FF'; x.shadowBlur = 20 * u; x.fillStyle = '#B8F6FF'; x.fillText('霓 虹 夜 行', cx, ty - fs * (LAND ? .58 : .82)); x.restore();
     }
     // 偶尔的画面抖动：在节拍上
     const gt = [.75, 2.25, 3.75, 4.5].reduce((a, k) => Math.max(a, Math.exp(-Math.max(0, t - k) * 14) * (t >= k ? 1 : 0)), 0);

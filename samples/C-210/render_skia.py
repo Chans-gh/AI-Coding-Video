@@ -168,8 +168,10 @@ def make(ar):
         for i, (stage, pct, cnt_str, col) in enumerate(funnel_items):
             p_f = ease_out_cubic((t - 1.75 - i * 0.24) / 0.6)
             ry = fn_y0 + i * row_h
-            bw = fn_w_max * (0.28 + 0.72 * (pct / 100.0)) * p_f
-            bx = fn_l + (fn_w_max - bw) / 2
+            # 左边留一栏写阶段名、右边留一栏写数字，色条只在中间一栏里伸缩，不压字
+            tr_l, tr_w = fn_l + 84 * sc, fn_w_max - (84 + 132) * sc
+            bw = tr_w * (0.28 + 0.72 * (pct / 100.0)) * p_f
+            bx = tr_l + (tr_w - bw) / 2
             bh = row_h * 0.56
             canvas.drawRoundRect(skia.Rect.MakeXYWH(fn_l, ry, fn_w_max, bh), 8 * sc, 8 * sc, skia.Paint(Color=skia.Color(30, 41, 59, 140)))
             if bw > 4:

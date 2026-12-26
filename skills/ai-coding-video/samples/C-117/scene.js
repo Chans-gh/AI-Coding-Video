@@ -19,21 +19,21 @@ scene({
   draw(ctx, t, s) {
     const u = SHORT / 1080;
     // 镜头：横移 + 缓推（闪光前后各一段）
-    const zoom = lerp(1.0, 1.18, eInOutCubic(clamp(t / 5)));
-    const panX = lerp(LAND ? 160 : 60, LAND ? -120 : -40, eInOutCubic(clamp(t / 4.2))) * u;
-    ctx.save(); ctx.translate(W / 2 + panX, H / 2); ctx.scale(zoom * (LAND ? 1 : 1.15), zoom * (LAND ? 1 : 1.15));
+    const zoom = lerp(1.0, LAND ? 1.12 : 1.1, eInOutCubic(clamp(t / 5)));
+    const panX = lerp(LAND ? 120 : 16, LAND ? -40 : -12, eInOutCubic(clamp(t / 4.2))) * u;
+    ctx.save(); ctx.translate(W / 2 + panX, H / 2); ctx.scale(zoom, zoom);
     ctx.drawImage(s.cork, -s.bw / 2, -s.bh / 2, s.bw, s.bh);
     // 卡片：[x, y, 宽, 高, 类型, 文字, 钉上时刻, 角度]（以板中心为原点，单位 u）
     const C = LAND ? [
-      [0, 0, 300, 380, 'suspect', '', .1, 0],
+      [0, 0, 300, 420, 'suspect', '', .1, 0],
       [-560, -250, 330, 200, 'card', '01 深夜的脚印', .5, -.05], [520, -260, 300, 200, 'card', '02 咖啡杯唇印', .9, .04],
       [-540, 240, 260, 220, 'yellow', '门锁\n没撬', 1.3, .06], [540, 250, 330, 200, 'card', '03 钥匙在谁手上', 1.7, -.03],
-      [-150, 380, 240, 200, 'pink', '监控停了\n4 分钟', 2.1, -.07], [200, -400, 220, 180, 'yellow', '？', 2.5, .05]]
+      [-190, 345, 240, 190, 'pink', '监控停了\n4 分钟', 2.1, -.07], [210, -365, 220, 180, 'yellow', '？', 2.5, .05]]
       : [
-      [0, -60, 330, 420, 'suspect', '', .1, 0],
-      [-260, -620, 380, 220, 'card', '01 深夜的脚印', .5, -.05], [250, -360, 330, 220, 'card', '02 咖啡杯唇印', .9, .04],
-      [-260, 330, 290, 240, 'yellow', '门锁\n没撬', 1.3, .06], [230, 560, 380, 220, 'card', '03 钥匙在谁手上', 1.7, -.03],
-      [-250, 680, 260, 220, 'pink', '监控停了\n4 分钟', 2.1, -.07], [260, 260, 240, 200, 'yellow', '？', 2.5, .05]];
+      [0, -90, 360, 440, 'suspect', '', .1, 0],
+      [-225, -630, 400, 230, 'card', '01 深夜的脚印', .5, -.05], [265, -430, 350, 220, 'card', '02 咖啡杯唇印', .9, .04],
+      [-270, 320, 310, 250, 'yellow', '门锁\n没撬', 1.3, .06], [240, 590, 400, 230, 'card', '03 钥匙在谁手上', 1.7, -.03],
+      [-245, 690, 290, 230, 'pink', '监控停了\n4 分钟', 2.1, -.07], [290, 290, 250, 210, 'yellow', '？', 2.5, .05]];
     const flash = t >= 3.8;
     const pinOf = c => [c[0] * u, (c[1] - c[3] / 2 + 22) * u];
     // 红线：两端卡片都钉上后，0.3 秒拉出
@@ -56,7 +56,7 @@ scene({
         ctx.font = `700 ${Math.round(38 * u)}px 'Noto Sans SC'`; ctx.textAlign = 'center'; ctx.fillText(rest.join(' '), 0, 30 * u);
       } else if (kind === 'yellow' || kind === 'pink') {
         ctx.font = `400 ${Math.round((txt === '？' ? 110 : 50) * u)}px 'ZCOOL KuaiLe'`;
-        txt.split('\n').forEach((ln, k, arr) => ctx.fillText(ln, 0, (k - (arr.length - 1) / 2) * 60 * u + 18 * u));
+        txt.split('\n').forEach((ln, k, arr) => ctx.fillText(ln, 0, (k - (arr.length - 1) / 2) * 60 * u + (txt === '？' ? 52 : 26) * u));
       } else {
         // 嫌疑人卡：剪影 + 问号；闪光后换成答案
         ctx.fillStyle = flash ? '#3E3A34' : '#1E1B18';
@@ -94,7 +94,8 @@ scene({
     const sp = clamp((t - 4.05) / .14);
     if (sp > 0) {
       const sc = lerp(2, 1, eOutCubic(sp));
-      ctx.save(); ctx.translate(C[0][0] * u + 120 * u, C[0][1] * u + 120 * u); ctx.rotate(-.25); ctx.scale(sc, sc); ctx.globalAlpha = .85 * sp;
+      ctx.save(); ctx.translate(C[0][0] * u + 165 * u, C[0][1] * u + 15 * u);   // 盖在肩膀外侧，不压「是管家」
+      ctx.rotate(-.25); ctx.scale(sc, sc); ctx.globalAlpha = .85 * sp;
       ctx.strokeStyle = ctx.fillStyle = '#C8102E'; ctx.lineWidth = 9 * u; rr(ctx, -150 * u, -65 * u, 300 * u, 130 * u, 14 * u); ctx.stroke();
       ctx.font = `900 ${Math.round(88 * u)}px 'Noto Sans SC'`; ctx.textAlign = 'center'; ctx.fillText('结案', 0, 32 * u);
       ctx.restore();
@@ -102,7 +103,7 @@ scene({
     ctx.restore();
     // 台灯光圈 + 暗角
     const lx = W * (LAND ? .48 : .5), ly = H * .42;
-    const lg = ctx.createRadialGradient(lx, ly, SHORT * .15, lx, ly, LONG * .62);
+    const lg = ctx.createRadialGradient(lx, ly, SHORT * .15, lx, ly, LONG * (LAND ? .62 : .78));
     lg.addColorStop(0, 'rgba(255,214,150,0)'); lg.addColorStop(.55, 'rgba(20,10,5,.35)'); lg.addColorStop(1, 'rgba(5,3,2,.93)');
     ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,190,110,.35)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';

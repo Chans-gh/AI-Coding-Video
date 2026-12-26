@@ -19,7 +19,7 @@ scene({
     for (let x = 0; x < W; x += 60 * u) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 60 * u) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     const FREEZE = 2;                                   // 第 3 格：四条腿都收在肚子下面
-    const bigW = LAND ? W * .62 : W * .92, bigH = bigW * (cell(0)[3] / cell(0)[2]), bx = LAND ? W * .06 : W * .04, by = LAND ? H * .2 : H * .3;
+    const bigW = LAND ? W * .62 : W * .92, bigH = bigW * (cell(0)[3] / cell(0)[2]), bx = LAND ? W * .06 : W * .04, by = LAND ? H * .2 : 270 * u;
     let k = 0, label = '';
     if (t < 1.4) {
       // 开场：整张照片版
@@ -57,20 +57,32 @@ scene({
         ctx.restore();
       }
       // 右侧（竖屏下方）解说板
-      const px = LAND ? W * .72 : W * .06, py = LAND ? H * .2 : by + bigH + 90 * u;
+      const px = LAND ? W * .72 : W * .06, py = LAND ? H * .2 : by + bigH + 80 * u, lh = LAND ? 70 : 122;
       ctx.save(); ctx.fillStyle = '#fff'; ctx.textBaseline = 'top';
-      ctx.font = `900 ${(LAND ? 54 : 60) * u}px 'Noto Sans SC'`;
+      ctx.font = `900 ${(LAND ? 54 : 100) * u}px 'Noto Sans SC'`;
       const q1 = smooth(2, 2.5, t), q2 = smooth(9.0, 9.5, t);
-      ctx.globalAlpha = q1 * (1 - q2); ctx.fillText('马跑起来，', px, py); ctx.fillText('会四蹄离地吗？', px, py + 70 * u);
-      ctx.globalAlpha = q2; ctx.fillStyle = Y; ctx.fillText('会！', px, py); ctx.fillStyle = '#fff'; ctx.fillText('四蹄全部离地', px, py + 70 * u);
-      ctx.globalAlpha = smooth(10, 10.5, t); ctx.font = `400 ${28 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.85)';
-      ['每格间隔约 0.69 米', '每张曝光 1/2000 秒', '时速约 58 公里'].forEach((l, i) => ctx.fillText(l, px, py + (170 + i * 46) * u));
+      ctx.globalAlpha = q1 * (1 - q2); ctx.fillText('马跑起来，', px, py); ctx.fillText('会四蹄离地吗？', px, py + lh * u);
+      ctx.globalAlpha = q2; ctx.fillStyle = Y; ctx.fillText('会！', px, py); ctx.fillStyle = '#fff'; ctx.fillText('四蹄全部离地', px, py + lh * u);
+      ctx.globalAlpha = smooth(10, 10.5, t); ctx.font = `400 ${(LAND ? 28 : 40) * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ['每格间隔约 0.69 米', '每张曝光 1/2000 秒', '时速约 58 公里'].forEach((l, i) => ctx.fillText(l, px, py + (LAND ? 170 + i * 46 : 270 + i * 60) * u));
       ctx.restore();
     }
     // 最后：11 格排成一条胶片，第 3 格高亮
-    const st = smooth(11.6, 12.3, t);
+    // 竖屏：11 格分两排常驻在最下面，跟着上面的大图一格格亮；最后停在第 3 格
+    if (!LAND && t >= 1.4) {
+      const st = smooth(1.6, 2.2, t), sw = (W - 80 * u) / 6, sh = sw * (cell(0)[3] / cell(0)[2]), gy = 14 * u, sy = H - 2 * sh - gy - 80 * u;
+      const cur = t < 5.6 ? Math.floor((t - 1.4) * 12) % 11 : t < 7.8 ? Math.min(FREEZE, Math.floor((t - 5.6) * 3)) : FREEZE;
+      ctx.save(); ctx.globalAlpha = st; ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, sy - 20 * u, W, 2 * sh + gy + 40 * u);
+      for (let i = 0; i < 11; i++) {
+        const row = i < 6 ? 0 : 1, x = 40 * u + (row ? i - 5.5 : i) * sw, y = sy + row * (sh + gy), on = i === cur;
+        ctx.globalAlpha = st * (on ? 1 : lerp(.45, 1, smooth(11.6 + i * .06, 12.0 + i * .06, t))); drawCell(i, x + 3 * u, y, sw - 6 * u, sh);
+        if (on) { ctx.strokeStyle = Y; ctx.lineWidth = 5 * u; ctx.strokeRect(x + 1 * u, y - 2 * u, sw - 2 * u, sh + 4 * u); }
+      }
+      ctx.restore();
+    }
+    const st = LAND ? smooth(11.6, 12.3, t) : 0;
     if (st > 0) {
-      const n = 11, sw = (W - 80 * u) / n, sh = sw * (cell(0)[3] / cell(0)[2]), sy = LAND ? H - sh - 90 * u : H - sh - 200 * u;
+      const n = 11, sw = (W - 80 * u) / n, sh = sw * (cell(0)[3] / cell(0)[2]), sy = H - sh - 90 * u;
       ctx.save(); ctx.globalAlpha = st; ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, sy - 20 * u, W, sh + 40 * u);
       for (let i = 0; i < n; i++) {
         const x = 40 * u + i * sw, a = eOutCubic(inv(11.6 + i * .06, 12.0 + i * .06, t));

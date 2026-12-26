@@ -9,7 +9,7 @@ scene({
   draw(ctx, t, s) {
     const u = SHORT / 1080, NAVY = '#1F2B47', ORG = '#EE6338', BG = '#DDE4EA', PALE = '#9DB3C9';
     // 三个信息点的世界坐标（单位 u）和镜头缩放
-    const PTS = LAND ? [[0, 0, 1], [1700, 420, .95], [3200, -120, 1.1]] : [[0, 0, 1.4], [80, 1960, 1.12], [-60, 3700, 1.5]];
+    const PTS = LAND ? [[0, 0, 1], [1700, 420, .95], [3200, -120, 1.1]] : [[0, 0, 1.45], [0, 1290, 1.3], [0, 2620, 1.45]];     // 竖屏三处挨近，转场时画面不空
     const key = [[0, 0], [1.4, 0], [2.2, 1], [3.3, 1], [4.1, 2]];
     let a = 0, b = 0, q = 0; for (let i = 0; i < key.length - 1; i++) if (t >= key[i][0]) { a = key[i][1]; b = key[i + 1][1]; q = eInOutCubic(inv(key[i][0], key[i + 1][0], t)); }
     if (t >= key[key.length - 1][0]) { a = b = key[key.length - 1][1]; q = 0; }
@@ -41,16 +41,16 @@ scene({
     label(tx + 6, ty + 220, '是海水，淡水只占 2.5%', 40, NAVY, .9, 'left', '700');
     // ② 淡水里：冰川、地下水、地表水 —— 柱状图
     const [x2, y2] = PTS[1], data = [['冰川', 68.7], ['地下水', 30.1], ['地表水', 1.2]], bw = 150, gap = 90, bh = 520, ox = x2 - (bw * 3 + gap * 2) / 2, base = y2 + 260;
-    label(x2, y2 - 330, '这 2.5% 的淡水里', 54, NAVY, 1.9, 'center');
-    ctx.strokeStyle = NAVY; ctx.lineWidth = 3 * u; const axp = eOutCubic(inv(2.0, 2.3, t)); if (axp > 0) { ctx.beginPath(); ctx.moveTo((ox - 40) * u, base * u); ctx.lineTo(lerp(ox - 40, ox + bw * 3 + gap * 2 + 40, axp) * u, base * u); ctx.stroke(); }
+    label(x2, y2 - (LAND ? 330 : 400), '这 2.5% 的淡水里', 54, NAVY, LAND ? 1.9 : 1.55, 'center');
+    ctx.strokeStyle = NAVY; ctx.lineWidth = 3 * u; const axp = eOutCubic(inv(LAND ? 2.0 : 1.6, LAND ? 2.3 : 1.9, t)); if (axp > 0) { ctx.beginPath(); ctx.moveTo((ox - 40) * u, base * u); ctx.lineTo(lerp(ox - 40, ox + bw * 3 + gap * 2 + 40, axp) * u, base * u); ctx.stroke(); }
     data.forEach(([name, v], i) => {
-      const t0 = 2.2 + i * .18, g = eOutCubic(inv(t0, t0 + .7, t)), h = bh * v / 70 * g, x = ox + i * (bw + gap);
+      const t0 = (LAND ? 2.2 : 1.75) + i * .18, g = eOutCubic(inv(t0, t0 + .7, t)), h = bh * v / 70 * g, x = ox + i * (bw + gap);
       if (g <= 0) return;
       ctx.fillStyle = i === 0 ? ORG : NAVY; rr(ctx, x * u, (base - h) * u, bw * u, h * u, [12 * u, 12 * u, 0, 0]); ctx.fill();
       ctx.fillStyle = NAVY; ctx.font = `${74 * u}px 'Bebas Neue'`; ctx.textAlign = 'center'; ctx.fillText(roll(v, t0, t0 + .7) + '%', (x + bw / 2) * u, (base - h - 18) * u);
       ctx.font = `700 ${36 * u}px 'Noto Sans SC'`; ctx.fillText(name, (x + bw / 2) * u, (base + 52) * u);
     });
-    sticker(LAND ? ox + bw * 3 + gap * 2 + 120 : x2, LAND ? base - 380 : base + 230, 2.5, () => { ctx.moveTo(-90 * u, 50 * u); ctx.lineTo(-40 * u, -70 * u); ctx.lineTo(10 * u, -30 * u); ctx.lineTo(50 * u, -90 * u); ctx.lineTo(100 * u, 50 * u); ctx.closePath(); }, () => {
+    sticker(LAND ? ox + bw * 3 + gap * 2 + 120 : x2, LAND ? base - 380 : base + 230, LAND ? 2.5 : 2.3, () => { ctx.moveTo(-90 * u, 50 * u); ctx.lineTo(-40 * u, -70 * u); ctx.lineTo(10 * u, -30 * u); ctx.lineTo(50 * u, -90 * u); ctx.lineTo(100 * u, 50 * u); ctx.closePath(); }, () => {
       ctx.fillStyle = '#EAF2F8'; ctx.beginPath(); ctx.moveTo(-90 * u, 50 * u); ctx.lineTo(-40 * u, -70 * u); ctx.lineTo(10 * u, -30 * u); ctx.lineTo(50 * u, -90 * u); ctx.lineTo(100 * u, 50 * u); ctx.closePath(); ctx.fill();
       ctx.fillStyle = PALE; ctx.beginPath(); ctx.moveTo(10 * u, -30 * u); ctx.lineTo(50 * u, -90 * u); ctx.lineTo(100 * u, 50 * u); ctx.lineTo(30 * u, 50 * u); ctx.fill();
       ctx.fillStyle = NAVY; ctx.fillRect(-110 * u, 40 * u, 230 * u, 22 * u);
@@ -58,9 +58,9 @@ scene({
     // ③ 能直接用的：不到 1%
     const [x3, y3] = PTS[2], dx = x3 + (LAND ? -260 : 0), dy = y3 + (LAND ? 0 : -230);
     const drop = () => { ctx.moveTo(0, -170 * u); ctx.bezierCurveTo(60 * u, -80 * u, 130 * u, -10 * u, 130 * u, 60 * u); ctx.arc(0, 60 * u, 130 * u, 0, Math.PI); ctx.bezierCurveTo(-130 * u, -10 * u, -60 * u, -80 * u, 0, -170 * u); };
-    sticker(dx, dy, 3.9, drop, () => { ctx.fillStyle = ORG; ctx.beginPath(); drop(); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(-55 * u, 50 * u, 22 * u, 40 * u, .3, 0, TAU); ctx.fill(); });
+    sticker(dx, dy, LAND ? 3.9 : 3.5, drop, () => { ctx.fillStyle = ORG; ctx.beginPath(); drop(); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(-55 * u, 50 * u, 22 * u, 40 * u, .3, 0, TAU); ctx.fill(); });
     const lx = LAND ? x3 + 20 : x3 - 300, ly = LAND ? y3 - 40 : y3 + 120;
-    leader(dx + (LAND ? 140 : 100), dy + (LAND ? -20 : 120), lx - 10, ly - 70, 4.1);
+    if (LAND) leader(dx + 140, dy - 20, lx - 10, ly - 70, 4.1); else leader(dx - 115, dy + 130, lx + 70, ly - 140, 4.1);
     label(lx, ly - 80, '湖泊和河流里', 48, NAVY, 4.15, 'left', '700');
     label(lx, ly + 70, '能直接用的', 72, NAVY, 4.25);
     const p3 = inv(4.35, 4.55, t); if (p3 > 0) { ctx.globalAlpha = p3; ctx.fillStyle = ORG; ctx.font = `900 ${100 * u}px 'Noto Sans SC'`; ctx.textAlign = 'left'; ctx.fillText('不到总量 1%', lx * u, (ly + 200) * u); ctx.globalAlpha = 1; }

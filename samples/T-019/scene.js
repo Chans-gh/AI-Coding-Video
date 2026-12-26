@@ -29,7 +29,7 @@ scene({
     ctx.fillText('每 100 克可食部分 · USDA FoodData Central', tx, (LAND ? 128 : 196) * u);
     // 每行出现的时刻：1.4 秒起，每 1.2 秒一行
     const T0 = 1.4, STEP = 1.2, cur = Math.floor((t - T0) / STEP);
-    const rowH = (LAND ? 48 : 112) * u, listY = top + ph + (LAND ? 50 : 120) * u;
+    const rowH = (LAND ? 48 : 128) * u, listY = top + ph + (LAND ? 50 : 120) * u;
     for (let c = 0; c < 3; c++) {
       const x = pad + c * (cw + gap), a = eOutCubic(inv(.1 + c * .15, .8 + c * .15, t));
       ctx.save(); ctx.globalAlpha = a; ctx.translate(0, (1 - a) * 40 * u);
@@ -55,12 +55,12 @@ scene({
           ctx.font = `${on ? 700 : 400} ${(LAND ? 24 : 26) * u}px 'Noto Sans SC'`; ctx.fillStyle = on ? INK : SUB; ctx.textAlign = 'left';
           if (LAND) ctx.fillText(m.name, x, y + 8 * u);
         }
-        const by = LAND ? y - 12 * u : y + 6 * u, bh = (LAND ? 22 : 18) * u;
+        const by = LAND ? y - 12 * u : y + 6 * u, bh = (LAND ? 22 : 24) * u;
         ctx.fillStyle = 'rgba(42,36,32,.07)'; rr(ctx, bx, by, bw, bh, bh / 2); ctx.fill();
         ctx.fillStyle = c === win ? COL[c] : rgba(hex2rgb(COL[c]), .35); rr(ctx, bx, by, Math.max(bh, w), bh, bh / 2); ctx.fill();
         if (c === win && on) { ctx.strokeStyle = COL[c]; ctx.lineWidth = 3 * u; rr(ctx, bx - 5 * u, by - 5 * u, bw + 10 * u, bh + 10 * u, bh); ctx.stroke(); }
         const val = m.v[c] * p, txt = (m.v[c] >= 10 ? Math.round(val) : val.toFixed(1)) + (LAND ? ' ' + m.unit : '');
-        ctx.font = `400 ${(LAND ? 30 : 34) * u}px 'Bebas Neue'`; ctx.fillStyle = c === win ? INK : SUB;
+        ctx.font = `400 ${(LAND ? 30 : 42) * u}px 'Bebas Neue'`; ctx.fillStyle = c === win ? INK : SUB;
         if (LAND) { ctx.textAlign = 'right'; ctx.fillText(txt, x + cw, y + 10 * u); }
         else { ctx.textAlign = 'left'; ctx.fillText(txt, bx, by - 8 * u); }
         ctx.globalAlpha = 1;
@@ -70,8 +70,8 @@ scene({
       M.forEach((m, i) => {
         const t1 = T0 + i * STEP; if (t < t1) return;
         const y = listY + i * rowH;
-        ctx.globalAlpha = inv(t1, t1 + .3, t); ctx.font = `700 ${22 * u}px 'Noto Sans SC'`; ctx.fillStyle = i === cur ? INK : SUB;
-        ctx.textAlign = 'center'; ctx.font = `700 ${26 * u}px 'Noto Sans SC'`; ctx.fillText(`${m.name}（${m.unit}）`, W / 2, y - 52 * u);
+        ctx.globalAlpha = inv(t1, t1 + .3, t); ctx.fillStyle = i === cur ? INK : SUB;
+        ctx.textAlign = 'center'; ctx.font = `700 ${30 * u}px 'Noto Sans SC'`; ctx.fillText(`${m.name}（${m.unit}）`, W / 2, y - 52 * u);
         ctx.globalAlpha = 1;
       });
     }

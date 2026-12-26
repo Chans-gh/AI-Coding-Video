@@ -109,18 +109,19 @@ scene({
     a = smooth(12.4, 12.8, t);
     if (a > 0) {
       ctx.globalAlpha = a;
-      const ox = LAND ? W * .12 : W * .08, oy = LAND ? H * .2 : H * .3, ow = LAND ? W * .76 : W * .84;
-      ctx.fillStyle = 'rgba(255,255,255,.94)'; rr(ctx, ox, oy, ow, LAND ? H * .6 : H * .42, 20 * u); ctx.fill();
-      ctx.fillStyle = '#e8590c'; ctx.fillRect(ox, oy, 10 * u, LAND ? H * .6 : H * .42);
+      const ox = LAND ? W * .12 : W * .08, oy = LAND ? H * .2 : H * .32, ow = LAND ? W * .76 : W * .84, oh = LAND ? H * .6 : 660 * u, gap = LAND ? 80 : 104;
+      ctx.fillStyle = 'rgba(255,255,255,.94)'; rr(ctx, ox, oy, ow, oh, 20 * u); ctx.fill();
+      ctx.fillStyle = '#e8590c'; ctx.fillRect(ox, oy, 10 * u, oh);
       ctx.font = `900 ${48 * u}px 'Noto Sans SC'`; ctx.fillStyle = '#222'; ctx.fillText('三条要点', ox + 50 * u, oy + 90 * u);
       ['管一个系统的一生：设计、实现、运行到退役', '设计往下分解，实现往上集成，管理贯穿全程', '它首先是一种有逻辑的思考方式'].forEach((l, i) => {
         const b = eOutCubic(inv(12.6 + i * .2, 12.9 + i * .2, t)); ctx.globalAlpha = a * b;
-        ctx.font = `700 ${(LAND ? 34 : 34) * u}px 'Noto Sans SC'`; ctx.fillStyle = '#e8590c'; ctx.fillText(`0${i + 1}`, ox + 50 * u, oy + (170 + i * 80) * u);
-        ctx.fillStyle = '#333'; ctx.font = `400 ${(LAND ? 32 : 30) * u}px 'Noto Sans SC'`;
-        wrapCJK(ctx, l, ow - 190 * u).forEach((s2, j) => ctx.fillText(s2, ox + 120 * u, oy + (170 + i * 80) * u + j * 40 * u));
+        ctx.font = `700 ${(LAND ? 34 : 34) * u}px 'Noto Sans SC'`; ctx.fillStyle = '#e8590c'; ctx.fillText(`0${i + 1}`, ox + 50 * u, oy + (LAND ? 170 : 200) * u + i * gap * u);
+        ctx.fillStyle = '#333'; ctx.font = `400 ${(LAND ? 32 : 34) * u}px 'Noto Sans SC'`;
+        wrapCJK(ctx, l, ow - 190 * u).forEach((s2, j) => ctx.fillText(s2, ox + 120 * u, oy + (LAND ? 170 : 200) * u + i * gap * u + j * 40 * u));
       });
       ctx.globalAlpha = a; ctx.font = `400 ${20 * u}px 'Noto Sans SC'`; ctx.fillStyle = '#888';
-      ctx.fillText('出处：NASA Systems Engineering Handbook Rev 2（NASA/SP-2016-6105）第 2 章；译文和要点为本仓库所写', ox + 50 * u, oy + (LAND ? H * .6 - 40 * u : H * .42 - 40 * u));
+      const src = LAND ? ['出处：NASA Systems Engineering Handbook Rev 2（NASA/SP-2016-6105）第 2 章；译文和要点为本仓库所写'] : ['出处：NASA Systems Engineering Handbook Rev 2', '（NASA/SP-2016-6105）第 2 章；译文和要点为本仓库所写'];
+      src.forEach((l, i) => ctx.fillText(l, ox + 50 * u, oy + oh - 40 * u - (src.length - 1 - i) * 32 * u));
     }
     ctx.restore();
     ctx.save(); ctx.font = `400 ${16 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(60,50,40,.65)'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';

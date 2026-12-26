@@ -39,11 +39,11 @@ scene({
     // J1 连接器
     ctx.strokeStyle = '#F2F2EA'; ctx.lineWidth = 3; ctx.strokeRect(70, 380, 100, 250);
     for (let k = 0; k < 6; k++) { if (k) via(140, 410 + k * 36, 14); else pad(140, 410, 26, 26); }
-    silk('J1', 120, 360, 26); silk('PWR IN', 120, 660, 22);
+    silk('J1', 120, 360, 26); silk('PWR IN', 120, LAND ? 660 : 684, 22);
     // 主控芯片
     for (let k = 0; k < 10; k++) { pad(700 - 8, 420 + k * 18, 22, 8); pad(908, 420 + k * 18, 22, 8); pad(720 + k * 18 - 10 + 10, 392, 8, 22); pad(720 + k * 18, 608, 8, 22); }
     ctx.fillStyle = '#16171A'; rr(ctx, 708, 408, 184, 184, 8); ctx.fill(); ctx.fillStyle = '#2A2C30'; ctx.beginPath(); ctx.arc(728, 428, 7, 0, TAU); ctx.fill();
-    silk('U1', 800, 640, 24); silk('MCU', 800, 488, 34); silk('AICV-32', 800, 528, 16);
+    silk('U1', 800, 640, 24); if (LAND) { silk('MCU', 800, 488, 34); silk('AICV-32', 800, 528, 16); } else { silk('MCU', 786, 500, 34); silk('AICV-32', 822, 500, 16); }   // 竖屏字转正了，上下错开要改 x
     // 晶振、电容
     ctx.fillStyle = '#C9CCD1'; rr(ctx, 760, 200, 80, 40, 18); ctx.fill(); pad(745, 220, 18, 24); pad(855, 220, 18, 24); silk('Y1', 800, 180, 20);
     [[640, 330], [960, 680], [640, 690], [960, 320]].forEach(([x, y], k) => { pad(x - 18, y, 16, 22); pad(x + 18, y, 16, 22); ctx.fillStyle = '#B88A4A'; ctx.fillRect(x - 10, y - 10, 20, 20); silk('C' + (k + 1), x, y - 30, 18); });

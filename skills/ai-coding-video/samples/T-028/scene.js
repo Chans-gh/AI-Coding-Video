@@ -49,7 +49,7 @@ scene({
     };
 
     // 绘制视频画面区域（竖屏顶部预留 1080×1520 清晰区，横屏全出血）
-    const mediaBox = LAND ? [0, 0, W, H] : [0, 140 * u, W, H * 0.64];
+    const mediaBox = LAND ? [0, 0, W, H] : [0, 140 * u, W, H * 0.745];
     const [mx, my, mw, mh] = mediaBox;
     let srcTagText = '来源 NPS 种群普查 · 1902–2024';
     let creditTagText = '视频 kennejima · CC BY 2.0';
@@ -97,7 +97,7 @@ scene({
 
       // 自上而下压暗，只留底部 0.4% 亮条展示锐减冲击！
       const sweepY = lerp(photoBox[1], photoBox[1] + photoBox[3] * 0.96, eOutCubic(inv(0.1, 1.35, dt)));
-      ctx.fillStyle = 'rgba(10,12,16,0.78)';
+      ctx.fillStyle = LAND ? 'rgba(10,12,16,0.78)' : 'rgba(10,12,16,0.6)';
       ctx.fillRect(photoBox[0], photoBox[1], photoBox[2], sweepY - photoBox[1]);
       ctx.fillStyle = YEL;
       ctx.fillRect(photoBox[0], sweepY, photoBox[2], 5 * u);
@@ -110,13 +110,18 @@ scene({
       drawLedgerBg(...card);
       ctx.save();
       const [cx, cy, cw, ch] = card;
-      ctx.fillStyle = RED; ctx.font = `900 ${96 * u}px 'JetBrains Mono'`;
+      ctx.fillStyle = RED; ctx.font = `900 ${(LAND ? 96 : 168) * u}px 'JetBrains Mono'`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillText('0.4%', cx + 104 * u, cy + 48 * u);
-      ctx.fillStyle = IVORY; ctx.font = `900 ${42 * u}px 'Noto Sans SC'`;
-      ctx.fillText('仅存种群不足百分之一', cx + 104 * u, cy + 168 * u);
-      ctx.fillStyle = GREY; ctx.font = `700 ${24 * u}px 'JetBrains Mono'`;
-      ctx.fillText('HISTORICAL COLLAPSE · NPS', cx + 104 * u, cy + 232 * u);
+      ctx.fillText('0.4%', cx + 104 * u, cy + (LAND ? 48 : 60) * u);
+      ctx.fillStyle = IVORY; ctx.font = `900 ${(LAND ? 42 : 66) * u}px 'Noto Sans SC'`;
+      ctx.fillText('仅存种群不足百分之一', cx + 104 * u, cy + (LAND ? 168 : 262) * u);
+      ctx.fillStyle = GREY; ctx.font = `700 ${(LAND ? 24 : 34) * u}px 'JetBrains Mono'`;
+      ctx.fillText('HISTORICAL COLLAPSE · NPS', cx + 104 * u, cy + (LAND ? 232 : 362) * u);
+      if (!LAND) {                                              // 竖屏：一根按比例画的长条，从满格退到只剩 0.4%
+        const bw = cw - 160 * u, by = cy + 446 * u, k = lerp(1, .004, eInOutCubic(inv(.6, 1.9, dt)));
+        ctx.fillStyle = 'rgba(247,245,239,.12)'; ctx.fillRect(cx + 104 * u, by, bw, 64 * u);
+        ctx.fillStyle = YEL; ctx.fillRect(cx + 104 * u, by, bw * k, 64 * u);
+      }
       ctx.restore();
     }
     // =========================================================================
@@ -219,10 +224,10 @@ scene({
         ctx.fillText('连续种群恢复：23 → 5,400+ 头野牛', rx + 12 * u, ry + 84 * u);
 
         // 公园边界简形蒙版渐扩切出实拍野牛录像
-        const maskR = lerp(80 * u, LONG * 0.9, eInCubic(inv(1.1, 2.2, dt)));
+        const maskR = lerp((LAND ? 80 : 330) * u, LONG * 0.9, eInCubic(inv(1.1, 2.2, dt)));
         ctx.save();
         ctx.beginPath();
-        ctx.arc(LAND ? W * 0.72 : W * 0.5, LAND ? H * 0.56 : H * 0.66, maskR, 0, TAU);
+        ctx.arc(LAND ? W * 0.72 : W * 0.5, LAND ? H * 0.56 : H * 0.57, maskR, 0, TAU);
         ctx.clip();
         drawCover(ctx, el, mx, my, mw, mh, { zoom: 1.04 });
         ctx.restore();

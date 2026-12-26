@@ -398,8 +398,8 @@ scene({
       ctx.fillStyle = 'rgba(29,29,27,0.22)';
       ctx.fillRect(dx + pad, dy + pad * 0.75 + 30 * u, dw - pad * 2, 2 * u);
 
-      const bodySize = (LAND ? 26 : 27) * u;
-      const lineGap = (LAND ? 52 : 66) * u;
+      const bodySize = (LAND ? 26 : 42) * u;
+      const lineGap = (LAND ? 52 : 100) * u;
       ctx.font = `500 ${bodySize}px 'Noto Serif SC'`;
       ctx.fillStyle = INK;
       const docLines = LAND ? [
@@ -409,15 +409,15 @@ scene({
         { text: '4. 2026-08-12 实船过闸试验核验：稳定运行。', hl: true, t0: 0.85, t1: 1.50 },
         { text: '5. 较经广州港出海缩短内河航程 560+ km，于 2026-09 通航。', hl: false },
       ] : [
-        { text: '1. Ⅰ级航道全长 134.2 km，通航 5000 吨级船舶，总落差 65 m。', hl: false },
-        { text: '2. 马道最大水头 29.6 m，配三级省水池节水率 >60%。', hl: true, t0: 0.15, t1: 0.85 },
-        { text: '3. 2026-08-12 实船过闸试验完成，较经广州港缩短 560+ km。', hl: true, t0: 0.85, t1: 1.50 },
+        { text: '1. Ⅰ级航道全长 134.2 km，\n通航 5000 吨级船舶，总落差 65 m。', hl: false },
+        { text: '2. 马道最大水头 29.6 m，\n配三级省水池节水率 >60%。', hl: true, t0: 0.15, t1: 0.85 },
+        { text: '3. 2026-08-12 实船过闸试验完成，\n较经广州港缩短 560+ km。', hl: true, t0: 0.85, t1: 1.50 },
       ];
 
       let syncOrigin = null;
       let curY = dy + pad * 0.75 + 48 * u;
       docLines.forEach(item => {
-        const wrapped = wrapCJK(ctx, item.text, dw - pad * 2);
+        const wrapped = item.text.split('\n').flatMap(x => wrapCJK(ctx, x, dw - pad * 2));
         const startY = curY;
         wrapped.forEach((wl, wi) => {
           const ly = curY;
@@ -556,7 +556,11 @@ scene({
         const sy = topY + evH;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
-        ctx.lineTo(lerp(sx, hubX, linkP), lerp(sy, hubY, linkP));
+        if (LAND) ctx.lineTo(lerp(sx, hubX, linkP), lerp(sy, hubY, linkP));
+        else {                                                // 竖屏先在图下横着汇到中间再往下，绕开总览标题
+          const busY = sy + 13 * u, a = inv(0, .2, linkP), b = inv(.2, .8, linkP), c = inv(.8, 1, linkP);
+          ctx.lineTo(sx, lerp(sy, busY, a)); if (b > 0) ctx.lineTo(lerp(sx, hubX, b), busY); if (c > 0) ctx.lineTo(hubX, lerp(busY, hubY, c));
+        }
         ctx.stroke();
       });
       ctx.restore();

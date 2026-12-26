@@ -94,7 +94,8 @@ scene({
     const up = eOutBack(smooth(1.5, 1.9, t), 1.6);
     const walk = smooth(1.9, 2.9, t), jump = clamp((t - 3.5) / .8);
     let x = lerp(-1.2, .9, walk), y = .19, z = .55;
-    if (jump > 0) { const j = eInOutCubic(jump); x = lerp(.9, 3.9, j); z = lerp(.55, 1.5, j); y = lerp(.19, .0, j) + Math.sin(jump * Math.PI) * 1.4; }
+    if (jump > 0) { const j = eInOutCubic(jump); x = lerp(.9, LAND ? 3.9 : 1.5, j); z = lerp(.55, LAND ? 1.5 : 2.75, j);   // 竖屏跳到书前面的桌上，不往右出画
+      y = lerp(.19, .0, j) + Math.sin(jump * Math.PI) * 1.4; }
     const land = smooth(4.3, 4.45, t) * (1 - smooth(4.45, 4.7, t));
     hero.position.set(x, y, z); hero.visible = t > 1.45;
     body.rotation.x = -Math.PI / 2 * (1 - up);
@@ -102,11 +103,11 @@ scene({
     const turn = eInOutCubic(smooth(2.9, 3.5, t));
     hero.rotation.y = TAU * turn + (walk > 0 && walk < 1 ? Math.sin(t * 22) * .06 : 0);
     hero.rotation.z = walk > 0 && walk < 1 ? Math.sin(t * 22) * .05 : jump > 0 && jump < 1 ? -.3 * Math.sin(jump * Math.PI) : 0;
-    // 镜头：微距低角度，慢慢推近、跟着跳出来的小人偏右
+    // 镜头：微距低角度，慢慢推近、跟着跳出来的小人偏右；竖屏退远、抬高，整本书左右都留在画内
     const k = smooth(3.3, 4.8, t);
-    const dist = (LAND ? 9.4 : 12.5) - t * .5, ang = -.35 + t * .06 + k * .25;
-    D.camera.position.set(Math.sin(ang) * dist + k * 1.2, (LAND ? 3.6 : 4.6) - t * .12, Math.cos(ang) * dist);
-    D.camera.lookAt(lerp(0, 1.8, k), .9 - k * .3, -.2 + k * .5);
+    const dist = LAND ? 9.4 - t * .5 : 15.8 - t * .12, ang = -.35 + t * .06 + k * .25;
+    D.camera.position.set(Math.sin(ang) * dist + k * (LAND ? 1.2 : .3), LAND ? 3.6 - t * .12 : 9.5 - t * .15, Math.cos(ang) * dist);
+    D.camera.lookAt(lerp(0, LAND ? 1.8 : .15, k), .9 - k * .3, -.2 + k * .5);
     D.render();
     ctx.drawImage(D.canvas, 0, 0, W, H);
     // 浅景深：模糊图按上下两条渐变叠回去，中间清楚

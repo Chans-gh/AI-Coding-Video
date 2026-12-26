@@ -7,7 +7,7 @@ scene({
   text: '长夜月日全球上映',
   init() { const R = mulberry32(121), dust = []; for (let i = 0; i < 160; i++) dust.push([R(), R(), R(), R()]); return { dust }; },
   draw(ctx, t, s, f) {
-    const u = SHORT / 1080, bandH = LAND ? W / 2.6 : W * .85, top = (H - bandH) / 2, cx = W / 2, cy = H / 2;
+    const u = SHORT / 1080, bandH = LAND ? W / 2.6 : H * .74, top = (H - bandH) / 2, cx = W / 2, cy = H / 2;
     const AMB = '232,170,90', BRZ = '#A9773F';
     // 底：暖棕近黑 + 尘粒
     const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, LONG * .6); bg.addColorStop(0, '#2A1A10'); bg.addColorStop(1, '#070504');
@@ -40,7 +40,7 @@ scene({
       ctx.fillStyle='#ffecae94';ctx.fillRect(-1150,-127,2300,3);
     }else if(t>=2.48&&t<3.62){
       const p=inv(2.48,3.62,t);
-      ctx.scale(1+.32*p,1+.32*p);ctx.rotate(-.16+.23*p);
+      ctx.scale((LAND?1:.68)*(1+.32*p),(LAND?1:.68)*(1+.32*p));ctx.rotate(-.16+.23*p);
       ctx.lineWidth=4;
       for(const r of [235,247,315,325,382,404]){
         ctx.strokeStyle=r%2?'#d09254':'#57351f';
@@ -56,7 +56,7 @@ scene({
       ctx.rotate(TAU*p);ctx.fillStyle='#ffdc93';
       ctx.fill(new Path2D('M0 -230L18 -288H-18Z'));radial(0,-280,103,'#ffb361c0');
     }else if(t>=3.62&&t<4.57){
-      const u=inv(3.62,4.57,t), gap=39+395*u*u;
+      const u=inv(3.62,4.57,t), gap=39+(LAND?395:190)*u*u;
       const glow=ctx.createRadialGradient(0,0,19,0,0,620);
       glow.addColorStop(0,'#fff9de');glow.addColorStop(.43,'#ffb354');glow.addColorStop(1,'#431d0a');
       ctx.fillStyle=glow;ctx.fillRect(-gap,-410,gap*2,620);

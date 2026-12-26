@@ -46,16 +46,20 @@ scene({
     ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     const bs = LAND ? 330 * u : 300 * u;
     ctx.font = `900 ${bs}px 'Noto Sans SC'`;
-    ctx.fillText('网格', X(L.big[0]) - bs * .04, by + (1 - k(B(2), .25)) * bs);
+    ctx.fillText('网格', X(L.big[0]) - bs * .04, by - bs * .1 + (1 - k(B(2), .25)) * bs);
     ctx.restore();
     // 第 5 拍：大字下压一道红色细栏
     const ul = k(B(5));
     ctx.fillStyle = RED; ctx.fillRect(X(L.big[0]), by + 18 * u, CW(LAND ? 6 : 6) * ul, 10 * u);
     // 竖排英文
     ctx.save(); ctx.translate(X(L.vert[0]) + CW(1) * .78, Y(L.vert[1]));
-    ctx.rotate(Math.PI / 2); ctx.fillStyle = INK; ctx.font = `700 ${Math.round(CW(1) * .78)}px 'Noto Sans SC'`;
+    // 字号：先按栏宽，放不下就缩到整句正好落在上下格线之间
+    ctx.rotate(Math.PI / 2); ctx.fillStyle = INK;
+    const en = 'GRID / ORDER / SYSTEM', full = Y(rows - 1) + RH(1) - Y(L.vert[1]);
+    ctx.font = "700 100px 'Noto Sans SC'";
+    ctx.font = `700 ${Math.floor(Math.min(CW(1) * .78, full / ctx.measureText(en).width * 100))}px 'Noto Sans SC'`;
     ctx.beginPath(); ctx.rect(0, -CW(1), H, CW(1) * 1.3); ctx.clip();
-    ctx.fillText('GRID / ORDER / SYSTEM', (1 - k(B(3), .3)) * -H * .6, 0);
+    ctx.fillText(en, (1 - k(B(3), .3)) * -H * 1.05, 0);
     ctx.restore();
     // 小字栏：三行规则，逐拍落位
     const rules = [['01', '栏距', '只取格线'], ['02', '字体', '只用一种'], ['03', '颜色', '黑白加红']];

@@ -76,8 +76,8 @@ def make(ar):
         st_top = pad + (98 if not portrait else 118) * sc
         if portrait:
             sw = W - pad * 2
-            sh = 112 * sc
-            sgap = 16 * sc
+            sh = 176 * sc
+            sgap = 24 * sc
         else:
             sgap = 22 * sc
             sw = (W - pad * 2 - sgap * 2) / 3.0
@@ -90,8 +90,8 @@ def make(ar):
             canvas.drawRRect(rrect, skia.Paint(Color=skia.Color(15, 23, 42, 215), AntiAlias=True))
             canvas.drawRRect(rrect, skia.Paint(Color=skia.Color(148, 163, 184, 55), Style=skia.Paint.kStroke_Style, StrokeWidth=1.4 * sc, AntiAlias=True))
             if portrait:
-                canvas.drawString(num_s, sx + 26 * sc, sy + 72 * sc, f_big, paint_c)
-                canvas.drawString(lbl_s, sx + sw - 165 * sc, sy + 64 * sc, f_lbl, p_ink)
+                canvas.drawString(num_s, sx + 26 * sc, sy + 112 * sc, f_big.makeWithSize(f_big.getSize() * 1.45), paint_c)
+                canvas.drawString(lbl_s, sx + sw - 190 * sc, sy + 97 * sc, f_lbl.makeWithSize(f_lbl.getSize() * 1.25), p_ink)
             else:
                 canvas.drawString(num_s, sx + 24 * sc, sy + 78 * sc, f_big, paint_c)
                 canvas.drawString(lbl_s, sx + 24 * sc, sy + 118 * sc, f_lbl, p_muted)
@@ -116,7 +116,7 @@ def make(ar):
             for d_i in range(7):
                 lv = int(heat[w_i, d_i])
                 cx = gx0 + w_i * cell_span
-                cy = gy0 + d_i * (cell + 6 * sc)
+                cy = gy0 + d_i * (cell + (6 if not portrait else 13) * sc)
                 cr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx, cy, cell, cell), 4 * sc, 4 * sc)
                 canvas.drawRRect(cr, skia.Paint(Color=palette[lv], AntiAlias=True))
 

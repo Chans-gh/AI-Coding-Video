@@ -86,7 +86,7 @@ scene({
     }
     // 字幕
     const c = cueAt(s.A, t);
-    if (c && t < end) caption(ctx, c.text, { size: (LAND ? 38 : 44) * u, color: INK, bg: 'rgba(255,255,255,.85)', y: H - (LAND ? 40 : 150) * u, maxW: W * .8 });
+    if (c && t < end) caption(ctx, c.text, { size: (LAND ? 38 : 44) * u, color: INK, bg: 'rgba(255,255,255,.85)', y: H - (LAND ? 40 : 64) * u, maxW: W * .8 });
     ctx.save(); ctx.font = `400 ${16 * u}px 'Noto Sans SC'`; ctx.fillStyle = 'rgba(90,60,30,.65)'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
     ctx.fillText(credits(s.A), W - 24 * u, H - 14 * u); ctx.restore();
   },

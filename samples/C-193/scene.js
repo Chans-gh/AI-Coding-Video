@@ -52,7 +52,8 @@ scene({
       const ex = (LAND ? WU * .08 : WU * .05) + (LAND ? WU * .25 : WU * .22) * inv(.15, 1.3, t), walking = t > .15 && t < 1.3;
       const ebob = walking ? -Math.abs(Math.sin(t * Math.PI * 5)) * 16 : 0;
       const fall = t > CUT2 + .25 ? eInCubic(inv(CUT2 + .25, CUT2 + .55, t)) : 0, bounce = t > CUT2 + .55 ? Math.exp(-(t - CUT2 - .55) * 10) * Math.sin((t - CUT2 - .55) * 40) * .05 : 0;
-      ctx.save(); ctx.translate(ex, FY + ebob); ctx.rotate(-fall * Math.PI / 2 + bounce + (walking ? Math.sin(t * Math.PI * 5) * .04 : 0)); const k = LAND ? 1.55 : 1.9; ctx.scale(k, k);
+      // 竖屏左边不够躺：往右倒、同时往左挪一点，头和脚都在画内
+      ctx.save(); ctx.translate(ex - (LAND ? 0 : 110 * fall), FY + ebob); ctx.rotate((LAND ? -1 : 1) * (fall * Math.PI / 2 - bounce) + (walking ? Math.sin(t * Math.PI * 5) * .04 : 0)); const k = LAND ? 1.55 : 1.9; ctx.scale(k, k);
       employee(piece, circ, rect, mouth, 0, t, false);
       ctx.restore();
       // ---- 老板：站在窗边，说话；切回来后转身颠着走掉 ----

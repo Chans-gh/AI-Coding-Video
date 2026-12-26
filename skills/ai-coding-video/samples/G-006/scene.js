@@ -27,10 +27,14 @@ scene({
     // 歌词：每层一句，字随推进逐个亮起
     const li = Math.min(3, Math.floor(clamp((t - T0 + .3) / LAYER, 0, 3.99)));
     const line = LYRICS[li], p = clamp((t - T0 + .3 - li * LAYER) / (LAYER * .7), 0, 1);
-    ctx.save(); ctx.font = `700 ${(LAND ? 64 : 76) * u}px 'Noto Serif SC'`; ctx.textBaseline = 'middle';
-    const cw = (LAND ? 74 : 88) * u, x0 = W / 2 - cw * (line.length - 1) / 2, y = H - (LAND ? 130 : 300) * u;
+    if (!LAND) {                                             // 竖屏：歌词放到画面最下面、避开小船，底下垫一层柔和的暗
+      const g = ctx.createLinearGradient(0, H - 330 * u, 0, H); g.addColorStop(0, 'rgba(6,10,28,0)'); g.addColorStop(.55, 'rgba(6,10,28,.6)'); g.addColorStop(1, 'rgba(6,10,28,.78)');
+      ctx.fillStyle = g; ctx.fillRect(0, H - 330 * u, W, 330 * u);
+    }
+    ctx.save(); ctx.font = `700 ${(LAND ? 64 : 84) * u}px 'Noto Serif SC'`; ctx.textBaseline = 'middle';
+    const cw = (LAND ? 74 : 98) * u, x0 = W / 2 - cw * (line.length - 1) / 2, y = H - (LAND ? 130 : 118) * u;
     [...line].forEach((ch, i) => {
-      const k = clamp(p * line.length - i, 0, 1), a = .25 + .75 * k;
+      const k = clamp(p * line.length - i, 0, 1), dim = LAND ? .25 : .5, a = dim + (1 - dim) * k;
       ctx.textAlign = 'center'; ctx.shadowColor = `rgba(255,230,170,${.8 * k})`; ctx.shadowBlur = 24 * u * k;
       ctx.fillStyle = `rgba(255,248,232,${a})`; ctx.fillText(ch, x0 + i * cw, y - 10 * u * eOutBack(k) + 10 * u);
     });
@@ -49,8 +53,10 @@ function level(ctx, s, i, f, k, tx, ty, depth) {
   const K = Math.min(W, H) / 2 * .92 / (R * sc0);         // 放大 K 倍时洞口正好是下一张整屏视图的内切圆（圆在下一张的画框里，看不到画框边）
   const z = Math.pow(K, f), g = (z - 1) / (K - 1);
   const sx0 = ox0 + hx * sc0, sy0 = oy0 + hy * sc0;        // 起始时洞口在屏幕上的位置
-  const hcx = W / 2 + (sx0 - W / 2) * (1 - g), hcy = H / 2 + (sy0 - H / 2) * (1 - g);   // 推进中洞口慢慢移到屏幕中心
+  let hcx = W / 2 + (sx0 - W / 2) * (1 - g), hcy = H / 2 + (sy0 - H / 2) * (1 - g);   // 推进中洞口慢慢移到屏幕中心
   const sc = sc0 * z;
+  // 移向中心时不许图边露进画面（否则会露出一条黑边）
+  hcx = clamp(hcx, W - (iw - hx) * sc, hx * sc); hcy = clamp(hcy, H - (ih - hy) * sc, hy * sc);
   ctx.drawImage(img, k * (hcx - hx * sc) + tx, k * (hcy - hy * sc) + ty, k * iw * sc, k * ih * sc);
   if (i + 1 >= s.imgs.length || depth > 1) return;
   const rad = R * sc * k;

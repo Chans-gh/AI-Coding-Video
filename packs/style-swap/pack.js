@@ -526,9 +526,9 @@ const SW = (() => {
     ctx.globalAlpha = pop(t - .9, .3); ctx.font = F(K, 400, 22, K.mono); ctx.fillStyle = K.muted; ctx.textAlign = 'left';
     ctx.fillText(`颜色越深用时越长 · 最长 ${max.toFixed(0)} 秒`, A[0] + lw, y0 + th + rowsN * chh + 30 * u); ctx.restore();
   }
-  // 仪表盘：素材合计用掉 10 MB 上限的多少；o：{ kicker, title, limit, label }
+  // 仪表盘：素材合计用掉 20 MB 上限的多少；o：{ kicker, title, limit, label }
   function gauge(ctx, K, t, o) {
-    const u = K.u, A = area(K), y0 = header(ctx, K, t, o, A), S = stats(K), mb = S.kb / 1024, lim = o.limit || 10, p = eInOutCubic(clamp((t - .2) / .9)) * mb / lim;
+    const u = K.u, A = area(K), y0 = header(ctx, K, t, o, A), S = stats(K), mb = S.kb / 1024, lim = o.limit || 20, p = eInOutCubic(clamp((t - .2) / .9)) * mb / lim;
     const R = Math.min(A[2] * (LAND ? .26 : .42), (A[1] + A[3] - y0) * .7), cx = W / 2, cy = y0 + R + 10 * u;
     ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 28 * u; ctx.strokeStyle = K.faint; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, TAU); ctx.stroke();
     ctx.strokeStyle = K.hot; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, Math.PI + Math.PI * p); ctx.stroke();

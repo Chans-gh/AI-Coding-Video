@@ -51,7 +51,7 @@ scene({
     const tp = eOutCubic(inv(.1, .7, t)) * (1 - inv(s.h1 - .4, s.h1, t));
     if (tp > 0) {
       ctx.globalAlpha = tp;
-      const bx = LAND ? 70 * u : W / 2, by = LAND ? 120 * u : IY + IH * .2;
+      const bx = LAND ? 70 * u : W / 2, by = LAND ? 120 * u : 130 * u;      // 竖屏放在底图上方的空处，不压安全出口牌
       ctx.textAlign = LAND ? 'left' : 'center'; ctx.fillStyle = INK;
       ctx.font = `400 ${(LAND ? 30 : 34) * u}px 'Bebas Neue'`; ctx.fillText('SAFETY DRILL · 03', bx, by - 70 * u);
       ctx.font = `900 ${(LAND ? 72 : 80) * u}px 'Noto Sans SC'`; ctx.fillText('找一找：两处隐患', bx, by + 10 * u);

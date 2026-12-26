@@ -56,8 +56,13 @@ scene({
     ctx.fillStyle = '#B5554A'; ctx.beginPath(); ctx.moveTo(...F(88, 52)); ctx.quadraticCurveTo(...F(80, 60), ...F(88, 66)); ctx.quadraticCurveTo(...F(96, 60), ...F(88, 52)); ctx.fill();
     // 衣领：S 形褶
     for (let i = 0; i < 5; i++) band(bez(F(-130 + i * 40, 300), F(-100 + i * 40, 330), F(-150 + i * 40, 360), F(-110 + i * 45, 420)), swell(3, 9), OL);
-    ctx.fillStyle = GRN2; ctx.beginPath(); ctx.moveTo(...F(-200, 330)); ctx.bezierCurveTo(...F(-60, 280), ...F(20, 300), ...F(90, 340)); ctx.lineTo(...F(140, 520)); ctx.lineTo(...F(-260, 520)); ctx.fill();
-    for (let i = 0; i < 6; i++) band(bez(F(-180 + i * 50, 340 - i * 3), F(-150 + i * 50, 390), F(-200 + i * 52, 440), F(-170 + i * 55, 520)), swell(2, 8), OL);
+    ctx.fillStyle = GRN2; ctx.beginPath(); ctx.moveTo(...F(-200, 330)); ctx.bezierCurveTo(...F(-60, 280), ...F(20, 300), ...F(90, 340)); 
+    // 竖屏衣裙一直铺到画框底边，下缘不悬空
+    if (LAND) { ctx.lineTo(...F(140, 520)); ctx.lineTo(...F(-260, 520)); }
+    else { ctx.bezierCurveTo(...F(150, 540), ...F(190, 680), ...F(330, 860)); ctx.lineTo(...F(-400, 860)); ctx.bezierCurveTo(...F(-300, 700), ...F(-270, 540), ...F(-200, 330)); ctx.save(); ctx.clip(new Path2D(`M${frame.map(p => p.join(' ')).join('L')}Z`)); }
+    ctx.fill();
+    for (let i = 0; i < 6; i++) band(bez(F(-180 + i * 50, 340 - i * 3), F(-150 + i * 50, 390), F(-200 + i * 52, 440), LAND ? F(-170 + i * 55, 520) : F(-330 + i * 118, 860)), swell(2, LAND ? 8 : 10), OL);
+    if (!LAND) ctx.restore();
     // 后脑的发团：盖住头的后半边，边缘一缕缕卷
     ctx.fillStyle = '#B9822E'; ctx.beginPath(); ctx.moveTo(...F(-60, -235)); ctx.bezierCurveTo(...F(-230, -200), ...F(-250, 40), ...F(-170, 240)); ctx.bezierCurveTo(...F(-140, 300), ...F(-90, 280), ...F(-100, 200)); ctx.bezierCurveTo(...F(-60, 60), ...F(-40, -60), ...F(-20, -150)); ctx.closePath(); ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = 4 * u; ctx.stroke();
     for (let i = 0; i < 5; i++) band(bez(F(-50 - i * 30, -220 + i * 10), F(-200 - i * 6, -120 + i * 20), F(-110 - i * 10, 60 + i * 20), F(-150 - i * 6, 220 + i * 6)), swell(2, 6), OL);
@@ -79,15 +84,15 @@ scene({
     ctx.globalAlpha = 1;
     ctx.restore();
     // 四角花藤：从角落长出，叶片沿藤逐片出现
-    const vine = (cx, cy, sx, sy, d) => {
-      const pts = bez([cx, cy], [cx + sx * 260 * u, cy + sy * 20 * u], [cx + sx * 80 * u, cy + sy * 300 * u], [cx + sx * 330 * u, cy + sy * 260 * u]), p = eOutCubic(inv(.8 + d, 2.4 + d, t));
+    const vine = (cx, cy, sx, sy, d, z = 1) => {                // z：缩小倍数（竖屏下面两角短一点，不压标题牌）
+      const pts = bez([cx, cy], [cx + sx * 260 * z * u, cy + sy * 20 * z * u], [cx + sx * 80 * z * u, cy + sy * 300 * z * u], [cx + sx * 330 * z * u, cy + sy * 260 * z * u]), p = eOutCubic(inv(.8 + d, 2.4 + d, t));
       if (p <= 0) return; band(pts, q => (12 * (1 - q) + 2) * u, OL, p);
       const R = resample(pts, 10);
       for (let i = 1; i < 10; i++) { const q = i / 10; if (q > p) break; const a = R[i], g = eOutBack(clamp((p - q) * 5)), side = i % 2 ? 1 : -1;
-        ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(Math.atan2(a.ny, a.nx) * side); ctx.scale(g, g);
+        ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(Math.atan2(a.ny, a.nx) * side); ctx.scale(g * (.4 + .6 * z), g * (.4 + .6 * z));
         ctx.fillStyle = i % 3 ? GRN2 : '#E59A7E'; ctx.beginPath(); ctx.ellipse(side * 26 * u, 0, 28 * u, 12 * u, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = 2 * u; ctx.stroke(); ctx.restore(); }
     };
-    vine(fx0 + 10 * u, fy0 + 10 * u, 1, 1, 0); vine(fx1 - 10 * u, fy0 + 10 * u, -1, 1, .1); vine(fx0 + 10 * u, fy1 - 10 * u, 1, -1, .2); vine(fx1 - 10 * u, fy1 - 10 * u, -1, -1, .3);
+    vine(fx0 + 10 * u, fy0 + 10 * u, 1, 1, 0); vine(fx1 - 10 * u, fy0 + 10 * u, -1, 1, .1); vine(fx0 + 10 * u, fy1 - 10 * u, 1, -1, .2, LAND ? 1 : .5); vine(fx1 - 10 * u, fy1 - 10 * u, -1, -1, .3, LAND ? 1 : .5);
     // 金色鞭线画框：开场绕一圈长出（外粗内细两道）
     band(frame, q => (6 + 12 * Math.abs(Math.sin(q * Math.PI * 4))) * u, GOLD, gp);
     if (gp > .99) { const fr2 = resample(frame, 300).map(a => [a.x + a.nx * 22 * u, a.y + a.ny * 22 * u]); band(fr2, () => 3 * u, OL, 1); }
