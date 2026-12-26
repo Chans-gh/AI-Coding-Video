@@ -1,4 +1,4 @@
-# T 类：公共领域素材（61 种）
+# T 类：公共领域素材（63 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1165,3 +1165,41 @@
 - 样片代码：[samples/T-061/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-061)
 - 技术（建议）：Canvas 2D · OpenCV · Playwright · ffmpeg
 - 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews)
+
+<a id="T-062"></a>
+
+## T-062 错题讲解短片
+
+![错题讲解短片](../images/T-062.jpg)
+
+```text
+用「错题讲解短片」把一道做错的题讲给孩子看，42 秒，带旁白：先把几道题都算一遍，找准错的是哪一题、错在哪一步。从练习纸照片上揭下那一题贴到方格纸上，数量按真实比例画成纸条：半条加上一块，肯定比半条多，可他写的答案连半条都不到。这时停一下，让他自己看出不对劲，再说他是怎么加的、为什么两块不一样大不能放在一起数，切成一样大的份数数给他看。最后回到原来那张纸，用他自己做对的另一题改正这一题。不先念规则，不批评人；姓名、班级从照片上裁掉。
+```
+
+- 内容类型：知识科普讲解
+- 素材：照片
+- 技术类型：批注与前后对比
+- 适合：家长辅导作业、老师讲错题、家校群分享
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-062/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-062)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O1-mistake)
+
+<a id="T-063"></a>
+
+## T-063 客户案例故事片
+
+![客户案例故事片](../images/T-063.jpg)
+
+```text
+用「客户案例故事片」把一份项目复盘做成 43 秒的客户案例：不做数据汇报，讲客户店里的一个晚上。先演以前有多累，谁在什么时候做什么、为什么白忙；再演用上产品以后同一群人怎么做；结尾把问题抛给观众。画面是暖色手绘插画，几乎每一幕都有人在干活。前后对比的数字做成店里的吊牌，由店员一张张翻过来，写清统计口径，不把功劳全算给产品。动手前先把复盘分成能对外和不能对外两堆：合同金额、续约、报价、出过的错和人名都不用，客户原话一字不改。全程字幕，关掉声音也看得懂。
+```
+
+- 内容类型：品牌宣传片
+- 素材：数据
+- 技术类型：文稿转片
+- 适合：销售拜访客户、展会循环播放、官网案例页
+- 技术（已验证）：Canvas 2D · Python 合成音频 · Playwright · ffmpeg
+- 样片代码：[samples/T-063/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-063)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O4-case)

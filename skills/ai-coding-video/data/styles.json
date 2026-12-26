@@ -1,5 +1,5 @@
 {
- "count": 342,
+ "count": 346,
  "styles": [
   {
    "id": "C-001",
@@ -10665,6 +10665,95 @@
    ]
   },
   {
+   "id": "G-063",
+   "class": "G",
+   "name": "羽毛球婚礼请柬",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-063.jpg",
+   "prompt": "用「羽毛球婚礼请柬」把婚礼的时间、地点和两个人的事做成 15 秒电子请柬：从他们的故事里挑一个东西贯穿全片，这里是一只羽毛球，从相识的球场一路飞到湖边的婚礼草坪。生成一张同一画风的人物动作表，抠成几个角色，礼服、球场、花门和文字都用代码画，保证前后是同一对人。三个时间像球场翻分牌一样逐块翻出来，姓名、日期、时间、地点同在最后一屏，出齐后停住四秒以上，方便截图。颜色用珊瑚红、奶油黄、草绿和湖蓝，不用大红大金；文字全部由代码排，照原文一个字不改。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "数据"
+   ],
+   "techniques": [
+    "生图加代码动画"
+   ],
+   "fit": "婚礼和订婚请柬、生日和满月邀请、周年聚会",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-063/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-063"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O2-invite"
+    }
+   ]
+  },
+  {
+   "id": "G-064",
+   "class": "G",
+   "name": "宠物夺冠搞笑片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-064.jpg",
+   "prompt": "用「宠物夺冠搞笑片」把几张宠物照片做成 15 秒小片：给它一个一本正经的场面，再让它做最像自己的事，这里是体育总决赛，发令枪一响，猫直接躺倒，解说激动宣布新纪录。用照片当参考图，生成它在赛场上的首帧，再生成躺倒的视频；眼神特写、评委、领奖直接用原照片或让原照片动起来。逐帧对照照片查花色，多长出来的斑块改回去，保证认识它的人一眼认得出。计时器、慢放角度线、评分牌、奖牌和彩纸用代码画，剪辑卡着解说。最后一句落到看视频的人身上，让人想转给朋友。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频",
+    "语音合成",
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "图生视频与首尾帧",
+    "角色一致性"
+   ],
+   "fit": "宠物主人发群和朋友圈、宠物账号日常、宠物用品店的轻松内容",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-064/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-064"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O3-cat"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -13333,6 +13422,89 @@
     {
      "label": "指令与成片的实跑记录",
      "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews"
+    }
+   ]
+  },
+  {
+   "id": "T-062",
+   "class": "T",
+   "name": "错题讲解短片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-062.jpg",
+   "prompt": "用「错题讲解短片」把一道做错的题讲给孩子看，42 秒，带旁白：先把几道题都算一遍，找准错的是哪一题、错在哪一步。从练习纸照片上揭下那一题贴到方格纸上，数量按真实比例画成纸条：半条加上一块，肯定比半条多，可他写的答案连半条都不到。这时停一下，让他自己看出不对劲，再说他是怎么加的、为什么两块不一样大不能放在一起数，切成一样大的份数数给他看。最后回到原来那张纸，用他自己做对的另一题改正这一题。不先念规则，不批评人；姓名、班级从照片上裁掉。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "照片"
+   ],
+   "techniques": [
+    "批注与前后对比"
+   ],
+   "fit": "家长辅导作业、老师讲错题、家校群分享",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-062/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-062"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O1-mistake"
+    }
+   ]
+  },
+  {
+   "id": "T-063",
+   "class": "T",
+   "name": "客户案例故事片",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-063.jpg",
+   "prompt": "用「客户案例故事片」把一份项目复盘做成 43 秒的客户案例：不做数据汇报，讲客户店里的一个晚上。先演以前有多累，谁在什么时候做什么、为什么白忙；再演用上产品以后同一群人怎么做；结尾把问题抛给观众。画面是暖色手绘插画，几乎每一幕都有人在干活。前后对比的数字做成店里的吊牌，由店员一张张翻过来，写清统计口径，不把功劳全算给产品。动手前先把复盘分成能对外和不能对外两堆：合同金额、续约、报价、出过的错和人名都不用，客户原话一字不改。全程字幕，关掉声音也看得懂。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "品牌宣传片",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "文稿转片"
+   ],
+   "fit": "销售拜访客户、展会循环播放、官网案例页",
+   "verified": [
+    "Canvas 2D",
+    "Python 合成音频",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-063/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-063"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "指令与成片的实跑记录",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O4-case"
     }
    ]
   }

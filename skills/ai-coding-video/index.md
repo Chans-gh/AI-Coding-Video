@@ -23,17 +23,21 @@
 |---|---|---|---|
 | 通知、招聘启事 | [G-060 剪纸立体书通知](styles/generated.md#G-060) | 照这份通知做一条 15 秒的视频，发群里，前台电视也放。让人一眼看清什么时候、去哪、怎么报名。 | 日期、时间、地点、联系方式一字不改；招聘的岗位要求和待遇只写原文有的。 |
 | 一段朋友圈文案 | [G-062 深夜一碗朋友圈短片](styles/generated.md#G-062) | 这是我要发的朋友圈，配一条 10 秒左右的小视频。别念文案，也别打在画面上，补上那个感觉就行。 | 先问清文字是不是另外发；画面别编出文案里没有的人和事。 |
+| 婚礼、生日的时间地点 | [G-063 羽毛球婚礼请柬](styles/generated.md#G-063) | 这是我们婚礼的时间、地点和我俩的事，做一条 15 秒的电子请柬。喜庆点但别土，不放照片，用画的。 | 日期和星期对一遍；姓名、时间、地点一字不改，最后一屏停够四秒让人截图。 |
 | 简历、个人介绍 | [T-060 书架式简历自我介绍](styles/footage.md#T-060) | 把我的简历做成一分钟以内的自我介绍，投用户运营岗。只挑跟岗位有关的讲，别夸大。 | 先问投什么岗位；电话、住址不放，旁白用男声还是女声、留哪个联系方式要本人确认。 |
 | 公众号长文、新闻稿 | [T-048 表情贴纸科普](styles/footage.md#T-048)（只讲清一个问题）<br>[G-052 插画新闻快讯](styles/generated.md#G-052)（讲一件事的来龙去脉） | 把这篇文章做成 30 秒的短视频，挑最值得讲的一件事，让外行也听得懂，结尾写上出处。 | 只用文章里有的事实和数字；别人写的文章要有授权，或只取事实、自己重写。 |
 | PPT、讲义 | [T-041 PPT/PDF 课程转视频](styles/footage.md#T-041)（数字和图表多）<br>[T-014 讲义转片](styles/footage.md#T-014)（要逐句讲原文） | 把这份 PPT 做成一分钟的讲解视频，带旁白，只讲最要紧的三点。 | 页面要够清楚，优先给 PPT 或 PDF 原文件；讲哪几页、哪几点先列出来确认。 |
 | 产品说明书 | [C-043 说明书 / 步骤图](styles/svg-html.md#C-043)（安装、组装）<br>[G-056 卡通安全操作培训](styles/generated.md#G-056)（操作步骤，容易做错） | 照这份说明书做一条使用教程，一步一步演示，容易弄错的地方单独提醒。 | 步骤、参数、安全警告照说明书，不增不减；零件外形要有实物图或线图对照。 |
+| 做错的题、练习卷照片 | [T-062 错题讲解短片](styles/footage.md#T-062) | 这是孩子做错的题，做一条 40 秒的视频讲给他看：错在哪、该怎么想。别说教，也别先念规则。 | 先把题重新算一遍，确认错在哪一步；姓名、班级、学校从照片上裁掉。 |
 | 孩子写的故事 | [G-012 水彩绘本朗读](styles/generated.md#G-012) | 这是我孩子写的故事，做成会翻页的绘本动画，配上朗读，原话别改。 | 错别字改不改先问家长；孩子的真名、学校和照片不放。 |
 | 菜单、价目表、促销规则 | [G-061 价目表变活动片](styles/generated.md#G-061) | 照这张价目表做一条 15 秒的活动视频，优惠到底省多少算给人看，限制条件写清楚。 | 价格、日期、规则一个不改；菜品图是生成的，分量和配菜要跟实物对得上。 |
 | 商品或课程的长详情页 | [T-059 长详情页变介绍片](styles/footage.md#T-059) | 照这张详情页做一条 20 到 30 秒的介绍视频，卖点你来挑，别什么都往里塞。 | 先问价格放不放；「包过」「最好」这类说法和有条件的承诺，要把条件一起写上或不用。 |
 | 顾客好评截图 | [T-061 顾客好评情景短片](styles/footage.md#T-061) | 把这几张好评做成 15 秒的视频，原话别改，顾客的头像、名字和订单号别露出来。 | 个人信息全部去掉，不断章取义；另要一张清楚的产品图，好评能不能公开用由商家确认。 |
 | 品牌官网网址 | [T-057 官网变品牌宣传片](styles/footage.md#T-057) | 这是我们公司的官网，做一条 30 秒的品牌宣传片，内容你从网站上挑。 | 先确认用户有权用这个品牌；数字记下出自哪一页，请用户核对是不是最新的。 |
+| 项目复盘、客户资料 | [T-063 客户案例故事片](styles/footage.md#T-063) | 把这份项目复盘做成 40 秒的客户案例，销售拿去见客户用。要让新客户觉得说的就是自己，别做成数据汇报。 | 先分清哪些能对外：合同、报价、人名、出过的错都不放；数字写清统计口径，客户名和原话要客户同意。 |
 | App 商店页、界面截图 | [T-058 多选题式 App 宣传片](styles/footage.md#T-058)<br>想全用代码画：[C-044 暗色科技发布会](styles/framework.md#C-044) · [C-046 UI 形变循环](styles/svg-html.md#C-046) · [C-083 玻璃拟态极光](styles/svg-html.md#C-083) · [C-111 桌面穿梭](styles/webgl.md#C-111) | 给我们的 App 做一条 20 多秒的宣传视频，讲整个 App，让人看了想下载。 | 只展示真实存在的功能，截图用最新版；截图里的账号和个人信息先遮掉。 |
 | 同一个地方的几张照片 | [T-056 景点照片走近式短片](styles/footage.md#T-056) | 这几张是我们民宿的照片，剪成 15 秒的短片，让人看了想来，别做成一张张翻的相册。 | 照片要有使用权，尽量给原图；拍到能认出的路人，先裁掉或换一张。 |
+| 宠物照片 | [G-064 宠物夺冠搞笑片](styles/generated.md#G-064) | 这是我家猫的几张照片，做成 15 秒的搞笑小片发群里。认识它的人得一眼认得出，别只在照片上加字。 | 正面、侧面、背影的照片都要有；生成的画面逐段对照花色，长得不像就重做；要生成视频，先说大概花多少。 |
 | 手机随手拍的零散片段 | [T-054 手机随手拍剪成片](styles/footage.md#T-054) | 手机里这几段是周末随手拍的，剪成十几秒的小片，跟着音乐走，别加花哨特效。 | 给原文件，别给聊天软件压过的；车牌、门牌、路人的脸要遮。 |
 | 动手过程的录像 | [T-055 真人动手教程](styles/footage.md#T-055) | 这是我做咖啡从头到尾的录像，剪成跟着就能做的教程，每一步写清楚怎么算做对了。 | 录像里看不出的用量、时间、温度要问本人，别猜。 |
 | 会议、访谈、直播录像 | [T-040 长访谈多主题切片短视频](styles/footage.md#T-040) | 从这场访谈里剪三条短视频，每条讲完整一件事，配上字幕。 | 出镜的人同意公开，内部会议先确认哪些能说；每段留整句话，字幕里的人名和术语请用户核对。 |
@@ -44,7 +48,7 @@
 ## 风格目录
 
 <!-- catalog:start -->
-共 342 种（纯代码 219 种，公共领域素材 61 种，AI 生成素材 62 种），其中 342 种已有样片。点名字跳到条目。
+共 346 种（纯代码 219 种，公共领域素材 63 种，AI 生成素材 64 种），其中 346 种已有样片。点名字跳到条目。
 
 | 题材 | 风格 |
 |---|---|
@@ -63,11 +67,11 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 
 | 内容类型 | T 类：公共领域素材 | G 类：AI 生成素材 |
 |---|---|---|
-| 知识科普讲解 | [T-001 数据实体化](styles/footage.md#T-001)（照片、数据） · [T-023 实拍物体追踪呼出标注](styles/footage.md#T-023)（录像、数据） · [T-034 三维结构与机制讲解](styles/footage.md#T-034)（三维模型、数据） · [T-048 表情贴纸科普](styles/footage.md#T-048)（数据） · [T-052 不出镜旁白解说](styles/footage.md#T-052)（录像） | [G-001 编辑部纸拼贴讲解](styles/generated.md#G-001)（生图、语音合成） · [G-031 搞笑历史卡通](styles/generated.md#G-031)（生图、语音合成） · [G-032 MG 科学原理动画](styles/generated.md#G-032)（生图、语音合成） · [G-038 同脚本三画风独立对照演绎](styles/generated.md#G-038)（生图、生视频、语音合成） · [G-058 剖开机器钻进微观](styles/generated.md#G-058)（生图、语音合成） |
+| 知识科普讲解 | [T-001 数据实体化](styles/footage.md#T-001)（照片、数据） · [T-023 实拍物体追踪呼出标注](styles/footage.md#T-023)（录像、数据） · [T-034 三维结构与机制讲解](styles/footage.md#T-034)（三维模型、数据） · [T-048 表情贴纸科普](styles/footage.md#T-048)（数据） · [T-052 不出镜旁白解说](styles/footage.md#T-052)（录像） · [T-062 错题讲解短片](styles/footage.md#T-062)（照片） | [G-001 编辑部纸拼贴讲解](styles/generated.md#G-001)（生图、语音合成） · [G-031 搞笑历史卡通](styles/generated.md#G-031)（生图、语音合成） · [G-032 MG 科学原理动画](styles/generated.md#G-032)（生图、语音合成） · [G-038 同脚本三画风独立对照演绎](styles/generated.md#G-038)（生图、生视频、语音合成） · [G-058 剖开机器钻进微观](styles/generated.md#G-058)（生图、语音合成） |
 | 口播 / 数字人 | [T-002 口播剪辑 + 花字](styles/footage.md#T-002)（录像） · [T-035 真人口播与知识图解](styles/footage.md#T-035)（录像、数据） | [G-002 虚拟主播口播](styles/generated.md#G-002)（生图、生视频、语音合成） · [G-035 数字人口播与知识图解](styles/generated.md#G-035)（生图、生视频） · [G-042 生活知识口播与 B-roll 混剪](styles/generated.md#G-042)（生视频） · [G-043 职场观点多景别情境讲解](styles/generated.md#G-043)（生视频） · [G-053 卡通主播讲知识](styles/generated.md#G-053)（生图、生视频、语音合成） · [G-059 讲师站进黑板图解](styles/generated.md#G-059)（生图、生视频） |
 | 产品广告和带货 | [T-003 复古产品广告](styles/footage.md#T-003)（照片、录像） · [T-033 实物使用与对比测评](styles/footage.md#T-033)（照片、数据） · [T-050 三维实物动作对比](styles/footage.md#T-050)（数据） · [T-053 老产品复古广告](styles/footage.md#T-053)（照片） · [T-058 多选题式 App 宣传片](styles/footage.md#T-058)（照片） · [T-059 长详情页变介绍片](styles/footage.md#T-059)（照片） · [T-061 顾客好评情景短片](styles/footage.md#T-061)（照片、数据） | [G-003 电影感产品广告](styles/generated.md#G-003)（生图、生视频） · [G-015 三维产品展台](styles/generated.md#G-015)（生图、三维模型） · [G-024 首尾帧变装卡点](styles/generated.md#G-024)（生图、生视频） · [G-025 实拍产品 AI 换景重打光](styles/generated.md#G-025)（生图、生视频） · [G-051 系列新品上新片](styles/generated.md#G-051)（生图、数据） · [G-057 单图新品上新](styles/generated.md#G-057)（生图） |
-| 品牌宣传片 | [T-004 倒计时分屏](styles/footage.md#T-004)（录像、照片、数据） · [T-018 照片深景推镜](styles/footage.md#T-018)（照片、数据） · [T-057 官网变品牌宣传片](styles/footage.md#T-057)（照片） · [T-060 书架式简历自我介绍](styles/footage.md#T-060)（数据） | [G-004 大字品牌片](styles/generated.md#G-004)（生视频） · [G-027 穿物一镜到底微距穿越](styles/generated.md#G-027)（生图、生视频） · [G-036 虚构品牌定位与场景宣传片](styles/generated.md#G-036)（生图、生视频、语音合成） · [G-037 活动宣传与会后回顾双版联展](styles/generated.md#G-037)（生图、语音合成） · [G-044 企业综合宣传片](styles/generated.md#G-044)（照片、生视频） · [G-055 季节活动预热片](styles/generated.md#G-055)（生图、数据） |
-| 短剧 / 动漫剧 / 故事 | [T-005 默片字幕卡重剪](styles/footage.md#T-005)（录像） | [G-005 动漫短剧分镜](styles/generated.md#G-005)（生图、生视频、语音合成） · [G-016 分镜表短片](styles/generated.md#G-016)（生图、生视频、语音合成） · [G-021 伪监控录像](styles/generated.md#G-021)（生图、生视频） · [G-023 水果拟人小剧场](styles/generated.md#G-023)（生图、生视频、语音合成） · [G-028 实景转粘土定格微缩重绘](styles/generated.md#G-028)（生图、生视频） · [G-029 文字闪切](styles/generated.md#G-029)（生图） · [G-030 黑白漫画分格](styles/generated.md#G-030)（生图） · [G-033 双人写实剧情短剧](styles/generated.md#G-033)（生图、生视频） · [G-034 原创二维动漫连续叙事](styles/generated.md#G-034)（生图、生视频、语音合成） · [G-039 沉浸式短剧发布宣传片](styles/generated.md#G-039)（生图、生视频、语音合成） · [G-040 影视剧片尾曲与滚动演职员表](styles/generated.md#G-040)（生视频） · [G-048 聊天对话式短剧](styles/generated.md#G-048)（生图） · [G-049 反转小短剧](styles/generated.md#G-049)（生图、生视频） · [G-050 晚霞动画短片](styles/generated.md#G-050)（生图、生视频） · [G-062 深夜一碗朋友圈短片](styles/generated.md#G-062)（生图） |
+| 品牌宣传片 | [T-004 倒计时分屏](styles/footage.md#T-004)（录像、照片、数据） · [T-018 照片深景推镜](styles/footage.md#T-018)（照片、数据） · [T-057 官网变品牌宣传片](styles/footage.md#T-057)（照片） · [T-060 书架式简历自我介绍](styles/footage.md#T-060)（数据） · [T-063 客户案例故事片](styles/footage.md#T-063)（数据） | [G-004 大字品牌片](styles/generated.md#G-004)（生视频） · [G-027 穿物一镜到底微距穿越](styles/generated.md#G-027)（生图、生视频） · [G-036 虚构品牌定位与场景宣传片](styles/generated.md#G-036)（生图、生视频、语音合成） · [G-037 活动宣传与会后回顾双版联展](styles/generated.md#G-037)（生图、语音合成） · [G-044 企业综合宣传片](styles/generated.md#G-044)（照片、生视频） · [G-055 季节活动预热片](styles/generated.md#G-055)（生图、数据） |
+| 短剧 / 动漫剧 / 故事 | [T-005 默片字幕卡重剪](styles/footage.md#T-005)（录像） | [G-005 动漫短剧分镜](styles/generated.md#G-005)（生图、生视频、语音合成） · [G-016 分镜表短片](styles/generated.md#G-016)（生图、生视频、语音合成） · [G-021 伪监控录像](styles/generated.md#G-021)（生图、生视频） · [G-023 水果拟人小剧场](styles/generated.md#G-023)（生图、生视频、语音合成） · [G-028 实景转粘土定格微缩重绘](styles/generated.md#G-028)（生图、生视频） · [G-029 文字闪切](styles/generated.md#G-029)（生图） · [G-030 黑白漫画分格](styles/generated.md#G-030)（生图） · [G-033 双人写实剧情短剧](styles/generated.md#G-033)（生图、生视频） · [G-034 原创二维动漫连续叙事](styles/generated.md#G-034)（生图、生视频、语音合成） · [G-039 沉浸式短剧发布宣传片](styles/generated.md#G-039)（生图、生视频、语音合成） · [G-040 影视剧片尾曲与滚动演职员表](styles/generated.md#G-040)（生视频） · [G-048 聊天对话式短剧](styles/generated.md#G-048)（生图） · [G-049 反转小短剧](styles/generated.md#G-049)（生图、生视频） · [G-050 晚霞动画短片](styles/generated.md#G-050)（生图、生视频） · [G-062 深夜一碗朋友圈短片](styles/generated.md#G-062)（生图） · [G-063 羽毛球婚礼请柬](styles/generated.md#G-063)（生图、数据） · [G-064 宠物夺冠搞笑片](styles/generated.md#G-064)（生图、生视频、语音合成、照片、数据） |
 | 音乐 MV | [T-006 轨道 MV](styles/footage.md#T-006)（录像、照片） · [T-043 黑板跟谱](styles/footage.md#T-043)（数据） | [G-006 无限放大拼贴](styles/generated.md#G-006)（生图） |
 | 新闻资讯解说 | [T-007 卫星地图简报](styles/footage.md#T-007)（照片、数据） · [T-024 文献与财报 3D 荧光笔扫读](styles/footage.md#T-024)（照片） · [T-027 立体地图解说](styles/footage.md#T-027)（照片、数据） · [T-028 字幕新闻](styles/footage.md#T-028)（录像、照片、数据） · [T-038 新闻更正与持续事件追踪](styles/footage.md#T-038)（数据） | [G-007 插画新闻解说](styles/generated.md#G-007)（生图、语音合成） · [G-052 插画新闻快讯](styles/generated.md#G-052)（生图、语音合成） |
 | 纪录片和纪实 | [T-008 档案灯箱](styles/footage.md#T-008)（照片） · [T-013 发射多机位同步](styles/footage.md#T-013)（录像、数据） · [T-026 视觉调查](styles/footage.md#T-026)（录像、照片、数据） | [G-008 伪纪录片](styles/generated.md#G-008)（生图、生视频、语音合成） |
@@ -83,7 +87,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 建筑与室内设计 | [T-044 户型图转室内漫游](styles/footage.md#T-044)（数据、三维模型、录像） | — |
 | 健康和运动指导 | [T-017 体操骨骼示范](styles/footage.md#T-017)（录像、数据） · [T-022 文字穿插主体景深](styles/footage.md#T-022)（录像、数据） | [G-020 拉伸跟练](styles/generated.md#G-020)（生图、生视频、语音合成） |
 
-按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（61） · [G 类：AI 生成素材](styles/generated.md)（62）
+按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（63） · [G 类：AI 生成素材](styles/generated.md)（64）
 <!-- catalog:end -->
 
 ## 按题材选风格

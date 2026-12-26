@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（62 种）
+# G 类：AI 生成素材（64 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1184,3 +1184,41 @@
 - 样片代码：[samples/G-062/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-062)
 - 技术（建议）：WebGL2 · GLSL · Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N2-moments)
+
+<a id="G-063"></a>
+
+## G-063 羽毛球婚礼请柬
+
+![羽毛球婚礼请柬](../images/G-063.jpg)
+
+```text
+用「羽毛球婚礼请柬」把婚礼的时间、地点和两个人的事做成 15 秒电子请柬：从他们的故事里挑一个东西贯穿全片，这里是一只羽毛球，从相识的球场一路飞到湖边的婚礼草坪。生成一张同一画风的人物动作表，抠成几个角色，礼服、球场、花门和文字都用代码画，保证前后是同一对人。三个时间像球场翻分牌一样逐块翻出来，姓名、日期、时间、地点同在最后一屏，出齐后停住四秒以上，方便截图。颜色用珊瑚红、奶油黄、草绿和湖蓝，不用大红大金；文字全部由代码排，照原文一个字不改。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 数据
+- 技术类型：生图加代码动画
+- 适合：婚礼和订婚请柬、生日和满月邀请、周年聚会
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-063/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-063)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O2-invite)
+
+<a id="G-064"></a>
+
+## G-064 宠物夺冠搞笑片
+
+![宠物夺冠搞笑片](../images/G-064.jpg)
+
+```text
+用「宠物夺冠搞笑片」把几张宠物照片做成 15 秒小片：给它一个一本正经的场面，再让它做最像自己的事，这里是体育总决赛，发令枪一响，猫直接躺倒，解说激动宣布新纪录。用照片当参考图，生成它在赛场上的首帧，再生成躺倒的视频；眼神特写、评委、领奖直接用原照片或让原照片动起来。逐帧对照照片查花色，多长出来的斑块改回去，保证认识它的人一眼认得出。计时器、慢放角度线、评分牌、奖牌和彩纸用代码画，剪辑卡着解说。最后一句落到看视频的人身上，让人想转给朋友。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频 · 语音合成 · 照片 · 数据
+- 技术类型：图生视频与首尾帧 · 角色一致性
+- 适合：宠物主人发群和朋友圈、宠物账号日常、宠物用品店的轻松内容
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-064/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-064)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O3-cat)
