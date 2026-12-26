@@ -32,7 +32,15 @@ LISTED = _MEDIA_DATA.get("files", {})
 RELEASE_BASE = _MEDIA_DATA.get("release", "https://github.com/Chans-gh/AI-Coding-Video/releases/download/media/")
 FONTSRC = Path(os.environ.get("FONTSRC") or SAMPLES / "node_modules" / "@fontsource")
 
-VERSION = "v23 · 2026-12-07"
+
+
+def latest_version():
+    """版本号和日期取自 Skill 更新记录的第一行：| 2026-12-26 | 0.48.0：… |"""
+    m = re.search(r"^\| (\d{4}-\d\d-\d\d) \| (\d+\.\d+\.\d+)", (SKILL / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    return f"v{m[2]} · {m[1]}" if m else ""
+
+
+VERSION = latest_version()
 CASE_ORDER = ["news-artemis", "course-first-video", "shop-handbag"]  # 「真实应用」卡片的先后：第 1、2、3 支
 REPO = "https://github.com/Chans-gh/AI-Coding-Video"
 BRANCH = "main"

@@ -26,4 +26,4 @@ cd site && python3 -m http.server   # 本地预览 http://localhost:8000
 
 卡片上的「技术」一行：C 类取 `styles.json` 的 `verified`（技术标签，点了按技术筛），T、G 类取 `techniques`，中英文名来自 `tags.json` 的 `techniques`；T、G 类下面另有「素材」一行（`materials`）。C 类技术标签不是英文的，英文名登记在 `tags.json` 的 `tags_en`。T、G 类的顶部筛选另有一排「技术」（`site.js` 的 `qtech`，只露出当前类型的技术类型）。卡片描述只露两行，放不下的才显示「更多」，鼠标移上去（触屏上点一下）浮出全文。
 
-版本号和日期写在 `build.py` 的 `VERSION`。推到 `main` 后由 `.github/workflows/pages.yml` 发布到 GitHub Pages（仓库设置里 Pages 的来源选 GitHub Actions）：先 `build.py --page` 按最新的 Skill 数据和样片生成页面和字体，再拷静帧并从 Release「media」下载视频，缓存并运行 `small.py` 增量生成 `media/s/` 与 `media/m/`，且在 CI 中自动清理 `media/` 根目录冗余原版副本（仅保留 `s/`、`m/`、案例中版/封面与 `og:image`），原版 1080p 母带由 Release 直链提供下载。需要 ffmpeg（本地没有时 `small.py` 用 imageio-ffmpeg 自带的）。
+版本号和日期由 `build.py` 从 Skill 的 `CHANGELOG.md` 第一行自动取，不用手改。推到 `main` 后由 `.github/workflows/pages.yml` 发布到 GitHub Pages（仓库设置里 Pages 的来源选 GitHub Actions）：先 `build.py --page` 按最新的 Skill 数据和样片生成页面和字体，再拷静帧并从 Release「media」下载视频，缓存并运行 `small.py` 增量生成 `media/s/` 与 `media/m/`，且在 CI 中自动清理 `media/` 根目录冗余原版副本（仅保留 `s/`、`m/`、案例中版/封面与 `og:image`），原版 1080p 母带由 Release 直链提供下载。需要 ffmpeg（本地没有时 `small.py` 用 imageio-ffmpeg 自带的）。
