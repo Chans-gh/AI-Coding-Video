@@ -507,6 +507,7 @@ button.case-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-l
 .cb:hover { opacity: .75; } .cb.on { opacity: 1; }
 .cb-head { position: absolute; top: -4px; bottom: -4px; left: 0; width: 2px; background: var(--ink); pointer-events: none; }
 .case-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; font-size: 14px; }
+.case-zh { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
 .case-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
 .case-toc button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted); font: 400 13px/1.4 var(--body); cursor: pointer; }
 .case-toc button code { font-size: 12px; }

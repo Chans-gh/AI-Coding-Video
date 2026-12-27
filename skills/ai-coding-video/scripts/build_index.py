@@ -388,9 +388,11 @@ def check_uses(styles, errors):
                     errors.append(f'{w0}「{tid} {t.get("name")}」: {sid} 不存在或还没有样片')
                 if sid in where:
                     errors.append(f'{w0}: {sid} 归了两次（{where[sid]} 和 {tid}），每支只归一类')
+                if not (x.get('en_fit') or '').strip() or re.search('[\u4e00-\u9fff]', x['en_fit']):
+                    errors.append(f'{w0}: {sid} 缺 en_fit（英文的「适合」短句，不能有中文）')
                 where[sid] = tid
     for sid in sorted(have - set(where)):
-        errors.append(f'{w0}: {sid} 还没归类，在合适的类型里加一行 {{"id": "{sid}"}}')
+        errors.append(f'{w0}: {sid} 还没归类，在合适的类型里加一行 {{"id": "{sid}", "en_fit": "…"}}')
 
 
 def coverage(styles, tags):

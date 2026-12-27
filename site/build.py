@@ -114,10 +114,10 @@ def card(s, t, u):
     """一张样片卡片：画面、类别、编号和名字、适合做什么、风格提示词。t 是所属类型，u 是 by-use.json 里那一行"""
     sid, (zh, en) = s["id"], names(s)
     fit = (f'<p class="card-fit" lang="zh"><b>适合：</b>{esc(u.get("show_fit") or s["fit"])}</p>'
-           + (f'<p class="card-fit" lang="en"><b>Good for: </b>{esc(u["en_fit"])}</p>' if u.get("en_fit") else ""))   # 没有英文的，英文版不显示这一行
+           + (f'<p class="card-fit" lang="en"><b>Good for: </b>{esc(u["en_fit"])}</p>' if u.get("en_fit") else ""))   # 没有英文的不显示这一行（自检会报错，正常不会缺）
     return f'''      <article class="card" id="{sid}" data-use="{t["id"]}">
         <div class="screen">
-          <video data-id="{sid}" data-src="media/s/{sid}-16x9.mp4" data-poster="media/s/{sid}-16x9.jpg" muted loop playsinline preload="none" aria-label="{esc(zh)}"></video>
+          <video data-id="{sid}" data-src="media/s/{sid}-16x9.mp4" data-poster="media/s/{sid}-16x9.jpg" muted loop playsinline preload="none" aria-label="{esc(zh)} / {esc(en)}"></video>
           <button type="button" class="open" aria-label="放大播放 {sid} / Play {sid} large"><span class="open-hint">{both("点击放大", "Click to enlarge")}</span></button>
           <button type="button" class="snd" aria-pressed="false">{both("声音", "Sound")}</button>
         </div>
@@ -248,13 +248,18 @@ SHOT_GROUPS = {"开场": "Openers", "讲解": "Explaining", "画面": "Pictures 
                "叠加": "Added on top"}
 
 
+def case_names(c):
+    """案例标题的中英文；英文取 en_title，没写就用中文"""
+    return c["title"], c.get("en_title") or c["title"]
+
+
 def pack_cases(n):
-    """「真实应用」里用到这个风格包的案例：[(案例名, 标题)]"""
+    """「真实应用」里用到这个风格包的案例：[(案例名, (中文标题, 英文标题))]"""
     out = []
     for name in CASE_ORDER:
         f = CASES / name / "case.json"
         if f.exists() and f'"pack:{n}"' in f.read_text(encoding="utf-8"):
-            out.append((name, json.loads(f.read_text(encoding="utf-8"))["title"]))
+            out.append((name, case_names(json.loads(f.read_text(encoding="utf-8")))))
     return out
 
 
@@ -307,7 +312,7 @@ def packs_html(packs, by):
                      f'</div>')
         used = pack_cases(n)
         used = (f'\n          <p class="pack-used">{both("「真实应用」里用它做的：", "Used in the real projects below: ")}'
-                + both("、", ", ").join(f'<a href="#cases" data-case="{c}">{esc(t)}</a>' for c, t in used) + "</p>") if used else ""
+                + both("、", ", ").join(f'<a href="#cases" data-case="{c}">{both(*t)}</a>' for c, t in used) + "</p>") if used else ""
         z, e = names(by[src])
         tabs.append(f'<button type="button" role="tab" id="pack-tab-{n}" aria-controls="pack-{n}" aria-selected="{str(pi == 0).lower()}"{"" if pi == 0 else " tabindex=-1"}>{both(m["name"], m["en_name"])}</button>')
         out.append(f'''    <article class="pack" id="pack-{n}" data-pack="{n}" role="tabpanel" aria-labelledby="pack-tab-{n}"{"" if pi == 0 else " hidden"}>
@@ -325,7 +330,7 @@ def packs_html(packs, by):
       <h3><i>3</i>{both("拼成一条完整的片子", "Join them into one film")}</h3>
       <div class="pack-film">
         <div class="pack-screen">
-          <video class="pack-video" data-id="pack-{n}-{key}" data-pack="{n}" data-src="media/s/pack-{n}-{key}-16x9.mp4" data-poster="media/s/pack-{n}-{key}-16x9.jpg" muted loop playsinline controls preload="none" aria-label="{esc(m["name"])}"></video>
+          <video class="pack-video" data-id="pack-{n}-{key}" data-pack="{n}" data-src="media/s/pack-{n}-{key}-16x9.mp4" data-poster="media/s/pack-{n}-{key}-16x9.jpg" muted loop playsinline controls preload="none" aria-label="{esc(m["name"])} / {esc(m["en_name"])}"></video>
         </div>
         <div class="pack-body">
           <p class="pack-len">{both(f"{len(segs)} 个镜头，{dur} 秒", f"{len(segs)} shots, {dur} seconds")}</p>
@@ -534,7 +539,7 @@ def use_kind(u):
 def ref_link(r, by):
     if r.startswith("pack:"):
         return f'<a href="#packs">{both("风格包 " + r[5:], "pack " + r[5:])}</a>'
-    return f'<a href="#{r}">{r} {esc(names(by[r])[0] if r in by else "")}</a>'
+    return f'<a href="#{r}">{r} {both(*names(by[r])) if r in by else ""}</a>'
 
 
 def case_html(n, c, by):
@@ -550,7 +555,7 @@ def case_html(n, c, by):
     for i, s in enumerate(segs):
         used = {use_kind(u) for u in s["uses"]}
         chips = "".join(f'<span class="kc k-{CASE_KIND[k][0]}{" on" if k in used else ""}{" lead" if k == s["lead"] else ""}">{both(CASE_KIND[k][1], CASE_KIND[k][2])}</span>' for k in "CTG")
-        uses = "".join(f'<li><i class="kd k-{CASE_KIND[use_kind(u)][0]}" title="{KIND[use_kind(u)][0]}"></i><span>{esc(plain(u["what"]))}</span>'
+        uses = "".join(f'<li><i class="kd k-{CASE_KIND[use_kind(u)][0]}" title="{esc(" / ".join(KIND[use_kind(u)][:2]))}"></i><span>{esc(plain(u["what"]))}</span>'
                        f'{ref_link(u["ref"], by) if u.get("ref") else ""}</li>' for u in sorted(s["uses"], key=lambda u: "CTG".index(use_kind(u))))
         note = f'<p class="cs-note"><b>{both("编排", "How it is built")}</b>{esc(plain(s["note"]))}</p>' if s.get("note") else ""
         swap = f'<p class="cs-swap"><b>{both("换掉会怎样", "Without it")}</b>{esc(plain(s["swap"]))}</p>' if s.get("swap") else ""
@@ -573,11 +578,12 @@ def case_html(n, c, by):
     extras = f'<h5>{both("附带成片", "Extra cuts")}</h5><ul class="sum-list">{extras}</ul>' if extras else ""
     return f'''    <article class="case" data-case="{n}" data-ar="{c["ar"].replace(":", "x")}" hidden>
       <div class="case-main">
-        <div class="case-screen"><video data-src="media/case-{n}-mid.mp4" data-poster="media/case-{n}.jpg" controls playsinline preload="none" aria-label="{esc(plain(c["title"]))}"></video></div>
+        <div class="case-screen"><video data-src="media/case-{n}-mid.mp4" data-poster="media/case-{n}.jpg" controls playsinline preload="none" aria-label="{esc(" / ".join(map(plain, case_names(c))))}"></video></div>
         <div class="case-bar" data-dur="{end:.2f}">{bar}<i class="cb-head" aria-hidden="true"></i></div>
         <p class="case-links"><a href="{esc(RELEASE_BASE)}case-{n}.mp4" target="_blank" rel="noopener" download>{both("下载原版 1080p", "Download 1080p")}</a><a href="{REPO}/tree/{BRANCH}/cases/{n}">{both("分镜脚本和代码", "Storyboard & code")}</a><a href="{REPO}/blob/{BRANCH}/cases/{n}/log.md">{both("制作记录", "Production log")}</a></p>
       </div>
       <div class="case-side">
+        <p class="case-zh" lang="en">The part-by-part notes below are in Chinese only.</p>
         <ol class="case-toc">{toc}</ol>
         <div class="case-segs">
 {chr(10).join(cards)}
@@ -609,7 +615,7 @@ def cases_html(styles):
         ready, k, segs = case_ready(n, c), CASE_KIND[c["lead"]], c["segments"]
         dur = segs[-1]["end"] if ready else sum(s["sec"] for s in segs)
         meta_line = f'<span class="kc k-{k[0]} on lead">{both(k[1], k[2])}</span><span>{c["ar"]} · {mmss(dur)}</span>'
-        body = f'<span class="cc-body"><span class="cc-meta">{meta_line}</span><b>{esc(plain(c["title"]))}</b><span class="cc-sum">{esc(plain(c["summary"]))}</span></span>'
+        body = f'<span class="cc-body"><span class="cc-meta">{meta_line}</span><b>{both(*map(plain, case_names(c)))}</b><span class="cc-sum">{both(plain(c["summary"]), plain(c.get("en_summary") or c["summary"]))}</span></span>'
         if ready:
             cards.append(f'''      <button type="button" class="case-card" data-case="{n}" aria-pressed="false">
         <span class="cc-cover"><span class="cc-blur" style="background-image:url(media/case-{n}.jpg)"></span><img src="media/case-{n}.jpg" alt="" loading="lazy"><span class="cc-play" aria-hidden="true">▶</span></span>

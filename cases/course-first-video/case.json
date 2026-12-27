@@ -1,6 +1,8 @@
 {
  "title": "课件教程：零基础用 AI 编程助手做第一条短片",
  "summary": "一节 5 分钟的视频课：装 Skill、选风格、让 AI 编程助手写代码出一条 15 秒的水循环短片；图解、终端回放、要点卡由代码画，录屏和讲义是本仓库自己的，虚构讲师和换画风由 AI 生成。",
+ "en_title": "Lesson: your first short film with an AI coding assistant, from zero",
+ "en_summary": "A 5-minute video lesson: install the Skill, pick a style, and have an AI coding assistant write the code for a 15-second film about the water cycle. Diagrams, terminal replays and key-point cards are drawn by code; the screen recordings and handout are this project's own; the fictional teacher and the restyled shots are AI-generated.",
  "ar": "16:9",
  "lead": "C",
  "status": "完成",
