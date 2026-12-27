@@ -42,6 +42,7 @@ def latest_version():
 
 
 VERSION = latest_version()
+PACK_ORDER = ["news-brief", "dark-keynote", "style-swap"]  # 风格包标签的先后（维护者定：新闻排第一）；没列的按名字排在后面
 CASE_ORDER = ["news-artemis", "course-first-video", "shop-handbag"]  # 「真实应用」卡片的先后：第 1、2、3 支
 REPO = "https://github.com/Chans-gh/AI-Coding-Video"
 BRANCH = "main"
@@ -228,8 +229,9 @@ def pack_accents(n):
 
 def pack_names():
     """每种切换的横屏演示片都出好了的风格包（packs/<名字>/demo/<名字>-<键>-16x9.mp4）；风格包只给横屏的完整演示片，不跟样片区的画幅开关"""
-    return sorted(d.name for d in PACKS.glob("*") if (d / "meta.json").exists() and all(
+    ok = sorted(d.name for d in PACKS.glob("*") if (d / "meta.json").exists() and all(
         has_video(d / "demo" / f"{d.name}-{a[0]}-16x9.mp4", f"pack-{d.name}-{a[0]}-16x9.mp4") for a in pack_accents(d.name)))
+    return sorted(ok, key=lambda n: PACK_ORDER.index(n) if n in PACK_ORDER else len(PACK_ORDER))
 
 
 def pack_has_media(n):
