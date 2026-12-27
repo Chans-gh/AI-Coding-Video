@@ -52,7 +52,7 @@
         <li><b>0</b><span lang="zh">后期</span><span lang="en">post</span></li>
       </ul>
       <div class="cta">
-        <a class="btn primary" href="#skill"><span lang="zh">安装 Skill</span><span lang="en">Install the Skill</span></a>
+        <a class="btn primary" href="#install"><span lang="zh">安装 Skill</span><span lang="en">Install the Skill</span></a>
         <a class="btn" href="{{REPO}}"><span lang="zh">GitHub 仓库</span><span lang="en">GitHub repo</span></a>
       </div>
       <a class="hero-mat" href="#material"><span lang="zh">手上已经有材料？按材料找样片 →</span><span lang="en">Already have something? Find a sample for it →</span></a>
@@ -190,7 +190,7 @@
         <div class="can-body">
           <h3><span lang="zh">10 分钟出成片，改哪只重渲哪段</span><span lang="en">10-min films, instant edits</span></h3>
           <p><span lang="zh">一句话或接策划稿，自动完成分镜、配音与剪辑；改文案只重渲单段，不用从头等。</span><span lang="en">From one prompt or plan to storyboard, voice and MP4—edit a line and re-render only that segment.</span></p>
-          <a class="can-go" href="#skill"><span lang="zh">看完整出片流 →</span><span lang="en">See the workflow →</span></a>
+          <a class="can-go" href="#film"><span lang="zh">看完整出片流 →</span><span lang="en">See the workflow →</span></a>
         </div>
       </article>
     </div>
@@ -245,7 +245,7 @@
     <div class="paths" role="group" aria-label="类型 / Class">
       <article class="path r-c" data-kind="c">
         <h3><button type="button" class="path-pick" data-kind="c" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">纯代码</span><span lang="en">Pure code</span></button></h3>
-        <p class="tag"><span lang="zh">C 类 · {{N_C}} 种 · 按题材分 · 含 211 条素材兼容初筛</span><span lang="en">Class C · {{N_C}} styles · by theme · media-fit screened</span></p>
+        <p class="tag"><span lang="zh">C 类 · {{N_C}} 种 · 按题材分 · 含 {{N_C}} 条素材兼容初筛</span><span lang="en">Class C · {{N_C}} styles · by theme · media-fit screened</span></p>
         <p><span lang="zh">画面全部由代码算出：Canvas、WebGL、SVG 等浏览器路线，或 NumPy、Pillow、Skia、MoviePy、Blender、Manim 纯 Python 无浏览器渲染；声音也是代码合成。已完成「原生 / 条件 / 闭环」筛选，支持按需外挂 <code>media_slots.js</code> 混入实拍与 AI 素材。</span><span lang="en">Computed entirely by code: browser Canvas/WebGL/SVG or headless Python (NumPy, Pillow, Skia, MoviePy, Blender, Manim), with synthesized sound. Pre-screened into native / conditional / closed tiers so compatible C styles can cleanly mount <code>media_slots.js</code> for hybrid media.</span></p>
       </article>
       <article class="path r-t" data-kind="t">
@@ -501,7 +501,7 @@ scripts/install.sh dsh   <span class="c"># or: claude · codex · all · zip</sp
         <p class="lv">0</p>
         <h4><span lang="zh">选样式与兼容初筛</span><span lang="en">Pick a look &amp; screen media fit</span></h4>
         <p class="num">{{N_STYLES}} <span lang="zh">种风格</span><span lang="en">styles</span></p>
-        <p><span lang="zh">优先复用 <code>~/aicv-my-styles/</code> 个人包；要混入实拍或 AI 素材的 C 类主风格先查 211 条「原生 / 条件 / 闭环」兼容表，并用三档可改边界锁清 1 个分化方向。</span><span lang="en">Reuse personal packs in <code>~/aicv-my-styles/</code> first; screen C styles via the 211-entry native / conditional / closed compatibility table when mixing T/G assets, and lock one differentiation direction.</span></p>
+        <p><span lang="zh">优先复用 <code>~/aicv-my-styles/</code> 个人包；要混入实拍或 AI 素材的 C 类主风格先查 {{N_C}} 条「原生 / 条件 / 闭环」兼容表，并用三档可改边界锁清 1 个分化方向。</span><span lang="en">Reuse personal packs in <code>~/aicv-my-styles/</code> first; screen C styles via the {{N_C}}-entry native / conditional / closed compatibility table when mixing T/G assets, and lock one differentiation direction.</span></p>
       </article>
       <article>
         <p class="lv">1</p>
@@ -517,7 +517,7 @@ scripts/install.sh dsh   <span class="c"># or: claude · codex · all · zip</sp
       </article>
     </div>
 
-        <h4 class="track"><span lang="zh">完整出片：做一支几分钟的片子</span><span lang="en">Full film: a video several minutes long</span></h4>
+        <h4 class="track" id="film"><span lang="zh">完整出片：做一支几分钟的片子</span><span lang="en">Full film: a video several minutes long</span></h4>
         <ol class="steps">
           <li><h4><span lang="zh">定内容与接策划</span><span lang="en">Content &amp; planner handoff</span></h4><p><span lang="zh">无缝对接 <code>ai-content-planner</code> 格式 5（<code>content.md</code>）及风格包 <code>lookup.json</code> 查表；无策划时助手整理主题并把所补事实标「待你确认」。</span><span lang="en">Accepts Format-5 plans (<code>content.md</code>) with pack <code>lookup.json</code> layout checks, or expands a topic from scratch with facts marked for sign-off.</span></p></li>
           <li><h4><span lang="zh">分段、分镜与混排</span><span lang="en">Segments, shots &amp; hybrid looks</span></h4><p><span lang="zh">分段并拆到镜头：纯代码镜头走主包部件，需实拍/AI 的镜头按 L1（<code>media_slots.js</code> 铺底/分屏/画框/画中画）或 L2（<code>T/G</code> 客串）填写并统一 <code>unify</code>。</span><span lang="en">Splits into segments and shots: pure-C shots use core parts while T/G shots use L1 media slots or L2 guest techniques under one unified <code>unify</code> shell.</span></p></li>

@@ -1,8 +1,8 @@
 """生成介绍页：python3 site/build.py [--page | --font-packages]
 
---page 只出 index.html 和字体，不拷媒体、不出小版（发布时媒体由 .github/workflows/pages.yml 准备）。
+--page 只出 index.html、llms.txt 和字体，不拷媒体、不出小版（发布时媒体由 .github/workflows/pages.yml 准备）。
 --font-packages 打出要用的字体包和版本（版本取 samples/package.json），发布时只装这几个。
-index.html、fonts/、media/ 都是生成物，不进仓库，发布时在 CI 里生成。
+index.html、llms.txt、fonts/、media/ 都是生成物，不进仓库，发布时在 CI 里生成。
 
 读 Skill 的 data/styles.json、data/by-material.json 和 samples/ 里已渲染的样片，把 src/index.html 填好写成 site/index.html，
 把样片视频和静帧拷进 site/media/，再由 small.py 出卡片用的小版（site/media/s/），按页面实际用到的字把字体裁成小文件放进 site/fonts/。
@@ -714,6 +714,12 @@ def main():
     if left:
         sys.exit(f"模板里还有没填的占位符：{left}")
     (HERE / "index.html").write_text(tpl, encoding="utf-8")
+    llms = (HERE / "src" / "llms.txt").read_text(encoding="utf-8")
+    for k in re.findall(r"{{[A-Z_]+}}", llms):
+        if k not in fills:
+            sys.exit(f"src/llms.txt 里有不认识的占位符：{k}")
+        llms = llms.replace(k, fills[k])
+    (HERE / "llms.txt").write_text(llms, encoding="utf-8")
     if "--page" not in sys.argv:
         copy_media(ids, packs)
     make_fonts(tpl)

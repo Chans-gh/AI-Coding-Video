@@ -8,8 +8,8 @@
 | `assets/site.css`、`assets/site.js` | 样式和交互 | 直接改 |
 | `build.py` | 填模板、拷样片、裁字体；`--page` 只出页面和字体 | 本地预览时跑；发布时由 CI 跑 |
 | `small.py` | 从 `media/` 原版增量生成两档网页派生文件：`media/s/`（卡片长边 768、风格包 1280，CRF 27）、`media/m/`（首页轮播 `HERO` 与 Lightbox 弹窗共用的流畅播放版，长边 1280、CRF 27 + 80k AAC，原版 ≤ 500 KB 直接复用）；按原版 `sha256` 比对，没变就不重出；在 CI 里生成后自动清理 `media/` 根目录冗余原版副本 | `build.py` 和发布时自动调用 |
-| `llms.txt` | 给 AI 检索用的简介和文档链接（[llms.txt 约定](https://llmstxt.org/)），页面 `<head>` 里另有 canonical、Open Graph 分享卡片 | 直接改；README 改了定位或入口时一起改 |
-| `index.html` | 生成物 | 不进仓库，发布时生成 |
+| `src/llms.txt` | 给 AI 检索用的简介和文档链接（[llms.txt 约定](https://llmstxt.org/)），页面 `<head>` 里另有 canonical、Open Graph 分享卡片 | 改这里，风格数量用 `{{…}}` 占位符，`build.py` 填好写成 `llms.txt`；README 改了定位或入口时一起改 |
+| `index.html`、`llms.txt` | 生成物 | 不进仓库，发布时生成 |
 | `fonts/` | 按页面用到的字裁出来的字体（思源黑体、思源宋体、JetBrains Mono，均为 OFL） | 生成物，不进仓库，发布时生成 |
 | `media/` | 样片媒体目录：`media/s/` 是卡片缩略版，`media/m/` 是首页轮播与放大弹窗共用的 1280px 网页流畅播放版（确保 Safari/iOS 全端秒开）；真正无妥协的 CRF 18 1080p 原版留在 GitHub Release「media」，在弹窗和案例区提供「下载 1080p 原片」直链，线上 Pages 打包前由 `small.py` 自动清理冗余原版副本，稳控整站体积在 1 GB 以内 | 生成物，不进仓库 |
 

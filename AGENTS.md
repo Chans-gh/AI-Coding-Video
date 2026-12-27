@@ -52,6 +52,6 @@
 - 出片用 `samples/batch.py`，在后台跑，跑完会通知，不写轮询循环；命令输出只看摘要和结尾几行，出错再看日志。
 - 看图按顺序来：先看数字摘要，再看批量总览图，只有 ✗ 或可疑的才单独看。
 - 不开子代理；临时脚本不放会话的临时目录，需要反复用的写进仓库。
-- 预览页每批发一次；`main` 每批推一次（改了 `site/`、`skills/`、`samples/`、`packs/`、`media.json` 的推送会自动重新发布介绍页）。
+- 预览页每批发一次；`main` 每批推一次（改了 `site/`、`skills/`、`samples/`、`packs/`、`media.json`、案例的 `case.json` 或 `log.md` 的推送会自动重新发布介绍页）。
 - 分支：每次从最新的 `main` 开一个新分支干活，做完合并回 `main`，不留长期分支（维护者定）。Skill 的 `CHANGELOG.md` 在 `.gitattributes` 里设了 `merge=union`，并行的分支各在表头下加一行，合并时两行都保留；合并后看一眼顺序。
 - 原仓库 `Chans-gh/AI-Video-Project`（原名 `chans-gh/test`）平时用不到（opus40 的 40 种场景已全部移植），同步回原仓库时再临时加进来。

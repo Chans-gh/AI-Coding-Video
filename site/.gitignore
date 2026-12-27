@@ -1,4 +1,5 @@
 # 生成物，发布时由 .github/workflows/pages.yml 生成，不进仓库
-index.html
+/index.html
+/llms.txt
 fonts/
 media/

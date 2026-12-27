@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "skills/ai-coding-video/**", "samples/*/**", "packs/*/**", "media.json", ".github/workflows/pages.yml"]
+    paths: ["site/**", "skills/ai-coding-video/**", "samples/*/**", "packs/*/**", "cases/*/case.json", "cases/*/log.md", "media.json", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
