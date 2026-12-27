@@ -176,7 +176,7 @@
 
 ### 阶段 6：介绍页模块「AI-Coding-Video 真实应用」改版
 
-- 模块在页面最底下，设计（播放器 + 跟着进度切段的说明栏）见 [cases/README.md 的「介绍页模块」](cases/README.md#介绍页模块)；3 支案例按 `site/build.py` 的 `CASE_ORDER` 排。
+- 模块在页面倒数第二节，设计（播放器 + 跟着进度切段的说明栏）见 [cases/README.md 的「介绍页模块」](cases/README.md#介绍页模块)；3 支案例按 `site/build.py` 的 `CASE_ORDER` 排。
 - 等维护者看效果给改版意见；改版时验收：每段说明里的每项技术都能点到对应的样片或风格包；页面只加载封面，点开才加载中版；`python3 cases/tools/build.py --check` 通过。
 - 以后再做案例照 [cases/README.md](cases/README.md) 的流程；带策划的做法、用量分开记、Skill 问题怎么反馈，照第 3 支的 [log.md](cases/shop-handbag/log.md)。
 
