@@ -1,4 +1,4 @@
-// 介绍页的交互：语言切换、按材料找样片、现场画的小样、画幅切换、风格包换色、样片按用途筛选和分页、停下才播、放大播放、声音、时间轴、复制。没有任何外部依赖。
+// 介绍页的交互：语言切换、按材料找样片、现场画的小样、画幅切换、风格包切换和样帧墙、样片按用途筛选和分页、停下才播、放大播放、声音、时间轴、复制。没有任何外部依赖。
 (function () {
   const root = document.documentElement;
   const store = {
@@ -76,6 +76,10 @@
       v.dataset.src = `media/s/${v.dataset.id}-16x9.mp4`;
       v.dataset.poster = `media/s/${v.dataset.id}-16x9.jpg`;
       showPoster(v);
+      pk.querySelectorAll('.wall .shot').forEach(b => {            // 样帧墙跟着一起换
+        b.querySelector('img').src = `media/w/${v.dataset.pack}-${acc}-${b.dataset.part}-320.jpg`;
+        const r = b.querySelector('.ring'); if (r && r.dataset.box) r.style.cssText = JSON.parse(r.dataset.box)[acc];
+      });
       if (had) {
         v.src = v.dataset.src;
         if (keepTime) v.addEventListener('loadedmetadata', () => {
@@ -94,48 +98,71 @@
       mode = b.dataset.mode;
       applyPack(true);
     }));
-    const toggle = pk.querySelector('.pack-parts-toggle');
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(open));
-        pk.querySelectorAll('.pack-part-extra').forEach(li => { li.hidden = !open; });
-        toggle.querySelector('.t-open').hidden = open;
-        toggle.querySelector('.t-close').hidden = !open;
-      });
-    }
-  });
-  // 风格包横向滑动：» 翻到下一个，« 翻回上一个；到头的那一侧按钮藏起来。按钮的高度对准演示片的中线。
-  // 底部悬浮一排圆点「…」，一个包一个点，亮的是当前这个，点哪个翻到哪个
-  const track = document.querySelector('.pack-track');
-  if (track) {
-    const rail = track.parentElement, prev = rail.querySelector('.pack-nav.prev'), next = rail.querySelector('.pack-nav.next');
-    const packs = track.querySelectorAll('.pack'), dots = rail.querySelector('.pack-dots');
-    const step = () => track.clientWidth + parseFloat(getComputedStyle(track).columnGap || 0);
-    const dotBtns = Array.from(packs, (pk, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', `${i + 1} / ${packs.length} ${pk.querySelector('code').textContent}`);
-      b.addEventListener('click', () => track.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' }));
-      dots.appendChild(b);
-      return b;
-    });
-    dots.hidden = packs.length < 2;
-    const sync = () => {
-      const x = track.scrollLeft, max = track.scrollWidth - track.clientWidth - 2;
-      prev.hidden = x <= 2; next.hidden = x >= max;
-      const cur = Math.round(x / step());
-      dotBtns.forEach((b, i) => b.setAttribute('aria-current', String(i === cur)));
-      const sc = track.querySelector('.pack-screen');
-      if (sc) rail.style.setProperty('--nav-y', (sc.getBoundingClientRect().top - rail.getBoundingClientRect().top + sc.offsetHeight / 2) + 'px');
+    pk.playFrom = t => {   // 样帧墙点一张：从那个画面开始播。样帧截自「全由代码画」的那版，放进照片的版本里有的画面换掉了，所以切回去
+      if (mode !== 'pure') { mode = 'pure'; modes.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mode === mode))); applyPack(false); }
+      const go = () => { v.currentTime = t; v.play().catch(() => {}); };
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+      const r = v.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight) v.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     };
-    const go = d => track.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
-    next.addEventListener('click', () => go(1));
-    prev.addEventListener('click', () => go(-1));
-    track.addEventListener('keydown', e => { if (e.target === track && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
-    track.addEventListener('scroll', () => { sync(); poke(); }, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
+  });
+  // 三个包用上面的标签切换；左右方向键也能换
+  const packTabs = Array.from(document.querySelectorAll('.pack-pick button'));
+  function showPack(b) {
+    packTabs.forEach(x => {
+      const on = x === b, pk = document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      pk.hidden = !on; if (!on) stop(pk.querySelector('video'));
+    });
+    popHide(); poke();
+  }
+  packTabs.forEach((b, i) => {
+    b.addEventListener('click', () => showPack(b));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); const n = packTabs[(i + d + packTabs.length) % packTabs.length]; showPack(n); n.focus();
+    });
+  });
+  // 样帧墙：鼠标移上去或键盘切到，在上方浮出大图（上方放不下就放下方，靠边往里收）；点了从那一秒开始播。
+  // 触屏没有悬停：点一下出大图，大图里有「从这里播放」
+  const pop = document.getElementById('shot-pop');
+  let popFor = null;
+  function popHide() { if (pop) { pop.hidden = true; popFor = null; } }
+  if (pop) {
+    document.body.appendChild(pop);
+    const img = pop.querySelector('img'), ring = pop.querySelector('.ring');
+    let touch = false, touchAt = 0;
+    const show = b => {
+      const small = b.querySelector('img'), r0 = b.querySelector('.ring');
+      popFor = b;
+      pop.classList.toggle('touch', touch);
+      const big = small.src.replace('-320.jpg', '-960.jpg');
+      img.src = small.src;                                         // 先用小图垫着，大图到了再换
+      const pre = new Image(); pre.onload = () => { if (popFor === b) img.src = big; }; pre.src = big;
+      ring.hidden = !r0; if (r0) ring.style.cssText = r0.style.cssText;
+      pop.querySelector('.shot-cap').innerHTML = b.querySelector('.shot-txt').innerHTML;
+      pop.hidden = false;
+      const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = root.clientWidth, bar = document.querySelector('.bar').offsetHeight + 6;
+      const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+      let top = r.top - h - 8;
+      if (top < bar) top = r.bottom + 8 + h <= window.innerHeight ? r.bottom + 8 : Math.max(bar, Math.min(top, window.innerHeight - h - 8));
+      pop.style.left = left + window.scrollX + 'px'; pop.style.top = top + window.scrollY + 'px';
+    };
+    const play = b => { popHide(); b.closest('.pack').playFrom(Number(b.dataset.t)); };
+    window.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; if (touch) touchAt = performance.now(); if (touch && popFor && !pop.contains(e.target) && !e.target.closest('.shot')) popHide(); }, true);
+    document.querySelectorAll('.shot').forEach(b => {
+      b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && !(touch && (popFor || performance.now() - touchAt < 800))) { touch = false; show(b); } });   // 用手指点的时候，停在一旁的鼠标不算
+      b.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !touch) popHide(); });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible') && !touch) show(b); });
+      b.addEventListener('blur', () => { if (!touch) popHide(); });
+      b.addEventListener('click', () => { if (touch && popFor !== b) show(b); else play(b); });
+    });
+    pop.querySelector('.shot-play').addEventListener('click', () => { if (popFor) play(popFor); });
+    pop.querySelector('.shot-close').addEventListener('click', popHide);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') popHide(); });
+    let popW = window.innerWidth;                                  // 只在宽度变了才收：手机滑动时地址栏伸缩也会触发 resize
+    window.addEventListener('resize', () => { if (window.innerWidth !== popW) { popW = window.innerWidth; popHide(); } });
   }
   setAr(store.get('acv-ar') || (window.matchMedia('(max-width: 560px)').matches ? '9x16' : '16x9'));
 
@@ -412,6 +439,9 @@
     toc.forEach((b, i) => b.addEventListener('click', () => jump(i)));
     bars.forEach((b, i) => b.addEventListener('click', () => jump(i)));
   });
+  document.querySelectorAll('.pack-used a').forEach(a => a.addEventListener('click', e => {   // 风格包里点案例名：直接打开那支
+    const c = Array.from(caseCards).find(x => x.dataset.case === a.dataset.case); if (c) { e.preventDefault(); c.click(); }
+  }));
   caseCards.forEach(c => c.addEventListener('click', () => {
     caseStage.hidden = false;
     caseCards.forEach(x => x.setAttribute('aria-pressed', String(x === c)));

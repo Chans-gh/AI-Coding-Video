@@ -12,6 +12,7 @@ C 类（纯代码）按题材分；T 类（公共领域素材）、G 类（AI �
 T、G 类做过样片的，再核对 samples/<编号>/assets.json：素材种类和条目一致、每份素材有出处和许可（或模型和提示词）、合计不超过 20 MB。
 在本仓库里运行时，还把仓库根目录 samples/、packs/ 的代码同步进 Skill 的 samples/、packs/（生成物，随 Skill 一起安装），--check 时核对是否同步。
 """
+import glob
 import json
 import os
 import re
@@ -581,6 +582,50 @@ def check_lookups(errors):
             errors.append(f'{w}: motion.mood 要写紧、松、稳、扬四种')
 
 
+SHOT_GROUPS = ('开场', '讲解', '画面', '数据', '对比', '收尾', '叠加')
+
+
+def check_shots(errors):
+    """官方风格包 meta.json 的 shots（介绍页的分镜名单和样帧墙用）：和 parts 里的分镜一一对应，每种都在完整演示片里出现过。
+    只在本仓库里查（用户自建的包不写 shots）"""
+    repo = os.path.dirname(os.path.dirname(ROOT))
+    if not os.path.exists(os.path.join(repo, 'site', 'build.py')):
+        return
+    for f in sorted(glob.glob(os.path.join(repo, 'packs', '*', 'meta.json'))):
+        d = os.path.dirname(f)
+        w = f'packs/{os.path.basename(d)}/meta.json'
+        m = json.load(open(f, encoding='utf-8'))
+        shots = m.get('shots') or []
+        if not shots:
+            errors.append(f'{w}: 没写 shots（每种分镜一条：part、name、en、group、use、en_use，上墙的加 wall）')
+            continue
+        if not (isinstance(m.get('pitch'), list) and len(m['pitch']) == 2 and all(m['pitch'])):
+            errors.append(f'{w}: 没写 pitch（页面上的一段介绍，[中文, 英文]）')
+        want = sorted(p[0].replace('（叠加）', '') for p in m['parts'] if len(p) > 2 and p[2] == 'seg' and '（媒体' not in p[0])
+        have = sorted(s.get('name', '') for s in shots)
+        if want != have:
+            errors.append(f'{w}: shots 和 parts 的分镜对不上：{"、".join(sorted(set(want) ^ set(have))) or "有重名或缺项"}')
+        segs = json.load(open(os.path.join(d, 'demo', 'segments.json'), encoding='utf-8'))['segs']
+        shown = {s['part'] for s in segs} | {o['part'] for s in segs for o in s.get('over') or []}
+        seen = set()
+        for s in shots:
+            k = s.get('part', '')
+            miss = [x for x in ('part', 'name', 'en', 'group', 'use', 'en_use') if not s.get(x)]
+            if miss:
+                errors.append(f'{w}: shots「{k}」缺 {"、".join(miss)}')
+            if k in seen:
+                errors.append(f'{w}: shots 的 {k} 写了两次')
+            seen.add(k)
+            if k not in shown:
+                errors.append(f'{w}: shots 的 {k} 在 demo/segments.json 里没出现')
+            if s.get('group') and s['group'] not in SHOT_GROUPS:
+                errors.append(f'{w}: shots「{k}」的 group 只能是 {"、".join(SHOT_GROUPS)}')
+            if not 0 < s.get('at', .5) < 1:
+                errors.append(f'{w}: shots「{k}」的 at 是占这一段的比例，要在 0 和 1 之间')
+        if not any(s.get('wall') for s in shots):
+            errors.append(f'{w}: shots 里没有上墙的（wall: true）')
+
+
 def run_tests(errors):
     """scripts/tests/ 下的离线测试（check_plan.py 等），只用标准库"""
     import io
@@ -641,6 +686,7 @@ def main():
     check_links(errors)
     check_versions(errors)
     check_lookups(errors)
+    check_shots(errors)
     run_tests(errors)
     if errors:
         print(f'发现 {len(errors)} 个问题：')

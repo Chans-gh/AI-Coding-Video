@@ -3,8 +3,9 @@
 读 site/media/ 里的原版 *.mp4、*.jpg（1080p），按用途输出两档并做 sha256 增量缓存（原版没变就不重出）：
 - site/media/s/：卡片缩略版（样片长边 768、风格包 1280，H.264 CRF 27 + 64k AAC）与小静帧；
 - site/media/m/：首页轮播（HERO）与 Lightbox 放大弹窗共用的网页流畅播放版（长边 1280，H.264 CRF 27 + 80k AAC，+faststart；原版 ≤ 500 KB 直接复用不重压，压后更大也留原版；另含 HERO 的 1280 宽静帧）。
+- site/media/w/：风格包「样帧墙」的静帧，按 packs/<名字>/meta.json 的 shots 从横屏演示片里截（墙上 320 宽，放大 960 宽）。
 真正的 CRF 18 高画质原版 1080p 保留在 GitHub Release「media」，弹窗和案例区提供原片直链下载；
-在 GitHub Actions（GITHUB_ACTIONS=true）构建 Pages 时，生成完 s/ 与 m/ 后自动清理 site/media/ 根目录的冗余原版副本，将整站产物稳控在 1 GB 以内。
+在 GitHub Actions（GITHUB_ACTIONS=true）构建 Pages 时，生成完 s/、m/、w/ 后自动清理 site/media/ 根目录的冗余原版副本，将整站产物稳控在 1 GB 以内。
 需要 ffmpeg（找不到就用 imageio-ffmpeg 自带的）。
 """
 import hashlib
@@ -20,6 +21,10 @@ HERE = Path(__file__).resolve().parent
 MEDIA = HERE / "media"
 OUT = MEDIA / "s"
 MID_OUT = MEDIA / "m"
+WALL_OUT = MEDIA / "w"
+PACKS = HERE.parent / "packs"
+WALL_AT = .72                 # 每段取样时刻占这一段的比例；个别的在 shots 里写 at
+WALL_W = (320, 960)
 # 长边像素：卡片最宽显示约 370 CSS 像素，风格包演示片约 660，都按 2 倍屏留余量
 LONG = {"card": 768, "pack": 1280}
 CRF = 27
@@ -96,6 +101,61 @@ def job(src, out=OUT, long=None, seen=None, web=False):
     return src.name, True, rec
 
 
+def pack_shots(n):
+    """风格包 meta.json 的 shots，每条补上：t 这个分镜在演示片里从第几秒开始，f 截样帧的秒数。
+    叠加元素没有单独的画面，用它第一次出现的那个镜头。"""
+    d = PACKS / n
+    shots = json.loads((d / "meta.json").read_text(encoding="utf-8")).get("shots") or []
+    if not shots:
+        return []
+    first, t = {}, 0.0
+    for s in json.loads((d / "demo" / "segments.json").read_text(encoding="utf-8"))["segs"]:
+        for k in [s["part"]] + [o["part"] for o in s.get("over") or []]:
+            first.setdefault(k, (t, s["d"]))
+        t += s["d"]
+    return [{**s, "t": round(first[s["part"]][0], 3), "f": round(first[s["part"]][0] + first[s["part"]][1] * s.get("at", WALL_AT), 3)} for s in shots]
+
+
+def wall_job(j, seen):
+    """截一张样帧的两种尺寸；返回 ([文件名…], 这次新出了没有, 记录)"""
+    src, sha, stem, t = j
+    dsts = [WALL_OUT / f"{stem}-{w}.jpg" for w in WALL_W]
+    rec = f"{sha} {t} {WALL_W} q4"
+    if all(p.exists() for p in dsts) and seen.get(stem) == rec:
+        return stem, False, rec
+    outs = [x for w, p in zip(WALL_W, dsts) for x in ("-map", "0:v:0", "-frames:v", "1", "-vf", f"scale={w}:-2:flags=lanczos", "-q:v", "4", "-update", "1", "-map_metadata", "-1", str(p))]
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-ss", f"{t:.3f}", "-i", str(src), *outs], check=True)
+    return stem, True, rec
+
+
+def walls():
+    """样帧墙：每个包、每种切换各截一套；没下载演示片的跳过（本地预览）。返回 (张数, 新出几张)"""
+    jobs = []
+    for d in sorted(p.parent for p in PACKS.glob("*/meta.json")):
+        m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+        wall = [s for s in pack_shots(d.name) if s.get("wall")]
+        for a in (m.get("variants") or m.get("accents") or []) if wall else []:
+            src = MEDIA / f"pack-{d.name}-{a[0]}-16x9.mp4"
+            if src.exists():
+                sha = sha256(src)
+                jobs += [(src, sha, f"{d.name}-{a[0]}-{s['part']}", s["f"]) for s in wall]
+    if not jobs:
+        return 0, 0
+    WALL_OUT.mkdir(exist_ok=True)
+    try:
+        seen = json.loads((WALL_OUT / ".src.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        seen = {}
+    keep = {f"{j[2]}-{w}.jpg" for j in jobs for w in WALL_W} | {".src.json"}
+    for p in WALL_OUT.glob("*"):
+        if p.name not in keep:
+            p.unlink()
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
+        res = list(ex.map(lambda j: wall_job(j, seen), jobs))
+    (WALL_OUT / ".src.json").write_text(json.dumps({s: r for s, _, r in res}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    return len(res), sum(made for _, made, _ in res)
+
+
 def main():
     srcs = sorted(p for p in MEDIA.glob("*") if p.suffix in (".mp4", ".jpg") and not p.name.startswith("case-"))   # 案例成片自带中版，不出小版
     if not srcs:
@@ -128,6 +188,9 @@ def main():
     small = sum((OUT / p.name).stat().st_size for p in srcs)
     mid_sz = sum((MID_OUT / p.name).stat().st_size for p in mid_keep)
     print(f"派生 {len(jobs)} 个（新出 {done} 个）：原版 {big / 1e6:.0f} MB → 卡片 s/ {small / 1e6:.0f} MB，流畅版 m/ {mid_sz / 1e6:.0f} MB")
+
+    n, made = walls()
+    print(f"样帧墙 w/ {n} 个画面（新截 {made} 个）" if n else "样帧墙：没有风格包演示片，跳过（先跑 scripts/media.py pull）")
 
     # CI 发布到 GitHub Pages 时清理 site/media/ 根目录冗余原版副本（原版 1080p 由 Release 直链提供下载）
     if os.environ.get("GITHUB_ACTIONS") == "true":

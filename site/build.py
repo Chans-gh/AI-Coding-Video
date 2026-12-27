@@ -244,79 +244,100 @@ ICON_PURE = '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke=
 ICON_MEDIA = '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2.2"/><path d="M8.5 7.5l4.5 2.5-4.5 2.5V7.5z" fill="currentColor" stroke="none"/></svg>'
 
 
-def _pack_parts_html(parts_list, max_show=9):
-    """风格包右侧默认只露精选部件（有媒体插槽时全部保留，再均分抽样纯段部件），其余折叠进展开按钮"""
-    media_idxs = [i for i, p in enumerate(parts_list) if "（媒体" in p[0] or p[1].startswith("Media ")]
-    if len(parts_list) <= max_show:
-        featured = set(range(len(parts_list)))
-    else:
-        seg_idxs = [i for i, p in enumerate(parts_list)
-                    if i not in media_idxs and len(p) > 2 and p[2] == "seg" and "（叠加）" not in p[0]]
-        target = max_show if media_idxs else 8
-        need = max(1, target - len(media_idxs))
-        if len(seg_idxs) <= need:
-            picked = list(seg_idxs)
-        elif need == 1:
-            picked = [seg_idxs[0]]
-        else:
-            picked = [seg_idxs[round(j * (len(seg_idxs) - 1) / (need - 1))] for j in range(need)]
-        featured = set(media_idxs) | set(picked)
-    items = []
-    for i, (z, e, *k) in enumerate(parts_list):
-        is_media = i in media_idxs
-        classes = []
-        if is_media:
-            classes.append("is-media")
-        if i not in featured:
-            classes.append("pack-part-extra")
-        cls_attr = f' class="{" ".join(classes)}"' if classes else ""
-        hid_attr = " hidden" if i not in featured else ""
-        label = both(z + ("（层）" if k == ["layer"] else ""), e + (" (layer)" if k == ["layer"] else ""))
-        items.append(f"<li{cls_attr}{hid_attr}>{label}</li>")
-    hidden_count = len(parts_list) - len(featured)
-    if hidden_count > 0:
-        items.append(
-            f'<li class="pack-more"><button type="button" class="pack-parts-toggle" aria-expanded="false">'
-            f'<span class="t-open">{both(f"+ 其余 {hidden_count} 项", f"+ {hidden_count} more")}</span>'
-            f'<span class="t-close" hidden>{both("收起", "Less")}</span>'
-            f'</button></li>'
-        )
-    return "".join(items)
+SHOT_GROUPS = {"开场": "Openers", "讲解": "Explaining", "画面": "Pictures and screens", "数据": "Data", "对比": "Comparing", "收尾": "Endings",
+               "叠加": "Added on top"}
 
 
-def packs_html(names):
-    """「风格包」一节：每个包一块，左边横屏演示片（下面一排标签切换视频：品牌色，或 meta.json 的 switch 写的维度；支持有素材版的另加无/有素材两版切换），右边部件和链接"""
+def pack_cases(n):
+    """「真实应用」里用到这个风格包的案例：[(案例名, 标题)]"""
     out = []
-    for n in names:
+    for name in CASE_ORDER:
+        f = CASES / name / "case.json"
+        if f.exists() and f'"pack:{n}"' in f.read_text(encoding="utf-8"):
+            out.append((name, json.loads(f.read_text(encoding="utf-8"))["title"]))
+    return out
+
+
+def pack_wall(n, key, shots):
+    """样帧墙：每张是一个按钮，移上去（手机点一下）放大，点了从这个画面开始播。叠加元素用 box 圈出来：[左, 上, 宽, 高]，占画面的比例"""
+    out = []
+    for s in shots:
+        attrs = f'data-part="{s["part"]}" data-t="{s["t"]}"'
+        ring = ""
+        if s.get("box"):
+            box = s["box"] if isinstance(s["box"], dict) else {"": s["box"]}
+            css = {k: ";".join(f"{p}:{v * 100:g}%" for p, v in zip(("left", "top", "width", "height"), b)) for k, b in box.items()}
+            ring = f'<i class="ring" style="{css.get(key) or css[""]}"' + (f" data-box='{json.dumps(css)}'" if "" not in css else "") + "></i>"
+        out.append(f'<button type="button" class="shot" {attrs}><span class="shot-img"><img src="media/w/{n}-{key}-{s["part"]}-320.jpg" width="320" height="180" alt="" loading="lazy" decoding="async">{ring}</span>'
+                   f'<span class="shot-txt"><b>{both(s["name"], s["en"])}</b><span>{both(s["use"], s["en_use"])}</span></span></button>')
+    return "\n        ".join(out)
+
+
+def pack_all(shots):
+    """「全部 N 种分镜」折叠清单：按组列名字，不放图"""
+    rows = []
+    for g, ge in SHOT_GROUPS.items():
+        mine = [s for s in shots if s["group"] == g]
+        if mine:
+            rows.append(f'<dt>{both(g, ge)}</dt><dd>' + "".join(f'<span>{both(s["name"], s["en"])}</span>' for s in mine) + "</dd>")
+    return "<dl>" + "".join(rows) + "</dl>"
+
+
+def packs_html(packs, by):
+    """「风格包」一节：上面标签切换包；每个包从上到下是 来源样片 → 样帧墙 → 完整演示片和切换（品牌色，或 meta.json 的 switch 写的维度）。
+    分镜名、用处、上墙的先后都在 meta.json 的 shots，页面上的介绍在 pitch"""
+    tabs, out = [], []
+    for pi, n in enumerate(packs):
         m = json.loads((PACKS / n / "meta.json").read_text(encoding="utf-8"))
-        parts = _pack_parts_html(m["parts"])
-        acc = pack_accents(n)
-        sw = m.get("switch")
+        shots = small.pack_shots(n)
+        wall = [s for s in shots if s.get("wall")]
+        segs = json.loads((PACKS / n / "demo" / "segments.json").read_text(encoding="utf-8"))["segs"]
+        dur = round(sum(s["d"] for s in segs))
+        acc, sw, src = pack_accents(n), m.get("switch"), m["from"]
+        key = acc[0][0]
         lab_z, lab_e = ("换" + sw[0], sw[1]) if sw else ("换品牌色", "Brand color")
-        tabs = "".join(f'<button type="button" data-acc="{k}" aria-pressed="{str(i == 0).lower()}"'
+        btns = "".join(f'<button type="button" data-acc="{k}" aria-pressed="{str(i == 0).lower()}"'
                        + (f' style="--acc:{v}"><i aria-hidden="true"></i>' if not sw else '>')
                        + f'{both(z, e)}</button>' for i, (k, z, e, v) in enumerate(acc))
         modes = ""
         if pack_has_media(n):
-            modes = (f'\n      <div class="pack-modes" role="group" aria-label="素材版本 Media mode">'
-                     f'<button type="button" data-mode="pure" aria-pressed="true">{ICON_PURE}{both("无素材版", "Without media")}</button>'
-                     f'<button type="button" data-mode="media" aria-pressed="false">{ICON_MEDIA}{both("有素材版", "With media")}</button>'
+            modes = (f'\n          <div class="pack-modes" role="group" aria-label="素材版本 Media mode">'
+                     f'<button type="button" data-mode="pure" aria-pressed="true">{ICON_PURE}{both("全由代码画", "All drawn by code")}</button>'
+                     f'<button type="button" data-mode="media" aria-pressed="false">{ICON_MEDIA}{both("放进照片和视频", "With photos and clips")}</button>'
                      f'</div>')
-        out.append(f'''    <article class="pack">
-      <div class="pack-left">
-      <div class="pack-screen">
-        <video class="pack-video" data-id="pack-{n}-{acc[0][0]}" data-pack="{n}" data-src="media/s/pack-{n}-{acc[0][0]}-16x9.mp4" data-poster="media/s/pack-{n}-{acc[0][0]}-16x9.jpg" muted loop playsinline controls preload="none" aria-label="{esc(m["name"])}"></video>
+        used = pack_cases(n)
+        used = (f'\n          <p class="pack-used">{both("「真实应用」里用它做的：", "Used in the real projects below: ")}'
+                + both("、", ", ").join(f'<a href="#cases" data-case="{c}">{esc(t)}</a>' for c, t in used) + "</p>") if used else ""
+        z, e = names(by[src])
+        tabs.append(f'<button type="button" role="tab" id="pack-tab-{n}" aria-controls="pack-{n}" aria-selected="{str(pi == 0).lower()}"{"" if pi == 0 else " tabindex=-1"}>{both(m["name"], m["en_name"])}</button>')
+        out.append(f'''    <article class="pack" id="pack-{n}" data-pack="{n}" role="tabpanel" aria-labelledby="pack-tab-{n}"{"" if pi == 0 else " hidden"}>
+      <div class="pack-from">
+        <a href="#{src}"><img src="media/s/{src}-16x9.jpg" width="160" height="90" alt="" loading="lazy" decoding="async"></a>
+        <div><h3><i>1</i>{both("从一支样片开始", "Start from one sample")}</h3>
+        <p>{both("这是 1 个画面：", "This is 1 picture: ")}<a href="#{src}">{src} {both(z, e)}</a></p></div>
       </div>
-      <div class="pack-tabs" role="group" aria-label="{esc(lab_z[1:] + " " + lab_e)}"><span class="lab">{both(lab_z, lab_e)}</span>{tabs}</div>{modes}
+      <h3><i>2</i>{both(f"同一种风格，能做出 {len(shots)} 种画面", f"The same style, in {len(shots)} kinds of pictures")}</h3>
+      <p class="pack-tip"><span class="tip-hover">{both("鼠标移上去放大，点一下从这个画面开始播。", "Hover to enlarge; click to play the film from that picture.")}</span><span class="tip-touch">{both("点一张放大，再从这个画面开始播。", "Tap one to enlarge, then play the film from there.")}</span></p>
+      <div class="wall">
+        {pack_wall(n, key, wall)}
       </div>
-      <div class="pack-body">
-        <div class="card-meta"><code>{n}</code><h4>{both(m["name"] + "风格包", m["en_name"] + " pack")}</h4></div>
-        <p class="how">{both(m["how"], m["en_how"])} {both("从样片 " + m["from"] + " 做成。", "Built from sample " + m["from"] + ".")}</p>
-        <ul class="pack-parts">{parts}</ul>
-        <div class="links"><a href="{REPO}/tree/{BRANCH}/packs/{n}">{both("风格包代码", "Pack code")}</a><a href="{REPO}/blob/{BRANCH}/packs/{n}/STYLE.md">{both("风格说明", "Style guide")}</a></div>
+      <details class="pack-all"><summary>{both(f"全部 {len(shots)} 种分镜", f"All {len(shots)} kinds")}</summary>{pack_all(shots)}</details>
+      <h3><i>3</i>{both("拼成一条完整的片子", "Join them into one film")}</h3>
+      <div class="pack-film">
+        <div class="pack-screen">
+          <video class="pack-video" data-id="pack-{n}-{key}" data-pack="{n}" data-src="media/s/pack-{n}-{key}-16x9.mp4" data-poster="media/s/pack-{n}-{key}-16x9.jpg" muted loop playsinline controls preload="none" aria-label="{esc(m["name"])}"></video>
+        </div>
+        <div class="pack-body">
+          <p class="pack-len">{both(f"{len(segs)} 个镜头，{dur} 秒", f"{len(segs)} shots, {dur} seconds")}</p>
+          <p>{both(*m["pitch"])}</p>
+          <h4>{both("换一下，就是另一套", "One switch, a whole new set")}</h4>
+          <div class="pack-tabs" role="group" aria-label="{esc(lab_z + " " + lab_e)}">{btns}</div>{modes}{used}
+        </div>
       </div>
     </article>''')
-    return "\n".join(out)
+    return (f'    <div class="pack-pick" role="tablist" aria-label="风格包 Style packs">{"".join(tabs)}</div>\n' + "\n".join(out)
+            + '\n    <div class="shot-pop" id="shot-pop" hidden><div class="shot-big"><img alt="" width="960" height="540"><i class="ring" hidden></i></div>'
+              f'<div class="shot-cap"></div><div class="shot-act"><button type="button" class="shot-play">{both("从这里播放", "Play from here")}</button><button type="button" class="shot-close">{both("关闭", "Close")}</button></div></div>')
 
 
 HERO_NOTE = {  # 首页轮播每类一句：画面从哪来、代码做什么
@@ -619,7 +640,7 @@ def main():
     packs = pack_names()
     tpl = (HERE / "src" / "index.html").read_text(encoding="utf-8")
     fills = {
-        "{{VERSION}}": VERSION, "{{REPO}}": REPO, "{{N_STYLES}}": str(len(styles)), "{{N_SAMPLES}}": str(len(ids)), "{{N_PACKS}}": str(len(packs)), "{{PACKS}}": packs_html(packs),
+        "{{VERSION}}": VERSION, "{{REPO}}": REPO, "{{N_STYLES}}": str(len(styles)), "{{N_SAMPLES}}": str(len(ids)), "{{N_PACKS}}": str(len(packs)), "{{PACKS}}": packs_html(packs, {s["id"]: s for s in styles}),
         "{{GALLERY}}": gallery(styles, ids), "{{MATERIAL}}": material_html(styles, ids),
         "{{N_USES}}": str(sum(len(g["types"]) for g in by_use())), "{{N_C}}": str(sum(s["id"][0] == "C" for s in styles)), "{{N_T}}": str(sum(s["id"][0] == "T" for s in styles)),
         "{{N_G}}": str(sum(s["id"][0] == "G" for s in styles)),
