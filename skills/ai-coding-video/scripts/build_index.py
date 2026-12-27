@@ -6,6 +6,7 @@
 
 数据源是 styles/*.md；data/styles.json 和 index.md 里 <!-- catalog --> 之间的目录都是生成物，不要手改。
 「按手上的材料找样片」的正本是 data/by-material.json，index.md 里 <!-- by-material --> 之间的表和介绍页（site/build.py）都从它生成。
+「按用途分类」（介绍页的样片分类）的正本是 data/by-use.json；在本仓库里运行时核对每支样片正好归进一类，装好的 Skill 里不查。
 技术标签、题材、内容类型和素材种类的合法取值在 data/tags.json。
 C 类（纯代码）按题材分；T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，每条标出用到的素材种类。
 T、G 类做过样片的，再核对 samples/<编号>/assets.json：素材种类和条目一致、每份素材有出处和许可（或模型和提示词）、合计不超过 20 MB。
@@ -25,6 +26,7 @@ TECH_START, TECH_END = '<!-- techniques:start -->', '<!-- techniques:end -->'
 TAGS_PATH = os.path.join(ROOT, 'data', 'tags.json')
 INDEX_PATH = os.path.join(ROOT, 'index.md')
 MATERIAL_PATH = os.path.join(ROOT, 'data', 'by-material.json')
+USE_PATH = os.path.join(ROOT, 'data', 'by-use.json')
 # 样片代码、风格包放在仓库里 Skill 文件夹之外；条目里写成指向 GitHub 的链接，Skill 单独装进别的项目也能点开。
 # 仓库地址只记在这里，samples/tools/mark.py 从这里取。
 CODE_BASE = 'https://github.com/Chans-gh/AI-Coding-Video/tree/main/'
@@ -359,6 +361,37 @@ def material_table(styles, errors):
     return '\n'.join(out)
 
 
+def check_uses(styles, errors):
+    """data/by-use.json：每支有样片的编号正好归进一类。只在本仓库里查，用户在装好的 Skill 里自己加样片不用归类"""
+    if not os.path.isfile(os.path.join(REPO_ROOT, 'site', 'build.py')):
+        return
+    w0, have, where, types = 'data/by-use.json', {r['id'] for r in styles if r['image']}, {}, set()
+    try:
+        groups = json.load(open(USE_PATH, encoding='utf-8'))['groups']
+    except (OSError, ValueError, KeyError) as e:
+        errors.append(f'{w0}: 读不了：{e}')
+        return
+    for g in groups:
+        if not (g.get('name') and g.get('en') and g.get('types')):
+            errors.append(f'{w0}: 有一组缺 name、en 或 types')
+        for t in g.get('types', []):
+            tid = t.get('id')
+            if not (tid and t.get('name') and t.get('en') and t.get('samples')):
+                errors.append(f'{w0}: 类型 {tid or t.get("name")} 缺 id、name、en 或 samples')
+            if tid in types:
+                errors.append(f'{w0}: 类型编号 {tid} 重复')
+            types.add(tid)
+            for x in t.get('samples', []):
+                sid = x.get('id')
+                if sid not in have:
+                    errors.append(f'{w0}「{tid} {t.get("name")}」: {sid} 不存在或还没有样片')
+                if sid in where:
+                    errors.append(f'{w0}: {sid} 归了两次（{where[sid]} 和 {tid}），每支只归一类')
+                where[sid] = tid
+    for sid in sorted(have - set(where)):
+        errors.append(f'{w0}: {sid} 还没归类，在合适的类型里加一行 {{"id": "{sid}"}}')
+
+
 def coverage(styles, tags):
     """T/G 技术类型 × 条目 × 样片 × 难度（从条目算出来）"""
     out = ['| 类型 | 难度 | 条目 | 有样片 |', '|---|---|---|---|']
@@ -604,6 +637,7 @@ def main():
         open(INDEX_PATH, 'w', encoding='utf-8').write(new_index)
         open(TAGS_MD_PATH, 'w', encoding='utf-8').write(new_tmd)
     bundled = sync_bundle(check, errors)
+    check_uses(styles, errors)
     check_links(errors)
     check_versions(errors)
     check_lookups(errors)

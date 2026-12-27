@@ -24,6 +24,7 @@
 | [`images/`](images/) | 样片缩略图，文件名 = 风格编号（只有做过样片的风格才有） |
 | [`data/styles.json`](data/styles.json) | 所有风格的机器可读索引（生成物，不要手改） |
 | [`data/by-material.json`](data/by-material.json) | 「按手上的材料找样片」的正本：每种材料对应的样片、一句指令、动手前要确认的事（中英）；`index.md` 的表和介绍页都从它生成 |
+| [`data/by-use.json`](data/by-use.json) | 介绍页「样片查看」按用途分类的正本：6 组 17 类，每支有样片的风格正好归一类，先后就是页面的先后。`show_name`、`en_show_name` 是页面上的通俗名（名字带技术词的才写），`show_fit` 是页面上的「适合」（原文带技术词的才写），`en_fit` 是英文的「适合」 |
 | [`data/tags.json`](data/tags.json) | 技术标签、题材、内容类型、素材种类的合法取值 |
 | [`scripts/build_index.py`](scripts/build_index.py) | 生成 `styles.json`、风格目录和材料表，并做完整性自检 |
 | [`scripts/check_storyboard.py`](scripts/check_storyboard.py) | 完整出片的通用检查：分镜脚本和逐字稿对得上、样式、分镜、全片统一、事实的出处；`--ready` 查用户确认过了，`--table` 打印段落表和分镜表，见 [film.md「检查」](film.md#检查) |
@@ -95,6 +96,7 @@ T 类、G 类按内容类型分（用户要做哪种视频），两类共用 `da
 2. 做了样片的条目，标题下面的缩略图和「技术（已验证）」「样片代码」两行（做了风格包的再加「风格包」一行）由 `samples/tools/mark.py` 写，不用手写。缩略图存成 `images/<编号>.jpg`（JPEG，宽 640 以内，100 KB 以内），必须由本仓库的代码渲染。样片和风格包的代码在仓库里 Skill 文件夹之外，所以写成 GitHub 链接，Skill 单独装进别的项目也能点开；仓库地址只在 `scripts/build_index.py` 的 `CODE_BASE` 里改。
 
 3. 需要的话，把它补进 [`index.md`](index.md) 的索引表；适合某种现成材料的，补进 [`data/by-material.json`](data/by-material.json)（`index.md` 的材料表由它生成，不手改）。
+   做了样片的，还要在 [`data/by-use.json`](data/by-use.json) 里归类：按「这条片子拿去干什么」选 17 类里最合适的一类，在 `samples` 里加一行 `{ "id": "C-220", "en_fit": "…" }`（`en_fit` 是「适合」的英文短句）；名字里有技术词的，再加通俗名 `show_name`、`en_show_name`。每支只归一类，漏了 `--check` 报错。类型编号 `01`–`17` 只增不改。
 4. 改文件标题里的「（N 种）」，在 [`CHANGELOG.md`](CHANGELOG.md) 记一行。
 5. 运行自检，通过后再提交：
 

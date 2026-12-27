@@ -6,9 +6,9 @@
 
 | 文件 | 是什么 |
 |---|---|
-| `<编号>/scene.js` | 场景代码：`init()` 准备纹理，`draw(ctx, t)` 画出 t 秒那一帧；第一行注释是一句「怎么画的」，介绍页直接用 |
+| `<编号>/scene.js` | 场景代码：`init()` 准备纹理，`draw(ctx, t)` 画出 t 秒那一帧；第一行注释是一句「怎么画的」，给看代码的人看 |
 | `<编号>/sound.py` | 这段样片的配乐和音效：在哪个时刻放什么音 |
-| `<编号>/meta.json` | 英文名、英文描述、技术标签（介绍页和风格条目的「技术（已验证）」从这里取） |
+| `<编号>/meta.json` | 英文名（介绍页用）、技术标签（风格条目的「技术（已验证）」从这里取）；英文描述 `en_how` 不必再填，已有的留着 |
 | `<编号>/<编号>-16x9.mp4`、`-9x16.mp4` | 渲染好的样片。不进仓库，放在 [Release「media」](https://github.com/Chans-gh/AI-Coding-Video/releases/tag/media)，见下面「视频放在哪」 |
 | `<编号>/<编号>-16x9.jpg`、`-9x16.jpg` | 静帧 |
 | `API.md` | `lib.js` 和 `synth.py` 的函数速查，写场景时读它，不用读源码；由 `tools/apidoc.py` 生成 |
@@ -63,6 +63,8 @@ python3 batch.py pack:my-green --vs C-044 --ar 16x9                        # 出
 改了 `lib.js` 或 `synth.py` 的注释后跑 `python3 tools/apidoc.py` 更新 `API.md`（`--check` 检查是否过期）。
 
 想在浏览器里看，要先在 `samples/` 下起一个本地服务，例如 `python3 -m http.server`，再打开 `http://localhost:8000/player.html?s=C-001&ar=16x9`。
+
+新样片登记完还要归类：在 Skill 的 `data/by-use.json` 里选 17 类用途中的一类加一行，写一句英文「适合」（写法见 [Skill README 的「维护」](../skills/ai-coding-video/README.md#维护新增一种风格)）；漏了词典检查报错，`release.sh` 发不出去。
 
 发版用仓库根目录的 `scripts/release.sh "<提交说明>"`：登记样片 → 词典检查 → `API.md` 检查 → 试生成介绍页（页面不进仓库，发布时在 CI 里生成）→ 新出的视频传到 Release → 提交并推送当前分支；加 `--live` 再用无头浏览器打开线上介绍页，打一行结果（卡片数、报错、加载失败的文件）。
 

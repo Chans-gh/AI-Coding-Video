@@ -25,7 +25,7 @@
 - **提示词用自己的话写**：参考来源只取做法，不复制原文；来源许可不是 MIT、Apache、CC BY 这类开放许可的，只能借风格名。以商业作品或在世艺术家命名的「致敬风格」可以收，名字写成「某某式」，提示词只描述画法；样片里的角色、场景、标志、台词全部原创。
 - **C 类样片的声音用自带的电子音**：全部由 `samples/lib/synth.py` 用代码合成，不调用第三方声音模型（TTS、AI 作曲），不用曲库、录音或采样（维护者定）。T 类、G 类的声音见下。
 - **视频不进仓库**：样片和风格包演示片的视频放在 GitHub Release，用 `scripts/media.py` 上传、下载，见 [samples/README.md](samples/README.md#视频放在哪)（维护者定）。
-- **按目录分工**：介绍页的优化只改 `site/`，不碰 `skills/`、`samples/`、`packs/`；改 Skill、样片也不用动 `site/`，推到 `main` 后页面按最新的数据重新生成。页面要用的新数据，先进 Skill 的 `data/styles.json` 或样片的 `meta.json`，再由 `site/build.py` 读（维护者定）。
+- **按目录分工**：介绍页的优化只改 `site/`，不碰 `skills/`、`samples/`、`packs/`；改 Skill、样片也不用动 `site/`，推到 `main` 后页面按最新的数据重新生成。页面要用的新数据，先进 Skill 的 `data/styles.json`、`data/by-use.json`（样片按用途分类、页面上的通俗名和英文「适合」）或样片的 `meta.json`，再由 `site/build.py` 读（维护者定）。
 - **编号只增不改**；`data/styles.json`、`index.md` 的风格目录和 Skill 里的 `samples/`、`packs/` 是生成物，不要手改。
 - **一件事只记一处**：别处要用就放链接。数字（风格总数等）只出现在生成它的地方。
 - 案例的工具链、费用、用时是原作者自述，写进文档时保留「未经核实」。

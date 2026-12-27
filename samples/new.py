@@ -4,11 +4,12 @@
     python3 new.py T-013                # T 类、G 类另起 assets.json（素材清单），scene.js 和 sound.py 换成读素材的写法
 
 已有的文件不覆盖。生成后：
-  1. scene.js 第一行写一句「怎么画的」（介绍页会用），再写 init() 和 draw()；函数速查见 API.md
+  1. scene.js 第一行写一句「怎么画的」（给看代码的人看），再写 init() 和 draw()；函数速查见 API.md
   2. sound.py 写 score(m)
-  3. meta.json 填英文名、英文描述，按实际用到的技术改 tech（标签只能用 Skill 的 data/tags.json 里有的）
+  3. meta.json 填英文名，按实际用到的技术改 tech（标签只能用 Skill 的 data/tags.json 里有的）
   T 类、G 类先查资产库，填 assets.json，跑 python3 tools/assets.py <编号> 取图、下载或生成素材
   4. python3 batch.py <编号> --quick 看效果，满意了去掉 --quick 出片
+  5. 登记后在 Skill 的 data/by-use.json 里归进一类用途（只在本仓库里要做）
 """
 import json
 import os
@@ -21,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 _CANDIDATES = ([Path(os.environ["AICV_SKILL"])] if os.environ.get("AICV_SKILL") else []) + [HERE.parent / "skills" / "ai-coding-video", HERE.parent]
 STYLES = next((d / "data" / "styles.json" for d in _CANDIDATES if (d / "data" / "styles.json").exists()), None)
 
-SCENE = """// {id} {name}：（一句话写清画面是怎么用代码做出来的，介绍页会用这一句）
+SCENE = """// {id} {name}：（一句话写清画面是怎么用代码做出来的）
 // 风格提示词：{prompt}
 // 题材：{theme} · 适合：{fit}
 scene({{
@@ -54,7 +55,7 @@ def score(m):
 '''
 
 
-SCENE_TG = """// {id} {name}：（一句话写清素材怎么排、怎么剪、加了什么动效，介绍页会用这一句）
+SCENE_TG = """// {id} {name}：（一句话写清素材怎么排、怎么剪、加了什么动效）
 // 素材：（列出种类和出处，详见 assets.json）
 // 内容类型：{ctype} · 素材：{mats}
 scene({{
@@ -118,7 +119,7 @@ def main():
             "scene.js": SCENE_TG.format(id=sid, name=s["name"], ctype=s.get("content_type", ""), mats=" · ".join(s.get("materials", [])))
             if tg else SCENE.format(id=sid, name=s["name"], prompt=s["prompt"], theme=s["theme"], fit=s.get("fit", "")),
             "sound.py": (SOUND_TG if tg else SOUND).format(id=sid, name=s["name"]),
-            "meta.json": json.dumps({"en_name": "", "en_how": "", "tech": tech + ["Playwright", "ffmpeg"]},
+            "meta.json": json.dumps({"en_name": "", "tech": tech + ["Playwright", "ffmpeg"]},
                                     ensure_ascii=False, indent=2) + "\n",
         }
         if tg:
