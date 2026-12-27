@@ -177,7 +177,7 @@
     {"id": "T-047"}
    ]},
    {"id": "10", "name": "口播、播客与访谈", "en": "Talking head, podcasts & interviews", "samples": [
-    {"id": "G-042", "show_name": "生活口播穿插实景画面", "en_show_name": "Lifestyle talking head with cutaways"},
+    {"id": "G-042", "show_name": "生活口播穿插实景画面", "en_show_name": "Lifestyle talking head with cutaways", "show_fit": "生活技巧科普、美食饮品知识口播、居家好物经验分享"},
     {"id": "T-040"},
     {"id": "C-200", "en_show_name": "Podcast quote & sound-wave card", "show_fit": "播客切片、有声书与金句短视频、口播观点提炼"},
     {"id": "T-002"},
@@ -299,7 +299,7 @@
     {"id": "C-163"},
     {"id": "T-010"},
     {"id": "T-019"},
-    {"id": "T-021"},
+    {"id": "T-021", "show_fit": "城市地标与博物馆文物展示、文旅空间巡礼、建筑与展陈导览"},
     {"id": "T-025"},
     {"id": "T-054"},
     {"id": "G-010"},

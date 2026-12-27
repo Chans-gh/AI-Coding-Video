@@ -4,11 +4,12 @@
 --font-packages 打出要用的字体包和版本（版本取 samples/package.json），发布时只装这几个。
 index.html、llms.txt、fonts/、media/ 都是生成物，不进仓库，发布时在 CI 里生成。
 
-读 Skill 的 data/styles.json、data/by-material.json 和 samples/ 里已渲染的样片，把 src/index.html 填好写成 site/index.html，
+读 Skill 的 data/styles.json、data/by-use.json、data/by-material.json 和 samples/ 里已渲染的样片，把 src/index.html 填好写成 site/index.html，
 把样片视频和静帧拷进 site/media/，再由 small.py 出卡片用的小版（site/media/s/），按页面实际用到的字把字体裁成小文件放进 site/fonts/。
-页面里的数字（风格总数、样片数、各题材数量）都在这里算，不要手改 index.html。
+页面里的数字（风格总数、样片数、各类数量）都在这里算，不要手改 index.html。
 需要：samples/ 下先 npm install（字体来自 @fontsource；环境变量 FONTSRC 可指向别处的 @fontsource 目录），Python 装 fontTools 和 brotli。
 """
+import functools
 import hashlib
 import html
 import json
@@ -45,15 +46,8 @@ CASE_ORDER = ["news-artemis", "course-first-video", "shop-handbag"]  # 「真实
 REPO = "https://github.com/Chans-gh/AI-Coding-Video"
 BRANCH = "main"
 
-THEME_EN = {
-    "手绘与绘画": "Hand-drawn & painting", "3D 与实时图形": "3D & real-time graphics",
-    "信息讲解与产品发布": "Explainers & launches", "电影年代与屏幕科技": "Film eras & screen tech",
-    "平面设计与动态排版": "Graphic design & motion type", "印刷、版画与装饰": "Print & ornament",
-    "卡通与动漫": "Cartoon & anime", "纸艺、材质与定格": "Paper, material & stop-motion",
-    "东方传统": "East Asian traditions", "游戏": "Games",
-}
-KIND = {  # 三类：卡片的 data-kind、名字（中、英）
-    "C": ("c", "纯代码", "Pure code"), "T": ("t", "实拍素材", "Real footage"), "G": ("g", "AI 素材", "AI material"),
+KIND = {  # 三类素材在页面上的叫法（中、英）；C、T、G 只是编号的开头，页面上不解释
+    "C": ("代码画的", "Drawn by code"), "T": ("真实素材", "Real material"), "G": ("AI 生成", "AI-generated"),
 }
 
 
@@ -61,35 +55,12 @@ def tags_json():
     return json.loads((SKILL / "data" / "tags.json").read_text(encoding="utf-8"))
 
 
-def ctype_en():
-    return {c["name"]: c["en"] for c in tags_json()["content_types"]}
-
-
 def mat_en():
     return {m["name"]: m["en"] for ms in tags_json()["materials"].values() for m in ms}
 
 
-def tag_en():
-    """C 类技术标签的英文名：大多本身就是英文，不是的登记在 tags.json 的 tags_en"""
-    return tags_json().get("tags_en", {})
-
-
-def tag_label(t, en):
-    return both(t, en[t]) if t in en else esc(t)
-
-
-def tq_en():
-    """T、G 类技术类型的英文名：tags.json 的 techniques"""
-    return {t["name"]: t["en"] for t in tags_json()["techniques"]}
-
-
-def row(zh, en, chips, cls):
-    """卡片上带标签的一行（技术、素材），三类格式一样"""
-    return f'<div class="card-row {cls}"><span class="row-lab">{both(zh, en)}</span><ul class="chips">{chips}</ul></div>'
-
-
 def meta(sid):
-    """样片的英文名、英文描述、技术标签：samples/<编号>/meta.json（中文描述取 scene.js 第一行注释）"""
+    """样片的英文名：samples/<编号>/meta.json"""
     p = SAMPLES / sid / "meta.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
@@ -113,25 +84,22 @@ def sample_ids(styles):
     return ids
 
 
-def zh_how(sid):
-    candidates = (
-        SAMPLES / sid / "scene.js",
-        SAMPLES / sid / "scene.jsx",
-        SAMPLES / sid / "blender_scene.py",
-        SAMPLES / sid / "render_hyperframes.py",
-        SAMPLES / sid / "manim_scene.py",
-        SAMPLES / sid / "render_numpy.py",
-        SAMPLES / sid / "render_skia.py",
-        SAMPLES / sid / "render_moviepy.py",
-    )
-    src = next(f for f in candidates if f.exists())
-    first = src.read_text(encoding="utf-8").splitlines()[0]
-    if first.startswith("#!"):
-        lines = src.read_text(encoding="utf-8").splitlines()
-        first = lines[1] if len(lines) > 1 else first
-    first = first.strip().strip('"').strip("'")
-    m = re.match(r"(?://\s*)?\S+\s*[^：]*：(.*)", first)
-    return (m.group(1) if m else first.lstrip("/ ")).rstrip("，,。—") + "。"
+@functools.lru_cache
+def by_use():
+    """按用途分类的正本：Skill 的 data/by-use.json（6 组 17 类，每支样片正好归一类）"""
+    return json.loads((SKILL / "data" / "by-use.json").read_text(encoding="utf-8"))["groups"]
+
+
+@functools.lru_cache
+def use_rows():
+    """{编号: by-use.json 里那一行}"""
+    return {x["id"]: x for g in by_use() for t in g["types"] for x in t["samples"]}
+
+
+def names(s):
+    """样片在页面上的名字（中、英）：by-use.json 另起了通俗名的用通俗名，否则用 Skill 里的名字和 meta.json 的英文名"""
+    u = use_rows().get(s["id"], {})
+    return u.get("show_name") or s["name"], u.get("en_show_name") or meta(s["id"]).get("en_name") or s["name"]
 
 
 def esc(s):
@@ -142,107 +110,46 @@ def both(zh, en, tag="span"):
     return f'<{tag} lang="zh">{esc(zh)}</{tag}><{tag} lang="en">{esc(en)}</{tag}>'
 
 
-def tech_bar(styles, ids, by):
-    """技术条：风格条目推荐过、或样片验证过的技术各有几个样片；一个样片都没有的留在条上置灰，一眼看出还缺哪个。
-    出片工具（Playwright、ffmpeg 等 pipeline 层）每支都一样，不进这条。返回 (按钮 HTML 列表, {技术: 代号}, 缺的个数)"""
-    tags = json.loads((SKILL / "data" / "tags.json").read_text(encoding="utf-8"))
-    layer_of, order = tags["tags"], [l["key"] for l in tags["layers"]]
-    cand = {t for s in styles if s["id"][0] == "C" for t in s.get("suggested", [])} | {t for i in ids for t in by[i]["verified"]}
-    cand = {t for t in cand if layer_of.get(t) != "pipeline"}
-    count = {t: sum(t in by[i]["verified"] for i in ids) for t in cand}
-    rank = lambda t: (order.index(layer_of.get(t, order[-1])), -count[t], t)
-    techs = sorted(cand, key=rank)
-    ten = tag_en()
-    tid = {t: f"k{k}" for k, t in enumerate(techs)}
-    btns = [f'        <button type="button" data-v="{tid[t]}" aria-pressed="false"'
-            + (' disabled class="miss"' if not count[t] else "")
-            + f'>{tag_label(t, ten)} <small>{count[t]}</small></button>' for t in techs]
-    return btns, tid, sum(1 for t in techs if not count[t])
-
-
-def card(s, sid, label_zh, label_en, attrs, chips):
-    mt = meta(sid)
-    en_name, en_how = mt.get("en_name") or s["name"], mt.get("en_how", "")
-    extra = (f'<a href="{REPO}/blob/{BRANCH}/samples/{sid}/assets.json">{both("素材清单", "Asset list")}</a>'
-             if s["id"][0] in "TG" else "")
-    return f'''      <article class="card" id="{sid}" {attrs}>
+def card(s, t, u):
+    """一张样片卡片：画面、类别、编号和名字、适合做什么、风格提示词。t 是所属类型，u 是 by-use.json 里那一行"""
+    sid, (zh, en) = s["id"], names(s)
+    fit = (f'<p class="card-fit" lang="zh"><b>适合：</b>{esc(u.get("show_fit") or s["fit"])}</p>'
+           + (f'<p class="card-fit" lang="en"><b>Good for: </b>{esc(u["en_fit"])}</p>' if u.get("en_fit") else ""))   # 没有英文的，英文版不显示这一行
+    return f'''      <article class="card" id="{sid}" data-use="{t["id"]}">
         <div class="screen">
-          <video data-id="{sid}" data-src="media/s/{sid}-16x9.mp4" data-poster="media/s/{sid}-16x9.jpg" muted loop playsinline preload="none" aria-label="{esc(s['name'])}"></video>
+          <video data-id="{sid}" data-src="media/s/{sid}-16x9.mp4" data-poster="media/s/{sid}-16x9.jpg" muted loop playsinline preload="none" aria-label="{esc(zh)}"></video>
           <button type="button" class="open" aria-label="放大播放 {sid} / Play {sid} large"><span class="open-hint">{both("点击放大", "Click to enlarge")}</span></button>
           <button type="button" class="snd" aria-pressed="false">{both("声音", "Sound")}</button>
         </div>
-        <p class="card-theme">{both(label_zh, label_en)}</p>
-        <div class="card-meta"><code>{sid}</code><h4>{both(s["name"], en_name)}</h4></div>
-        <div class="how-box"><p class="how">{both(zh_how(sid), en_how)}</p><button type="button" class="more" aria-expanded="false" hidden>{both("更多", "More")}</button></div>
-        {chips}
-        <details><summary>{both("风格提示词", "Style prompt (Chinese)")}</summary><p lang="zh-CN">{esc(s["prompt"])}</p></details>
-        <div class="links"><a href="{REPO}/tree/{BRANCH}/samples/{sid}">{both("样片代码", "Sample code")}</a><a href="{REPO}/blob/{BRANCH}/skills/ai-coding-video/{s["file"]}#{sid}">{both("词典条目", "Dictionary entry")}</a>{extra}</div>
+        <p class="card-use">{both(t["name"], t["en"])}</p>
+        <div class="card-meta"><code>{sid}</code><h4>{both(zh, en)}</h4></div>
+        {fit}
+        <div class="card-prompt">
+          <details><summary>{both("风格提示词", "Style prompt")}{'<span lang="en" class="sum-note"> (Chinese)</span>'}</summary><p lang="zh-CN" id="pr-{sid}">{esc(s["prompt"])}</p></details>
+          <button type="button" class="copy" data-copy="pr-{sid}" data-pre="用 ai-coding-video 的 {sid} 风格：">{both("复制", "Copy")}</button>
+        </div>
       </article>'''
 
 
 def gallery(styles, ids):
-    """样片网格：最上面一排分三类（纯代码 C、实拍素材 T、AI 素材 G）；C 类再按题材、技术筛，T 类、G 类按内容类型筛。
-    卡片带 data-kind、data-theme、data-tech、data-ctype，由 site.js 统一筛选"""
-    by = {s["id"]: s for s in styles}
-    kid = {k: [i for i in ids if i[0] == k] for k in KIND}
-    cids = kid["C"]
-    order = []
-    for s in styles:
-        if s["id"] in cids and s["theme"] not in order:
-            order.append(s["theme"])
-    ths = {th: f"t{k}" for k, th in enumerate(order)}
-    btns, tid, miss = tech_bar(styles, cids, by)
-    cts = [c["name"] for c in tags_json()["content_types"]]
-    cid = {c: f"y{k}" for k, c in enumerate(cts)}
-    cen, men, ten, gen = ctype_en(), mat_en(), tq_en(), tag_en()
-    tqs = tags_json()["techniques"]
-    qid = {t["name"]: f"q{k}" for k, t in enumerate(tqs)}
-    out = ['    <div class="kinds" role="group" aria-label="类型 / Class">']
-    for k, (code, zh, en) in KIND.items():
-        out.append(f'      <button type="button" data-kind="{code}" aria-pressed="{str(k == "C").lower()}"><b>{k}</b> {both(zh, en)} <small>{len(kid[k])}</small></button>')
-    out.append('    </div>')
-    out += ['    <div class="filters" id="filters">',
-           f'      <div class="filter" data-dim="theme" data-kinds="c" role="group" aria-label="题材 / Theme"><span class="flab">{both("题材", "Theme")}</span>',
-           f'        <button type="button" data-v="" aria-pressed="true">{both("全部", "All")} <small>{len(cids)}</small></button>']
-    for th in order:
-        n = sum(by[i]["theme"] == th for i in cids)
-        out.append(f'        <button type="button" data-v="{ths[th]}" aria-pressed="false">{both(th, THEME_EN.get(th, th))} <small>{n}</small></button>')
-    out.append('      </div>')
-    out.append(f'      <div class="filter" data-dim="tech" data-kinds="c" role="group" aria-label="技术 / Technique"><span class="flab">{both("技术", "Technique")}</span>')
-    out.append(f'        <button type="button" data-v="" aria-pressed="true">{both("全部", "All")} <small>{len(cids)}</small></button>')
-    out += btns
-    out.append('      </div>')
-    out.append(f'      <div class="filter" data-dim="ctype" data-kinds="t g" role="group" aria-label="内容类型 / Content type"><span class="flab">{both("内容类型", "Content type")}</span>')
-    out.append(f'        <button type="button" data-v="" aria-pressed="true">{both("全部", "All")} <small>0</small></button>')
-    for c in cts:
-        out.append(f'        <button type="button" data-v="{cid[c]}" aria-pressed="false">{both(c, cen.get(c, c))} <small>0</small></button>')
-    out.append('      </div>')
-    # T、G 类的技术类型：两类各自的取值都列上，site.js 只露出当前类型的；数字和置灰也由 site.js 按筛选结果算
-    out.append(f'      <div class="filter" data-dim="qtech" data-kinds="t g" role="group" aria-label="技术 / Technique"><span class="flab">{both("技术", "Technique")}</span>')
-    out.append(f'        <button type="button" data-v="" aria-pressed="true">{both("全部", "All")} <small>0</small></button>')
-    for t in tqs:
-        out.append(f'        <button type="button" data-v="{qid[t["name"]]}" data-k="{t["class"].lower()}" aria-pressed="false">{both(t["name"], t["en"])} <small>0</small></button>')
-    out.append('      </div>')
-    out.append(f'      <p class="filter-note" data-kinds="c">{both(f"数字是用到这种技术的样片数；置灰的 {miss} 种风格条目推荐过，但还没有样片。出片工具（Playwright、ffmpeg 等）每支都一样，不列在这里。", f"The number is how many samples use that technique; the {miss} greyed-out ones are recommended by style entries but have no sample yet. Output tools (Playwright, ffmpeg and the like) are the same for every sample and are left out here.")}</p>')
-    out.append(f'      <p class="filter-note" data-kinds="t g">{both("同一个内容类型，T 类用真实素材、G 类用 AI 生成的素材，切换上面的类型对照着看。技术的数字是用到这种做法的样片数，置灰的还没有样片；卡片上点技术标签也能筛。", "Within one content type, class T uses real material and class G uses AI-generated material; switch the class above to compare. The number next to a technique is how many samples use it, greyed-out ones have none yet; tapping a technique tag on a card filters too.")}</p>')
-    out.append('    </div>')
-    out.append(f'    <p class="empty" id="empty-none" hidden>{both("没有同时符合这些条件的样片。", "No sample matches these filters.")} '
-               f'<button type="button" class="linkish" id="clear-filters">{both("清除筛选", "Clear filters")}</button></p>')
-    if not kid["G"]:
-        out.append(f'    <p class="empty kind-empty" data-kind="g" hidden>{both("G 类（AI 生成素材）的样片还在做。", "Class G (AI-generated material) samples are on the way.")}</p>')
-    out.append('    <div class="cards" id="cards">')
-    for th in order:
-        for s in (by[i] for i in cids if by[i]["theme"] == th):
-            chips = row("技术", "Technique", "".join(f'<li><button type="button" data-tech="{tid[t]}">{tag_label(t, gen)}</button></li>' if t in tid else f"<li>{tag_label(t, gen)}</li>"
-                                                for t in s["verified"]), "row-tech")
-            out.append(card(s, s["id"], th, THEME_EN.get(th, th),
-                            f'data-kind="c" data-theme="{ths[th]}" data-tech="{" ".join(tid[t] for t in s["verified"] if t in tid)}"', chips))
-    for k in "TG":
-        for c in cts:
-            for s in (by[i] for i in kid[k] if by[i]["content_type"] == c):
-                chips = (row("技术", "Technique", "".join(f'<li class="tq"><button type="button" data-qtech="{qid[t]}">{both(t, ten.get(t, t))}</button></li>' for t in s.get("techniques", [])), "row-tech")
-                         + row("素材", "Material", "".join(f'<li class="mat">{both(m, men.get(m, m))}</li>' for m in s["materials"]), "row-mat"))
-                out.append(card(s, s["id"], c, cen.get(c, c), f'data-kind="{KIND[k][0]}" data-ctype="{cid[c]}" data-qtech="{" ".join(qid[t] for t in s.get("techniques", []))}"', chips))
+    """样片网格：上面按组排 17 类用途的按钮，下面是卡片。卡片带 data-use，由 site.js 筛选；
+    排的先后是每类各出一支轮着来，「全部」第一页就能看到不同用途，选中一类后就是 by-use.json 里的先后"""
+    by, groups = {s["id"]: s for s in styles}, by_use()
+    types = [t for g in groups for t in g["types"]]
+    lost = [i for i in ids if i not in use_rows()]
+    if lost:
+        sys.exit(f"by-use.json 里没有归类：{'、'.join(lost)}")
+    have = {t["id"]: [x for x in t["samples"] if x["id"] in ids] for t in types}   # 还没登记视频的先不上页面
+    btn = lambda v, no, zh, en, n: (f'<button type="button" data-v="{v}" aria-pressed="{str(not v).lower()}">'
+                                    f'{f"<i>{no}</i>" if no else ""}{both(zh, en)} <small>{n}</small></button>')
+    out = ['    <div class="use-pick" id="uses">',
+           f'      <div class="filter use-all">{btn("", "", "全部", "All", len(ids))}</div>']
+    for g in groups:
+        btns = "".join(btn(t["id"], t["id"], t["name"], t["en"], len(have[t["id"]])) for t in g["types"])
+        out.append(f'      <div class="filter" role="group" aria-label="{esc(g["name"])} / {esc(g["en"])}"><span class="flab">{both(g["name"], g["en"])}</span><div class="use-row">{btns}</div></div>')
+    out += ['    </div>', '    <div class="cards" id="cards">']
+    for k in range(max(len(v) for v in have.values())):
+        out += [card(by[have[t["id"]][k]["id"]], t, have[t["id"]][k]) for t in types if k < len(have[t["id"]])]
     out.append("    </div>")
     # 分页：每页张数和页码按钮由 site.js 按筛选结果算；这里只放文案，好让字体裁剪带上这些字
     out.append(f'''    <nav class="pager" id="pager" aria-label="分页 / Pages" hidden>
@@ -283,12 +190,12 @@ def material_html(styles, ids):
                 sid = x["id"]
                 if sid not in ids:
                     sys.exit(f"by-material.json「{it['name']}」：{sid} 没有做好的样片")
-                name = both(by[sid]["name"], meta(sid).get("en_name") or by[sid]["name"])
+                name = both(*names(by[sid]))
                 when = f'<p class="mat-when">{both(x["when"], x["when_en"])}</p>' if x.get("when") else ""
                 shots.append(f'''          <div class="mat-shot">
             {when}<button type="button" class="mat-play" data-id="{sid}" aria-label="放大播放 {sid} / Play {sid} large"><img src="media/s/{sid}-16x9.jpg" alt="" loading="lazy"><span class="mat-tri" aria-hidden="true">▶</span></button>
             <p class="mat-name"><code>{sid}</code><b>{name}</b></p>
-            <a class="mat-more" href="#{sid}">{both("看样片说明和提示词", "Details and prompt")}</a>
+            <a class="mat-more" href="#{sid}">{both("看适合做什么和提示词", "Uses and prompt")}</a>
           </div>''')
             panels.append(f'''      <div class="mat-panel" id="mat-{k}" data-mat="{k}"{"" if first else " hidden"}>
         <div class="mat-shots">
@@ -392,8 +299,8 @@ def packs_html(names):
         modes = ""
         if pack_has_media(n):
             modes = (f'\n      <div class="pack-modes" role="group" aria-label="素材版本 Media mode">'
-                     f'<button type="button" data-mode="pure" aria-pressed="true">{ICON_PURE}{both("无素材版", "Pure code")}</button>'
-                     f'<button type="button" data-mode="media" aria-pressed="false">{ICON_MEDIA}{both("有素材版", "With media slots")}</button>'
+                     f'<button type="button" data-mode="pure" aria-pressed="true">{ICON_PURE}{both("无素材版", "Without media")}</button>'
+                     f'<button type="button" data-mode="media" aria-pressed="false">{ICON_MEDIA}{both("有素材版", "With media")}</button>'
                      f'</div>')
         out.append(f'''    <article class="pack">
       <div class="pack-left">
@@ -404,7 +311,7 @@ def packs_html(names):
       </div>
       <div class="pack-body">
         <div class="card-meta"><code>{n}</code><h4>{both(m["name"] + "风格包", m["en_name"] + " pack")}</h4></div>
-        <p class="how">{both(m["how"], m["en_how"])} {both("由 " + m["from"] + " 沉淀。", "Built from " + m["from"] + ".")}</p>
+        <p class="how">{both(m["how"], m["en_how"])} {both("从样片 " + m["from"] + " 做成。", "Built from sample " + m["from"] + ".")}</p>
         <ul class="pack-parts">{parts}</ul>
         <div class="links"><a href="{REPO}/tree/{BRANCH}/packs/{n}">{both("风格包代码", "Pack code")}</a><a href="{REPO}/blob/{BRANCH}/packs/{n}/STYLE.md">{both("风格说明", "Style guide")}</a></div>
       </div>
@@ -412,10 +319,10 @@ def packs_html(names):
     return "\n".join(out)
 
 
-HERO_NOTE = {  # 首页轮播每类一句：素材怎么来、代码做什么
-    "C": ("画面全部由代码算出，没有一张现成图片", "Every pixel is computed by code; no ready-made image"),
-    "T": ("真实素材（{m}）交给代码，代码排版、加动效", "Real material ({m}) handed to code for layout and motion"),
-    "G": ("AI 生成的素材（{m}）交给代码，代码剪辑、加动效", "AI-generated material ({m}) handed to code for editing and motion"),
+HERO_NOTE = {  # 首页轮播每类一句：画面从哪来、代码做什么
+    "C": ("画面全部由代码画出来，没有一张现成图片", "every picture is drawn by code; no ready-made image"),
+    "T": ("{m}交给代码，排字、加动效", "{m}, with text and motion added by code"),
+    "G": ("{m}交给代码，剪辑、加动效", "{m}, edited and animated by code"),
 }
 
 
@@ -424,17 +331,17 @@ def hero_html(styles):
     by, men = {s["id"]: s for s in styles}, mat_en()
     slides, dots = [], []
     for k, sid in enumerate(small.HERO):
-        s, mt = by[sid], meta(sid)
+        s = by[sid]
+        name_zh, name_en = names(s)
         cls = sid[0]
         zh, en = HERO_NOTE[cls]
         mats = s.get("materials", [])
         zh, en = zh.format(m="、".join(mats)), en.format(m=", ".join(men.get(x, x).lower() for x in mats))
-        name_en = mt.get("en_name") or s["name"]
         slides.append(f'        <figcaption data-i="{k}"{"" if k == 0 else " hidden"}>'
-                      f'<span lang="zh">{sid} {esc(s["name"])} · {KIND[cls][1]} · {zh}。拖动下面的时间轴，画面只跟着 t 变。</span>'
-                      f'<span lang="en">{sid} {esc(name_en)} · {KIND[cls][2]} · {en}. Drag the timeline: the picture depends on t alone.</span></figcaption>')
+                      f'<span lang="zh">{sid} {esc(name_zh)} · {KIND[cls][0]}：{zh}。拖动下面的时间轴，看任意一刻的画面。</span>'
+                      f'<span lang="en">{sid} {esc(name_en)} · {KIND[cls][1]}: {en}. Drag the timeline to see any moment.</span></figcaption>')
         dots.append(f'<button type="button" data-i="{k}" data-id="{sid}" aria-pressed="{str(k == 0).lower()}" '
-                    f'aria-label="{sid} {esc(s["name"])} / {esc(name_en)}"></button>')
+                    f'aria-label="{sid} {esc(name_zh)} / {esc(name_en)}"></button>')
     first = small.HERO[0]
     return f'''    <figure class="scrub" id="scrub">
       <div class="scrub-screen">
@@ -469,8 +376,7 @@ def template_html():
     """提示词一节的模板：三类各一块，上面一排按钮切换，复制的是当前那块"""
     btns, pres = [], []
     for k, (cls, text) in enumerate(templates()):
-        _, zh, en = KIND[cls]
-        btns.append(f'<button type="button" data-tpl="{cls}" aria-pressed="{str(k == 0).lower()}"><b>{cls}</b> {both(zh, en)}</button>')
+        btns.append(f'<button type="button" data-tpl="{cls}" aria-pressed="{str(k == 0).lower()}">{both(*KIND[cls])}</button>')
         pres.append(f'      <pre class="code" tabindex="0" data-tpl="{cls}"{"" if k == 0 else " hidden"}><code id="tpl-{cls}">{esc(text)}</code></pre>')
     return (f'      <div class="tpl-tabs" role="group" aria-label="模板 / Template">{"".join(btns)}</div>\n' + "\n".join(pres))
 
@@ -527,12 +433,27 @@ def page_chars(text):
 
 
 CASES = REPO_DIR / "cases"
-CASE_KIND = {"C": ("c", "C 代码画", "C · code"), "T": ("t", "T 真实素材", "T · real material"), "G": ("g", "G AI 生成", "G · AI-generated")}
+CASE_KIND = {k: (k.lower(), *v) for k, v in KIND.items()}   # 颜色代号、中文、英文
+# 案例的文字（case.json、log.md）是制作记录，正本里照旧写 C、T、G；上页面时换成三类素材的叫法。先后有讲究，长的在前
+CASE_WORDS = [(re.compile(a), b) for a, b in [
+    (r"C 代码算出、T 真实素材、G AI 生成", "代码画的、真实素材、AI 生成"), (r"对应 C、T、G", "对应三类素材"),
+    (r"C、T、G 三个小球", "代表三类素材的三个小球"), (r"([CTG]) 栏", lambda m: f"「{KIND[m[1]][0]}」那一栏"),
+    (r"([CTG])、([CTG])、([CTG])(?: 三)?类", "三类素材"), (r"归 C 类", "归代码画的"), (r"C 类", "代码画的"), (r"T 类", "真实素材"), (r"G 类", "AI 生成"),
+    (r"G 的时长", "AI 画面的时长"),
+    (r"「样片查看」→ 纯代码 → 题材", "「样片查看」"), (r"助手写出的 scene\.js", "助手写出的画面代码"), (r"原文从 assets\.json 读", "原文取自素材清单"),
+]]
+
+
+def plain(s):
+    """案例文字上页面前，把 C、T、G 换成三类素材的叫法（编号 C-038 不动）"""
+    for a, b in CASE_WORDS:
+        s = a.sub(b, s)
+    return s
 
 
 def md_inline(s):
     """case.json、log.md 里的行内 Markdown：链接、代码；样片编号 [C-038] 链到页面里那张卡片"""
-    out, pos = [], 0
+    s, out, pos = plain(s), [], 0
     for m in re.finditer(r"\[([^\]]+)\]\((https?://[^)\s]+)\)|`([^`]+)`|\[([CTG]-\d{3})\]", s):
         out.append(esc(s[pos:m.start()]))
         if m.group(2):
@@ -592,7 +513,7 @@ def use_kind(u):
 def ref_link(r, by):
     if r.startswith("pack:"):
         return f'<a href="#packs">{both("风格包 " + r[5:], "pack " + r[5:])}</a>'
-    return f'<a href="#{r}">{r} {esc(by.get(r, {}).get("name", ""))}</a>'
+    return f'<a href="#{r}">{r} {esc(names(by[r])[0] if r in by else "")}</a>'
 
 
 def case_html(n, c, by):
@@ -601,37 +522,37 @@ def case_html(n, c, by):
     for s in segs:
         lead_sec[s["lead"]] += s["end"] - s["start"]
     bar = "".join(f'<button type="button" class="cb k-{CASE_KIND[s["lead"]][0]}" style="flex-grow:{s["end"] - s["start"]:.2f}" data-i="{i}" '
-                  f'aria-label="{i + 1} {esc(s["title"])}" title="{i + 1} {esc(s["title"])}"></button>' for i, s in enumerate(segs))
+                  f'aria-label="{i + 1} {esc(plain(s["title"]))}" title="{i + 1} {esc(plain(s["title"]))}"></button>' for i, s in enumerate(segs))
     toc = "".join(f'<li><button type="button" data-i="{i}" aria-pressed="{str(i == 0).lower()}"><i class="kd k-{CASE_KIND[s["lead"]][0]}"></i>'
-                  f'<code>{mmss(s["start"])}</code>{esc(s["title"])}</button></li>' for i, s in enumerate(segs))
+                  f'<code>{mmss(s["start"])}</code>{esc(plain(s["title"]))}</button></li>' for i, s in enumerate(segs))
     cards = []
     for i, s in enumerate(segs):
         used = {use_kind(u) for u in s["uses"]}
         chips = "".join(f'<span class="kc k-{CASE_KIND[k][0]}{" on" if k in used else ""}{" lead" if k == s["lead"] else ""}">{both(CASE_KIND[k][1], CASE_KIND[k][2])}</span>' for k in "CTG")
-        uses = "".join(f'<li><i class="kd k-{CASE_KIND[use_kind(u)][0]}" title="{use_kind(u)}"></i><span>{esc(u["what"])}</span>'
+        uses = "".join(f'<li><i class="kd k-{CASE_KIND[use_kind(u)][0]}" title="{KIND[use_kind(u)][0]}"></i><span>{esc(plain(u["what"]))}</span>'
                        f'{ref_link(u["ref"], by) if u.get("ref") else ""}</li>' for u in sorted(s["uses"], key=lambda u: "CTG".index(use_kind(u))))
-        note = f'<p class="cs-note"><b>{both("编排", "How it is built")}</b>{esc(s["note"])}</p>' if s.get("note") else ""
-        swap = f'<p class="cs-swap"><b>{both("换掉会怎样", "Without it")}</b>{esc(s["swap"])}</p>' if s.get("swap") else ""
+        note = f'<p class="cs-note"><b>{both("编排", "How it is built")}</b>{esc(plain(s["note"]))}</p>' if s.get("note") else ""
+        swap = f'<p class="cs-swap"><b>{both("换掉会怎样", "Without it")}</b>{esc(plain(s["swap"]))}</p>' if s.get("swap") else ""
         cards.append(f'''          <section class="cs" data-i="{i}" data-s="{s["start"]:.2f}" data-e="{s["end"]:.2f}"{"" if i == 0 else " hidden"}>
             <p class="cs-time"><code>{mmss(s["start"])}–{mmss(s["end"])}</code>{both(f"第 {i + 1} 段", f"Part {i + 1}")}</p>
-            <h4>{esc(s["title"])}<small>{esc(s["content"])}</small></h4>
+            <h4>{esc(plain(s["title"]))}<small>{esc(plain(s["content"]))}</small></h4>
             <div class="cs-kinds">{chips}</div>
             <ul class="cs-uses">{uses}</ul>
             {note}{swap}
           </section>''')
-    split = "".join(f'<span class="k-{CASE_KIND[k][0]}" style="flex-grow:{lead_sec[k]:.2f}">{k} {mmss(lead_sec[k])}</span>' for k in "CTG" if lead_sec[k])
+    split = "".join(f'<span class="k-{CASE_KIND[k][0]}" style="flex-grow:{lead_sec[k]:.2f}">{both(CASE_KIND[k][1], CASE_KIND[k][2])} {mmss(lead_sec[k])}</span>' for k in "CTG" if lead_sec[k])
     refs = sorted({u["ref"] for s in segs for u in s["uses"] if u.get("ref")} | {u["ref"] for x in c.get("extras", []) for u in x.get("uses", []) if u.get("ref")})
-    usage = "".join(f'<tr><td>{esc(u["item"])}</td><td>{esc(u["qty"])}</td><td>{"—" if u.get("cost") is None else u["cost"]}</td></tr>' for u in c["usage"])
-    logrows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{md_inline(x)}</td></tr>" for a, b, x in log_summary(n))
+    usage = "".join(f'<tr><td>{esc(plain(u["item"]))}</td><td>{esc(plain(u["qty"]))}</td><td>{"—" if u.get("cost") is None else u["cost"]}</td></tr>' for u in c["usage"])
+    logrows = "".join(f"<tr><td>{esc(plain(a))}</td><td>{esc(plain(b))}</td><td>{md_inline(x)}</td></tr>" for a, b, x in log_summary(n))
     logtab = f'<h5>{both("用时和用量（制作记录）", "Time and usage (production log)")}</h5><table class="cs-tab log">{logrows}</table>' if logrows else ""
     compare = "".join(f'<li><b>{esc(x["side"])}</b>{md_inline(x["text"])}</li>' for x in c["compare"])
     down = "".join(f"<li>{md_inline(d)}</li>" for d in c["downgrade"]) + "".join(
-        f'<li><b>{both(f"第 {i + 1} 段", f"Part {i + 1}")} {esc(s["title"])}</b>{esc(s["swap"])}</li>' for i, s in enumerate(segs) if s.get("swap"))
-    extras = "".join(f'<li>{x["count"]} × {x["sec"]}s · {esc(x["what"])}</li>' for x in c.get("extras", []))
+        f'<li><b>{both(f"第 {i + 1} 段", f"Part {i + 1}")} {esc(plain(s["title"]))}</b>{esc(plain(s["swap"]))}</li>' for i, s in enumerate(segs) if s.get("swap"))
+    extras = "".join(f'<li>{x["count"]} × {x["sec"]}s · {esc(plain(x["what"]))}</li>' for x in c.get("extras", []))
     extras = f'<h5>{both("附带成片", "Extra cuts")}</h5><ul class="sum-list">{extras}</ul>' if extras else ""
     return f'''    <article class="case" data-case="{n}" data-ar="{c["ar"].replace(":", "x")}" hidden>
       <div class="case-main">
-        <div class="case-screen"><video data-src="media/case-{n}-mid.mp4" data-poster="media/case-{n}.jpg" controls playsinline preload="none" aria-label="{esc(c["title"])}"></video></div>
+        <div class="case-screen"><video data-src="media/case-{n}-mid.mp4" data-poster="media/case-{n}.jpg" controls playsinline preload="none" aria-label="{esc(plain(c["title"]))}"></video></div>
         <div class="case-bar" data-dur="{end:.2f}">{bar}<i class="cb-head" aria-hidden="true"></i></div>
         <p class="case-links"><a href="{esc(RELEASE_BASE)}case-{n}.mp4" target="_blank" rel="noopener" download>{both("下载原版 1080p", "Download 1080p")}</a><a href="{REPO}/tree/{BRANCH}/cases/{n}">{both("分镜脚本和代码", "Storyboard & code")}</a><a href="{REPO}/blob/{BRANCH}/cases/{n}/log.md">{both("制作记录", "Production log")}</a></p>
       </div>
@@ -642,7 +563,7 @@ def case_html(n, c, by):
         </div>
         <details class="case-sum">
           <summary>{both("整支汇总", "Whole-video summary")}</summary>
-          <h5>{both("三类各占多少（按每段的主角类）", "Share of each kind (by each part's lead)")}</h5>
+          <h5>{both("三种素材各占多少（按每段的主角算）", "Share of each kind of material (by each part's lead)")}</h5>
           <div class="sum-split">{split}</div>
           <h5>{both("用到的样片和风格包", "Samples and packs used")}</h5>
           <p class="sum-refs">{" ".join(ref_link(r, by) for r in refs)}</p>
@@ -667,7 +588,7 @@ def cases_html(styles):
         ready, k, segs = case_ready(n, c), CASE_KIND[c["lead"]], c["segments"]
         dur = segs[-1]["end"] if ready else sum(s["sec"] for s in segs)
         meta_line = f'<span class="kc k-{k[0]} on lead">{both(k[1], k[2])}</span><span>{c["ar"]} · {mmss(dur)}</span>'
-        body = f'<span class="cc-body"><span class="cc-meta">{meta_line}</span><b>{esc(c["title"])}</b><span class="cc-sum">{esc(c["summary"])}</span></span>'
+        body = f'<span class="cc-body"><span class="cc-meta">{meta_line}</span><b>{esc(plain(c["title"]))}</b><span class="cc-sum">{esc(plain(c["summary"]))}</span></span>'
         if ready:
             cards.append(f'''      <button type="button" class="case-card" data-case="{n}" aria-pressed="false">
         <span class="cc-cover"><span class="cc-blur" style="background-image:url(media/case-{n}.jpg)"></span><img src="media/case-{n}.jpg" alt="" loading="lazy"><span class="cc-play" aria-hidden="true">▶</span></span>
@@ -700,7 +621,7 @@ def main():
     fills = {
         "{{VERSION}}": VERSION, "{{REPO}}": REPO, "{{N_STYLES}}": str(len(styles)), "{{N_SAMPLES}}": str(len(ids)), "{{N_PACKS}}": str(len(packs)), "{{PACKS}}": packs_html(packs),
         "{{GALLERY}}": gallery(styles, ids), "{{MATERIAL}}": material_html(styles, ids),
-        "{{N_C}}": str(sum(s["id"][0] == "C" for s in styles)), "{{N_T}}": str(sum(s["id"][0] == "T" for s in styles)),
+        "{{N_USES}}": str(sum(len(g["types"]) for g in by_use())), "{{N_C}}": str(sum(s["id"][0] == "C" for s in styles)), "{{N_T}}": str(sum(s["id"][0] == "T" for s in styles)),
         "{{N_G}}": str(sum(s["id"][0] == "G" for s in styles)),
         "{{HERO}}": hero_html(styles), "{{TEMPLATE}}": template_html(), "{{CASES}}": cases_html(styles),
     }

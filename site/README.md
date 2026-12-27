@@ -20,10 +20,10 @@ python3 site/build.py
 cd site && python3 -m http.server   # 本地预览 http://localhost:8000
 ```
 
-页面最底下的「真实应用」一节由 `build.py` 的 `cases_html()` 从 `cases/<名字>/case.json` 生成（设计见 [cases/README.md](../cases/README.md#介绍页模块)）：`status` 是「完成」、成片和封面登记在 `media.json`、每段有实际起止的案例放播放器，其余只出一张「制作中」的卡片。卡片只加载封面 `media/case-<名字>.jpg`，点开才加载中版 `case-<名字>-mid.mp4`；「下载原版 1080p」直接链接到 GitHub Release「media」里的 `case-<名字>.mp4`。案例的成片不出小版。整支汇总里的「用时和用量」读 `log.md` 末尾「## 汇总」下的表。
+「真实应用」一节由 `build.py` 的 `cases_html()` 从 `cases/<名字>/case.json` 生成（设计见 [cases/README.md](../cases/README.md#介绍页模块)）：`status` 是「完成」、成片和封面登记在 `media.json`、每段有实际起止的案例放播放器，其余只出一张「制作中」的卡片。卡片只加载封面 `media/case-<名字>.jpg`，点开才加载中版 `case-<名字>-mid.mp4`；「下载原版 1080p」直接链接到 GitHub Release「media」里的 `case-<名字>.mp4`。案例的成片不出小版。整支汇总里的「用时和用量」读 `log.md` 末尾「## 汇总」下的表。
 
-「手上有什么？直接找样片」一节由 `build.py` 的 `material_html()` 从 Skill 的 `data/by-material.json` 生成（和 Skill 的 `index.md` 同一份正本），改对应关系只改那个文件。点画面在放大弹窗里播，只在这种材料的几支里翻，不动样片区的筛选。
+「手上有什么？直接找样片」一节由 `build.py` 的 `material_html()` 从 Skill 的 `data/by-material.json` 生成（和 Skill 的 `index.md` 同一份正本），改对应关系只改那个文件。点画面在放大弹窗里播，只在这种材料的几支里翻，不动样片区的分类；点「看适合做什么和提示词」才跳到样片区对应的卡片。
 
-卡片上的「技术」一行：C 类取 `styles.json` 的 `verified`（技术标签，点了按技术筛），T、G 类取 `techniques`，中英文名来自 `tags.json` 的 `techniques`；T、G 类下面另有「素材」一行（`materials`）。C 类技术标签不是英文的，英文名登记在 `tags.json` 的 `tags_en`。T、G 类的顶部筛选另有一排「技术」（`site.js` 的 `qtech`，只露出当前类型的技术类型）。卡片描述只露两行，放不下的才显示「更多」，鼠标移上去（触屏上点一下）浮出全文。
+样片区按用途分类：由 `build.py` 的 `gallery()`、`card()` 从 Skill 的 `data/by-use.json` 生成（6 组 17 类，改归类、先后、通俗名只改那个文件）。每类里按文件里的先后排，「全部」是每类轮流各出一支。卡片只有类名、名字、「适合」和收起的风格提示词；`show_name`、`show_fit` 是页面专用的通俗说法，没写就用样片原来的名字和「适合」；英文「适合」取 `en_fit`，没有就不显示那一行。页面正文不写「C 类、T 类、G 类」，统一说「代码画的、真实素材、AI 生成」（`KIND`）；案例文字上页面时由 `CASE_WORDS` 换成这套说法，`case.json` 不动。
 
 版本号和日期由 `build.py` 从 Skill 的 `CHANGELOG.md` 第一行自动取，不用手改。推到 `main` 后由 `.github/workflows/pages.yml` 发布到 GitHub Pages（仓库设置里 Pages 的来源选 GitHub Actions）：先 `build.py --page` 按最新的 Skill 数据和样片生成页面和字体，再拷静帧并从 Release「media」下载视频，缓存并运行 `small.py` 增量生成 `media/s/` 与 `media/m/`，且在 CI 中自动清理 `media/` 根目录冗余原版副本（仅保留 `s/`、`m/`、案例中版/封面与 `og:image`），原版 1080p 母带由 Release 直链提供下载。需要 ffmpeg（本地没有时 `small.py` 用 imageio-ffmpeg 自带的）。

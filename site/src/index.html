@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Coding Video</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="让 AI 写代码做视频的风格库与工作流：{{N_STYLES}} 种纯代码、实拍增强、AI 生成及 C 类混入 T/G 媒体插槽方案，横竖双版可复现。A code-driven video style library and workflow: {{N_STYLES}} styles spanning pure code, footage VFX, AI material, and hybrid media slots.">
+<meta name="description" content="让 AI 写代码做视频的风格库：{{N_STYLES}} 种风格，代码画的、真实素材、AI 生成的都有，按用途挑，横屏竖屏各一版。A video style library for AI coding assistants: {{N_STYLES}} styles drawn by code, built on real footage or made with AI, sorted by what the video is for.">
 <link rel="canonical" href="https://chans-gh.github.io/AI-Coding-Video/">
 <meta name="keywords" content="AI 视频, 代码做视频, Agent Skill, Claude Code, Codex, 视频风格, 风格提示词, 动效, programmatic video, code-driven video, motion graphics, video style prompts, Canvas, WebGL, Three.js, Remotion">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Coding Video">
 <meta property="og:title" content="AI Coding Video：让 AI 编程助手写代码做视频">
-<meta property="og:description" content="{{N_STYLES}} 种可复现风格（含纯 Python 商业模板、C 类主风格混入 T/G 媒体插槽、轻量风格包脚手架与完整出片管线）。A code-driven video style library and Agent Skill for AI coding agents.">
+<meta property="og:description" content="{{N_STYLES}} 种能照着做的视频风格，按用途分类，配好提示词；装上 Skill，AI 编程助手就能写代码出片。A code-driven video style library and Agent Skill for AI coding agents.">
 <meta property="og:url" content="https://chans-gh.github.io/AI-Coding-Video/">
 <meta property="og:image" content="https://chans-gh.github.io/AI-Coding-Video/media/C-044-16x9.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,13 +25,13 @@
     <nav class="nav" aria-label="目录">
       <a href="#can"><span lang="zh">能做什么</span><span lang="en">What it does</span></a>
       <a href="#what"><span lang="zh">是什么</span><span lang="en">What</span></a>
-      <a href="#material"><span lang="zh">按材料找</span><span lang="en">By material</span></a>
       <a href="#gallery"><span lang="zh">样片</span><span lang="en">Samples</span></a>
+      <a href="#material"><span lang="zh">按材料找</span><span lang="en">By material</span></a>
+      <a href="#mix"><span lang="zh">三类素材</span><span lang="en">Materials</span></a>
       <a href="#packs"><span lang="zh">风格包</span><span lang="en">Packs</span></a>
-      <a href="#how"><span lang="zh">怎么组成</span><span lang="en">How</span></a>
       <a href="#prompt"><span lang="zh">提示词</span><span lang="en">Prompts</span></a>
-      <a href="#skill">Skill</a>
       <a href="#cases"><span lang="zh">真实应用</span><span lang="en">Use cases</span></a>
+      <a href="#skill">Skill</a>
     </nav>
     <div class="bar-end">
       <span class="ver">{{VERSION}}</span>
@@ -64,7 +64,7 @@
 <section class="sec" id="can">
   <div class="wrap">
     <h2><span lang="zh">它能帮你做什么</span><span lang="en">What it can do for you</span></h2>
-    <p class="sec-lede wide"><span lang="zh">装上 Skill，把 AI 编程助手变成你的 24 小时视频团队——从选风格、混素材到配音成片，全由代码一气呵成。</span><span lang="en">Install the Skill to turn your coding agent into a 24/7 video team—from style picking and media mixing to narration and final MP4, all in code.</span></p>
+    <p class="sec-lede wide"><span lang="zh">装上 Skill，AI 编程助手就是你的视频团队：挑风格、备素材、配旁白、出成片，都由它写代码完成。</span><span lang="en">Install the Skill and your coding assistant becomes your video team: it picks the style, gathers the material, adds the voice-over and delivers the film, all by writing code.</span></p>
     <div class="can-grid">
       <article class="can-card">
         <div class="can-vis" aria-hidden="true">
@@ -73,18 +73,18 @@
             <path d="M0 35H280M0 70H280M0 105H280M70 0V140M140 0V140M210 0V140" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
             <rect x="16" y="14" width="66" height="44" rx="5" fill="#151B24" stroke="rgba(140,156,255,0.45)"/>
             <rect x="23" y="22" width="14" height="8" rx="4" fill="#8C9CFF"/>
-            <text x="30" y="28.5" text-anchor="middle" fill="#0B0E13" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">C</text>
+            <text x="30" y="28.5" text-anchor="middle" fill="#0B0E13" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">1</text>
             <path d="M24 48L34 40L44 45L56 32L72 42" stroke="#8C9CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="90" y="14" width="66" height="44" rx="5" fill="#151B24" stroke="rgba(79,209,181,0.45)"/>
             <rect x="97" y="22" width="14" height="8" rx="4" fill="#4FD1B5"/>
-            <text x="104" y="28.5" text-anchor="middle" fill="#0B0E13" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">T</text>
+            <text x="104" y="28.5" text-anchor="middle" fill="#0B0E13" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">2</text>
             <rect x="100" y="40" width="8" height="12" rx="1.5" fill="rgba(79,209,181,0.45)"/>
             <rect x="112" y="34" width="8" height="18" rx="1.5" fill="rgba(79,209,181,0.7)"/>
             <rect x="124" y="28" width="8" height="24" rx="1.5" fill="#4FD1B5"/>
             <rect x="136" y="38" width="8" height="14" rx="1.5" fill="rgba(79,209,181,0.55)"/>
             <rect x="164" y="14" width="66" height="44" rx="5" fill="#151B24" stroke="rgba(242,176,75,0.45)"/>
             <rect x="171" y="22" width="14" height="8" rx="4" fill="#F2B04B"/>
-            <text x="178" y="28.5" text-anchor="middle" fill="#0B0E13" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">G</text>
+            <text x="178" y="28.5" text-anchor="middle" fill="#0B0E13" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">3</text>
             <circle cx="204" cy="36" r="11" stroke="#F2B04B" stroke-width="2" stroke-dasharray="48 16"/>
             <circle cx="204" cy="36" r="4" fill="#F2B04B"/>
             <rect x="16" y="66" width="66" height="44" rx="5" fill="#151B24" stroke="rgba(255,255,255,0.12)"/>
@@ -108,7 +108,7 @@
         </div>
         <div class="can-body">
           <h3><span lang="zh">{{N_STYLES}} 种大片风格，随挑随用</span><span lang="en">{{N_STYLES}} film styles, ready to use</span></h3>
-          <p><span lang="zh">覆盖纯代码动效、实拍特效、AI 爆款与商业模板，横竖双屏直接复现。</span><span lang="en">Pure-code motion, footage VFX, AI formats and business templates—reproducible in 16:9 &amp; 9:16.</span></p>
+          <p><span lang="zh">动画、实拍、AI 画面、商业广告都有，横屏竖屏各一版，挑中就能照着做。</span><span lang="en">Animation, real footage, AI pictures and business ads, each in landscape and portrait. Pick one and make your own.</span></p>
           <a class="can-go" href="#gallery"><span lang="zh">逛 {{N_SAMPLES}} 支样片 →</span><span lang="en">Browse {{N_SAMPLES}} samples →</span></a>
         </div>
       </article>
@@ -121,11 +121,11 @@
             <rect x="24" y="38" width="120" height="60" rx="4" fill="#0E131B" stroke="rgba(140,156,255,0.3)" stroke-dasharray="4 3"/>
             <circle cx="84" cy="64" r="14" fill="rgba(140,156,255,0.16)" stroke="#8C9CFF" stroke-width="1.4"/>
             <path d="M80 58L91 64L80 70V58Z" fill="#DCE3EC"/>
-            <rect x="114" y="80" width="24" height="12" rx="6" fill="rgba(79,209,181,0.22)" stroke="#4FD1B5"/>
-            <text x="126" y="88.5" text-anchor="middle" fill="#4FD1B5" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">T / G</text>
+            <rect x="111" y="80" width="30" height="12" rx="6" fill="rgba(79,209,181,0.22)" stroke="#4FD1B5"/>
+            <text x="126" y="88.5" text-anchor="middle" fill="#4FD1B5" font-family="ui-monospace,monospace" font-size="6.5" font-weight="700">PHOTO</text>
             <path d="M154 64H166" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="3 2"/>
             <rect x="172" y="32" width="3" height="14" rx="1.5" fill="#8C9CFF"/>
-            <text x="180" y="42" fill="#8C9CFF" font-family="ui-monospace,monospace" font-size="8" font-weight="700">L1 · SLOT</text>
+            <text x="180" y="42" fill="#8C9CFF" font-family="ui-monospace,monospace" font-size="8" font-weight="700">+ VIDEO</text>
             <text x="172" y="72" fill="#F2F5FA" font-family="ui-monospace,monospace" font-size="24" font-weight="700">4.2×</text>
             <rect x="172" y="84" width="84" height="4" rx="2" fill="rgba(220,227,236,0.45)"/>
             <rect x="172" y="93" width="64" height="4" rx="2" fill="rgba(220,227,236,0.25)"/>
@@ -134,9 +134,9 @@
           </svg>
         </div>
         <div class="can-body">
-          <h3><span lang="zh">代码混剪实拍与 AI，零违和</span><span lang="en">Mix code, footage &amp; AI seamlessly</span></h3>
-          <p><span lang="zh">实拍、录屏与 AI 素材直接嵌入标准插槽，缺素材先出占位版，到位随时替换。</span><span lang="en">Drop real footage, recordings or AI clips into native slots—ship placeholders first, swap anytime.</span></p>
-          <a class="can-go" href="#packs"><span lang="zh">对比有素材版 →</span><span lang="en">See media-slot demo →</span></a>
+          <h3><span lang="zh">实拍和 AI 画面，混着用也协调</span><span lang="en">Real footage and AI pictures in one film</span></h3>
+          <p><span lang="zh">你的照片、录屏和 AI 生成的画面，放进同一条片子。素材没齐先放占位图，到了再换。</span><span lang="en">Your photos, recordings and AI pictures share one film. Placeholders fill in until the real material arrives.</span></p>
+          <a class="can-go" href="#mix"><span lang="zh">看三类素材怎么混着用 →</span><span lang="en">See how to mix them →</span></a>
         </div>
       </article>
       <article class="can-card">
@@ -162,8 +162,8 @@
           </svg>
         </div>
         <div class="can-body">
-          <h3><span lang="zh">沉淀品牌风格包，一次做一直用</span><span lang="en">Brand packs, reuse forever</span></h3>
-          <p><span lang="zh">单帧对比拍板，一键封装进个人风格库；下个项目改个参数，整套视觉秒复用。</span><span lang="en">Sign off on one frame, save to your personal library, and reuse across projects with one parameter.</span></p>
+          <h3><span lang="zh">存成自己的风格包，做一次一直用</span><span lang="en">Save your own pack, reuse it forever</span></h3>
+          <p><span lang="zh">定下喜欢的风格，存成一整套画面。下次做片子换上新内容，颜色、字体、动法都照旧。</span><span lang="en">Settle on a look and save it as a full set of pictures. Next time, swap in new content; colors, type and motion stay the same.</span></p>
           <a class="can-go" href="#packs"><span lang="zh">看风格包演示 →</span><span lang="en">Explore style packs →</span></a>
         </div>
       </article>
@@ -188,9 +188,9 @@
           </svg>
         </div>
         <div class="can-body">
-          <h3><span lang="zh">10 分钟出成片，改哪只重渲哪段</span><span lang="en">10-min films, instant edits</span></h3>
-          <p><span lang="zh">一句话或接策划稿，自动完成分镜、配音与剪辑；改文案只重渲单段，不用从头等。</span><span lang="en">From one prompt or plan to storyboard, voice and MP4—edit a line and re-render only that segment.</span></p>
-          <a class="can-go" href="#film"><span lang="zh">看完整出片流 →</span><span lang="en">See the workflow →</span></a>
+          <h3><span lang="zh">10 分钟出成片，改哪里只重做哪里</span><span lang="en">A film in 10 minutes, quick to change</span></h3>
+          <p><span lang="zh">一句话或一份策划稿，它来拆画面、配旁白、剪好。改一句文案只重做那一段，不用从头等。</span><span lang="en">From one sentence or a written plan, it breaks down the shots, records the voice-over and cuts the film. Edit a line and only that part is redone.</span></p>
+          <a class="can-go" href="#film"><span lang="zh">看完整的出片步骤</span><span lang="en">See the steps</span></a>
         </div>
       </article>
     </div>
@@ -209,8 +209,8 @@
       </li>
       <li>
         <ul class="flow-vis src">
-          <li class="r-c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><b><span lang="zh">代码画</span><span lang="en">Code draws</span></b><span><span lang="zh">标题、评分、动效</span><span lang="en">title, rating, motion</span></span></li>
-          <li class="r-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><b><span lang="zh">实拍素材</span><span lang="en">Real footage</span></b><span><span lang="zh">你拍的产品照片</span><span lang="en">your product photo</span></span></li>
+          <li class="r-c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><b><span lang="zh">代码画的</span><span lang="en">By code</span></b><span><span lang="zh">标题、评分、动效</span><span lang="en">title, rating, motion</span></span></li>
+          <li class="r-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><b><span lang="zh">真实素材</span><span lang="en">Real material</span></b><span><span lang="zh">你拍的产品照片</span><span lang="en">your product photo</span></span></li>
           <li class="r-g"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><b><span lang="zh">AI 生成</span><span lang="en">AI-made</span></b><span><span lang="zh">一张背景图</span><span lang="en">one background</span></span></li>
         </ul>
         <h3><span lang="zh">备齐素材</span><span lang="en">Gather the material</span></h3>
@@ -238,63 +238,24 @@
     <ul class="why">
       <li><b><span lang="zh">可复现</span><span lang="en">Reproducible</span></b><span lang="zh">同一份代码，每次跑出来的片子一帧不差。</span><span lang="en">Same code, same film, frame for frame.</span></li>
       <li><b><span lang="zh">可修改</span><span lang="en">Editable</span></b><span lang="zh">换颜色、换文字、换节奏只是改几个参数。</span><span lang="en">Colors, words and timing are a few parameters.</span></li>
-      <li><b><span lang="zh">素材来路清楚</span><span lang="en">Clear provenance</span></b><span lang="zh">纯代码的样片没有素材；用素材的样片，每份素材的出处、许可或生成参数都记在清单里。</span><span lang="en">Pure-code samples use no material; samples that do list every piece with its source, license or generation settings.</span></li>
+      <li><b><span lang="zh">素材来路清楚</span><span lang="en">Clear provenance</span></b><span lang="zh">代码画的样片没有外来素材；用了素材的，每一份从哪来、能不能用，都记在清单里。</span><span lang="en">Samples drawn by code use no outside material; the others list where every piece comes from and how it may be used.</span></li>
     </ul>
-    <h3 class="sub"><span lang="zh">AI 用代码做视频的三类路线</span><span lang="en">Three routes to making video with code</span></h3>
-    <p class="sub-lede"><span lang="zh">三类路线都由代码负责剪辑、排版和动效，区别在画面里的素材从哪来。点一类，下面的样片跟着切换。</span><span lang="en">On every route the code does the editing, layout and motion; they differ in where the material in the frame comes from. Pick one and the samples below switch with it.</span></p>
-    <div class="paths" role="group" aria-label="类型 / Class">
-      <article class="path r-c" data-kind="c">
-        <h3><button type="button" class="path-pick" data-kind="c" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">纯代码</span><span lang="en">Pure code</span></button></h3>
-        <p class="tag"><span lang="zh">C 类 · {{N_C}} 种 · 按题材分 · 含 {{N_C}} 条素材兼容初筛</span><span lang="en">Class C · {{N_C}} styles · by theme · media-fit screened</span></p>
-        <p><span lang="zh">画面全部由代码算出：Canvas、WebGL、SVG 等浏览器路线，或 NumPy、Pillow、Skia、MoviePy、Blender、Manim 纯 Python 无浏览器渲染；声音也是代码合成。已完成「原生 / 条件 / 闭环」筛选，支持按需外挂 <code>media_slots.js</code> 混入实拍与 AI 素材。</span><span lang="en">Computed entirely by code: browser Canvas/WebGL/SVG or headless Python (NumPy, Pillow, Skia, MoviePy, Blender, Manim), with synthesized sound. Pre-screened into native / conditional / closed tiers so compatible C styles can cleanly mount <code>media_slots.js</code> for hybrid media.</span></p>
-      </article>
-      <article class="path r-t" data-kind="t">
-        <h3><button type="button" class="path-pick" data-kind="t" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><span lang="zh">实拍素材</span><span lang="en">Real footage</span></button></h3>
-        <p class="tag"><span lang="zh">T 类 · {{N_T}} 种 · 按内容类型分</span><span lang="en">Class T · {{N_T}} styles · by content type</span></p>
-        <p><span lang="zh">代码把录像、录屏、照片、数据剪进片子，含景深夹心字、物体追踪标注、3D 荧光笔扫读、曲线变速、3D 地形剖面等视觉技法。本库样片用公共领域或开放许可的素材，部分数据是自编的，你做时换成自己的。</span><span lang="en">Code cuts footage, screen recordings, photos and data into the film, with techniques like depth-sandwiched text, object-tracking callouts, 3D document highlighters, speed ramps and 3D terrain maps. Samples use public-domain or openly licensed assets, and some data is made up; swap in your own.</span></p>
-      </article>
-      <article class="path r-g" data-kind="g">
-        <h3><button type="button" class="path-pick" data-kind="g" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span lang="zh">AI 素材</span><span lang="en">AI material</span></button></h3>
-        <p class="tag"><span lang="zh">G 类 · {{N_G}} 种 · 按内容类型分</span><span lang="en">Class G · {{N_G}} styles · by content type</span></p>
-        <p><span lang="zh">先用生图、生视频、语音合成做出素材，再交给代码剪辑和加动效，覆盖实拍换景重打光、历史人物 Vlog、穿物一镜到底、粘土微缩重绘与网点漫画等玩法。任何一家服务都行。</span><span lang="en">Generate images, video clips and voice first, then let code edit and animate them—covering product relighting, historical POV vlogs, macro FPV portals, clay restyling and comic panels. Works with any AI service.</span></p>
-      </article>
-    </div>
-    <h3 class="sub"><span lang="zh">实际场景：3 类路线的综合应用</span><span lang="en">In practice: mixing the three routes</span></h3>
-    <p class="sub-lede"><span lang="zh">真正要交付的片子，很少只走一条路。接下来更常见的做法是三类混着用：真实的东西用实拍和数据，拍不到的让 AI 生成，图表、标题、转场交给代码画，最后由代码把它们剪在一起。下面拿一支 70 秒的新品介绍片举例：每一行是一类素材，从左到右是时间。</span><span lang="en">A film you actually ship rarely sticks to one route. The usual way from here on is to mix all three: real things come from footage and data, what you can't film comes from AI, and charts, titles and transitions are drawn by code, which then cuts it all together. Below is a 70-second product video: one row per kind of material, time running left to right.</span></p>
-    <div class="mix">
-      <div class="tl" style="--n:70" role="img" aria-label="70 秒新品介绍片的素材时间线 / Material timeline of a 70-second product video">
-        <div class="tl-corner"></div>
-        <div class="tl-seg" style="grid-column:2/10"><b><span lang="zh">片头</span><span lang="en">Opener</span></b><span>0–8s</span></div>
-        <div class="tl-seg" style="grid-column:10/24"><b><span lang="zh">产品亮相</span><span lang="en">Product</span></b><span>8–22s</span></div>
-        <div class="tl-seg" style="grid-column:24/36"><b><span lang="zh">数据说话</span><span lang="en">The numbers</span></b><span>22–34s</span></div>
-        <div class="tl-seg" style="grid-column:36/48"><b><span lang="zh">使用场景</span><span lang="en">In use</span></b><span>34–46s</span></div>
-        <div class="tl-seg" style="grid-column:48/62"><b><span lang="zh">原理说明</span><span lang="en">How it works</span></b><span>46–60s</span></div>
-        <div class="tl-seg" style="grid-column:62/72"><b><span lang="zh">结尾</span><span lang="en">Close</span></b><span>60–70s</span></div>
-        <div class="tl-lab r-c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">代码画</span><span lang="en">Code draws</span></div>
-        <div class="tl-bar r-c" style="grid-column:2/10"><span lang="zh">标题动效</span><span lang="en">Title motion</span></div>
-        <div class="tl-bar r-c" style="grid-column:10/24"><span lang="zh">标注、价格卡</span><span lang="en">Callouts, price card</span></div>
-        <div class="tl-bar r-c" style="grid-column:24/36"><span lang="zh">图表动画</span><span lang="en">Animated chart</span></div>
-        <div class="tl-bar r-c" style="grid-column:48/62"><span lang="zh">原理示意动画</span><span lang="en">Mechanism animation</span></div>
-        <div class="tl-bar r-c" style="grid-column:62/72"><span lang="zh">Logo 收尾</span><span lang="en">Logo end card</span></div>
-        <div class="tl-lab r-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><span lang="zh">实拍素材</span><span lang="en">Real footage</span></div>
-        <div class="tl-bar r-t" style="grid-column:10/24"><span lang="zh">产品照片、录像</span><span lang="en">Product photos, video</span></div>
-        <div class="tl-bar r-t" style="grid-column:24/36"><span lang="zh">真实销量数据</span><span lang="en">Real sales data</span></div>
-        <div class="tl-lab r-g"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span lang="zh">AI 生成</span><span lang="en">AI-made</span></div>
-        <div class="tl-bar r-g" style="grid-column:2/10"><span lang="zh">开场画面</span><span lang="en">Opening shot</span></div>
-        <div class="tl-bar r-g" style="grid-column:36/48"><span lang="zh">使用场景</span><span lang="en">Scenes in use</span></div>
-        <div class="tl-lab r-g"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span lang="zh">AI 配音</span><span lang="en">AI voice</span></div>
-        <div class="tl-bar r-g" style="grid-column:10/62"><span lang="zh">旁白</span><span lang="en">Narration</span></div>
-        <div class="tl-lab r-c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">代码合成</span><span lang="en">Code</span></div>
-        <div class="tl-base" style="grid-column:2/72"><span lang="zh">剪辑 · 排版 · 字幕 · 转场 · 配乐 · 出片，全程由代码完成</span><span lang="en">Editing · layout · captions · transitions · music · export, all done by code</span></div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <h2><span lang="zh">样片查看</span><span lang="en">Browse the samples</span></h2>
+        <p class="sec-lede"><span lang="zh">{{N_SAMPLES}} 支样片，按「拿去做什么」分成 {{N_USES}} 类，点一类只看这一类。停在哪支，哪支就开始播放；点画面放大看，点「声音」听配乐和旁白。看中了，复制它的风格提示词发给 AI。</span><span lang="en">{{N_SAMPLES}} samples in {{N_USES}} groups, sorted by what the video is for. A sample plays once you stop on it; click it to enlarge, or press Sound to listen. Found one you like? Copy its style prompt and send it to your AI.</span></p>
+      </div>
+      <div class="seg" role="group" aria-label="画幅 / Frame shape">
+        <button type="button" data-ar="16x9" aria-pressed="true">16:9</button>
+        <button type="button" data-ar="9x16" aria-pressed="false">9:16</button>
       </div>
     </div>
-    <p class="tl-note"><span lang="zh">原理说明这一段只用两类：示意动画由代码画，讲解交给 AI 配音，不用拍也不用生图。</span><span lang="en">The how-it-works part uses just two routes: code draws the mechanism animation and AI voices the explanation; no filming, no image generation.</span></p>
-    <ul class="why mix-why">
-      <li><b><span lang="zh">一类当主角，两类补位</span><span lang="en">One lead, two in support</span></b><span lang="zh">资讯片靠实拍和数据，带货片靠 AI 画面，教程靠代码图解；另两类补上主角做不到的部分。</span><span lang="en">News leans on footage and data, product ads on AI imagery, tutorials on code-drawn diagrams; the other two fill in what the lead can't do.</span></li>
-      <li><b><span lang="zh">代码是底座，插槽不破原构图</span><span lang="en">Code at the base, slots keep layouts intact</span></b><span lang="zh">C 类主风格选「原生 / 条件」后，常规嵌图/视频走 <code>media_slots.js</code>（L1 内嵌），专属视觉语法走单镜客串（L2）；不改原有纯 C 部件，改一处只重渲一段。</span><span lang="en">Compatible C packs embed real/AI media via plug-in <code>media_slots.js</code> (L1) and guest-star bespoke T/G tricks per shot (L2), keeping pure-C layouts untouched and re-rendering only changed segments.</span></li>
-      <li><b><span lang="zh">占位先行，素材随时能换</span><span lang="en">Placeholder-first, swap assets anytime</span></b><span lang="zh">每份素材记在清单里，缺图或缺视频时媒体槽先出主题占位框把节奏与排版定下来；补齐素材后按指纹增量重渲，随时也能退回纯代码部件。</span><span lang="en">Before real or AI assets arrive, media slots render themed placeholders so pacing and layout can be signed off early; once assets land, only affected segments re-render.</span></li>
-    </ul>
-    <p class="mix-more"><span lang="zh">页面最底下「<a href="#cases">真实应用</a>」有 3 支这样混着做的完整视频，可以逐段看每段用了哪几类。</span><span lang="en">At the bottom of the page, <a href="#cases">Use cases</a> has 3 full videos made this way; step through them to see which routes each part uses.</span></p>
+{{GALLERY}}
   </div>
 </section>
 
@@ -306,26 +267,70 @@
   </div>
 </section>
 
-<section class="sec" id="gallery">
+<section class="sec" id="mix">
   <div class="wrap">
-    <div class="gal-head">
-      <div>
-        <h2><span lang="zh">样片查看</span><span lang="en">Browse the samples</span></h2>
-        <p class="sec-lede"><span lang="zh">先选类型：纯代码、实拍素材、AI 素材。纯代码的按题材和技术筛，两类素材的按内容类型筛。每页 15 支，停在哪里，哪里的样片才开始播放；点画面放大播放，点「声音」听配乐和旁白。</span><span lang="en">Pick a class first: pure code, real footage or AI material. Pure-code samples filter by theme and technique; the two material classes filter by content type. 15 per page; a sample starts playing once you stop scrolling on it. Click a picture to play it large, or press Sound for the score and narration.</span></p>
-      </div>
-      <div class="seg" role="group" aria-label="画幅 / Frame shape">
-        <button type="button" data-ar="16x9" aria-pressed="true">16:9</button>
-        <button type="button" data-ar="9x16" aria-pressed="false">9:16</button>
+    <h2><span lang="zh">AI Coding 做视频会用到的三类素材</span><span lang="en">Three kinds of material in an AI Coding video</span></h2>
+    <p class="sec-lede wide"><span lang="zh">一条片子里的画面，来路就三种：让代码画、用你手上真实的、请 AI 生成。可以只用一种，也可以混着用。剪辑、排字、动效、配乐这些后期活，都由 AI 写代码完成。</span><span lang="en">Every picture in a video comes from one of three places: drawn by code, taken from real things you have, or generated by AI. Use just one, or mix them. The AI writes code for all the finishing work: cutting, text, motion and music.</span></p>
+    <div class="paths">
+      <article class="path r-c">
+        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">代码画的</span><span lang="en">Drawn by code</span></h3>
+        <p><span lang="zh">图表、文字、图形、动画，都由 AI 写代码直接画出来，不用找素材，也没有版权问题。改颜色、改文字、改数字，说一声就行。</span><span lang="en">Charts, text, shapes and animation, all drawn directly by code the AI writes. Nothing to source and no copyright to clear. To change a color, a word or a number, just say so.</span></p>
+        <p class="path-fit"><b><span lang="zh">适合</span><span lang="en">Good for</span></b><span lang="zh">数据、标题、原理图解、片头片尾</span><span lang="en">data, titles, diagrams, openers and endings</span></p>
+      </article>
+      <article class="path r-t">
+        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><span lang="zh">你手上真实的</span><span lang="en">Real things you have</span></h3>
+        <p><span lang="zh">你拍的照片和视频、录屏、PPT、表格，交给它剪辑、标注、配字幕。真实的东西最有说服力。</span><span lang="en">Your photos and videos, screen recordings, slides and spreadsheets. Hand them over to be cut, labeled and captioned. Nothing convinces like the real thing.</span></p>
+        <p class="path-fit"><b><span lang="zh">适合</span><span lang="en">Good for</span></b><span lang="zh">产品实拍、现场、访谈、业绩数据</span><span lang="en">product shots, events, interviews, business results</span></p>
+      </article>
+      <article class="path r-g">
+        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span lang="zh">AI 生成的</span><span lang="en">Generated by AI</span></h3>
+        <p><span lang="zh">拍不到、不方便拍的，用一句话让 AI 画图、生成视频片段、配旁白。</span><span lang="en">For what you can't or would rather not film: one sentence gets you a picture, a video clip or a voice-over.</span></p>
+        <p class="path-fit"><b><span lang="zh">适合</span><span lang="en">Good for</span></b><span lang="zh">想象的场景、虚构人物、配音</span><span lang="en">imagined scenes, fictional characters, voice-over</span></p>
+      </article>
+    </div>
+    <h3 class="sub"><span lang="zh">实际场景：3 种素材的混合应用</span><span lang="en">In practice: mixing all three</span></h3>
+    <p class="sub-lede"><span lang="zh">真正拿去用的片子，多半是混着来的：真东西用实拍，拍不到的让 AI 生成，图表和标题让代码画。下面是一条 70 秒的新品介绍，从左到右是时间，每一行是一种素材。</span><span lang="en">Most videos people actually use are a mix: real things are filmed, what can't be filmed is generated, and charts and titles are drawn by code. Below is a 70-second product video. Time runs left to right; each row is one kind of material.</span></p>
+    <div class="mix">
+      <div class="tl" style="--n:70" role="img" aria-label="70 秒新品介绍片的素材时间线 / Material timeline of a 70-second product video">
+        <div class="tl-corner"></div>
+        <div class="tl-seg" style="grid-column:2/10"><b><span lang="zh">片头</span><span lang="en">Opener</span></b><span>0–8s</span></div>
+        <div class="tl-seg" style="grid-column:10/24"><b><span lang="zh">产品亮相</span><span lang="en">Product</span></b><span>8–22s</span></div>
+        <div class="tl-seg" style="grid-column:24/36"><b><span lang="zh">数据说话</span><span lang="en">The numbers</span></b><span>22–34s</span></div>
+        <div class="tl-seg" style="grid-column:36/48"><b><span lang="zh">使用场景</span><span lang="en">In use</span></b><span>34–46s</span></div>
+        <div class="tl-seg" style="grid-column:48/62"><b><span lang="zh">原理说明</span><span lang="en">How it works</span></b><span>46–60s</span></div>
+        <div class="tl-seg" style="grid-column:62/72"><b><span lang="zh">结尾</span><span lang="en">Close</span></b><span>60–70s</span></div>
+        <div class="tl-lab r-c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">代码画的</span><span lang="en">By code</span></div>
+        <div class="tl-bar r-c" style="grid-column:2/10"><span lang="zh">标题动效</span><span lang="en">Title motion</span></div>
+        <div class="tl-bar r-c" style="grid-column:10/24"><span lang="zh">标注、价格卡</span><span lang="en">Callouts, price card</span></div>
+        <div class="tl-bar r-c" style="grid-column:24/36"><span lang="zh">图表动画</span><span lang="en">Animated chart</span></div>
+        <div class="tl-bar r-c" style="grid-column:48/62"><span lang="zh">原理示意动画</span><span lang="en">Mechanism animation</span></div>
+        <div class="tl-bar r-c" style="grid-column:62/72"><span lang="zh">标志收尾</span><span lang="en">Logo end card</span></div>
+        <div class="tl-lab r-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><span lang="zh">真实素材</span><span lang="en">Real material</span></div>
+        <div class="tl-bar r-t" style="grid-column:10/24"><span lang="zh">产品照片、录像</span><span lang="en">Product photos, video</span></div>
+        <div class="tl-bar r-t" style="grid-column:24/36"><span lang="zh">真实销量数据</span><span lang="en">Real sales data</span></div>
+        <div class="tl-lab r-g"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span lang="zh">AI 画面</span><span lang="en">AI pictures</span></div>
+        <div class="tl-bar r-g" style="grid-column:2/10"><span lang="zh">开场画面</span><span lang="en">Opening shot</span></div>
+        <div class="tl-bar r-g" style="grid-column:36/48"><span lang="zh">使用场景</span><span lang="en">Scenes in use</span></div>
+        <div class="tl-lab r-g"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span lang="zh">AI 配音</span><span lang="en">AI voice</span></div>
+        <div class="tl-bar r-g" style="grid-column:10/62"><span lang="zh">旁白</span><span lang="en">Narration</span></div>
+        <div class="tl-lab r-c"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span lang="zh">最后合成</span><span lang="en">Put together</span></div>
+        <div class="tl-base" style="grid-column:2/72"><span lang="zh">剪辑 · 排字 · 字幕 · 转场 · 配乐，都由 AI 写代码完成</span><span lang="en">Cutting · text · captions · transitions · music, all done by code the AI writes</span></div>
       </div>
     </div>
-{{GALLERY}}
+    <p class="tl-note"><span lang="zh">「原理说明」这一段只用两种：示意动画由代码画，讲解交给 AI 配音，不用拍，也不用生成画面。</span><span lang="en">The "How it works" part uses just two: code draws the animation and AI voices the explanation. No filming, no generated pictures.</span></p>
+    <ul class="why mix-why">
+      <li><b><span lang="zh">先定一个主角</span><span lang="en">Pick one lead</span></b><span lang="zh">新闻靠真实画面，带货靠 AI 画面，教程靠图解；另外两种补位。</span><span lang="en">News leans on real footage, product ads on AI pictures, tutorials on diagrams. The other two fill the gaps.</span></li>
+      <li><b><span lang="zh">素材没齐也能先看</span><span lang="en">Preview before everything is ready</span></b><span lang="zh">缺的地方先放占位图，节奏和排版先定下来，到位了再换。</span><span lang="en">Placeholders stand in for what is missing, so pacing and layout get settled first. Swap in the real thing when it arrives.</span></li>
+      <li><b><span lang="zh">改哪里只动哪里</span><span lang="en">Change only what changed</span></b><span lang="zh">换一张图、改一句话，只重做那一小段。</span><span lang="en">Swap a picture or edit a line, and only that short part is made again.</span></li>
+    </ul>
+    <p class="mix-more"><span lang="zh">下面的「<a href="#cases">真实应用</a>」有 3 支这样混着做的完整视频，可以逐段看每段用了哪几种素材。</span><span lang="en">Further down, <a href="#cases">Use cases</a> has 3 full videos made this way; step through them to see what each part uses.</span></p>
   </div>
 </section>
 
 <section class="sec" id="packs">
   <div class="wrap">
     <h2><span lang="zh">风格包</span><span lang="en">Style packs</span></h2>
-    <p class="sec-lede"><span lang="zh">样片通过以后，这种风格就沉淀成一套可复用的代码与风格说明，也支持通过 <code>new_pack.py</code> 从轻量骨架起步并存进个人包库。每个包只切换一个维度：纯代码包换品牌色，素材包换画面组织或画风；开启 <code>media_slots.js</code> 的 C 类包（如 <code>dark-keynote</code>）还在品牌色下方提供「无素材版 / 有素材版」一键切换（两版均为 71 秒完整演示）。演示片只出横屏，左右滑动、点 » 或底部圆点看别的包。</span><span lang="en">Approved styles become reusable packs plus a style guide, and <code>new_pack.py</code> lets you scaffold lightweight packs into your personal library. Each pack swaps one dimension (brand color, layout, or art style); C-class packs with <code>media_slots.js</code> (like <code>dark-keynote</code>) also add a Pure code / With media slots toggle below the color tabs. Landscape only; swipe, tap » or use the dots below to browse.</span></p>
+    <p class="sec-lede"><span lang="zh">喜欢一支样片的风格，可以把它做成一整套现成的画面，这就是风格包：开场、章节、数据、对比、片尾，颜色和字体都统一，填上内容就能拼成一条片子。每个包能换一样东西：品牌色、画面组织或画风；「暗色科技发布会」还能在无素材版和有素材版之间切换。演示片只出横屏，左右滑动、点 » 或底部圆点看别的包。</span><span lang="en">Like the look of a sample? A style pack turns it into a full set of ready-made pictures: openers, chapters, data, comparisons and endings, all in the same colors and type. Fill in your content and they join into one film. Each pack lets you switch one thing: brand color, layout or art style; Dark keynote also comes with and without photos and clips. Demos are landscape; swipe, tap » or use the dots to see the others.</span></p>
     <div class="pack-rail">
       <div class="pack-track" tabindex="0" aria-label="风格包 Style packs">
 {{PACKS}}
@@ -337,46 +342,13 @@
   </div>
 </section>
 
-<section class="sec" id="how">
-  <div class="wrap">
-    <h2><span lang="zh">一支样片怎么组成</span><span lang="en">What a sample is made of</span></h2>
-    <p class="sec-lede"><span lang="zh">每支样片是一个文件夹里的画面脚本与声音脚本，加一条共用的出片管线；画面既可走无头浏览器（Canvas / WebGL / Three.js / SVG / Hydra / Motion / HyperFrames），也支持纯 Python 无浏览器渲染（NumPy / Pillow / Skia / MoviePy / Blender / Manim）。用素材的样片另带 <code>assets/</code> 和 <code>assets.json</code>；横屏 16:9 与竖屏 9:16 按画幅重新构图，不裁切。</span><span lang="en">Each sample pairs picture code and score code on one shared pipeline—using either headless Chromium (Canvas, WebGL, Three.js, SVG, Hydra, Motion, HyperFrames) or browser-free Python renderers (NumPy, Pillow, Skia, MoviePy, Blender, Manim). Samples with assets also include <code>assets/</code> and <code>assets.json</code>; 16:9 and 9:16 are recomposed rather than cropped.</span></p>
-    <ol class="pipe">
-      <li>
-        <code class="file">scene.js</code>
-        <h3><span lang="zh">画面</span><span lang="en">Picture</span></h3>
-        <p><span lang="zh">一个 <code>draw(ctx, t)</code> 函数：给定时间 t，画出这一帧。不读随机数、不读时钟；视频素材按帧号取那一帧，所以结果唯一。</span><span lang="en">One <code>draw(ctx, t)</code> function: given time t, draw that frame. No unseeded randomness, no clock; video material is read by frame number, so the result is unique.</span></p>
-      </li>
-      <li>
-        <code class="file">sound.py</code>
-        <h3><span lang="zh">声音</span><span lang="en">Sound</span></h3>
-        <p><span lang="zh">一个 <code>score(m)</code> 函数。纯代码样片用代码合成的电子音：拨弦、FM 钟、方波、噪声扫频；用素材的样片照清单摆旁白、原声和公开曲库的配乐，说话时自动压低配乐。</span><span lang="en">One <code>score(m)</code> function. Pure-code samples use synthesized sound: plucked strings, FM bells, square waves, noise sweeps. Samples with material place narration, original audio and openly licensed music from their asset list, ducking the music under speech.</span></p>
-      </li>
-      <li>
-        <code class="file">render.py</code>
-        <h3><span lang="zh">出片</span><span lang="en">Render</span></h3>
-        <p><span lang="zh">无头 Chromium 按 t = 帧号 ÷ 30 逐帧截图，交给 ffmpeg 编成 H.264，再和声音合成 MP4，顺手出静帧和缩略图。</span><span lang="en">Headless Chromium captures each frame at t = frame ÷ 30, ffmpeg encodes H.264 and muxes the sound into an MP4, plus a still and a thumbnail.</span></p>
-      </li>
-    </ol>
-    <pre class="code" tabindex="0"><code><span class="c">// samples/C-015/scene.js（节选 · excerpt）</span>
-scene({
-  id: 'C-015', dur: 3,
-  draw(ctx, t, s) {
-    const unf = eInOutCubic(inv(0, 1.05, t));  <span class="c">// 0–1.05 s：剪纸展开 · paper unfolds</span>
-    const glow = smooth(.9, 2.0, t);           <span class="c">// 0.9–2.0 s：透出暖光 · warm light</span>
-    <span class="c">// …</span>
-  }
-});</code></pre>
-  </div>
-</section>
-
 <section class="sec" id="prompt">
   <div class="wrap">
     <h2><span lang="zh">提示词怎么写</span><span lang="en">Writing the prompt</span></h2>
     <p class="sec-lede"><span lang="zh">两种用法，提示词的重点不一样：风格演示要写清<b>样式</b>，也就是画面长什么样、怎么做；完整出片先说清<b>内容和需求</b>，每段的样式由助手分段时按段定，你看过再点头。</span><span lang="en">The two ways of using it call for different prompts. A style demo needs the <b>look</b> spelled out: what the picture is and how it is made. A full film starts from the <b>content and the brief</b>; the assistant picks a look for each segment while breaking down the storyboard, and you approve it.</span></p>
 
     <h3 class="sub"><span lang="zh">风格演示：写清样式的 8 个要点</span><span lang="en">Style demo: eight points that pin down a look</span></h3>
-    <p class="sub-lede"><span lang="zh">只写风格名，结果常常退化成通用扁平动画。真正起作用的是这 8 个要点，写得越具体越稳。纯代码、真实素材、AI 素材三类都按这 8 点写；用素材的，另外写清素材从哪来、怎么处理。完整出片里每段的样式，也照这 8 点定。</span><span lang="en">A style name alone usually collapses into generic flat animation. These eight points do the work; the more specific, the steadier the result. All three classes (pure code, real material, AI material) follow them; with material, also say where it comes from and how it is handled. In a full film, each segment's look is pinned down the same way.</span></p>
+    <p class="sub-lede"><span lang="zh">只写风格名，结果常常退化成通用扁平动画。真正起作用的是这 8 个要点，写得越具体越稳。代码画的、真实素材、AI 生成的，都按这 8 点写；用素材的，另外写清素材从哪来、怎么处理。完整出片里每段的样式，也照这 8 点定。</span><span lang="en">A style name alone usually collapses into generic flat animation. These eight points do the work; the more specific, the steadier the result. All three kinds (drawn by code, real material, AI-generated) follow them; with material, also say where it comes from and how it is handled. In a full film, each segment's look is pinned down the same way.</span></p>
     <ol class="eight">
       <li><b><span lang="zh">制作路径</span><span lang="en">Production path</span></b><span lang="zh">纯代码逐帧；或用哪些真实素材（录像、录屏、照片、数据）、出处和许可；或用哪个模型生图、生视频、合成旁白。代码负责剪辑、排版和动效。</span><span lang="en">Pure code frame by frame; or which real material (footage, screen recordings, photos, data) with its source and license; or which model makes the images, clips and narration. Code does the editing, layout and motion.</span></li>
       <li><b><span lang="zh">3–5 个标志元素</span><span lang="en">3–5 signature elements</span></b><span lang="zh">材质、限定调色板（写色值）、线条、留白、字体。用素材时写统一的色调、裁切和字幕样式；AI 素材先出一张定妆图当参考，前后才一致。</span><span lang="en">Material, a limited palette with hex values, line quality, negative space, typeface. With material: one color grade, crop and caption style; for AI material, make a reference image first so every shot matches.</span></li>
@@ -389,7 +361,7 @@ scene({
     </ol>
     <div class="tpl">
       <div class="tpl-head">
-        <p><span lang="zh">通用模板，三类各一份（方括号换成你的内容）</span><span lang="en">Templates, one per class (in Chinese, as the Skill uses them; replace the brackets)</span></p>
+        <p><span lang="zh">通用模板，三类素材各一份（方括号换成你的内容）</span><span lang="en">Templates, one per kind of material (in Chinese, as the Skill uses them; replace the brackets)</span></p>
         <button type="button" class="copy" data-copy="tpl-C"><span lang="zh">复制</span><span lang="en">Copy</span></button>
       </div>
 {{TEMPLATE}}
@@ -419,6 +391,14 @@ scene({
 先给我段落表（每段讲什么、几秒、用什么样式）、每段的分镜表（每个画面画什么、几秒、配哪句旁白）、全片统一和逐字稿，
 你补的数据和事实标「待用户确认」；我确认后先做 1 段带旁白的典型样片，满意了再出整片。</code></pre>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="cases">
+  <div class="wrap">
+    <h2><span lang="zh">AI-Coding-Video 真实应用</span><span lang="en">AI Coding Video in real work</span></h2>
+    <p class="sec-lede"><span lang="zh">样片演示一种风格；这里是把它们拼成一条能直接拿去用的完整视频。每支都混着用三种素材：代码画的、真实素材、AI 生成，其中一种当主角。点卡片开始播放，旁边的说明跟着进度走：这一段用了哪几种素材、参考了哪些样片（点了跳过去看）、怎么编排的。进度条按段上色，颜色是那一段的主角素材。</span><span lang="en">Each sample shows one style; here they are combined into complete videos ready to use. Every one mixes all three kinds of material (drawn by code, real material, AI-generated), with one in the lead. Click a card to play; the notes alongside follow the playhead: what this part uses, which samples it draws on (click to see them) and how it was put together. The progress bar is colored by the lead material of each part. The videos and notes are in Chinese.</span></p>
+{{CASES}}
   </div>
 </section>
 
@@ -501,7 +481,7 @@ scripts/install.sh dsh   <span class="c"># or: claude · codex · all · zip</sp
         <p class="lv">0</p>
         <h4><span lang="zh">选样式与兼容初筛</span><span lang="en">Pick a look &amp; screen media fit</span></h4>
         <p class="num">{{N_STYLES}} <span lang="zh">种风格</span><span lang="en">styles</span></p>
-        <p><span lang="zh">优先复用 <code>~/aicv-my-styles/</code> 个人包；要混入实拍或 AI 素材的 C 类主风格先查 {{N_C}} 条「原生 / 条件 / 闭环」兼容表，并用三档可改边界锁清 1 个分化方向。</span><span lang="en">Reuse personal packs in <code>~/aicv-my-styles/</code> first; screen C styles via the {{N_C}}-entry native / conditional / closed compatibility table when mixing T/G assets, and lock one differentiation direction.</span></p>
+        <p><span lang="zh">优先复用 <code>~/aicv-my-styles/</code> 个人包；代码画的风格要混入实拍或 AI 素材的，先查 {{N_C}} 条「原生 / 条件 / 闭环」兼容表，并用三档可改边界锁清 1 个分化方向。</span><span lang="en">Reuse personal packs in <code>~/aicv-my-styles/</code> first; screen code-drawn styles via the {{N_C}}-entry native / conditional / closed compatibility table when mixing in real or AI material, and lock one differentiation direction.</span></p>
       </article>
       <article>
         <p class="lv">1</p>
@@ -520,30 +500,22 @@ scripts/install.sh dsh   <span class="c"># or: claude · codex · all · zip</sp
         <h4 class="track" id="film"><span lang="zh">完整出片：做一支几分钟的片子</span><span lang="en">Full film: a video several minutes long</span></h4>
         <ol class="steps">
           <li><h4><span lang="zh">定内容与接策划</span><span lang="en">Content &amp; planner handoff</span></h4><p><span lang="zh">无缝对接 <code>ai-content-planner</code> 格式 5（<code>content.md</code>）及风格包 <code>lookup.json</code> 查表；无策划时助手整理主题并把所补事实标「待你确认」。</span><span lang="en">Accepts Format-5 plans (<code>content.md</code>) with pack <code>lookup.json</code> layout checks, or expands a topic from scratch with facts marked for sign-off.</span></p></li>
-          <li><h4><span lang="zh">分段、分镜与混排</span><span lang="en">Segments, shots &amp; hybrid looks</span></h4><p><span lang="zh">分段并拆到镜头：纯代码镜头走主包部件，需实拍/AI 的镜头按 L1（<code>media_slots.js</code> 铺底/分屏/画框/画中画）或 L2（<code>T/G</code> 客串）填写并统一 <code>unify</code>。</span><span lang="en">Splits into segments and shots: pure-C shots use core parts while T/G shots use L1 media slots or L2 guest techniques under one unified <code>unify</code> shell.</span></p></li>
+          <li><h4><span lang="zh">分段、分镜与混排</span><span lang="en">Segments, shots &amp; hybrid looks</span></h4><p><span lang="zh">分段并拆到镜头：代码画的镜头走主包部件，需实拍/AI 的镜头按 L1（<code>media_slots.js</code> 铺底/分屏/画框/画中画）或 L2（单镜客串）填写并统一 <code>unify</code>。</span><span lang="en">Splits into segments and shots: code-drawn shots use core parts while shots with real or AI material use L1 media slots or L2 guest techniques under one unified <code>unify</code> shell.</span></p></li>
           <li><h4><span lang="zh">逐字稿</span><span lang="en">Script</span></h4><p><span lang="zh">每段念什么、口播语速换算、画面每个数字和事实的出处，以及与原句/必讲对齐的 <code>say</code> 索引。</span><span lang="en">Spoken lines, speech-rate pacing, sources for every on-screen figure and <code>say</code> mappings tied back to required points.</span></p></li>
-          <li><h4><span lang="zh">你确认（含素材清单）</span><span lang="en">Sign-off &amp; media summary</span></h4><p><span lang="zh">脚本自动打印段落表、分镜表、全片统一、逐字稿与「外部素材汇总清单」（T 实拍 / G 生图 / G 生视频 + 可降级提醒），一次确认工作量。</span><span lang="en">Validators print segment/shot tables, unified settings, script checks and an external media summary (with downgrade hints) in one view.</span></p></li>
+          <li><h4><span lang="zh">你确认（含素材清单）</span><span lang="en">Sign-off &amp; media summary</span></h4><p><span lang="zh">脚本自动打印段落表、分镜表、全片统一、逐字稿与「外部素材汇总清单」（实拍 / 生图 / 生视频 + 可降级提醒），一次确认工作量。</span><span lang="en">Validators print segment/shot tables, unified settings, script checks and an external media summary (with downgrade hints) in one view.</span></p></li>
           <li><h4><span lang="zh">典型样片与占位先行</span><span lang="en">Typical segment &amp; placeholders</span></h4><p><span lang="zh">先出 1–2 段配 Kokoro 旁白并过 SenseVoice 自动回听；部分图/视频未到时先用主题占位框验收节奏与构图。</span><span lang="en">Produce 1–2 segments with Kokoro narration and SenseVoice ASR checks; themed placeholders let you verify rhythm even before all media files arrive.</span></p></li>
           <li><h4><span lang="zh">分段缓存与渲染整片</span><span lang="en">Incremental render &amp; join</span></h4><p><span lang="zh">补齐所有外链素材（正式全片触发缺料护栏），按分段指纹仅重渲改动段，整片无损拼接并统一 −14 LUFS 混音。</span><span lang="en">Fill remaining assets (guarded by full-render checks), re-render only modified segments by fingerprint, join cleanly and master audio to −14 LUFS.</span></p></li>
         </ol>
-        <p class="note"><span lang="zh">默认出一版：横版 16:9，要竖版就只出竖版，不另剪短片。做法和格式见 Skill 里的 <code>film.md</code>；下面「真实应用」是完整出片的示范。</span><span lang="en">One version by default: landscape 16:9, or portrait only if you need it, with no extra cut-downs. The method and formats are in the Skill's <code>film.md</code>; "In real work" below shows full films made with it.</span></p>
+        <p class="note"><span lang="zh">默认出一版：横版 16:9，要竖版就只出竖版，不另剪短片。做法和格式见 Skill 里的 <code>film.md</code>；上面的「<a href="#cases">真实应用</a>」是完整出片的示范。</span><span lang="en">One version by default: landscape 16:9, or portrait only if you need it, with no extra cut-downs. The method and formats are in the Skill's <code>film.md</code>; <a href="#cases">Use cases</a> above shows full films made with it.</span></p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="cases">
-  <div class="wrap">
-    <h2><span lang="zh">AI-Coding-Video 真实应用</span><span lang="en">AI Coding Video in real work</span></h2>
-    <p class="sec-lede"><span lang="zh">样片演示一种风格、一个技术；这里是把它们拼成一条能交付的完整视频。每支都用到 C 代码画、T 真实素材、G AI 生成三类，各有一个主角类。点卡片开始播放，右边的说明跟着进度切到当前这一段：用了哪几类、哪些技术（点了跳到对应样片）、怎么编排的；进度条按段着色，颜色是那段的主角类。</span><span lang="en">Each sample shows one style or one technique; here they are combined into complete, deliverable videos. Every video uses all three kinds (C code-drawn, T real material, G AI-generated), with one kind in the lead. Click a card to play; the notes on the right follow the playhead to the current part: which kinds and techniques it uses (each links to its sample) and how it was put together. The progress bar is split by part and colored by each part's lead kind. The videos and notes are in Chinese.</span></p>
-{{CASES}}
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p><span lang="zh">代码 MIT 许可。纯代码样片的画面和声音全部由本仓库的代码生成；实拍素材样片用公共领域、CC0 或 CC BY 素材，AI 素材样片的素材由生成服务做出，每份的出处、许可或生成参数见各样片的 <code>assets.json</code>。「致敬风格」里的作品名和作者名归各自权利人所有，本仓库与他们没有关联。</span><span lang="en">Code under the MIT license. Pure-code samples are generated entirely by code in this repository; real-footage samples use public-domain, CC0 or CC BY material; AI-material samples use material made by generation services. Each sample's <code>assets.json</code> lists the source, license or generation settings of every piece. Names in homage styles belong to their owners; this project is not affiliated with them.</span></p>
+    <p><span lang="zh">代码 MIT 许可。代码画的样片，画面和声音全部由本仓库的代码生成；用真实素材的样片，取自公共领域、CC0 或 CC BY 素材；AI 生成的素材由生成服务做出。每份素材的出处、许可或生成参数，记在各样片文件夹的素材清单里。「致敬风格」里的作品名和作者名归各自权利人所有，本仓库与他们没有关联。</span><span lang="en">Code under the MIT license. Samples drawn by code are generated entirely by this repository, picture and sound; samples with real material use public-domain, CC0 or CC BY sources; AI-generated material comes from generation services. Each sample's folder has an asset list with the source, license or generation settings of every piece. Names in homage styles belong to their owners; this project is not affiliated with them.</span></p>
     <p class="ver">{{VERSION}} · <a href="{{REPO}}">GitHub</a></p>
   </div>
 </footer>

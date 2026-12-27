@@ -1,4 +1,4 @@
-// 介绍页的交互：语言切换、按材料找样片、现场画的小样、类型切换、画幅切换、风格包换色、样片筛选和分页、停下才播、放大播放、声音、时间轴、复制。没有任何外部依赖。
+// 介绍页的交互：语言切换、按材料找样片、现场画的小样、画幅切换、风格包换色、样片按用途筛选和分页、停下才播、放大播放、声音、时间轴、复制。没有任何外部依赖。
 (function () {
   const root = document.documentElement;
   const store = {
@@ -139,24 +139,13 @@
   }
   setAr(store.get('acv-ar') || (window.matchMedia('(max-width: 560px)').matches ? '9x16' : '16x9'));
 
-  // 样片筛选和分页：类型（C/T/G）、题材、技术、页码都放在 state 里，每次点击都从头算一遍，不依赖上一次的结果
-  const state = { kind: 'c', theme: '', tech: '', ctype: '', qtech: '', page: 0 };
+  // 样片筛选和分页：只有「用途」一种筛选，和页码一起放在 state 里，每次点击都从头算一遍。use 为空是「全部」
+  const state = { use: '', page: 0 };
   const cards = Array.from(document.querySelectorAll('.card'));
   const cardsEl = document.getElementById('cards');
-  const DIMS = ['theme', 'tech', 'ctype', 'qtech'];
-  const groups = Object.fromEntries(DIMS.map(d => [d, document.querySelector(`.filter[data-dim="${d}"]`)]));
-  const kindBtns = document.querySelectorAll('.kinds button');
-  const filtersEl = document.getElementById('filters'), emptyNone = document.getElementById('empty-none');
-  const kindEmpty = document.querySelectorAll('.kind-empty'), picks = document.querySelectorAll('.path-pick');
+  const usesEl = document.getElementById('uses'), useBtns = usesEl.querySelectorAll('button');
   const pager = document.getElementById('pager'), nums = pager.querySelector('.pg-nums');
-  // 题材、技术只用于 C 类，内容类型只用于 T 类、G 类；o 里给的维度临时替换 state 里的值（算按钮上的数字用）
-  const match = (c, o = {}) => {
-    const v = d => (d in o ? o[d] : state[d]);
-    if (c.dataset.kind !== state.kind) return false;
-    if (state.kind === 'c') return (!v('theme') || c.dataset.theme === v('theme')) && (!v('tech') || c.dataset.tech.split(' ').includes(v('tech')));
-    return (!v('ctype') || c.dataset.ctype === v('ctype')) && (!v('qtech') || c.dataset.qtech.split(' ').includes(v('qtech')));
-  };
-  const matched = () => cards.filter(c => match(c));
+  const matched = () => cards.filter(c => !state.use || c.dataset.use === state.use);
   function muteCard(c) { c.querySelector('video').muted = true; c.querySelector('.snd').setAttribute('aria-pressed', 'false'); }
   function apply() {
     const list = matched(), pages = Math.max(1, Math.ceil(list.length / PAGE));
@@ -166,24 +155,8 @@
       c.hidden = !on;
       if (!on) { stop(c.querySelector('video')); muteCard(c); }
     });
-    // 每个按钮上的数字 = 加上这个条件后还剩几支；为 0 的按钮置灰
-    for (const dim of DIMS) {
-      groups[dim].querySelectorAll('button').forEach(b => {
-        const v = b.dataset.v, n = cards.filter(c => match(c, { [dim]: v })).length;
-        b.querySelector('small').textContent = String(n);
-        b.setAttribute('aria-pressed', String(v === state[dim]));
-        b.disabled = n === 0 && v !== state[dim];
-        if (b.dataset.k) b.hidden = b.dataset.k !== state.kind;   // T、G 类的技术类型各列各的
-      });
-    }
-    document.querySelectorAll('.chips button').forEach(b => b.classList.toggle('on', b.dataset.qtech ? b.dataset.qtech === state.qtech : b.dataset.tech === state.tech));
-    const any = cards.some(c => c.dataset.kind === state.kind);
-    filtersEl.hidden = !any;
-    filtersEl.querySelectorAll('[data-kinds]').forEach(e => { e.hidden = !e.dataset.kinds.split(' ').includes(state.kind); });
-    emptyNone.hidden = !any || list.length > 0;
-    kindEmpty.forEach(e => { e.hidden = e.dataset.kind !== state.kind; });
-    kindBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind)));
-    picks.forEach(b => { const on = b.dataset.kind === state.kind; b.setAttribute('aria-pressed', String(on)); b.closest('.path').classList.toggle('on', on); });
+    useBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.use)));
+    if (!state.use) document.querySelectorAll('.use-row').forEach(r => { r.scrollLeft = 0; });   // 手机上回到「全部」，各行也滑回开头
     // 页码：页数多时只留首页、末页和当前页左右各一页，中间用省略号
     pager.hidden = pages < 2;
     pager.querySelectorAll('.pg-total').forEach(e => { e.textContent = String(list.length); });
@@ -199,35 +172,30 @@
       if (k === state.page) b.setAttribute('aria-current', 'page');
       nums.append(b);
     }
-    poke(); fitHow();
+    poke();
   }
-  const reset = () => { state.page = 0; apply(); };
-  for (const dim of DIMS) groups[dim].addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
-    state[dim] = b.dataset.v; reset();
+  usesEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.use = b.dataset.v; state.page = 0; apply();
+    showBtn(b);
   });
-  cardsEl.addEventListener('click', e => {
-    const b = e.target.closest('.chips button'); if (!b) return;
-    if (b.dataset.qtech) { state.qtech = state.qtech === b.dataset.qtech ? '' : b.dataset.qtech; state.ctype = ''; }
-    else { state.tech = state.tech === b.dataset.tech ? '' : b.dataset.tech; state.theme = ''; }
-    reset(); filtersEl.scrollIntoView({ block: 'start' });
-  });
+  // 手机上每组按钮横向滑动：选中的那个滑进视野（只动这一行，不动页面）
+  function showBtn(b) {
+    const row = b.closest('.use-row'); if (!row) return;
+    const d = b.getBoundingClientRect(), r = row.getBoundingClientRect();
+    if (d.left < r.left) row.scrollBy({ left: d.left - r.left - 12 }); else if (d.right > r.right) row.scrollBy({ left: d.right - r.right + 12 });
+  }
   const goPage = k => { state.page = k; apply(); cardsEl.scrollIntoView({ block: 'start' }); };
   pager.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.page) goPage(Number(b.dataset.page));
     else goPage(state.page + (b.classList.contains('pg-next') ? 1 : -1));
   });
-  document.getElementById('clear-filters').addEventListener('click', () => { state.theme = state.tech = state.ctype = state.qtech = ''; reset(); });
-  const setKind = k => { state.kind = k; state.theme = state.tech = state.ctype = state.qtech = ''; reset(); };
-  kindBtns.forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
-  // 「是什么」里的三条路：点了切换类型，并跳到样片区
-  picks.forEach(b => b.addEventListener('click', () => { setKind(b.dataset.kind); document.getElementById('gallery').scrollIntoView({ block: 'start' }); }));
   // 链接直接指向某支样片（#C-187）：清掉筛选，翻到它那一页
   function toHash() {
     const c = location.hash && cards.find(x => '#' + x.id === location.hash);
     if (!c) return false;
-    state.kind = c.dataset.kind; state.theme = state.tech = state.ctype = state.qtech = '';
+    state.use = '';
     state.page = Math.floor(matched().indexOf(c) / PAGE); apply();
     c.scrollIntoView({ block: 'center' });
     return true;
@@ -253,33 +221,6 @@
     }
   }
   function lbStep(d) { const l = lbList(), i = l.indexOf(cur); lbShow(l[(i + d + l.length) % l.length]); }
-  // 卡片描述：只露两行，放不下的才显示「更多」；鼠标移到「更多」上浮出全文，移出卡片描述区收起；触屏上点「更多」开关，点别处收起
-  function fitHow() {
-    cards.forEach(c => {
-      if (c.hidden) return;
-      const p = c.querySelector('.how'), m = c.querySelector('.more');
-      if (!p.closest('.pop')) m.hidden = p.scrollHeight <= p.clientHeight + 1;
-    });
-  }
-  const shut = box => { box.classList.remove('pop'); box.querySelector('.more').setAttribute('aria-expanded', 'false'); };
-  const shutAll = keep => document.querySelectorAll('.how-box.pop').forEach(x => { if (x !== keep) shut(x); });
-  const openHow = box => { shutAll(box); box.classList.add('pop'); box.querySelector('.more').setAttribute('aria-expanded', 'true'); };
-  cardsEl.addEventListener('pointerover', e => {
-    const m = e.target.closest('.more'); if (m && e.pointerType === 'mouse') openHow(m.parentElement);
-  });
-  cardsEl.addEventListener('pointerout', e => {
-    const box = e.target.closest('.how-box.pop');
-    if (box && e.pointerType === 'mouse' && !box.contains(e.relatedTarget)) shut(box);
-  });
-  document.addEventListener('click', e => {
-    const m = e.target.closest('.more');
-    if (m) { const box = m.parentElement; if (box.classList.contains('pop') && e.pointerType !== 'mouse') shut(box); else openHow(box); return; }
-    if (!e.target.closest('.how-box.pop')) shutAll();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') shutAll(); });
-  document.getElementById('lang-toggle').addEventListener('click', () => { shutAll(); fitHow(); });
-  window.addEventListener('resize', fitHow);
-  if (document.fonts) document.fonts.ready.then(fitHow);
   cardsEl.addEventListener('click', e => {
     const b = e.target.closest('.open'); if (!b) return;
     lbOpen(b.closest('.card'), null);
@@ -485,7 +426,7 @@
   // 复制
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
     const el = document.getElementById(b.dataset.copy);
-    const text = el.innerText;
+    const text = (b.dataset.pre || '') + (el.innerText || el.textContent);   // 卡片上的提示词收起时读不到 innerText；data-pre 是要带上的开头
     const done = () => { b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400); };
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
