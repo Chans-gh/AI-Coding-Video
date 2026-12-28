@@ -171,6 +171,7 @@
   const cards = Array.from(document.querySelectorAll('.card'));
   const cardsEl = document.getElementById('cards');
   const usesEl = document.getElementById('uses'), useBtns = usesEl.querySelectorAll('button');
+  const preps = document.querySelectorAll('.prep');
   const pager = document.getElementById('pager'), nums = pager.querySelector('.pg-nums');
   const matched = () => cards.filter(c => !state.use || c.dataset.use === state.use);
   function muteCard(c) { c.querySelector('video').muted = true; c.querySelector('.snd').setAttribute('aria-pressed', 'false'); }
@@ -183,6 +184,7 @@
       if (!on) { stop(c.querySelector('video')); muteCard(c); }
     });
     useBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.use)));
+    preps.forEach(p => { p.hidden = p.dataset.use !== state.use; });   // 选中一类，露出这一类「先准备什么」
     if (!state.use) document.querySelectorAll('.use-row').forEach(r => { r.scrollLeft = 0; });   // 手机上回到「全部」，各行也滑回开头
     // 页码：页数多时只留首页、末页和当前页左右各一页，中间用省略号
     pager.hidden = pages < 2;
@@ -278,15 +280,29 @@
 
   // 按手上的材料找样片：点一种材料换下面那块；手机上那块在屏幕外时滚过去
   const matBtns = document.querySelectorAll('.mat-pick button'), matPanels = document.querySelectorAll('.mat-panel');
+  function pickMat(key) {
+    matBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mat === key)));
+    matPanels.forEach(p => { p.hidden = p.dataset.mat !== key; });
+    return document.getElementById('mat-' + key);
+  }
   matBtns.forEach(b => b.addEventListener('click', () => {
-    matBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    matPanels.forEach(p => { p.hidden = p.dataset.mat !== b.dataset.mat; });
-    const p = document.getElementById('mat-' + b.dataset.mat);
+    const p = pickMat(b.dataset.mat);
     if (p.getBoundingClientRect().top > window.innerHeight * .6) p.scrollIntoView({ block: 'start' });
   }));
+  // 两节互相跳：「先准备什么」里点一种材料 → 「手上有材料」对应的那块；材料卡片上点类名 → 样片区只看这一类
+  document.getElementById('preps').addEventListener('click', e => {
+    const b = e.target.closest('[data-mat]'); if (!b) return;
+    pickMat(b.dataset.mat).scrollIntoView({ block: 'start' });
+    showBtn(document.querySelector(`.mat-pick [data-mat="${b.dataset.mat}"]`));
+  });
   matPanels.forEach(p => p.addEventListener('click', e => {
-    const b = e.target.closest('.mat-play'), a = e.target.closest('.mat-more');
-    if (b) lbOpen(document.getElementById(b.dataset.id), Array.from(p.querySelectorAll('.mat-play'), x => document.getElementById(x.dataset.id)));
+    const b = e.target.closest('.mat-play'), a = e.target.closest('.mat-more'), u = e.target.closest('.mat-use');
+    if (u) {
+      e.preventDefault();
+      state.use = u.dataset.use; state.page = 0; apply();
+      const x = usesEl.querySelector(`[data-v="${state.use}"]`);
+      usesEl.scrollIntoView({ block: 'start' }); showBtn(x);
+    } else if (b) lbOpen(document.getElementById(b.dataset.id), Array.from(p.querySelectorAll('.mat-play'), x => document.getElementById(x.dataset.id)));
     else if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); toHash(); }   // 同一个链接再点一次，浏览器不发 hashchange
   }));
 

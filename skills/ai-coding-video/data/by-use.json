@@ -1,7 +1,15 @@
 {
  "groups": [
   {"name": "产品营销", "en": "Product marketing", "types": [
-   {"id": "01", "name": "产品广告与带货", "en": "Product ads & selling", "samples": [
+   {"id": "01", "name": "产品广告与带货", "en": "Product ads & selling",
+    "prep": {
+     "need": "一张清楚的产品照片，产品拍完整，背景干净", "need_en": "One clear product photo: the whole product on a clean background",
+     "plus": "价目表或促销规则、顾客好评、品牌色", "plus_en": "A price list or promotion rules, customer reviews, brand colors",
+     "lack": "没有好评和销量就不放，不编。使用场景可以让 AI 画，产品本身用真照片", "lack_en": "Leave out reviews and sales figures you do not have. AI can draw the setting, but use real photos of the product",
+     "say": "这是产品照片、价目表和 3 条好评，合起来做一条 20 秒的产品广告：先看产品，再放一条好评原话，最后出价格。",
+     "say_en": "Here are a product photo, a price list and three reviews. Combine them into a 20-second ad: show the product, quote one review word for word, then end on the price.",
+     "mats": ["product", "menu", "reviews", "specs", "detail", "floorplan"]},
+    "samples": [
     {"id": "G-025", "en_fit": "premium e-commerce ads, tech and watch launches, commercial scenes without a location shoot"},
     {"id": "C-206", "en_show_name": "Product selling points & price card", "en_fit": "product listing videos, launching many items at once, short sales clips, spec comparisons"},
     {"id": "T-053", "en_fit": "curio and second-hand shops, nostalgic product teasers, museum collections"},
@@ -23,7 +31,15 @@
     {"id": "G-051", "en_show_name": "New product in an existing range", "en_fit": "new versions of an existing product, product listing videos, launch teasers"},
     {"id": "G-057", "en_show_name": "New product from a single photo", "en_fit": "new listings, product listing videos, small shops with only one product photo"}
    ]},
-   {"id": "02", "name": "软件、App 与科技发布", "en": "Software, apps & tech launches", "samples": [
+   {"id": "02", "name": "软件、App 与科技发布", "en": "Software, apps & tech launches",
+    "prep": {
+     "need": "产品名、一句话卖点、最想讲的 3 个功能", "need_en": "The product name, a one-line pitch and the three features that matter most",
+     "plus": "界面截图、操作录屏、能公开的性能数字", "plus_en": "Screenshots, a screen recording, performance numbers you may publish",
+     "lack": "没有截图，先用代码画一个示意界面，正式发布前换成真的", "lack_en": "No screenshots yet? Code can draw a placeholder screen; swap in the real one before release",
+     "say": "这是新版本的功能要点、4 张界面截图和一段录屏，做成 40 秒的发布片：先说解决了什么问题，再演示 3 个功能，最后告诉大家去哪下载。",
+     "say_en": "Here are the feature list, four screenshots and a screen recording of the new version. Make a 40-second launch video: the problem it solves, three features in action, then where to download it.",
+     "mats": ["launch", "app", "screencast", "code"]},
+    "samples": [
     {"id": "C-044", "en_fit": "software launches"},
     {"id": "G-054", "en_show_name": "App feature demo", "en_fit": "app store previews, new feature announcements, walking through a product prototype"},
     {"id": "T-058", "en_show_name": "App promo as a multiple-choice question", "en_fit": "app store previews, ads that win new app users, introducing study and utility apps"},
@@ -44,7 +60,15 @@
    ]}
   ]},
   {"name": "宣传推广", "en": "Promotion", "types": [
-   {"id": "03", "name": "品牌、企业与个人介绍", "en": "Brands, companies & people", "samples": [
+   {"id": "03", "name": "品牌、企业与个人介绍", "en": "Brands, companies & people",
+    "prep": {
+     "need": "一段介绍：做什么、给谁做、和别家有什么不同", "need_en": "A short intro: what you do, who it is for and what sets you apart",
+     "plus": "Logo 原文件、品牌色、办公或门店照片、发展历程", "plus_en": "The original logo file, brand colors, photos of the office or shop, company milestones",
+     "lack": "没有实拍照片，用大字和图形也能做；没有的客户和奖项不写", "lack_en": "No photos? Big type and graphics work too. Leave out clients and awards you do not have",
+     "say": "这是公司介绍、Logo 和发展历程，做成 60 秒的宣传片：开头一句话说清我们做什么，中间挑 3 件最重要的事，结尾落在 Logo 上。",
+     "say_en": "Here are our company intro, logo and milestones. Make a 60-second brand film: one line on what we do, the three moments that matter most, then end on the logo.",
+     "mats": ["website", "resume", "case", "timeline", "photos"]},
+    "samples": [
     {"id": "C-116", "en_fit": "product retrospectives, company history, showcasing achievements"},
     {"id": "G-027", "en_fit": "high-concept brand films, eye-catching openings for drinks and tech, fantasy transitions for travel promos"},
     {"id": "T-063", "en_show_name": "Customer story film", "en_fit": "sales visits, trade show screens, case study pages"},
@@ -59,7 +83,15 @@
     {"id": "G-036", "en_fit": "tech company image films, explaining a mission and business, warm-up films for product launches"},
     {"id": "G-044", "en_show_name": "Full company promo film", "en_fit": "refreshing a company's brand, TV-style ads for tech and education, annual strategy films mixing real and AI footage"}
    ]},
-   {"id": "04", "name": "活动、节日与邀请", "en": "Events, holidays & invitations", "samples": [
+   {"id": "04", "name": "活动、节日与邀请", "en": "Events, holidays & invitations",
+    "prep": {
+     "need": "活动名、时间、地点、怎么参加", "need_en": "The event name, time, place and how to join",
+     "plus": "节目单、优惠规则、往年的照片、主办方 Logo", "plus_en": "A program, offer rules, photos from past years, the host's logo",
+     "lack": "没有照片，用节日图案和大字做；时间地点没定的先空着，不编", "lack_en": "No photos? Use holiday patterns and big type. Leave undecided times and places blank instead of guessing",
+     "say": "这是活动方案、优惠规则和去年的几张照片，做一条 15 秒的预热片：先放去年最热闹的画面，再说今年有什么，最后停在时间、地点和报名方式上。",
+     "say_en": "Here are the event plan, the offers and a few photos from last year. Make a 15-second teaser: last year's liveliest moments, what is new this year, then the time, place and how to sign up.",
+     "mats": ["event", "notice", "invite", "wish", "menu", "title", "eventfootage"]},
+    "samples": [
     {"id": "G-060", "en_show_name": "Pop-up paper event notice", "en_fit": "team outings and event notices, class and community announcements, lobby screens and work chats"},
     {"id": "C-114", "en_fit": "brand slogans, nightlife, grand openings"},
     {"id": "T-004", "en_fit": "press events, launches and opening ceremonies, brand milestones"},
@@ -77,7 +109,15 @@
    ]}
   ]},
   {"name": "讲解教学", "en": "Teaching", "types": [
-   {"id": "05", "name": "知识科普", "en": "Knowledge explainers", "samples": [
+   {"id": "05", "name": "知识科普", "en": "Knowledge explainers",
+    "prep": {
+     "need": "一个想讲清楚的问题，或一篇稿子", "need_en": "A question you want to explain, or a script",
+     "plus": "参考资料和出处、数据、你画的示意图", "plus_en": "Sources, data, a sketch of your own",
+     "lack": "只有题目也行：AI 先列要点和事实，标上「待确认」，你核对过再做", "lack_en": "A topic alone is enough: the AI lists points and facts marked for you to confirm, and starts once you have checked them",
+     "say": "这是一篇稿子、两份参考资料和一张数据表，做成 90 秒的科普：先抛出问题，再一步一步讲明白，数字写清出处。",
+     "say_en": "Here are a script, two references and a data table. Make a 90-second explainer: open with the question, work through it step by step, and cite the source of each number.",
+     "mats": ["article", "mistake", "timeline", "handson"]},
+    "samples": [
     {"id": "C-038", "en_fit": "science concepts"},
     {"id": "G-001", "en_fit": "popular science, fun facts, opinion pieces"},
     {"id": "T-001", "show_name": "把数据做成实物", "en_fit": "popular science, climate and environment, long-term trends"},
@@ -105,7 +145,15 @@
     {"id": "G-032", "show_name": "科学原理动画", "en_show_name": "Science mechanism animation", "en_fit": "physics and chemistry explained, manufacturing process animations, stand-alone science shorts"},
     {"id": "G-038", "en_fit": "pitching one idea in several styles, restyling one script for different channels, teaching how style changes a story"}
    ]},
-   {"id": "06", "name": "原理拆解与流程演示", "en": "How it works & processes", "samples": [
+   {"id": "06", "name": "原理拆解与流程演示", "en": "How it works & processes",
+    "prep": {
+     "need": "一张结构图或流程图，手画的也行；没有图就按顺序写下每一步", "need_en": "A structure drawing or flowchart, even hand-drawn; or the steps written in order",
+     "plus": "产品照片、部件名称、关键数值", "plus_en": "Product photos, part names, key figures",
+     "lack": "没有图纸，照你写的步骤画示意图，内部结构请懂行的人核对一遍", "lack_en": "No drawings? The AI sketches from your steps; have an expert check anything about the inside",
+     "say": "这是产品照片、结构图和部件清单，做成 40 秒的原理讲解：先看整机，再一层层拆开，讲清每个部件干什么，最后合回去。",
+     "say_en": "Here are a product photo, a structure drawing and a parts list. Make a 40-second explainer: show the whole machine, take it apart layer by layer, say what each part does, then put it back together.",
+     "mats": ["structure", "flow", "manual"]},
+    "samples": [
     {"id": "C-217", "en_fit": "precision manufacturing and teardowns, how machines work, craftsmanship films, openings about time"},
     {"id": "T-034", "en_fit": "machine and industrial structures, seeing inside a product, engineering lessons"},
     {"id": "G-058", "en_fit": "how appliances and equipment work, materials and membranes explained, introducing a factory process"},
@@ -119,7 +167,15 @@
     {"id": "C-209", "show_name": "系统结构与工作流程图", "en_show_name": "System and workflow diagram", "show_fit": "技术科普、AI 助手工作流程拆解、业务流程讲解", "en_fit": "technology explainers, AI assistant workflows, business processes"},
     {"id": "T-023", "en_fit": "car and hardware teardowns, space and industry explainers, labels on real buildings and shops"}
    ]},
-   {"id": "07", "name": "教程、课件与培训", "en": "Tutorials, courses & training", "samples": [
+   {"id": "07", "name": "教程、课件与培训", "en": "Tutorials, courses & training",
+    "prep": {
+     "need": "PPT、说明书，或一份步骤清单", "need_en": "Slides, a manual or a list of steps",
+     "plus": "操作录屏或动手的录像、新手最容易犯的错", "plus_en": "A screen recording or hands-on footage, the mistakes beginners make most",
+     "lack": "不想出镜就用旁白或虚拟讲师；没有录像，把步骤画出来", "lack_en": "Prefer not to appear? Use narration or a virtual presenter. No footage? Have the steps drawn",
+     "say": "这是培训 PPT、一段操作录像和常见错误清单，做成 3 分钟的培训片：一步一段，每步讲完提醒一个容易犯的错。",
+     "say_en": "Here are training slides, a hands-on recording and a list of common mistakes. Make a 3-minute training video, one part per step, with one mistake to avoid at the end of each.",
+     "mats": ["slides", "manual", "sop", "screencast", "handson", "recipe", "mistake", "code", "report"]},
+    "samples": [
     {"id": "T-051", "en_fit": "close reading of reports and papers, archives and historical sources, key numbers buried in long documents"},
     {"id": "G-009", "en_fit": "cooking, crafts, unboxing and assembly steps"},
     {"id": "C-108", "en_fit": "public manners, queuing rules, everyday common sense"},
@@ -141,7 +197,15 @@
    ]}
   ]},
   {"name": "资讯汇报", "en": "News & reports", "types": [
-   {"id": "08", "name": "新闻、财经与深度解读", "en": "News, finance & analysis", "samples": [
+   {"id": "08", "name": "新闻、财经与深度解读", "en": "News, finance & analysis",
+    "prep": {
+     "need": "一篇稿子，写清什么事、什么时候、出处在哪", "need_en": "A script that states what happened, when, and the source",
+     "plus": "现场照片或录像、数据表、事发地点", "plus_en": "Photos or footage from the scene, a data table, the location",
+     "lack": "没有现场画面，用地图、图表和示意图，不拿 AI 画面冒充现场", "lack_en": "No footage from the scene? Use maps, charts and diagrams; never pass off AI pictures as the real thing",
+     "say": "这是新闻稿、数据表和事发地点，做成 45 秒的新闻解读：先说发生了什么，再用地图和图表讲为什么重要，最后写上来源。",
+     "say_en": "Here are a press release, a data table and the location. Make a 45-second news explainer: what happened, why it matters with a map and charts, then the sources.",
+     "mats": ["article", "report", "market", "route", "timeline"]},
+    "samples": [
     {"id": "T-027", "en_fit": "geography and megaprojects, shipping lanes and geopolitical news, national parks and mountains"},
     {"id": "G-007", "en_fit": "news explainers, policy and science news, industry briefings"},
     {"id": "C-118", "en_fit": "status reports, quarterly forecasts, playful data updates"},
@@ -158,7 +222,15 @@
     {"id": "T-038", "en_fit": "following tech and finance stories, fact checks and corrections, timelines of how a story changed"},
     {"id": "G-052", "en_fit": "tech news, space explainers, short video versions of an organization's news"}
    ]},
-   {"id": "09", "name": "数据汇报与年度总结", "en": "Data reports & year in review", "samples": [
+   {"id": "09", "name": "数据汇报与年度总结", "en": "Data reports & year in review",
+    "prep": {
+     "need": "一张数据表，写清从哪天到哪天", "need_en": "A data table with its start and end dates",
+     "plus": "上一期的数字、最想让人记住的那个数、几张照片", "plus_en": "Figures from the previous period, the one number people should remember, a few photos",
+     "lack": "缺的数字空着，不估不编；只有三五个数也能做", "lack_en": "Leave missing numbers blank instead of estimating; three to five figures are enough",
+     "say": "这是今年和去年的销售表，还有 5 张活动照片，做成 60 秒的年终总结：先放最大的那个数，再讲 3 件事，照片穿插在中间。",
+     "say_en": "Here are this year's and last year's sales tables and five event photos. Make a 60-second year in review: the biggest number first, then three stories, with the photos in between.",
+     "mats": ["sheet", "year", "report", "market"]},
+    "samples": [
     {"id": "T-049", "en_fit": "openings for annual and quarterly reports, business reviews, year-end summaries for charities and institutions"},
     {"id": "G-019", "en_fit": "year-end summaries, a shop's or channel's year in review, monthly report collections"},
     {"id": "C-040", "en_fit": "making a point with numbers, before-and-after comparisons"},
@@ -176,7 +248,15 @@
     {"id": "T-046", "en_show_name": "Weekly sales in milk-tea cups", "en_fit": "weekly restaurant and cafe reports, franchise morning meetings, product sales reviews"},
     {"id": "T-047", "en_show_name": "Weekly report with refreshed numbers", "en_fit": "weekly business meetings, recurring data series, a store's week-over-week results"}
    ]},
-   {"id": "10", "name": "口播、播客与访谈", "en": "Talking head, podcasts & interviews", "samples": [
+   {"id": "10", "name": "口播、播客与访谈", "en": "Talking head, podcasts & interviews",
+    "prep": {
+     "need": "一段录像或录音，没有就给一篇讲稿", "need_en": "A video or audio recording, or else a script",
+     "plus": "说话人的名字和身份、想突出的金句、要插进去的图", "plus_en": "The speaker's name and role, the lines to highlight, pictures to cut in",
+     "lack": "不想出镜，用虚拟讲师和公开的合成声音，不克隆真人的声音", "lack_en": "Prefer not to appear? Use a virtual presenter and a public synthetic voice; real voices are not cloned",
+     "say": "这是我口播的录像、讲稿和 3 张配图，剪成 60 秒：去掉停顿和口误，讲到哪张图就放哪张，金句做成大字。",
+     "say_en": "Here are my talking-head recording, the script and three pictures. Cut it to 60 seconds: remove pauses and slips, show each picture when I mention it, and put the best lines in big type.",
+     "mats": ["selfie", "talks", "audio", "article", "slides"]},
+    "samples": [
     {"id": "G-042", "show_name": "生活口播穿插实景画面", "en_show_name": "Lifestyle talking head with cutaways", "show_fit": "生活技巧科普、美食饮品知识口播、居家好物经验分享", "en_fit": "everyday tips, food and drink talks, home product advice"},
     {"id": "T-040", "en_fit": "cutting podcasts and long interviews into clips, founder quote series, sharing a launch event by topic"},
     {"id": "C-200", "en_show_name": "Podcast quote & sound-wave card", "show_fit": "播客切片、有声书与金句短视频、口播观点提炼", "en_fit": "podcast clips, audiobooks and quotes, spoken highlights"},
@@ -193,7 +273,15 @@
    ]}
   ]},
   {"name": "故事文化", "en": "Stories & culture", "types": [
-   {"id": "11", "name": "剧情短剧与动画", "en": "Drama & animation", "samples": [
+   {"id": "11", "name": "剧情短剧与动画", "en": "Drama & animation",
+    "prep": {
+     "need": "一个点子就行：谁，遇到什么事，最后怎么收场", "need_en": "An idea is enough: who, what happens and how it ends",
+     "plus": "剧本、人物设定、想要的画风", "plus_en": "A script, character notes, the art style you want",
+     "lack": "没有演员和场地，人物和场景由 AI 生成；想少花钱，选代码画的动画", "lack_en": "No actors or locations? AI generates them. To spend less, pick animation drawn by code",
+     "say": "这是一段剧情和两个人物的设定，做成 30 秒的小短剧：先写分镜给我看，人物前后要长得一样，最后一个镜头反转。",
+     "say_en": "Here are a short plot and notes on two characters. Make a 30-second skit: show me the storyboard first, keep the characters consistent, and end on a twist.",
+     "mats": ["idea", "novel"]},
+    "samples": [
     {"id": "C-187", "en_fit": "coming-of-age stories, country and city life, warm brand films"},
     {"id": "G-023", "en_fit": "dramas with talking objects, children's stories, brand mascot skits"},
     {"id": "T-005", "en_fit": "retelling old films, short stories, odd bits of history"},
@@ -229,7 +317,15 @@
     {"id": "G-048", "en_show_name": "Chat-message drama", "en_fit": "family short dramas, stories told through chat messages, twists revealed by a photo"},
     {"id": "G-049", "en_show_name": "Mini drama with a twist", "en_fit": "office comedy shorts, sketches with a twist, story-driven brand ads"}
    ]},
-   {"id": "12", "name": "儿童与绘本", "en": "Kids & picture books", "samples": [
+   {"id": "12", "name": "儿童与绘本", "en": "Kids & picture books",
+    "prep": {
+     "need": "一个小故事，几句话也行", "need_en": "A little story, even a few sentences",
+     "plus": "孩子画的画、主角的名字、想教的词或道理", "plus_en": "The child's drawings, the hero's name, a word or lesson to teach",
+     "lack": "没有画，由 AI 或代码来画；孩子的正脸照片先想好要不要公开", "lack_en": "No drawings? AI or code makes them. Think twice before publishing photos of a child's face",
+     "say": "这是孩子编的故事和 4 张他画的画，做成一本会翻页的有声绘本：画用他的，字大一点，念得慢一点。",
+     "say_en": "Here are a story my child made up and four of the child's drawings. Make a narrated picture book with turning pages: use those drawings, large text and slow reading.",
+     "mats": ["story", "idea"]},
+    "samples": [
     {"id": "G-012", "en_show_name": "Watercolor picture book, read aloud", "en_fit": "bedtime stories, early learning, picture-book promotion"},
     {"id": "C-026", "en_fit": "children's content, brand stories"},
     {"id": "T-012", "en_fit": "children's stories, bedtime stories, science for families"},
@@ -241,7 +337,15 @@
     {"id": "C-091", "en_fit": "children's content, everyday scenes, gentle explainers"},
     {"id": "C-094", "en_fit": "fairy and folk tales, family content, country life"}
    ]},
-   {"id": "13", "name": "国风、历史与人文", "en": "Chinese style, history & culture", "samples": [
+   {"id": "13", "name": "国风、历史与人文", "en": "Chinese style, history & culture",
+    "prep": {
+     "need": "一首诗、一段故事，或一个人物", "need_en": "A poem, a story or a person",
+     "plus": "文献出处、老照片、文物图片、喜欢的画法（水墨、剪纸、壁画）", "plus_en": "Written sources, old photos, pictures of artifacts, a style you like (ink, paper-cut, mural)",
+     "lack": "没有图片，画面可以全由代码画；年代和服饰拿不准的先查证", "lack_en": "No pictures? Code can draw everything. Check any date or costume you are unsure of",
+     "say": "这是一段地方史、出处和几张老照片，做成 60 秒的短片：水墨画面打底，讲到真事时放老照片，写上年份和来源。",
+     "say_en": "Here are a piece of local history, its sources and a few old photos. Make a 60-second film: ink-painting scenes throughout, old photos for real events, with years and sources.",
+     "mats": ["poem", "history", "oldphotos"]},
+    "samples": [
     {"id": "C-013", "en_fit": "myths, folk tales"},
     {"id": "G-026", "en_fit": "creative travel promos, fun history, brand jokes and series with an AI character"},
     {"id": "T-008", "en_fit": "historical records, people and archives, museum collections"},
@@ -278,7 +382,15 @@
    ]}
   ]},
   {"name": "生活创意", "en": "Life & creative", "types": [
-   {"id": "14", "name": "旅行、美食与生活记录", "en": "Travel, food & daily life", "samples": [
+   {"id": "14", "name": "旅行、美食与生活记录", "en": "Travel, food & daily life",
+    "prep": {
+     "need": "几张照片，或几段随手拍的视频", "need_en": "A few photos or some casual clips",
+     "plus": "去过的地方和日期、一句当时的心情", "plus_en": "Places and dates, a line about how it felt",
+     "lack": "没拍到的，用地图、手账和插画补上，不假装去过", "lack_en": "Fill gaps with maps, journal pages and drawings, and do not pretend to have been there",
+     "say": "这是 6 张照片、3 段随手拍和行程，做成 30 秒的旅行小片：按路线走，每一站停两秒，写上地名，跟着音乐切。",
+     "say_en": "Here are six photos, three casual clips and the itinerary. Make a 30-second travel video: follow the route, pause two seconds at each stop with its name, and cut to the music.",
+     "mats": ["photos", "clips", "route", "pet", "recipe", "moments"]},
+    "samples": [
     {"id": "G-028", "en_fit": "stylized shorts, cities in miniature, soothing social videos and before-and-after clips"},
     {"id": "T-056", "en_show_name": "Walking into a landmark photo", "en_fit": "promoting sights and cities, shop and guesthouse photos, travel photo collections"},
     {"id": "C-098", "en_fit": "travel guides, event posters, series on sights and routes"},
@@ -308,7 +420,15 @@
     {"id": "G-062", "en_show_name": "Late-night bowl: a short for social media", "en_fit": "personal posts on social media, short texts with feeling, a shop's story"},
     {"id": "G-064", "en_fit": "sharing your pet with friends, daily posts for pet channels, fun content for pet shops"}
    ]},
-   {"id": "15", "name": "游戏、体育与健身", "en": "Games, sports & fitness", "samples": [
+   {"id": "15", "name": "游戏、体育与健身", "en": "Games, sports & fitness",
+    "prep": {
+     "need": "比赛或游戏的录像，或一份动作清单", "need_en": "Match or game footage, or a list of exercises",
+     "plus": "比分、选手的名字、精彩的地方在第几分几秒", "plus_en": "The score, player names, the timestamps of the best moments",
+     "lack": "没有录像，用俯视图和动画讲走位和动作", "lack_en": "No footage? Explain positions and moves with top-down views and animation",
+     "say": "这是比赛录像、比分和 3 个精彩时刻的时间，剪成 30 秒的集锦：每个球先原速，再慢放一遍，结尾出比分。",
+     "say_en": "Here are the match recording, the score and the times of three great moments. Cut a 30-second highlight reel: each play at full speed, then in slow motion, ending on the score.",
+     "mats": ["sport", "gameplay", "workout"]},
+    "samples": [
     {"id": "T-022", "show_name": "文字穿到人物身后", "en_fit": "cinematic openings, sports and fitness films, titles for portraits of people, attention-grabbing openings"},
     {"id": "C-079", "en_fit": "sci-fi, games, electronic music"},
     {"id": "G-014", "en_fit": "esports highlights, game trailers, replays from a live stream"},
@@ -330,7 +450,15 @@
     {"id": "G-011", "en_fit": "match highlights, sports brands, school games"},
     {"id": "G-020", "en_fit": "follow-along workouts, rehab exercises, stretches at your desk"}
    ]},
-   {"id": "16", "name": "音乐与情绪氛围", "en": "Music & mood", "samples": [
+   {"id": "16", "name": "音乐与情绪氛围", "en": "Music & mood",
+    "prep": {
+     "need": "一首歌或一段音乐，先确认能不能用", "need_en": "A song or a piece of music you have the right to use",
+     "plus": "歌词、想要的情绪、几张照片或几段录像", "plus_en": "Lyrics, the mood you want, a few photos or clips",
+     "lack": "没有音乐，让代码合成一段，或从允许使用的公开曲库里挑", "lack_en": "No music? Have code compose some, or pick from a public library that allows reuse",
+     "say": "这是一首歌、歌词和 5 张照片，做成 MV：照片跟着歌词换，副歌的时候画面放开，歌词一句一句出现。",
+     "say_en": "Here are a song, its lyrics and five photos. Make a music video: photos change with the lyrics, the picture opens up in the chorus, and the lyrics appear line by line.",
+     "mats": ["lyrics", "music", "moments"]},
+    "samples": [
     {"id": "G-050", "en_show_name": "Sunset animated short", "en_fit": "mood pieces, short music films, animated holiday greetings"},
     {"id": "C-153", "en_fit": "retro music videos, games and streetwear, 1980s nostalgia openings"},
     {"id": "T-006", "en_fit": "songs, atmospheric shorts, travel and landscape edits"},
@@ -370,7 +498,15 @@
     {"id": "T-043", "en_fit": "sing-alongs, piano practice, showing each band part, arranging lessons"},
     {"id": "G-006", "en_fit": "music videos, lyric videos, openings"}
    ]},
-   {"id": "17", "name": "片头、片尾与标题动画", "en": "Openers, endings & titles", "samples": [
+   {"id": "17", "name": "片头、片尾与标题动画", "en": "Openers, endings & titles",
+    "prep": {
+     "need": "一个名字：店名、节目名或片名", "need_en": "A name: the shop, the show or the film",
+     "plus": "Logo 原文件、品牌色、一句口号、喜欢的片头", "plus_en": "The original logo file, brand colors, a slogan, an opener you like",
+     "lack": "没有 Logo，把名字做成好认的大字", "lack_en": "No logo? Turn the name into big, recognizable type",
+     "say": "这是节目名、Logo 和品牌色，做一套片头和片尾：片头 5 秒，跟着鼓点亮出名字；片尾 3 秒，留出放二维码的位置。",
+     "say_en": "Here are a show title, a logo and brand colors. Make an opener and an ending: 5 seconds revealing the name on the drumbeat, then 3 seconds with space for a QR code.",
+     "mats": ["title", "lyrics"]},
+    "samples": [
     {"id": "C-102", "en_fit": "openings for technology and AI, music and creative product launches"},
     {"id": "G-040", "en_fit": "ending songs for films and short dramas, rolling credits with bonus scenes, final credits for documentaries and anime"},
     {"id": "C-017", "en_fit": "manifestos, one strong message"},

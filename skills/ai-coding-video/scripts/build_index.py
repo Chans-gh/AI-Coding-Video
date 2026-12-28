@@ -6,7 +6,7 @@
 
 数据源是 styles/*.md；data/styles.json 和 index.md 里 <!-- catalog --> 之间的目录都是生成物，不要手改。
 「按手上的材料找样片」的正本是 data/by-material.json，index.md 里 <!-- by-material --> 之间的表和介绍页（site/build.py）都从它生成。
-「按用途分类」（介绍页的样片分类）的正本是 data/by-use.json；在本仓库里运行时核对每支样片正好归进一类，装好的 Skill 里不查。
+「按用途分类」（介绍页的样片分类）和「按想做的片子备材料」的正本是 data/by-use.json，后者生成 index.md 里 <!-- by-use --> 之间的表；在本仓库里运行时核对每支样片正好归进一类，装好的 Skill 里不查。
 技术标签、题材、内容类型和素材种类的合法取值在 data/tags.json。
 C 类（纯代码）按题材分；T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，每条标出用到的素材种类。
 T、G 类做过样片的，再核对 samples/<编号>/assets.json：素材种类和条目一致、每份素材有出处和许可（或模型和提示词）、合计不超过 20 MB。
@@ -44,6 +44,7 @@ PACK_ASSET_RE = re.compile(r'packs/[^/]+/demo/assets/[^/]+$')
 SKILL_IN_REPO = 'skills/ai-coding-video/'
 CAT_START, CAT_END = '<!-- catalog:start -->', '<!-- catalog:end -->'
 MAT_START, MAT_END = '<!-- by-material:start -->', '<!-- by-material:end -->'
+PREP_START, PREP_END = '<!-- by-use:start -->', '<!-- by-use:end -->'
 MEDIA_START, MEDIA_END = '<!-- media-compat:start -->', '<!-- media-compat:end -->'
 
 ENTRY_RE = re.compile(r'<a id="([CTG]-\d{3})"></a>\s*\n\s*\n## ([CTG]-\d{3}) (.+?)\n(.*?)(?=\n<a id="[CTG]-\d{3}"></a>|\Z)', re.S)
@@ -367,6 +368,32 @@ def material_table(styles, errors):
     return '\n'.join(out)
 
 
+def prep_table(errors):
+    """「按想做的片子备材料」：data/by-use.json 每类的 prep → index.md 的表；缺字段、材料 key 不存在、和 by-material.json 对不上都报错"""
+    groups = json.load(open(USE_PATH, encoding='utf-8'))['groups']
+    items = {it['key']: it for g in json.load(open(MATERIAL_PATH, encoding='utf-8'))['groups'] for it in g['items']}
+    types = [t for g in groups for t in g['types']]
+    home = {x['id']: t for t in types for x in t['samples']}
+    listed = {t['id']: (t.get('prep') or {}).get('mats') or [] for t in types}
+    out = ['| 想做哪类片子 | 最少要有 | 有了更好 | 没有怎么办 | 几样一起给，可以这么说 | 常用的材料 |', '|---|---|---|---|---|---|']
+    for t in types:
+        where, p = f'data/by-use.json「{t["id"]} {t["name"]}」', t.get('prep') or {}
+        miss = [k for k in ('need', 'need_en', 'plus', 'plus_en', 'lack', 'lack_en', 'say', 'say_en', 'mats') if not p.get(k)]
+        if miss:
+            errors.append(f'{where}: prep 缺 {"、".join(miss)}')
+            continue
+        for k in p['mats']:
+            if k not in items:
+                errors.append(f'{where}: prep 的材料 {k} 不在 data/by-material.json')
+        names = ' · '.join(items[k]['name'] for k in p['mats'] if k in items)
+        out.append(f'| {t["id"]} {t["name"]} | {p["need"]} | {p["plus"]} | {p["lack"]} | {p["say"]} | {names} |')
+    for k, it in items.items():
+        t = home.get(it['samples'][0]['id']) if it.get('samples') else None
+        if t and k not in listed[t['id']]:
+            errors.append(f'data/by-use.json「{t["id"]} {t["name"]}」: prep 的 mats 漏了 {k}（「{it["name"]}」的第一支样片归在这一类）')
+    return '\n'.join(out)
+
+
 def check_uses(styles, errors):
     """data/by-use.json：每支有样片的编号正好归进一类。只在本仓库里查，用户在装好的 Skill 里自己加样片不用归类"""
     if not os.path.isfile(os.path.join(REPO_ROOT, 'site', 'build.py')):
@@ -669,6 +696,12 @@ def main():
         head, rest = new_index.split(MAT_START, 1)
         _, tail = rest.split(MAT_END, 1)
         new_index = f'{head}{MAT_START}\n{material_table(styles, errors)}\n{MAT_END}{tail}'
+    if PREP_START not in new_index or PREP_END not in new_index:
+        errors.append('index.md: 缺少「按想做的片子备材料」的起止标记')
+    else:
+        head, rest = new_index.split(PREP_START, 1)
+        _, tail = rest.split(PREP_END, 1)
+        new_index = f'{head}{PREP_START}\n{prep_table(errors)}\n{PREP_END}{tail}'
     tmd = open(TAGS_MD_PATH, encoding='utf-8').read()
     if TECH_START not in tmd or TECH_END not in tmd:
         errors.append('tags.md: 缺少技术类型表的起止标记')
@@ -683,7 +716,7 @@ def main():
         if not os.path.exists(JSON_PATH) or open(JSON_PATH, encoding='utf-8').read() != data:
             errors.append('data/styles.json 不是最新的：先运行 python3 scripts/build_index.py')
         if new_index != index:
-            errors.append('index.md 的风格目录、材料表或素材兼容速查表不是最新的：先运行 python3 scripts/build_index.py')
+            errors.append('index.md 的风格目录、材料表、准备表或素材兼容速查表不是最新的：先运行 python3 scripts/build_index.py')
     else:
         open(JSON_PATH, 'w', encoding='utf-8').write(data)
         open(INDEX_PATH, 'w', encoding='utf-8').write(new_index)

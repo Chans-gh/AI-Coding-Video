@@ -97,6 +97,12 @@ def use_rows():
     return {x["id"]: x for g in by_use() for t in g["types"] for x in t["samples"]}
 
 
+@functools.lru_cache
+def by_material():
+    """「按手上的材料找样片」的正本：Skill 的 data/by-material.json"""
+    return json.loads((SKILL / "data" / "by-material.json").read_text(encoding="utf-8"))["groups"]
+
+
 def names(s):
     """样片在页面上的名字（中、英）：by-use.json 另起了通俗名的用通俗名，否则用 Skill 里的名字和 meta.json 的英文名"""
     u = use_rows().get(s["id"], {})
@@ -132,6 +138,20 @@ def card(s, t, u):
       </article>'''
 
 
+def prep_html(t):
+    """选中一类后，样片上面那块「先准备什么」：by-use.json 里这一类的 prep。下面的材料按钮跳到「手上有材料」一节对应的那块"""
+    p, items = t["prep"], {it["key"]: it for g in by_material() for it in g["items"]}
+    cols = "".join(f"<div><dt>{both(zh, en)}</dt><dd>{both(p[k], p[k + '_en'])}</dd></div>" for k, zh, en in (
+        ("need", "最少要有", "You need"), ("plus", "有了更好", "Better with"), ("lack", "没有怎么办", "If you lack it")))
+    mats = "".join(f'<button type="button" data-mat="{k}">{both(items[k]["name"], items[k]["en"])}</button>' for k in p["mats"])
+    return f'''      <div class="prep" data-use="{t["id"]}" hidden>
+        <h3>{both(f'做{t["name"]}，先准备什么', f'{t["en"]}: what to prepare')}</h3>
+        <dl>{cols}</dl>
+        <div class="prep-say"><p class="mat-lab">{both("几样材料一起给，可以这么说", "Hand over several at once and say")}</p><p id="prep-{t["id"]}">{both(p["say"], p["say_en"])}</p><button type="button" class="copy" data-copy="prep-{t["id"]}">{both("复制", "Copy")}</button></div>
+        <div class="prep-mats filter"><span>{both("手上有这些的，点开看能做成什么：", "Have one of these? See what it can become:")}</span>{mats}</div>
+      </div>'''
+
+
 def gallery(styles, ids):
     """样片网格：上面按组排 17 类用途的按钮，下面是卡片。卡片带 data-use，由 site.js 筛选；
     排的先后是每类各出一支轮着来，「全部」第一页就能看到不同用途，选中一类后就是 by-use.json 里的先后"""
@@ -148,7 +168,7 @@ def gallery(styles, ids):
     for g in groups:
         btns = "".join(btn(t["id"], t["id"], t["name"], t["en"], len(have[t["id"]])) for t in g["types"])
         out.append(f'      <div class="filter" role="group" aria-label="{esc(g["name"])} / {esc(g["en"])}"><span class="flab">{both(g["name"], g["en"])}</span><div class="use-row">{btns}</div></div>')
-    out += ['    </div>', '    <div class="cards" id="cards">']
+    out += ['    </div>', '    <div id="preps">'] + [prep_html(t) for t in types] + ['    </div>', '    <div class="cards" id="cards">']
     for k in range(max(len(v) for v in have.values())):
         out += [card(by[have[t["id"]][k]["id"]], t, have[t["id"]][k]) for t in types if k < len(have[t["id"]])]
     out.append("    </div>")
@@ -179,7 +199,7 @@ def gallery(styles, ids):
 def material_html(styles, ids):
     """「手上有材料，想做成什么样的视频」：读 Skill 的 data/by-material.json。上面按组排材料按钮，下面每种材料一块：
     能做成的几种视频（每种一支样片、一句可以这么说），最后是动手前确认，由 site.js 切换；also（想全用代码画的 C 类）只在 Skill 的表里列，页面不放"""
-    groups = json.loads((SKILL / "data" / "by-material.json").read_text(encoding="utf-8"))["groups"]
+    groups, home = by_material(), {x["id"]: t for g in by_use() for t in g["types"] for x in t["samples"]}
     by, rows, panels = {s["id"]: s for s in styles}, [], []
     for g in groups:
         btns = []
@@ -194,6 +214,7 @@ def material_html(styles, ids):
                 shots.append(f'''          <article class="mat-shot">
             <button type="button" class="mat-play" data-id="{sid}" aria-label="放大播放 {sid} / Play {sid} large"><img src="media/s/{sid}-16x9.jpg" alt="" loading="lazy"><span class="mat-tri" aria-hidden="true">▶</span></button>
             <div class="mat-body">
+              <p class="card-use"><a class="mat-use" href="#gallery" data-use="{home[sid]["id"]}">{both(f'{home[sid]["name"]} · 看同类 {len(home[sid]["samples"])} 支', f'{home[sid]["en"]} · {len(home[sid]["samples"])} like this')}</a></p>
               <h4>{both(x["want"], x["want_en"])}</h4>
               <p class="mat-name"><code>{sid}</code>{both(*names(by[sid]))} · {both(*KIND[sid[0]])}</p>
               <p class="mat-lab">{both("可以这么说", "What to say")}</p>

@@ -266,7 +266,8 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; }
 .mat-check b { margin-right: 10px; }
 @media (min-width: 701px) {
   .n1 .mat-shot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
-  .n1 .mat-shot h4 { margin-top: 0; font-size: 20px; }
+  .n1 .mat-shot .card-use { margin-top: 0; }
+  .n1 .mat-shot h4 { font-size: 20px; }
   .n1 .mat-act { margin-top: 0; }
 }
 @media (max-width: 1100px) { .mat-shots.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -278,7 +279,32 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; }
   .mat-shot { scroll-snap-align: start; }
 }
 
+/* 选中一类后，样片上面那块「先准备什么」 */
+.prep { margin: 0 0 32px; padding: 24px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.prep[hidden] { display: none; }
+.prep h3 { margin: 0 0 18px; font-size: 20px; line-height: 1.4; }
+.prep dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin: 0; }
+.prep dt { font: 700 12px/1.4 var(--mono); color: var(--muted); }
+.prep dl > div:first-child dt { color: var(--mark); }
+.prep dd { margin: 4px 0 0; font-size: 15px; line-height: 1.65; }
+.prep-say { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 24px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.prep-say .mat-lab { grid-column: 1 / -1; margin-top: 0; }
+.prep-say p:not(.mat-lab) { margin: 0; font-size: 15px; line-height: 1.65; }
+.prep-mats { margin-top: 20px; font-size: 13px; color: var(--muted); }
+.mat-body .card-use { margin: 12px 0 0; white-space: normal; }
+.mat-body .card-use + h4 { margin-top: 2px; }
+.mat-use { text-decoration: none; }
+.mat-use:hover { text-decoration: underline; }
+@media (max-width: 700px) {
+  .prep { padding: 16px; }
+  .prep dl { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .prep-say { grid-template-columns: minmax(0, 1fr); gap: 12px 0; }
+  .prep-say .mat-lab { margin-bottom: -8px; }
+  .prep-say .copy { justify-self: start; }
+}
+
 /* gallery */
+#uses { scroll-margin-top: 16px; }
 .gal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .gal-head .sec-lede { margin-bottom: 0; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); }
