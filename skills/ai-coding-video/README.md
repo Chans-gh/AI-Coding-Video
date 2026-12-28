@@ -23,7 +23,7 @@
 | [`CHANGELOG.md`](CHANGELOG.md) | 更新记录 |
 | [`images/`](images/) | 样片缩略图，文件名 = 风格编号（只有做过样片的风格才有） |
 | [`data/styles.json`](data/styles.json) | 所有风格的机器可读索引（生成物，不要手改） |
-| [`data/by-material.json`](data/by-material.json) | 「按手上的材料找样片」的正本：每种材料对应的样片、一句指令、动手前要确认的事（中英）；`index.md` 的表和介绍页都从它生成 |
+| [`data/by-material.json`](data/by-material.json) | 「按手上的材料找样片」的正本：每种材料能做成的几种视频（`want`）、各看哪支样片、一句指令（`say`），以及动手前要确认的事（中英）；一支只放一处；`index.md` 的表和介绍页都从它生成 |
 | [`data/by-use.json`](data/by-use.json) | 介绍页「样片查看」按用途分类的正本：6 组 17 类，每支有样片的风格正好归一类，先后就是页面的先后。`show_name`、`en_show_name` 是页面上的通俗名（名字带技术词的才写），`show_fit` 是页面上的「适合」（原文带技术词的才写），`en_fit` 是英文的「适合」 |
 | [`data/tags.json`](data/tags.json) | 技术标签、题材、内容类型、素材种类的合法取值 |
 | [`scripts/build_index.py`](scripts/build_index.py) | 生成 `styles.json`、风格目录和材料表，并做完整性自检 |

@@ -325,8 +325,8 @@ def media_compat_table(styles, tags):
 
 def material_table(styles, errors):
     """「按手上的材料找样片」：data/by-material.json → index.md 的表；编号不存在、没有样片、缺字段都报错"""
-    by, seen, w0 = {r['id']: r for r in styles}, set(), 'data/by-material.json'
-    out = ['| 手上有什么 | 看哪支样片 | 可以这么说 | 动手前确认 |', '|---|---|---|---|']
+    by, seen, shown, w0 = {r['id']: r for r in styles}, set(), set(), 'data/by-material.json'
+    out = ['| 手上有什么 | 想做成什么，看哪支 | 可以这么说（以第一支为例） | 动手前确认 |', '|---|---|---|---|']
 
     def link(sid, where):
         r = by.get(sid)
@@ -343,7 +343,7 @@ def material_table(styles, errors):
                 errors.append(f'{w0}: 有一组缺 {k}')
         for it in g.get('items', []):
             where = f'{w0}「{it.get("name") or it.get("key")}」'
-            miss = [k for k in ('key', 'name', 'en', 'samples', 'say', 'say_en', 'check', 'check_en') if not it.get(k)]
+            miss = [k for k in ('key', 'name', 'en', 'samples', 'check', 'check_en') if not it.get(k)]
             if miss:
                 errors.append(f'{where}: 缺 {"、".join(miss)}')
                 continue
@@ -353,12 +353,17 @@ def material_table(styles, errors):
                 seen.add(it[k])
             cells = []
             for x in it['samples']:
-                if len(it['samples']) > 1 and not (x.get('when') and x.get('when_en')):
-                    errors.append(f'{where}: 有几支样片时，每支都要写 when、when_en（什么情况看这支）')
-                cells.append(link(x.get('id'), where) + (f'（{x["when"]}）' if x.get('when') else ''))
+                miss = [k for k in ('id', 'want', 'want_en', 'say', 'say_en') if not x.get(k)]
+                if miss:
+                    errors.append(f'{where}: {x.get("id") or "有一支样片"} 缺 {"、".join(miss)}')
+                    continue
+                if x['id'] in shown:
+                    errors.append(f'{where}: {x["id"]} 已经放在另一种材料里（一支只放一处）')
+                shown.add(x['id'])
+                cells.append(f'{x["want"]}：{link(x["id"], where)}')
             if it.get('also'):
                 cells.append('想全用代码画：' + ' · '.join(link(x, where) for x in it['also']))
-            out.append(f'| {it["name"]} | {"<br>".join(cells)} | {it["say"]} | {it["check"]} |')
+            out.append(f'| {it["name"]} | {"<br>".join(cells)} | {it["samples"][0].get("say", "")} | {it["check"]} |')
     return '\n'.join(out)
 
 

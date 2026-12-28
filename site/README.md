@@ -22,7 +22,7 @@ cd site && python3 -m http.server   # 本地预览 http://localhost:8000
 
 「真实应用」一节由 `build.py` 的 `cases_html()` 从 `cases/<名字>/case.json` 生成（设计见 [cases/README.md](../cases/README.md#介绍页模块)）：`status` 是「完成」、成片和封面登记在 `media.json`、每段有实际起止的案例放播放器，其余只出一张「制作中」的卡片。卡片只加载封面 `media/case-<名字>.jpg`，点开才加载中版 `case-<名字>-mid.mp4`；「下载原版 1080p」直接链接到 GitHub Release「media」里的 `case-<名字>.mp4`。案例的成片不出小版。整支汇总里的「用时和用量」读 `log.md` 末尾「## 汇总」下的表。
 
-「手上有什么？直接找样片」一节由 `build.py` 的 `material_html()` 从 Skill 的 `data/by-material.json` 生成（和 Skill 的 `index.md` 同一份正本），改对应关系只改那个文件。点画面在放大弹窗里播，只在这种材料的几支里翻，不动样片区的分类；点「看适合做什么和提示词」才跳到样片区对应的卡片。
+「手上有材料，想做成什么样的视频？」一节由 `build.py` 的 `material_html()` 从 Skill 的 `data/by-material.json` 生成（和 Skill 的 `index.md` 同一份正本），改对应关系只改那个文件。每种材料一块，里面是它能做成的几种视频（1–4 支，各带一句可以这么说）。点画面在放大弹窗里播，只在这种材料的几支里翻，不动样片区的分类；点「看适合做什么和提示词」才跳到样片区对应的卡片。
 
 「风格包」一节由 `packs_html()` 从 `packs/<名字>/meta.json` 生成：上面标签切换包，每个包从上到下是来源样片、样帧墙、完整演示片。样帧由 `small.py` 的 `walls()` 从横屏演示片里截（时间按 `demo/segments.json` 累加），每种切换一套，存成 `media/w/<包>-<键>-<部件>-320.jpg`（墙上）和 `-960.jpg`（放大时才加载），不进仓库；改上墙名单、先后、取样时刻只改 `meta.json` 的 `shots`，写法见 [packs/README.md](../packs/README.md#一个风格包里有什么)。本地要看样帧和跳播，先 `python3 scripts/media.py pull dark-keynote news-brief style-swap` 再跑 `build.py`；`python3 -m http.server` 不支持从中间开始放，跳播要换支持分段请求的服务器看。
 

@@ -177,8 +177,8 @@ def gallery(styles, ids):
 
 
 def material_html(styles, ids):
-    """「按手上的材料找样片」：读 Skill 的 data/by-material.json。上面按组排材料按钮，下面每种材料一块（样片、可以这么说、动手前确认），
-    由 site.js 切换；also（想全用代码画的 C 类）只在 Skill 的表里列，页面不放"""
+    """「手上有材料，想做成什么样的视频」：读 Skill 的 data/by-material.json。上面按组排材料按钮，下面每种材料一块：
+    能做成的几种视频（每种一支样片、一句可以这么说），最后是动手前确认，由 site.js 切换；also（想全用代码画的 C 类）只在 Skill 的表里列，页面不放"""
     groups = json.loads((SKILL / "data" / "by-material.json").read_text(encoding="utf-8"))["groups"]
     by, rows, panels = {s["id"]: s for s in styles}, [], []
     for g in groups:
@@ -191,28 +191,25 @@ def material_html(styles, ids):
                 sid = x["id"]
                 if sid not in ids:
                     sys.exit(f"by-material.json「{it['name']}」：{sid} 没有做好的样片")
-                name = both(*names(by[sid]))
-                when = f'<p class="mat-when">{both(x["when"], x["when_en"])}</p>' if x.get("when") else ""
-                shots.append(f'''          <div class="mat-shot">
-            {when}<button type="button" class="mat-play" data-id="{sid}" aria-label="放大播放 {sid} / Play {sid} large"><img src="media/s/{sid}-16x9.jpg" alt="" loading="lazy"><span class="mat-tri" aria-hidden="true">▶</span></button>
-            <p class="mat-name"><code>{sid}</code><b>{name}</b></p>
-            <a class="mat-more" href="#{sid}">{both("看适合做什么和提示词", "Uses and prompt")}</a>
-          </div>''')
+                shots.append(f'''          <article class="mat-shot">
+            <button type="button" class="mat-play" data-id="{sid}" aria-label="放大播放 {sid} / Play {sid} large"><img src="media/s/{sid}-16x9.jpg" alt="" loading="lazy"><span class="mat-tri" aria-hidden="true">▶</span></button>
+            <div class="mat-body">
+              <h4>{both(x["want"], x["want_en"])}</h4>
+              <p class="mat-name"><code>{sid}</code>{both(*names(by[sid]))} · {both(*KIND[sid[0]])}</p>
+              <p class="mat-lab">{both("可以这么说", "What to say")}</p>
+              <p class="mat-say" id="say-{sid}">{both(x["say"], x["say_en"])}</p>
+              <p class="mat-act"><button type="button" class="copy" data-copy="say-{sid}">{both("复制", "Copy")}</button><a class="mat-more" href="#{sid}">{both("看适合做什么和提示词", "Uses and prompt")}</a></p>
+            </div>
+          </article>''')
             panels.append(f'''      <div class="mat-panel" id="mat-{k}" data-mat="{k}"{"" if first else " hidden"}>
-        <div class="mat-shots">
+        <h3>{both(f'{it["name"]}，可以做成', f'{it["en"]}: what it can become')}</h3>
+        <div class="mat-shots n{len(shots)}">
 {chr(10).join(shots)}
         </div>
-        <div class="mat-tips">
-          <h3>{both(it["name"], it["en"])}</h3>
-          <p class="mat-lab">{both("可以这么说", "What to say")}</p>
-          <p class="mat-say" id="say-{k}">{both(it["say"], it["say_en"])}</p>
-          <button type="button" class="copy" data-copy="say-{k}">{both("复制", "Copy")}</button>
-          <p class="mat-lab">{both("动手前确认", "Check first")}</p>
-          <p class="mat-check">{both(it["check"], it["check_en"])}</p>
-        </div>
+        <p class="mat-check"><b>{both("动手前确认", "Check first")}</b>{both(it["check"], it["check_en"])}</p>
       </div>''')
-        rows.append(f'      <div class="filter" role="group" aria-label="{esc(g["name"])} / {esc(g["en"])}"><span class="flab">{both(g["name"], g["en"])}</span>{"".join(btns)}</div>')
-    return f'''    <div class="mat-pick">
+        rows.append(f'      <div class="filter" role="group" aria-label="{esc(g["name"])} / {esc(g["en"])}"><span class="flab">{both(g["name"], g["en"])}</span><div class="use-row">{"".join(btns)}</div></div>')
+    return f'''    <div class="use-pick mat-pick">
 {chr(10).join(rows)}
     </div>
     <div class="mat-panels">
@@ -377,9 +374,8 @@ def hero_html(styles):
       </div>
       <div class="hero-dots" role="group" aria-label="换一支 / Switch sample">{"".join(dots)}</div>
       <div class="scrub-read" aria-live="off">
-        <code class="tc">t = <b id="tc-t">0.000</b> s</code>
+        <code class="tc"><span lang="zh">第</span> <b id="tc-t">0.000</b> <span lang="zh">秒</span><span lang="en">s</span></code>
         <code class="tc"><span lang="zh">帧</span><span lang="en">frame</span> <b id="tc-f">0</b> / <span id="tc-n">0</span></code>
-        <code class="tc fn">draw(ctx, t)</code>
       </div>
       <label class="ruler" for="scrub-range">
         <span class="sr"><span lang="zh">拖动时间轴</span><span lang="en">Drag the timeline</span></span>

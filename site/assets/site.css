@@ -77,7 +77,7 @@ code { font-family: var(--mono); font-size: .92em; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 7px 14px 7px 10px; font: 400 14px/1.4 var(--body); color: var(--muted); background: var(--card); border: 1px solid var(--rule); border-radius: 999px; box-shadow: var(--shadow); }
 .kicker::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M8.5 6.5l7 4.5-7 4.5z' fill='%23fff'/%3E%3C/svg%3E"); }
-.hero-tags { display: grid; grid-template-columns: repeat(4, auto); max-width: 500px; margin: 32px 0 0; padding: 0; list-style: none; border-block: 1px solid var(--ink); }
+.hero-tags { display: grid; grid-template-columns: repeat(3, auto); max-width: 420px; margin: 32px 0 0; padding: 0; list-style: none; border-block: 1px solid var(--ink); }
 .hero-tags li { display: flex; align-items: baseline; gap: 8px; padding: 14px 0 14px 18px; font: 700 15px/1.2 var(--body); }
 .hero-tags li:first-child { padding-left: 0; }
 .hero-tags li + li { border-left: 1px solid var(--rule); }
@@ -105,7 +105,6 @@ h1 em { font-style: normal; color: var(--accent); background: linear-gradient(tr
 .scrub-read { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 14px; }
 .tc { font-variant-numeric: tabular-nums; color: var(--muted); }
 .tc b { color: var(--mark); font-weight: 700; }
-.tc.fn { margin-left: auto; color: var(--ink); }
 .ruler { position: relative; display: block; height: 40px; margin-top: 8px; cursor: ew-resize; }
 .ticks { position: absolute; inset: 0; pointer-events: none;
   background:
@@ -242,28 +241,41 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; }
 .hero-find a { color: var(--ink); text-decoration: none; }
 .hero-find b { color: var(--accent); white-space: nowrap; }
 .hero-find a:hover b { text-decoration: underline; }
-.mat-pick { display: grid; gap: 12px; }
-@media (min-width: 561px) { .mat-pick .filter { padding-left: 88px; } .mat-pick .flab { width: 80px; margin-left: -88px; } }
-.mat-pick .filter button { font-size: 14px; padding: 9px 14px; }
-.mat-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; padding: 24px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 76px; }
+.mat-pick { margin: 0; }
+.mat-panel { margin-top: 28px; padding: 24px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 76px; }
 .mat-panel[hidden] { display: none; }
-.mat-shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.mat-panel h3 { margin: 0 0 18px; font-size: 20px; line-height: 1.4; }
+.mat-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+.mat-shots.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mat-shots.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mat-shots.n1 { grid-template-columns: minmax(0, 1fr); }
+.mat-shot, .mat-body { display: flex; flex-direction: column; }
+.mat-body { flex: 1; }
 .mat-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--screen); cursor: zoom-in; }
 .mat-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mat-tri { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(11, 14, 19, .72); color: #fff; font-size: 16px; line-height: 48px; text-indent: 3px; }
 .mat-play:hover .mat-tri, .mat-play:focus-visible .mat-tri { background: var(--mark); }
-.mat-when { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
-.mat-name { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 2px; font-size: 15px; line-height: 1.4; }
-.mat-name code { flex: none; font-weight: 700; font-size: 13px; color: var(--muted); }
+.mat-shot h4 { margin: 14px 0 0; font-size: 17px; line-height: 1.4; }
+.mat-name { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.mat-name code { margin-right: 6px; font-weight: 700; font-size: 12px; }
+.mat-lab { margin: 14px 0 4px; font: 700 12px/1.4 var(--mono); color: var(--muted); }
+.mat-say { margin: 0 0 12px; font-size: 15px; line-height: 1.65; }
+.mat-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: auto 0 0; }
 .mat-more { font-size: 13px; }
-.mat-tips h3 { margin: 0; font-size: 20px; line-height: 1.4; }
-.mat-lab { margin: 16px 0 4px; font: 700 12px/1.4 var(--mono); color: var(--muted); }
-.mat-say { margin: 0 0 10px; font-size: 16px; }
-.mat-check { margin: 0; font-size: 14px; }
-@media (max-width: 900px) { .mat-panel { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
-@media (max-width: 560px) {
+.mat-check { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; }
+.mat-check b { margin-right: 10px; }
+@media (min-width: 701px) {
+  .n1 .mat-shot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
+  .n1 .mat-shot h4 { margin-top: 0; font-size: 20px; }
+  .n1 .mat-act { margin-top: 0; }
+}
+@media (max-width: 1100px) { .mat-shots.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
   .mat-panel { padding: 16px; }
-  .mat-shots { grid-auto-flow: row; }
+  /* 手机：几种视频左右滑，露出下一张的边 */
+  .mat-shots.n2, .mat-shots.n3, .mat-shots.n4 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px; margin-right: -16px; padding-right: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .mat-shots::-webkit-scrollbar { display: none; }
+  .mat-shot { scroll-snap-align: start; }
 }
 
 /* gallery */
@@ -462,7 +474,6 @@ html[data-ar="9x16"] .card .screen { aspect-ratio: 9 / 16; }
   .bar-in { gap: 14px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   html[data-ar="9x16"] .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  .tc.fn { margin-left: 0; }
   .flow { grid-template-columns: minmax(0, 1fr); }
   .flab { width: 100%; }
   /* 用途按钮：组名在左，右边一行横向滑动，右缘淡出提示后面还有 */
