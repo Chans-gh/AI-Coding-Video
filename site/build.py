@@ -139,16 +139,18 @@ def card(s, t, u):
 
 
 def prep_html(t):
-    """选中一类后，样片上面那块「先准备什么」：by-use.json 里这一类的 prep。下面的材料按钮跳到「手上有材料」一节对应的那块"""
+    """选中一类后，样片上面那条「先准备什么」：by-use.json 里这一类的 prep。默认只露两行（要什么、能跳去的材料），
+    没有怎么办和可以这么说收在「怎么跟 AI 说」里；材料名跳到「手上有材料」一节对应的那块"""
     p, items = t["prep"], {it["key"]: it for g in by_material() for it in g["items"]}
-    cols = "".join(f"<div><dt>{both(zh, en)}</dt><dd>{both(p[k], p[k + '_en'])}</dd></div>" for k, zh, en in (
-        ("need", "最少要有", "You need"), ("plus", "有了更好", "Better with"), ("lack", "没有怎么办", "If you lack it")))
+    line = lambda k, zh, en: f'<p class="prep-{k}"><b>{both(zh, en)}</b>{both(p[k], p[k + "_en"])}</p>'
     mats = "".join(f'<button type="button" data-mat="{k}">{both(items[k]["name"], items[k]["en"])}</button>' for k in p["mats"])
     return f'''      <div class="prep" data-use="{t["id"]}" hidden>
-        <h3>{both(f'做{t["name"]}，先准备什么', f'{t["en"]}: what to prepare')}</h3>
-        <dl>{cols}</dl>
-        <div class="prep-say"><p class="mat-lab">{both("几样材料一起给，可以这么说", "Hand over several at once and say")}</p><p id="prep-{t["id"]}">{both(p["say"], p["say_en"])}</p><button type="button" class="copy" data-copy="prep-{t["id"]}">{both("复制", "Copy")}</button></div>
-        <div class="prep-mats filter"><span>{both("手上有这些的，点开看能做成什么：", "Have one of these? See what it can become:")}</span>{mats}</div>
+        {line("need", "最少要有", "You need")}{line("plus", "有了更好", "Better with")}
+        <p class="prep-mats"><b>{both("按材料看", "By material")}</b><span>{mats}</span></p>
+        <details><summary>{both("怎么跟 AI 说", "What to tell the AI")}</summary>
+          <p class="prep-say"><span id="prep-{t["id"]}">{both(p["say"], p["say_en"])}</span><button type="button" class="copy" data-copy="prep-{t["id"]}">{both("复制", "Copy")}</button></p>
+          {line("lack", "没有怎么办", "If you lack it")}
+        </details>
       </div>'''
 
 
