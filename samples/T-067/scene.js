@@ -152,7 +152,7 @@ scene({
     const TX = (str, x, y, z, w, col, a = 1, al = 'left') => { ctx.globalAlpha = a; ctx.font = `${w} ${z}px ${F}`; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col; ctx.fillText(str, x, y); ctx.globalAlpha = 1; };
     const pill = (str, x, y, z, bg, fg, al = 'center', a = 1) => { ctx.globalAlpha = a; ctx.font = `700 ${z}px ${F}`; const w = ctx.measureText(str).width + z * 1.1, h = z * 1.62, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x; ctx.fillStyle = bg; rr(ctx, x0, y - h / 2, w, h, z * .28); ctx.fill(); ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(str, x0 + w / 2, y + z * .04); ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic'; return [x0, w, h]; };
     const mx = LAND ? 72 : 60;
-    const shade = () => { const g = ctx.createLinearGradient(0, 0, 0, LAND ? 260 : 470); g.addColorStop(0, 'rgba(12,18,23,.82)'); g.addColorStop(.6, 'rgba(12,18,23,.5)'); g.addColorStop(1, 'rgba(12,18,23,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, LAND ? 260 : 470); };
+    const shade = (k = 1) => { ctx.globalAlpha = k; const g = ctx.createLinearGradient(0, 0, 0, LAND ? 260 : 470); g.addColorStop(0, 'rgba(12,18,23,.82)'); g.addColorStop(.6, 'rgba(12,18,23,.5)'); g.addColorStop(1, 'rgba(12,18,23,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, LAND ? 260 : 470); ctx.globalAlpha = 1; };
     // 顶部：现在坐在谁的位置 + 同一条时间线
     const head = (name, rate, now = sim) => {
       shade(); const y = LAND ? 116 : 190; TX(name, mx, y, LAND ? 64 : 76, 900, '#fff'); ctx.font = `900 ${LAND ? 64 : 76}px ${F}`; const nw = ctx.measureText(name).width; pill(rate, mx + nw + 28, y - (LAND ? 22 : 26), LAND ? 30 : 36, 'rgba(255,255,255,.18)', '#fff', 'left');
@@ -178,7 +178,7 @@ scene({
           const y2 = y + z * 1.16; TX('按给定条件推演，不判责任', mx, y2 + (LAND ? 74 : 84), LAND ? 36 : 44, 700, '#fff', a); TX('路口、车辆、经过都是虚构的', mx, y2 + (LAND ? 124 : 144), LAND ? 30 : 36, 400, 'rgba(255,255,255,.85)', a);
         }
         if (a2 > 0) { ctx.globalAlpha = a2; tag(wp(1.2, 0, 2.3, P.V), '送货车', '#fff', INK, -90); tag(V3(P.b[0], 1.7, -P.b[1]), '电动车', '#F2762E', '#fff', LAND ? 110 : 120); ctx.globalAlpha = 1; }
-        if (a <= .01) { head('俯视', '原速'); }
+        if (a <= .01) head('俯视', '原速'); else if (a < 1) shade(1 - a);
         const d = inv(q(2) - .15, q(2) + .15, t); if (d > 0) { const r = dim(P, ([x, y]) => prj(V3(x, .5, -y)), d); pill('只差 ' + r[2], r[0] + (LAND ? 330 : 250), r[1] - (LAND ? 60 : 170), LAND ? 54 : 58, RED, '#fff', 'center', d); }
       } else head('倒回去', '◀◀ 倒放');
       if (e > .8) { ctx.fillStyle = `rgba(12,18,23,${inv(.8, 1, e) * .75})`; ctx.fillRect(0, 0, W, H); }
@@ -198,8 +198,8 @@ scene({
     } else if (t < cD) {                                                             // D 盲区
       const e = eOutCubic(inv(cC, cC + 1.2, t)), on = smooth(cC + .1, cC + .8, t), cx = LAND ? 3 : 3.2, cy = LAND ? .6 : .4;
       ctx.drawImage(shot(P, t, { cam: top(cx, cy, (LAND ? 33 : 42) + 5 * (1 - e), .5, LAND ? 36 : 38), blind: on, shift: [0, LAND ? -H * .03 : -H * .03] }), 0, 0);
-      tag(wp(1.2, 0, 2.3, P.V), '送货车', '#fff', INK, LAND ? -120 : -130); { const [x, y] = prj(V3(P.b[0], 1.2, -P.b[1])), r = LAND ? 66 : 70; ctx.lineWidth = 8; ctx.strokeStyle = see ? GR : RED; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); pill(see === 'M' ? '后视镜里看得见' : see ? '车窗里看得见' : '看不见', x + r + 20, y, LAND ? 38 : 42, see ? GR : RED, see ? INK : '#fff', 'left'); }
-      const n = clamp(sim - K.tin, 0, K.tout - K.tin), y = LAND ? 520 : 1330, x = LAND ? mx : W - mx, al = LAND ? 'left' : 'right';
+      tag(wp(1.2, 0, 2.3, P.V), '送货车', '#fff', INK, LAND ? -120 : -130); { const [x, y] = prj(V3(P.b[0], 1.2, -P.b[1])), r = LAND ? 66 : 70; ctx.lineWidth = 8; ctx.strokeStyle = see ? GR : RED; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); pill(see === 'M' ? '后视镜里看得见' : see ? '车窗里看得见' : '看不见', LAND ? x + r + 20 : Math.min(x + r + 16, W - 24 - (see === 'M' ? 7 : see ? 6 : 3) * 42 - 46.2), y, LAND ? 38 : 42, see ? GR : RED, see ? INK : '#fff', 'left'); }
+      const n = clamp(sim - K.tin, 0, K.tout - K.tin), y = LAND ? 520 : 1395, x = LAND ? mx : W - mx, al = LAND ? 'left' : 'right';
       ctx.fillStyle = 'rgba(12,18,23,.78)'; const bw = LAND ? 400 : 440; rr(ctx, LAND ? x - 24 : x - bw + 24, y - 150, bw, 250, 24); ctx.fill(); TX('在盲区里', LAND ? x + 8 : x - bw + 56, y - 88, LAND ? 38 : 44, 700, '#fff'); ctx.font = `700 ${LAND ? 120 : 130}px 'JetBrains Mono'`; ctx.textAlign = 'left'; ctx.fillStyle = YE; const x2 = LAND ? x + 4 : x - bw + 50; ctx.fillText(n.toFixed(1), x2, y + 48); const w = ctx.measureText('0.0').width; TX('秒', x2 + w + 12, y + 48, 54, 700, YE);
       head('盲区', '慢放');
     } else if (t < cE) {                                                             // E 骑车人视角
