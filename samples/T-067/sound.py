@@ -1,4 +1,4 @@
-"""T-071 三个角色讲新品：三段对白 + CC0 配乐；翻页、小豆蹦、刺头炸刺、倒水、盖章各有声音（代码合成）"""
+"""T-067 三个角色讲新品：三段对白 + CC0 配乐；翻页、小豆蹦、刺头炸刺、倒水、盖章各有声音（代码合成）"""
 from pathlib import Path
 import numpy as np
 from synth import *
