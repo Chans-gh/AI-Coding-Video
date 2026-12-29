@@ -1,0 +1,6 @@
+{
+  "en_name": "A product that knits itself",
+  "en_how": "Draft stills only: a single thread enters from off screen and knits a shoe upper around a wooden last, stitch by stitch, using real loop geometry in Three.js. The brand and the shoe are fictional.",
+  "tech": ["Three.js", "WebGL", "Playwright", "ffmpeg"],
+  "extended": true
+}
