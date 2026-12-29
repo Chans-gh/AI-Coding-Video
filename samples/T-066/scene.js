@@ -162,7 +162,8 @@ scene({
     const INK = lerp(0, 1, dark) > .5 ? '#FFF4E4' : '#3A2230', YEL = '#FFC933', MINT = '#9FF0E0';
     const txt = (str, x, y, z, w, col, a = 1, al = 'left', halo = 0) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = `${w} ${z}px ${F}`; ctx.textAlign = al; ctx.textBaseline = 'alphabetic'; if (halo) { ctx.lineJoin = 'round'; ctx.lineWidth = halo; ctx.strokeStyle = 'rgba(30,16,42,.85)'; ctx.strokeText(str, x, y); } ctx.fillStyle = col; ctx.fillText(str, x, y); ctx.restore(); };
     // 引线标签：圆点在结构上，横线拉到文字
-    const tag = (p, dx, dy, lines, t0, t1, col = '#FFF4E4') => { const a = Math.min(inv(t0, t0 + .25, t), 1 - inv(t1 - .2, t1, t)); if (a <= 0) return; const e = eOutCubic(inv(t0, t0 + .35, t)), x = p[0] + dx * e, y = p[1] + dy * e, z = LAND ? 44 : 52, sgn = Math.sign(dx) || 1;
+    const tag = (p, dx, dy, lines, t0, t1, col = '#FFF4E4') => { const a = Math.min(inv(t0, t0 + .25, t), 1 - inv(t1 - .2, t1, t)); if (a <= 0) return; const e = eOutCubic(inv(t0, t0 + .35, t)), y = p[1] + dy * e, z = LAND ? 44 : 52, sgn = Math.sign(dx) || 1;
+      ctx.font = `700 ${z}px ${F}`; const tw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 86, x = sgn > 0 ? clamp(p[0] + dx * e, 0, W - tw) : clamp(p[0] + dx * e, tw, W);   // 镜头移动时文字也不出画
       ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(x, y); ctx.lineTo(x + sgn * 26 * e, y); ctx.stroke(); ctx.beginPath(); ctx.arc(p[0], p[1], 11, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.restore();
       lines.forEach((l, i) => txt(l, x + sgn * 40, y + z * .36 + i * z * 1.22, i ? z * .78 : z, i ? 500 : 700, i ? '#FFF4E4' : col, a * e, sgn > 0 ? 'left' : 'right', 10)); };
 
@@ -173,8 +174,8 @@ scene({
 
     // ---- 看路线：每到一处标一处 ----
     const nz = LAND ? 1 : 1.05;
-    tag(pj(9, -1.4, 1.6), LAND ? 150 : 90, LAND ? 120 : 210, ['尺神经'], C.name - .1, C.up - .05, YEL);
-    tag(pj(-.4, 17, 2.4), LAND ? 190 : 60, LAND ? -150 : -300, ['上臂内侧'], C.up + .15, C.elb - .05, YEL);
+    tag(LAND ? pj(9, -1.4, 1.6) : pj(-1.12, 10, 2.4), LAND ? 150 : 60, LAND ? 120 : 380, ['尺神经'], C.name - .1, C.up - .05, YEL);
+    tag(pj(LAND ? -.4 : -1.06, LAND ? 17 : 11, 2.4), LAND ? 190 : 60, LAND ? -150 : -300, ['上臂内侧'], C.up + .15, C.elb - .05, YEL);
     tag(pj(-.35, 1.0, 3.6), LAND ? 270 * nz : 150, LAND ? -170 : -330, ['手肘内侧的骨头尖'], C.elb + .25, C.fore + .1);
     tag(pj(-1.65, .9, 2.6), LAND ? -260 : 40, LAND ? 210 : 360, ['神经从它后面绕过去'], C.elb + .8, C.fore + .1, YEL);
     tag(pj(13, -1.35, 1.6), LAND ? 170 : 120, LAND ? 130 : 200, ['前臂，靠小指一侧'], C.fore + .3, C.pinky - .15, YEL);
@@ -183,7 +184,7 @@ scene({
     // ---- 横截面 ----
     if (sec > 0) {
       const R = LAND ? 214 : 226, pos = LAND ? [[300, 440], [795, 440]] : [[285, 1165], [795, 1165]];
-      const x2 = eOutCubic(inv(C.sec2, C.sec2 + .5, t)), x1 = eOutCubic(inv(C.sec, C.sec + .5, t)), out = 1 - smooth(C.back - .3, C.back + .1, t);
+      const x2 = eOutCubic(inv(C.sec2, C.sec2 + .5, t)), x1 = eOutCubic(inv(C.sec + (LAND ? 0 : .4), C.sec + (LAND ? .5 : .85), t)), out = 1 - smooth(C.back - .3, C.back + .1, t);
       const pr = K([[C.press, 0], [C.press + .45, 1], [C.back, 1]]);
       [[pos[0], x1, 0, [-.2, 15, 0]], [pos[1], x2, 1, [-.4, 1, 0]]].forEach(([[x, y], a, k, at]) => {
         if (a <= 0) return; const p = pj(at[0] - (k ? 4.6 : 6.4), at[1] - (k ? 1.7 : 0), at[2]);
