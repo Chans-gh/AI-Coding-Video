@@ -1,4 +1,4 @@
-# T 类：公共领域素材（63 种）
+# T 类：公共领域素材（65 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1203,3 +1203,41 @@
 - 样片代码：[samples/T-063/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-063)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O4-case)
+
+<a id="T-064"></a>
+
+## T-064 现场复原
+
+![现场复原](../images/T-064.jpg)
+
+```text
+用「现场复原」把一件几秒钟的事讲清楚，约 30 秒，带旁白：按现场平面图和经过搭一份三维场景，所有人和车只跟一条时间线走。先俯视按原速放一遍，再倒回去，分别坐到每一方的位置慢放一遍，标出这一刻他看得见什么。看不看得见由位置算出来：从眼睛连线到对方，被车身挡住就算看不见，再把算出来的盲区涂成黄色，标签变化要和黄色边缘对上。最后左右对照「实际」和「早一秒刹车」，写出两边相差多少米。写明按给定条件推演，不判责任；只演到停住，不出现伤亡。
+```
+
+- 内容类型：企业培训和课件
+- 素材：数据
+- 技术类型：数据可视化 · 批注与前后对比
+- 适合：安全培训、事故经过说明、赛事判罚解说
+- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-064/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-064)
+- 技术（建议）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 参考：[路口碰撞](https://x.com/isisi_1023/status/2137360237074223479)、[争议进球](https://x.com/lucent0x/status/2137353646044279284)
+
+<a id="T-065"></a>
+
+## T-065 建筑分步搭起来
+
+![建筑分步搭起来](../images/T-065.jpg)
+
+```text
+用「建筑分步搭起来」讲一栋楼是怎么盖起来的，约 26 秒，带旁白：平面图铺在桌上，镜头从俯看落到斜角，地基、首层地面、柱子、楼板、外墙、门窗、坡屋顶按施工顺序从图上长出来。这一步新加的构件是红色，下一步变回白色，旁边写第几步、叫什么、包括什么。每个构件记在一份清单里，写明第几步、位置和尺寸，换一栋楼只改清单。屋顶盖好时下一阵雨，看水顺着坡面流走；最后天黑，一层一层亮灯，开门迎人。施工先后要讲得通，横竖版分别取景。
+```
+
+- 内容类型：建筑与室内设计
+- 素材：数据
+- 技术类型：数据可视化
+- 适合：建筑方案汇报、施工交底、楼盘介绍
+- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-065/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-065)
+- 技术（建议）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 参考：[图书馆搭建](https://x.com/shio_vinyl/status/2137257589532725608)

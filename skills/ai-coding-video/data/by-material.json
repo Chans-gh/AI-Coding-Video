@@ -258,13 +258,24 @@
       "say": "把这个公式一步步推给我看，每推一步，图形就跟着变。",
       "say_en": "Derive this formula step by step, with the figure changing at each step."}
     ]},
-   {"key": "floorplan", "name": "户型图", "en": "Floor plan",
-    "check": "尺寸和门窗位置照图，图上没有的层高先问；装修效果是示意，跟业主说清楚。",
-    "check_en": "Follow the plan for sizes, doors and windows and ask for the ceiling height; tell the client the decor is only a suggestion.",
+   {"key": "floorplan", "name": "户型图、建筑平面图", "en": "Floor plan",
+    "check": "尺寸和门窗位置照图，图上没有的层高先问；装修效果是示意，跟业主说清楚；讲施工的，先后顺序请懂行的人核对。",
+    "check_en": "Follow the plan for sizes, doors and windows and ask for the ceiling height; tell the client the decor is only a suggestion. Have an expert check any construction sequence.",
     "samples": [
      {"id": "T-044", "want": "走进去看的样板间", "want_en": "A walk through the home",
       "say": "照这张户型图做一条走进去看的视频，从门口走到客厅、卧室，原木色，光线好一点。",
-      "say_en": "Make a walk-through from this floor plan, from the front door to the living room and bedroom, in light wood and good light."}
+      "say_en": "Make a walk-through from this floor plan, from the front door to the living room and bedroom, in light wood and good light."},
+     {"id": "T-065", "want": "看着楼一步步盖起来", "want_en": "Watch the building go up",
+      "say": "照这张平面图和施工顺序，让楼从图纸上一步步长出来，新加的部分标红，最后天黑亮灯。",
+      "say_en": "From this floor plan and construction sequence, raise the building out of the drawing step by step. Mark each new part in red and finish with the lights coming on at dusk."}
+    ]},
+   {"key": "incident", "name": "现场平面图、事情经过", "en": "Site plan and what happened",
+    "check": "位置、时间、速度照给的写，没有的先问，不编；写明是按这些条件推演的，不替人判责任，不放伤亡画面和真实车牌人名。",
+    "check_en": "Use the positions, times and speeds given and ask for what is missing. Say it is a reconstruction from those figures, assign no blame, and leave out injuries, plates and names.",
+    "samples": [
+     {"id": "T-064", "want": "换个位置看清经过", "want_en": "See it from each side",
+      "say": "照这张路口平面图和经过，把那三秒还原出来：先俯视看一遍，再分别从司机和骑车人的位置看，标出被挡住的地方，最后看早一秒刹车会怎样。",
+      "say_en": "Reconstruct those three seconds from this junction plan and account: once from above, then from the driver's seat and from the bike, marking what was hidden, and finally what braking one second earlier would change."}
     ]},
    {"key": "code", "name": "一段代码、一个报错", "en": "Code or an error",
     "check": "代码先跑一遍，输出用真实结果；密钥、内部地址和用户数据先遮掉。",
