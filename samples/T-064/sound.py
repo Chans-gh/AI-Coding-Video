@@ -1,4 +1,4 @@
-"""T-067 现场复原：旁白 + CC0 配乐；车声、转向灯、刹车、倒带和切视角的声音都落在画面对应的时刻（代码合成）"""
+"""T-064 现场复原：旁白 + CC0 配乐；车声、转向灯、刹车、倒带和切视角的声音都落在画面对应的时刻（代码合成）"""
 from pathlib import Path
 import numpy as np
 from synth import *

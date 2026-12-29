@@ -1,9 +1,9 @@
-// T-067 现场复原：右转的送货车和直行的电动车差点撞上，先俯视按原速放一遍，再倒回去，坐到司机和骑车人的位置各看一遍，画出盲区，最后对照「早一秒刹车」
+// T-064 现场复原：右转的送货车和直行的电动车差点撞上，先俯视按原速放一遍，再倒回去，坐到司机和骑车人的位置各看一遍，画出盲区，最后对照「早一秒刹车」
 // 素材：数据 site.json（虚构的路口、车身尺寸、行进线、刹车条件）；旁白；配乐 CC0
 // 做法：一份三维场景、一条时间线。两辆车的位置只由推演时刻 T 决定；看不看得见由 seen() 算：司机眼睛到人的连线碰没碰到车身板件，或者在不在后视镜的反射范围里。
 //       黄色盲区是同一个 seen() 在车周围逐点算出来的，三个视角和间距数字都用这同一份数据
 scene({
-  id: 'T-067', name: '现场复原', dur: 31.5, still: 13.6,
+  id: 'T-064', name: '现场复原', dur: 31.5, still: 13.6,
   libs: ['three'],
   fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 30px 'Noto Sans SC'", "700 40px 'JetBrains Mono'"],
   text: '给定货约公里时电动车0123456789/路口那三秒现场复原按给定条件推演不判责任虚构俯视司机骑车人视角原速慢放倒回送货车电动盲区里看得见不后镜窗被挡住早一刹停间距米实际换个位置到的样进出',
@@ -113,7 +113,7 @@ scene({
       D.scene.add(G); return { G, body, arms, bar, set(P0, t) { G.position.set(P0.b[0], 0, -P0.b[1]); const d = P0.bbraking && P0.bs > 0 ? 1 : 0; G.rotation.x = -.02 * d; ws.forEach(w => { w.rotation.x = -(P0.b[1] + 20) / .27; }); br.visible = P0.bbraking; } };
     };
     const van = mkVan(), bike = mkBike();
-    // ---- 盲区：车身坐标里逐点算 seen()，画成一张贴图贴在车下面，跟着车一起转 ----
+    // ---- 盲区：车身坐标里逐点算 seen()，画成一张贴图跟着车一起转；俯视时抬到人头高度（blindY），和看不看得见的判定对齐 ----
     const N = 640, SZ = 26, F1 = 10, bc = mk(N, N), bg = bc.getContext('2d'), bi = bg.createImageData(N, N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const f = F1 - (j + .5) / N * SZ, r = -SZ / 2 + (i + .5) / N * SZ; if (Math.abs(r) < 1 && f > vn.rear && f < vn.front) continue; if (seen(f, r, bk.look)) continue; const d = Math.hypot(f - EYE[0], r - EYE[1]), a = 1 - smooth(9, 12.6, d), hz = ((i + j) % 32) < 11 ? 1 : .72; bi.data.set([255, 196, 0, 205 * a * hz], (j * N + i) * 4); }
     bg.putImageData(bi, 0, 0); { const c = mk(N, N), k = c.getContext('2d'); k.filter = 'blur(1.2px)'; k.drawImage(bc, 0, 0); bg.clearRect(0, 0, N, N); bg.drawImage(c, 0, 0); } const bt = new T.CanvasTexture(bc); bt.colorSpace = T.SRGBColorSpace; bt.anisotropy = 8;
@@ -136,7 +136,7 @@ scene({
       const early = o.early || 0;
       acc.frame(t, u => {
         const S = o.still !== undefined ? o.still : simOf(u), p = o.still !== undefined ? pose(o.still, early) : pose(S, early);
-        van.set(p, S); bike.set(p, S); van.man.visible = !o.inCab; bike.body.visible = !o.onBike; van.mir.visible = true; blind.material.opacity = o.blind || 0; blind.visible = !!o.blind;
+        van.set(p, S); bike.set(p, S); van.man.visible = !o.inCab; bike.body.visible = !o.onBike; van.mir.visible = true; blind.material.opacity = o.blind || 0; blind.visible = !!o.blind; blind.position.y = o.blindY || .035;
         cam.clearViewOffset(); cam.aspect = o.aspect || W / H; cam.up.set(0, 1, 0); o.cam(p); if (o.shift) cam.setViewOffset(W, H, o.shift[0], o.shift[1], W, H); return { focus: 10, aperture: 0 };
       });
       cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return D.canvas;
@@ -197,7 +197,7 @@ scene({
       const fl = 1 - inv(cB, cB + .22, t); if (fl > 0) { ctx.fillStyle = `rgba(12,18,23,${fl * .75})`; ctx.fillRect(0, 0, W, H); }
     } else if (t < cD) {                                                             // D 盲区
       const e = eOutCubic(inv(cC, cC + 1.2, t)), on = smooth(cC + .1, cC + .8, t), cx = LAND ? 3 : 3.2, cy = LAND ? .6 : .4;
-      ctx.drawImage(shot(P, t, { cam: top(cx, cy, (LAND ? 33 : 42) + 5 * (1 - e), .5, LAND ? 36 : 38), blind: on, shift: [0, LAND ? -H * .03 : -H * .03] }), 0, 0);
+      ctx.drawImage(shot(P, t, { cam: top(cx, cy, (LAND ? 33 : 42) + 5 * (1 - e), .5, LAND ? 36 : 38), blind: on, blindY: B.bike.look, shift: [0, LAND ? -H * .03 : -H * .03] }), 0, 0);
       tag(wp(1.2, 0, 2.3, P.V), '送货车', '#fff', INK, LAND ? -120 : -130); { const [x, y] = prj(V3(P.b[0], 1.2, -P.b[1])), r = LAND ? 66 : 70; ctx.lineWidth = 8; ctx.strokeStyle = see ? GR : RED; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); pill(see === 'M' ? '后视镜里看得见' : see ? '车窗里看得见' : '看不见', LAND ? x + r + 20 : Math.min(x + r + 16, W - 24 - (see === 'M' ? 7 : see ? 6 : 3) * 42 - 46.2), y, LAND ? 38 : 42, see ? GR : RED, see ? INK : '#fff', 'left'); }
       const n = clamp(sim - K.tin, 0, K.tout - K.tin), y = LAND ? 520 : 1395, x = LAND ? mx : W - mx, al = LAND ? 'left' : 'right';
       ctx.fillStyle = 'rgba(12,18,23,.78)'; const bw = LAND ? 400 : 440; rr(ctx, LAND ? x - 24 : x - bw + 24, y - 150, bw, 250, 24); ctx.fill(); TX('在盲区里', LAND ? x + 8 : x - bw + 56, y - 88, LAND ? 38 : 44, 700, '#fff'); ctx.font = `700 ${LAND ? 120 : 130}px 'JetBrains Mono'`; ctx.textAlign = 'left'; ctx.fillStyle = YE; const x2 = LAND ? x + 4 : x - bw + 50; ctx.fillText(n.toFixed(1), x2, y + 48); const w = ctx.measureText('0.0').width; TX('秒', x2 + w + 12, y + 48, 54, 700, YE);
@@ -235,7 +235,7 @@ scene({
     } else {                                                                         // G 同一时刻，三个位置
       const S0 = K.tin + .55, Pz = pose(S0), key = 'g';
       if (!s.cache[key]) { const grab = o => { const c = mk(W, H); c.getContext('2d').drawImage(shot(Pz, t, { ...o, still: S0 }), 0, 0); return c; }, ap = LAND ? 580 / 600 : 960 / 400;
-        s.cache[key] = [grab({ cam: top(2.6, .2, LAND ? 22 : 17, .4, 40), aspect: ap, blind: 1 }), grab({ cam: cabCam(LAND ? 84 : 80, -.12, LAND ? 74 : 46), aspect: ap, inCab: true }), grab({ cam: bikeCam(LAND ? -36 : -34, -.08, LAND ? 74 : 50), aspect: ap, onBike: true })]; }
+        s.cache[key] = [grab({ cam: top(2.6, .2, LAND ? 22 : 17, .4, 40), aspect: ap, blind: 1, blindY: B.bike.look }), grab({ cam: cabCam(LAND ? 84 : 80, -.12, LAND ? 74 : 46), aspect: ap, inCab: true }), grab({ cam: bikeCam(LAND ? -36 : -34, -.08, LAND ? 74 : 50), aspect: ap, onBike: true })]; }
       ctx.fillStyle = '#18222A'; ctx.fillRect(0, 0, W, H);
       const pw = LAND ? 580 : 960, ph = LAND ? 600 : 400; ['从上面看', '从驾驶座看', '从车座上看'].forEach((n, i) => { const p = eOutCubic(inv(cG + i * .16, cG + .45 + i * .16, t)), x = LAND ? 60 + i * 610 : 60, y = (LAND ? 236 : 372 + i * 424) + (1 - p) * 60, z = 1.02 + .04 * inv(cG, 31.5, t); ctx.globalAlpha = p; ctx.save(); rr(ctx, x, y, pw, ph, 22); ctx.clip(); ctx.drawImage(s.cache[key][i], x - pw * (z - 1) / 2, y - ph * (z - 1) / 2, pw * z, ph * z); ctx.restore(); pill(n, x + 24, y + 48, LAND ? 36 : 42, i ? '#fff' : YE, INK, 'left', p); ctx.globalAlpha = 1; });
       const p = eOutCubic(inv(cG, cG + .5, t)); TX('换个位置，看到的不一样', LAND ? 60 : mx, LAND ? 150 : 210, LAND ? 84 : 82, 900, '#fff', p); TX(`同一时刻 · ${S0.toFixed(1)} 秒`, LAND ? W - 60 : mx, LAND ? 146 : 296, LAND ? 40 : 46, 700, YE, p, LAND ? 'right' : 'left');

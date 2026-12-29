@@ -1,8 +1,8 @@
-// T-068 建筑分步搭起来：平面图铺在桌上，地基、柱子、楼板、外墙、门窗、屋顶按施工顺序长出来；新加的构件是红色，下一步变白；最后天黑，逐层亮灯
+// T-065 建筑分步搭起来：平面图铺在桌上，地基、柱子、楼板、外墙、门窗、屋顶按施工顺序长出来；新加的构件是红色，下一步变白；最后天黑，逐层亮灯
 // 素材：数据 building.json（虚构的建筑：轴网、楼层、墙面、施工顺序）；旁白；配乐 CC0。换一栋楼主要改 building.json
 // 做法：每个构件是一条记录 {组, 开始时间, 长法, 位置, 尺寸}，同组合成一个 InstancedMesh；每组一种材质，颜色只由时间决定
 scene({
-  id: 'T-068', name: '建筑分步搭起来', dur: 26, still: 17.2,
+  id: 'T-065', name: '建筑分步搭起来', dur: 26, still: 17.2,
   libs: ['three'],
   fonts: ["900 60px 'Noto Sans SC'", "700 40px 'Noto Sans SC'", "400 30px 'Noto Sans SC'"],
   text: '一栋楼怎么搭起来南塘社区活动中心虚构项目三层横五跨竖第步共红色这新加的完工天黑灯亮开门平面图首北门厅室书屋梯间茶座廊',
@@ -116,9 +116,11 @@ scene({
       g.add(a, b); g.position.set(x, y || 1.15, z); g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); D.scene.add(g); trees.push([g, i]); });
     const cap = new T.CapsuleGeometry(.24, .85, 6, 14), hd = new T.SphereGeometry(.19, 16, 12), folk = [];
     [[11, 12.1, 0, -1.3], [12.6, 12.4, .2, -1.4], [13.6, 11.6, .5, -1.2], [6, 12.2, .9, 0], [-1, 12.2, .4, 0], [-8, 12, .7, 0]].forEach(([x, z, d, v]) => { const g = new T.Group(), a = new T.Mesh(cap, treeM), b = new T.Mesh(hd, treeM); a.position.y = .72; b.position.y = 1.55; g.add(a, b); g.traverse(m => { m.castShadow = m.receiveShadow = !!m.isMesh; }); D.scene.add(g); folk.push({ g, x, z, d, v }); });
-    // 雨水：顺着坡面往檐沟滑的蓝色短线
-    const rain = [], rnd = mulberry32(8); for (let i = 0; i < 90; i++) rain.push({ s: slopes[i % slopes.length], z: lerp(-9.6, 9.6, rnd()), o: rnd(), v: .9 + rnd() * .5 });
-    const rainM = new T.InstancedMesh(bx, new T.MeshStandardMaterial({ color: '#1F78C8', roughness: .3 }), rain.length); rainM.frustumCulled = false; D.scene.add(rainM);
+    // 雨水：天上落下的细雨丝，加上顺着坡面往檐沟流的浅色长水痕
+    const rain = [], drops = [], rnd = mulberry32(8), wet = op => new T.MeshBasicMaterial({ color: '#E4F3FF', transparent: true, opacity: op, depthWrite: false });
+    for (let i = 0; i < 130; i++) rain.push({ s: slopes[i % slopes.length], z: lerp(-9.6, 9.6, rnd()), o: rnd(), v: 1.1 + rnd() * .6, l: 1.3 + rnd() * 1.1 });
+    for (let i = 0; i < 520; i++) drops.push({ x: lerp(-24, 24, rnd()), z: lerp(-17, 17, rnd()), o: rnd(), v: 1 + rnd() * .35, l: 1 + rnd() * .9 });
+    const rainM = new T.InstancedMesh(bx, wet(.8), rain.length), dropM = new T.InstancedMesh(bx, wet(.5), drops.length); [rainM, dropM].forEach(m => { m.frustumCulled = false; D.scene.add(m); });
 
     // ---- 桌面、图纸、铅笔、比例尺 ----
     const desk = new T.Mesh(new T.PlaneGeometry(4200, 4200), std('#4B6675', { roughness: .95, map: texFrom(512, 512, (g, w, h) => { const im = g.createImageData(w, h), r = mulberry32(4); for (let i = 0; i < w * h; i++) { const v = 236 + r() * 19; im.data.set([v, v, v, 255], i * 4); } g.putImageData(im, 0, 0); }, { rx: 360, ry: 360 }) }));
@@ -152,7 +154,7 @@ scene({
       X.slice(1).forEach((x, i) => { const u = p / .3 - .5 - i * .1; ln(x - 6, -13.9, x, -13.9, 3, INK, u); if (u > .9) { txt('6000', x - 3, -14.5, 30, { w: 400 }); for (const q of [x - 6, x]) ln(q - .25, -13.65, q + .25, -14.15, 5, INK, 1); } });
       ptx.needsUpdate = true;
     };
-    return { sky, A, B, D, T, V, acc, T0, order, G, insts, rain, rainM, an, half, R, slopes, gab, gabGlow, glow, lamps, trees, folk, gm, plan, pp: -1, C1: new T.Color('#CF2027'), C2: new T.Color(), M: new T.Matrix4(), Qn: new T.Quaternion(), P: V(0, 0, 0), Sc: V(1, 1, 1), ax: V(0, 0, 1), BG: [new T.Color('#3b5361'), new T.Color('#0b1420')], KC: [new T.Color('#fff3e2'), new T.Color('#5f86c4')], DC: [new T.Color('#dfe9f5'), new T.Color('#3f5f96')] };
+    return { sky, A, B, D, T, V, acc, T0, order, G, insts, rain, rainM, drops, dropM, an, half, R, slopes, gab, gabGlow, glow, lamps, trees, folk, gm, plan, pp: -1, C1: new T.Color('#CF2027'), C2: new T.Color(), M: new T.Matrix4(), Qn: new T.Quaternion(), P: V(0, 0, 0), Sc: V(1, 1, 1), ax: V(0, 0, 1), BG: [new T.Color('#3b5361'), new T.Color('#0b1420')], KC: [new T.Color('#fff3e2'), new T.Color('#5f86c4')], DC: [new T.Color('#dfe9f5'), new T.Color('#3f5f96')] };
   },
 
   draw(ctx, t, s) {
@@ -182,9 +184,12 @@ scene({
     s.lamps.forEach((l, i) => { l.intensity = l.k * on([0, 0, 1][i]); l.visible = night > 0; });
     s.trees.forEach(([g, i]) => { const u = eOutBack(inv(T0.rain - .1 + i * .05, T0.rain + .4 + i * .05, t)); g.visible = u > 0; g.scale.setScalar(Math.max(u, .001)); });
     s.folk.forEach(o => { const u = inv(T0.night + o.d * .5, T0.night + .4 + o.d * .5, t); o.g.visible = u > 0; const w = Math.max(0, t - T0.open) * (o.v ? 1 : 0); o.g.position.set(o.x, Math.max(1.15, o.z - w < 11.2 ? 1.34 : 0, o.z - w < 9.6 ? 1.5 : 0), o.z - w * .95); o.g.scale.setScalar(Math.max(eOutCubic(u), .001)); });
-    // 雨水
-    { const a = inv(T0.rain - .15, T0.rain + .1, t) * (1 - inv(T0.night - .25, T0.night + .05, t)); s.rainM.visible = a > 0;
-      if (a > 0) { s.rain.forEach((r, i) => { const u = ((t - T0.rain) * r.v + r.o + 1) % 1, [rx, sg] = r.s, d = u * s.half; s.Qn.setFromAxisAngle(s.ax, -sg * s.an); const e = a * Math.min(1, u * 6, (1 - u) * 6); s.M.compose(s.P.set(rx + sg * d + sg * Math.sin(s.an) * .3, s.R.eave + s.R.rise * (1 - u) + Math.cos(s.an) * .3, r.z), s.Qn, s.Sc.set(.8 * e + 1e-4, .1, .13)); s.rainM.setMatrixAt(i, s.M); }); s.rainM.instanceMatrix.needsUpdate = true; } }
+    // 雨水：屋面全合上才下，坡面上的水痕跟着流起来
+    { const a = inv(T0.rain + .1, T0.rain + .35, t) * (1 - inv(T0.night - .25, T0.night + .05, t)); s.rainM.visible = s.dropM.visible = a > 0;
+      if (a > 0) {
+        s.Qn.identity(); s.drops.forEach((r, i) => { const u = ((t - T0.rain) * r.v + r.o + 1) % 1; s.M.compose(s.P.set(r.x, lerp(27, .6, u), r.z), s.Qn, s.Sc.set(.05, r.l * a + 1e-4, .05)); s.dropM.setMatrixAt(i, s.M); }); s.dropM.instanceMatrix.needsUpdate = true;
+        s.rain.forEach((r, i) => { const u = ((t - T0.rain) * r.v + r.o + 1) % 1, [rx, sg] = r.s, d = u * s.half; s.Qn.setFromAxisAngle(s.ax, -sg * s.an); const e = a * Math.min(1, u * 5, (1 - u) * 5); s.M.compose(s.P.set(rx + sg * d + sg * Math.sin(s.an) * .3, s.R.eave + s.R.rise * (1 - u) + Math.cos(s.an) * .3, r.z), s.Qn, s.Sc.set(r.l * e + 1e-4, .04, .07)); s.rainM.setMatrixAt(i, s.M); }); s.rainM.instanceMatrix.needsUpdate = true;
+      } }
     // 天色
     D.scene.background.copy(s.BG[0]).lerp(s.BG[1], night); acc.key.color.copy(s.KC[0]).lerp(s.KC[1], night); acc.dome.color.copy(s.DC[0]).lerp(s.DC[1], night);
     acc.key.intensity = lerp(2.5, .42, night); acc.dome.intensity = lerp(1.25, .5, night); s.sky.intensity = lerp(1.05, .28, night); D.scene.environmentIntensity = lerp(.62, .1, night);
