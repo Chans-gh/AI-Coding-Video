@@ -223,6 +223,6 @@ scene({
       T1(LAND ? '南塘社区' : B.name, tx, y0 + (1 - a) * 20, big, 900, WHITE, a); if (LAND) T1('活动中心', tx, y0 + big * 1.22 + (1 - a) * 20, big, 900, WHITE, a);
       T1('11 步，从图纸到开门', tx, y0 + (LAND ? big * 1.22 + 72 : 82), LAND ? 36 : 44, 400, '#FFD9A0', a);
     }
-    const c = cueAt(s.A, t); if (c) caption(ctx, c.text, { size: LAND ? 46 : 54, y: LAND ? H - 54 : H - 250, bg: 'rgba(18,28,35,.78)' });
+    const c = cueAt(s.A, t - .42); if (c) caption(ctx, c.text, { size: LAND ? 46 : 54, y: LAND ? H - 54 : H - 250, bg: 'rgba(18,28,35,.78)' });
   }
 });
