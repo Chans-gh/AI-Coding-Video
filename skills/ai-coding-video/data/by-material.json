@@ -217,7 +217,10 @@
       "say_en": "Turn the safety notes into a cartoon. Let a character get the tricky parts wrong, then show the right way."},
      {"id": "G-047", "want": "左边错、右边对", "want_en": "Wrong versus right",
       "say": "把最容易装错的地方挑出来，错的和对的并排放，讲清楚差在哪。",
-      "say_en": "Pick the step people most often get wrong, show wrong and right side by side, and explain the difference."}
+      "say_en": "Pick the step people most often get wrong, show wrong and right side by side, and explain the difference."},
+     {"id": "T-067", "want": "三个角色演着讲", "want_en": "Acted out by three characters",
+      "say": "把这份产品说明演成一段小剧情：一个问、一个答、一个专挑毛病，缺点也让他当面说出来。",
+      "say_en": "Act out this product guide with three characters: one asks, one answers and one finds fault, saying the drawbacks out loud."}
     ]},
    {"key": "sop", "name": "岗位流程、规章制度", "en": "Work procedure or policy",
     "check": "以公司现行版本为准，写上版本日期；涉及处罚和安全的条款照抄原文。",
@@ -245,8 +248,8 @@
       "say_en": "Turn my story into a scrapbook, one page per milestone, flipped through like an album."}
     ]},
    {"key": "mistake", "name": "错题、知识点", "en": "A wrong answer or a topic",
-    "check": "先把题重新算一遍，确认错在哪一步；姓名、班级、学校从照片上裁掉。",
-    "check_en": "Work the problem again first and confirm which step is wrong; crop name, class and school out of the photo.",
+    "check": "先把题重新算一遍，确认错在哪一步；姓名、班级、学校从照片上裁掉；讲健康的，先查两处以上可靠资料，不给诊断。",
+    "check_en": "Work the problem again first and confirm which step is wrong; crop name, class and school out of the photo. For health topics, check at least two reliable sources and give no diagnosis.",
     "samples": [
      {"id": "T-062", "want": "讲给孩子听的错题", "want_en": "A mistake explained to a child",
       "say": "这是孩子做错的题，做一条 40 秒的视频讲给他看：错在哪、该怎么想。别说教，也别先念规则。",
@@ -256,7 +259,10 @@
       "say_en": "Turn this topic into a mini-lesson on a blackboard, drawn as it is explained, ending with one line of summary."},
      {"id": "C-041", "want": "看得见的公式", "want_en": "A formula you can see",
       "say": "把这个公式一步步推给我看，每推一步，图形就跟着变。",
-      "say_en": "Derive this formula step by step, with the figure changing at each step."}
+      "say_en": "Derive this formula step by step, with the figure changing at each step."},
+     {"id": "T-066", "want": "讲清一个身体小知识", "want_en": "One body fact explained",
+      "say": "讲讲手肘磕一下为什么连小指都麻：让皮肤变透明，看那条神经在哪里，再切开比一比，30 多秒。",
+      "say_en": "Explain why bumping your elbow makes your little finger tingle: turn the skin clear, show the nerve, then compare two cross-sections, in just over 30 seconds."}
     ]},
    {"key": "floorplan", "name": "户型图、建筑平面图", "en": "Floor plan",
     "check": "尺寸和门窗位置照图，图上没有的层高先问；装修效果是示意，跟业主说清楚；讲施工的，先后顺序请懂行的人核对。",
@@ -267,7 +273,10 @@
       "say_en": "Make a walk-through from this floor plan, from the front door to the living room and bedroom, in light wood and good light."},
      {"id": "T-065", "want": "看着楼一步步盖起来", "want_en": "Watch the building go up",
       "say": "照这张平面图和施工顺序，让楼从图纸上一步步长出来，新加的部分标红，最后天黑亮灯。",
-      "say_en": "From this floor plan and construction sequence, raise the building out of the drawing step by step. Mark each new part in red and finish with the lights coming on at dusk."}
+      "say_en": "From this floor plan and construction sequence, raise the building out of the drawing step by step. Mark each new part in red and finish with the lights coming on at dusk."},
+     {"id": "G-067", "want": "演一段看房的小故事", "want_en": "A little story about viewing a home",
+      "say": "照这张户型图演一段带妈妈看新房的小短剧，走到哪间就在角落标出哪间，最后一间留个悬念。",
+      "say_en": "From this floor plan, act out a short drama about showing Mom the new home. Mark each room in the corner and keep the last one a surprise."}
     ]},
    {"key": "incident", "name": "现场平面图、事情经过", "en": "Site plan and what happened",
     "check": "位置、时间、速度照给的写，没有的先问，不编；写明是按这些条件推演的，不替人判责任，不放伤亡画面和真实车牌人名。",
@@ -339,7 +348,10 @@
       "say_en": "Keep the product as is, move it to a city street at night and relight it so it looks shot there."},
      {"id": "T-053", "want": "复古海报广告", "want_en": "A retro poster ad",
       "say": "把这件老物件做成复古海报那样的广告，讲讲它的年代，颜色浓一点。",
-      "say_en": "Turn this old item into a retro poster-style ad. Tell its era and use rich colors."}
+      "say_en": "Turn this old item into a retro poster-style ad. Tell its era and use rich colors."},
+     {"id": "T-068", "want": "看着产品做出来", "want_en": "Watch the product being made",
+      "say": "照这双鞋的样子，让一根线自己织成鞋面，再合上鞋底、踩一脚弹回来，最后出品牌名。",
+      "say_en": "Based on this shoe, let one thread knit itself into the upper, join the sole, take a step and spring back, then show the brand name."}
     ]},
    {"key": "specs", "name": "参数表、两款对比", "en": "Specs or a comparison",
     "check": "参数写清出处和测试条件；比别家的产品只摆事实，不下贬低的结论。",
@@ -378,12 +390,15 @@
       "say_en": "Pick three selling points from the page and make a listing clip with the final price in large type and a buy button at the end."}
     ]},
    {"key": "reviews", "name": "顾客好评截图", "en": "Customer review screenshots",
-    "check": "个人信息全部去掉，不断章取义；另要一张清楚的产品图，好评能不能公开用由商家确认。",
-    "check_en": "Remove all personal details and never quote out of context; ask for a clear product photo, and have the seller confirm the reviews may be used.",
+    "check": "个人信息全部去掉，不断章取义；另要一张清楚的产品图，好评能不能公开用由商家确认；让 AI 生成的人念评价，要说明是演绎，不冒充真顾客。",
+    "check_en": "Remove all personal details and never quote out of context; ask for a clear product photo, and have the seller confirm the reviews may be used. If AI-generated people read them, say it is a dramatization and never pass them off as real customers.",
     "samples": [
      {"id": "T-061", "want": "把好评演出来", "want_en": "Reviews acted out",
       "say": "把这几张好评做成 15 秒的视频，原话别改，顾客的头像、名字和订单号别露出来。",
-      "say_en": "Turn these reviews into a 15-second video. Keep the exact words, and hide avatars, names and order numbers."}
+      "say_en": "Turn these reviews into a 15-second video. Keep the exact words, and hide avatars, names and order numbers."},
+     {"id": "G-068", "want": "评价替你开发布会", "want_en": "A launch told by reviews",
+      "say": "用这几条评价做一场发布会：记者来问，由用过的人一字不改地念评价回答，有缺点的那条也放进去。",
+      "say_en": "Turn these reviews into a launch event: reporters ask, and users answer with the reviews word for word, including the one that names a flaw."}
     ]},
    {"key": "website", "name": "公司官网、公司介绍", "en": "Company website or profile",
     "check": "先确认用户有权用这个品牌；数字记下出自哪一页，请用户核对是不是最新的。",
@@ -400,12 +415,15 @@
       "say_en": "Pick the few words that best stand for us and set them large over quiet scenery, with no narration."}
     ]},
    {"key": "case", "name": "项目复盘、客户资料", "en": "Project review or client file",
-    "check": "先分清哪些能对外：合同、报价、人名、出过的错都不放；数字写清统计口径，客户名和原话要客户同意。",
-    "check_en": "Sort out what may be made public: no contract terms, prices, names or mishaps; state how figures were measured, and get the client's consent for its name and quotes.",
+    "check": "先问给谁看：对外的，合同、报价、人名、出过的错都不放；只给自己团队看的可以讲出错，对事不对人；数字写清统计口径，客户名和原话要客户同意。",
+    "check_en": "Ask who will watch. For the public, leave out contract terms, prices, names and mishaps; for your own team, mistakes can be shown without naming anyone; state how figures were measured, and get the client's consent for its name and quotes.",
     "samples": [
      {"id": "T-063", "want": "让新客户有共鸣的案例片", "want_en": "A customer story",
       "say": "把这份项目复盘做成 40 秒的客户案例，销售拿去见客户用。要让新客户觉得说的就是自己，别做成数据汇报。",
-      "say_en": "Turn this project review into a 40-second customer story for our sales team. New clients should see themselves in it, not a data report."}
+      "say_en": "Turn this project review into a 40-second customer story for our sales team. New clients should see themselves in it, not a data report."},
+     {"id": "T-069", "want": "给自己团队看的复盘棋盘", "want_en": "A board game for your own team",
+      "say": "把这份复盘做成一盘桌游给我们团队看：一周一格，出错的地方退两格，最后翻三张牌讲下次先做什么。",
+      "say_en": "Turn this project review into a board game for our team: one space per week, two spaces back where things went wrong, and three cards at the end for what to do first next time."}
     ]},
    {"key": "app", "name": "App 商店页、界面截图", "en": "App store page or screenshots",
     "check": "只展示真实存在的功能，截图用最新版；截图里的账号和个人信息先遮掉。",
@@ -452,7 +470,10 @@
     "samples": [
      {"id": "T-008", "want": "一张张讲的老照片纪录片", "want_en": "A documentary, photo by photo",
       "say": "用这几张老照片讲一段家里的往事，像在灯箱上看底片，一张一张慢慢推近，配旁白。",
-      "say_en": "Tell a family story with these old photos, laid out like film on a light box, moving in slowly on each with narration."}
+      "say_en": "Tell a family story with these old photos, laid out like film on a light box, moving in slowly on each with narration."},
+     {"id": "G-066", "want": "让老照片动起来", "want_en": "Old photos that come alive",
+      "say": "把这几张老照片放进一本相册，翻到哪张，哪张就慢慢有颜色、动几秒，再变回照片。",
+      "say_en": "Put these old photos in an album. As each page turns, let the photo gain color, move for a few seconds and settle back into a print."}
     ]},
    {"key": "pet", "name": "宠物照片", "en": "Pet photos",
     "check": "正面、侧面、背影的照片都要有；生成的画面逐段对照花色，长得不像就重做；要生成视频，先说大概花多少。",
@@ -460,7 +481,10 @@
     "samples": [
      {"id": "G-064", "want": "宠物当主角的搞笑片", "want_en": "A comedy starring your pet",
       "say": "这是我家猫的几张照片，做成 15 秒的搞笑小片发群里。认识它的人得一眼认得出，别只在照片上加字。",
-      "say_en": "Here are a few photos of my cat. Make a funny 15-second clip for our group chat. Friends must recognize the cat at once, and do not just put text on photos."}
+      "say_en": "Here are a few photos of my cat. Make a funny 15-second clip for our group chat. Friends must recognize the cat at once, and do not just put text on photos."},
+     {"id": "G-065", "want": "帮它找个家", "want_en": "Find your pet a home",
+      "say": "这是一只等领养的猫的几张照片，让它自己开口介绍自己，家里给它留好位置，最后一个空位留给看视频的人。",
+      "say_en": "Here are photos of a cat waiting for adoption. Let it introduce itself, with a spot saved for it around the house and the last empty one left for the viewer."}
     ]},
    {"key": "clips", "name": "手机随手拍的片段", "en": "Random phone clips",
     "check": "给原文件，别给聊天软件压过的；车牌、门牌、路人的脸要遮。",
