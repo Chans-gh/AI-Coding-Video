@@ -1,19 +1,34 @@
 // T-068 产品自己长出来：一根线从画面外拉进来，绕成鞋面，合上鞋底，落品牌名
-// 目前是静帧试样：t<5 针织纹理特写；5–12 织到一半；12 以后成鞋落版。品牌「绕一」和鞋款都是虚构的
+// 0–3.4 线飞进来，松松绕出鞋形；3.4–6 特写一针针织；6–11 织成整只鞋面，线尾收走；11–13.3 鞋底滑进来合上、鞋带穿好；13.3–16.1 抬跟、踩下、压扁、弹回；之后落版。品牌「绕一」和鞋款都是虚构的
 // 做法：鞋面是「袜筒」式参数曲面（从鞋头绕到鞋口），一根线沿螺旋走出每一针，针脚是真实的线圈几何；线按先后排好，画到第几针就露出第几针
+// 踩下去的变形写在顶点着色器里（DEF）：鞋底、鞋面、鞋带用同一个位移场，所以一起压、一起弯，不会穿模或脱开
 scene({
-  id: 'T-068', name: '产品自己长出来', dur: 20, still: 16,
+  id: 'T-068', name: '产品自己长出来', dur: 20, still: 18.6,
   fonts: ["900 160px 'Noto Sans SC'", "700 60px 'Noto Sans SC'"], text: '绕一从根线开始。',
   libs: ['three'],
   async init() {
     const PAL = {
       cream: { yarn: '#fdf9f1', deep: '#d6cab6', sole: '#fbf7ee', out: '#b07a48', bg: '#7d8375', ink: '#f8f3e8', lace: '#ffffff', fuzz: '#fffdf6' },
       blue: { yarn: '#2f56b5', deep: '#1a357c', sole: '#f2f3f5', out: '#1f3f91', bg: '#a9bad6', ink: '#12275c', lace: '#e8eefb', fuzz: '#5b7bd6' },
-      night: { yarn: '#eadfcd', deep: '#a8977d', sole: '#f7f1e5', out: '#8f6238', bg: '#2b2f38', ink: '#f4ecdf', lace: '#ffffff', fuzz: '#fff4e0' } }[Q.get('c') || 'blue'];
+      night: { yarn: '#eadfcd', deep: '#a8977d', sole: '#f7f1e5', out: '#8f6238', bg: '#2b2f38', ink: '#f4ecdf', lace: '#ffffff', fuzz: '#fff4e0' } }[Q.get('c') || 'cream'];
     const D = three3d({ fov: 26, near: .3, far: 200 }), T = D.THREE, V = (x, y, z) => new T.Vector3(x, y, z);
-    const acc = accum3d(D, { n: +(Q.get('n') || 6), key: { pos: [-5, 8, 5.6], size: 2.6, color: '#fff7ec', intensity: 3.3 }, dome: { color: '#eef2ff', intensity: .75 }, center: [5, 2, 0], radius: 9, map: 3072, soft: .5, ao: .25, exposure: 1, bloom: .1, vignette: .3, tone: .5 });
+    const acc = accum3d(D, { n: +(Q.get('n') || 6), key: { pos: [-5, 8, 5.6], size: 2.6, color: '#fff7ec', intensity: 3.3 }, dome: { color: '#eef2ff', intensity: .75 }, center: LAND ? [5, 2.6, 0] : [5, 5, 0], radius: LAND ? 9.5 : 12, map: 3072, soft: .5, ao: .25, exposure: 1, bloom: .1, vignette: .3, tone: .5 });
     studioEnv(D, { top: '#f4f2ee', mid: PAL.bg, floor: PAL.deep, bottom: '#4a4038', bars: [[.2, .12, .8, '#ffffff'], [.7, .06, .6, '#e6efff']] });
     const rim = new T.DirectionalLight('#ffffff', 1.1); rim.position.set(7, 5, -9); D.scene.add(rim);
+    // ---- 变形：press = [后跟压下多少, 前掌压下多少]，flex 是抬跟的角度，swell 是脚把鞋面撑开多少 ----
+    const def = { press: { value: new T.Vector2() }, flex: { value: 0 }, swell: { value: 0 } }, DEF = `
+uniform vec2 press; uniform float flex, swell;
+float dTh(float x){ return flex * clamp((7.7 - x) / 2.7, 0., 1.); }
+vec3 dPos(vec3 p){
+  float C = mix(press.x, press.y, smoothstep(2.6, 6.8, p.x)), bz = -.26 * sin((p.x - 1.) / 9. * 3.14159265) + .12, k = clamp(p.y / 1.25, 0., 1.);
+  p.z += (p.z - bz) * (C * .3 * sin(k * 3.14159265) + swell * smoothstep(1., 2., p.y) * smoothstep(4.4, 2.6, p.y)); p.x += (p.x - 5.) * .035 * C * sin(k * 3.14159265); p.y -= C * k;
+  float A = flex, u = 7.7 - p.x; if (A < .001 || u < 0.) return p;
+  float th = dTh(p.x), L = 2.7 / A, h = p.y - .1, o = max(u - 2.7, 0.); vec2 c = vec2(7.7 - L * sin(th) - o * cos(th), .1 + L * (1. - cos(th)) + o * sin(th)); return vec3(c + h * vec2(sin(th), cos(th)), p.z);
+}
+vec3 dNor(vec3 n, float x){ float a = dTh(x), c = cos(a), q = sin(a); return vec3(c * n.x + q * n.y, c * n.y - q * n.x, n.z); }
+`;
+    const bendy = m => { m.onBeforeCompile = h => { Object.assign(h.uniforms, def); h.vertexShader = DEF + h.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = dNor(objectNormal, position.x);').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = dPos(transformed);'); }; m.customProgramCacheKey = () => 'aicv-bend'; return m; };
+    const depthM = bendy(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }));
     // ---- 鞋面曲面：脚背线 A 和鞋底线 B 按弧长配对，每一对撑起一圈 ----
     const cr = L => new T.CatmullRomCurve3(L.map(([x, y]) => V(x, y, 0)), false, 'centripetal');
     const cA = cr([[9.98, 1.2], [9.8, 1.62], [9.2, 2.0], [8.3, 2.24], [7.2, 2.56], [6, 3.06], [5, 3.6], [4.25, 4.1], [3.8, 4.5]]);
@@ -52,11 +67,14 @@ scene({
     const fib = ply => texFrom(256, 256, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { const v = hash1(i) * 255 | 0, y = hash1(i + 900) * h, x = hash1(i + 1800) * w; g.strokeStyle = `rgba(${v},${v},${v},.5)`; g.lineWidth = 1 + hash1(i + 50) * 2; for (const a of [-w, 0]) for (const b of [-h, 0]) { g.beginPath(); g.moveTo(x + a, y + b); g.lineTo(x + a + 90, y + b + (ply ? 60 : 130)); g.stroke(); } } }, { srgb: false, rx: 1, ry: 1 });
     const mat = (ply) => { const m = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .92, bumpMap: fib(ply), bumpScale: ply ? 2.6 : 1, sheen: .35, sheenRoughness: .8, sheenColor: new T.Color(PAL.fuzz), envMapIntensity: .5, side: T.DoubleSide }); m.bumpMap.wrapS = m.bumpMap.wrapT = T.RepeatWrapping; return m; };
     const shoe = new T.Group(); D.scene.add(shoe);
-    const mR = [24, 50], mC = [.09, .31], inP = (r, c) => { c = (.5 + c) % 1; return r >= mR[0] && r < mR[1] && c > mC[0] && c < mC[1]; };
-    const shot = Q.get('shot'), far = yarn(12, 5, false, (r, c) => c > .06 && c < .94 || r < 20 || r > 96), farM = new T.Mesh(far.g, mat(false)); farM.castShadow = farM.receiveShadow = true; farM.frustumCulled = false; shoe.add(farM);
-    const lo = yarn(12, 6, false, (r, c) => !inP(r, c)), loM = new T.Mesh(lo.g, farM.material); const hi = yarn(40, 24, true, inP), hiM = new T.Mesh(hi.g, mat(true)); for (const m of [loM, hiM]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; shoe.add(m); }
+    const mR = [30, 56], mC = [.12, .37], inP = (r, c) => { c = (.5 + c) % 1; return r >= mR[0] && r < mR[1] && c > mC[0] && c < mC[1]; };
+    const shot = Q.get('shot'), near = (r, c) => c > .34 && c < .94 || r < 20 || r > 112 || r > 84 && (c > .3 || c < .12), all = (r, c) => c > .06 && c < .94 || r < 20 || r > 96, far = yarn(9, 5, false, all), farM = new T.Mesh(far.g, mat(false)); farM.receiveShadow = true;
+    // 织完以后背面看不见，换只留朝镜头一侧的 lite；影子用更粗的一份 shade 投，正式画面里不画它
+    const lite = yarn(9, 5, false, near).g, shade = yarn(6, 3, false, all), shM = new T.Mesh(shade.g, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); shM.castShadow = true; shM.frustumCulled = false; { let k = 0; shM.onBeforeRender = () => { k = shade.g.drawRange.count; shade.g.drawRange.count = 0; }; shM.onAfterRender = () => { shade.g.drawRange.count = k; }; } shoe.add(shM);
+    farM.frustumCulled = false; shoe.add(farM);
+    const lo = yarn(12, 6, false, (r, c) => !inP(r, c) && r > 20 && r < 60 && c > .5 && c < .94), loM = new T.Mesh(lo.g, farM.material); const hi = yarn(40, 24, true, inP), hiM = new T.Mesh(hi.g, mat(true)); for (const m of [loM, hiM]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; shoe.add(m); }
     // 绒毛：从线上飘出来的细纤维
-    { const P = [], a = hi.g.attributes.position, n = hi.g.attributes.normal, R = ((q) => () => hash1(q++ * 1.37 + 7))(0); for (let i = 0; i < 42000; i++) { const k = Math.floor(R() * a.count); let p = V(a.getX(k), a.getY(k), a.getZ(k)), d = V(n.getX(k), n.getY(k), n.getZ(k)).multiplyScalar(.6).add(V(R() - .5, R() - .5, R() - .5).multiplyScalar(1.7)).normalize(); const L = .003 + R() ** 2 * .013, w = V(R() - .5, R() - .5, R() - .5).multiplyScalar(.9); for (let j = 0; j < 4; j++) { const q = p.clone().addScaledVector(d, L); P.push(p.x, p.y, p.z, q.x, q.y, q.z); p = q; d.add(w).normalize(); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); const m = new T.LineSegments(g, new T.LineBasicMaterial({ color: PAL.fuzz, transparent: true, opacity: .3, depthWrite: false })); m.frustumCulled = false; hiM.add(m); }
+    { const P = [], a = hi.g.attributes.position, n = hi.g.attributes.normal, R = ((q) => () => hash1(q++ * 1.37 + 7))(0); for (let i = 0; i < 30000; i++) { const k = Math.floor(R() * a.count); let p = V(a.getX(k), a.getY(k), a.getZ(k)), d = V(n.getX(k), n.getY(k), n.getZ(k)).multiplyScalar(.6).add(V(R() - .5, R() - .5, R() - .5).multiplyScalar(1.7)).normalize(); const L = .003 + R() ** 2 * .013, w = V(R() - .5, R() - .5, R() - .5).multiplyScalar(.9); for (let j = 0; j < 4; j++) { const q = p.clone().addScaledVector(d, L); P.push(p.x, p.y, p.z, q.x, q.y, q.z); p = q; d.add(w).normalize(); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); const m = new T.LineSegments(g, new T.LineBasicMaterial({ color: PAL.fuzz, transparent: true, opacity: .3, depthWrite: false })); m.frustumCulled = false; hiM.add(m); }
     // 里衬：贴着线圈里面的一层深色布，缝隙里不透光
     const sheet = (off, s1, m) => { const P = [], I = [], uv = [], n1 = 160, n2 = 128, o = [], n = []; for (let i = 0; i <= n1; i++) for (let j = 0; j <= n2; j++) { S(i / n1 * s1, j / n2, o); Nrm(clamp(i / n1 * s1, .012, .99), j / n2, n); P.push(...o.map((v, d) => v + n[d] * s0 * off)); uv.push(o[0] / 5, o[1] / 5 + o[2] * .04); } for (let i = 0; i < n1; i++) for (let j = 0; j < n2; j++) { const a = i * (n2 + 1) + j, b = a + n2 + 1; I.push(a, a + 1, b, b, a + 1, b + 1); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(I); g.computeVertexNormals(); const x = new T.Mesh(g, m); x.castShadow = x.receiveShadow = true; x.userData.n = n1; shoe.add(x); return x; };
     const lining = sheet(-.035, 1, new T.MeshStandardMaterial({ color: PAL.deep, roughness: 1, side: T.DoubleSide, envMapIntensity: .3 }));
@@ -68,7 +86,8 @@ scene({
       const loft = (lay, mt) => { const P = [], I = []; for (const [ins0, h00, h1] of lay) { let ins = ins0, h0 = h00; ring.forEach(([x, z], i) => { if (typeof ins0 === 'function') { ins = ins0(x); h0 = h00(x); } const a = ring[(i + m - 1) % m], b = ring[(i + 1) % m], tx = b[0] - a[0], tz = b[1] - a[1], l = Math.hypot(tx, tz) || 1; P.push(x + tz / l * ins, lerp(yb(x), yt(x), h0) + h1, z - tx / l * ins); }); } for (let j = 0; j < lay.length - 1; j++) for (let i = 0; i < m; i++) { const a = j * m + i, b = j * m + (i + 1) % m; I.push(a, a + m, b, b, a + m, b + m); } for (const [j, f] of [[0, 1], [lay.length - 1, 0]]) { const c = P.length / 3; P.push(5, f ? yb(5) + lay[0][2] : .8, 0); for (let i = 0; i < m; i++) f ? I.push(c, j * m + i, j * m + (i + 1) % m) : I.push(c, j * m + (i + 1) % m, j * m + i); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const x = new T.Mesh(g, mt); x.castShadow = x.receiveShadow = true; mt.side = T.DoubleSide; sole.add(x); };
       const foam = new T.MeshStandardMaterial({ color: PAL.sole, roughness: .7, envMapIntensity: .75 }), rub = new T.MeshStandardMaterial({ color: PAL.out, roughness: .6 });
       const fl = x => .16 * smooth(3.6, .3, x) + .03, gv = x => .26 + .44 * smooth(8.6, .6, x), L = (i, h) => [x => i - fl(x) * (1 - clamp(h(x))), h, 0];
-      loft([L(.12, x => .06), L(0, x => .09), L(-.05, x => .16), L(-.07, x => gv(x) - .07), L(-.055, x => gv(x) - .025), L(.015, x => gv(x)), L(-.03, x => gv(x) + .025), L(-.045, x => gv(x) + .06), L(-.02, x => .86), L(.03, x => .97), L(.09, x => 1), L(.34, x => .97)], foam);
+      loft([L(.12, x => .06), L(0, x => .09), L(-.05, x => .16), L(-.07, x => gv(x) - .07), L(-.055, x => gv(x) - .025), L(.015, x => gv(x)), L(-.03, x => gv(x) + .025), L(-.045, x => gv(x) + .06), L(-.02, x => .86), L(.03, x => .97), L(.09, x => 1), L(.17, x => .97), [x => .2, x => .5, 0]], foam);
+      { const bot = cub([[0, 1.0], [1.2, .78], [2.6, .72], [5, .57], [7.5, .43], [9.2, .55], [10.1, .9]]), P = [], I = []; for (const [x, w] of hw) for (let j = 0; j <= 8; j++) P.push(x, bot(x), bend(x) + (j / 4 - 1) * Math.max(0, w - .1)); for (let i = 0; i < n; i++) for (let j = 0; j < 8; j++) { const a = i * 9 + j; I.push(a, a + 1, a + 9, a + 9, a + 1, a + 10); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const x = new T.Mesh(g, new T.MeshStandardMaterial({ color: PAL.lace, roughness: .95, side: T.DoubleSide })); x.receiveShadow = true; sole.add(x); }
       loft([L(.2, x => 0), L(.05, x => 0), L(.0, x => .03), L(.0, x => .09), L(.2, x => .1)], rub); }
     // 鞋带：扁平织带，交叉穿六排；每段贴着鞋面走，交叉处一上一下
     const laces = new T.Group(); shoe.add(laces); { const lt = texFrom(256, 64, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 8) for (let y = 0; y < h; y += 8) { const k = ((x + y) / 8) % 2; g.fillStyle = k ? '#c8c8c8' : '#484848'; g.beginPath(); g.ellipse(x + 4, y + 4, 4.4, 2.6, k ? .7 : -.7, 0, TAU); g.fill(); } }, { srgb: false }); lt.wrapS = lt.wrapT = T.RepeatWrapping;
@@ -80,28 +99,69 @@ scene({
       ribbon(u => [E(0), lerp(-hw, hw, u), H(u, 0)]); for (let k = 0; k < 5; k++) { ribbon(u => [lerp(E(k), E(k + 1), u), lerp(-hw, hw, u), H(u, 0)]); ribbon(u => [lerp(E(k), E(k + 1), u), lerp(hw, -hw, u), H(u, 1)]); } ribbon(u => [E(5), lerp(-hw, hw, u), H(u, 1)]); }
     // 地面和背景是一整张弧形纸
     const cyc = new T.Mesh((() => { const pr = [[0, 26]]; const g = new T.PlaneGeometry(160, 80, 1, 80), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = p.getY(i) + 40, z = 30 - v, R = 9, z0 = -9; let y = 0, zz = z; if (z < z0) { const d = z0 - z, A = Math.PI / 2 * R; if (d < A) { zz = z0 - Math.sin(d / R) * R; y = R - Math.cos(d / R) * R; } else { zz = z0 - R; y = R + d - A; } } p.setY(i, y); p.setZ(i, zz); } g.computeVertexNormals(); return g; })(), new T.MeshStandardMaterial({ color: PAL.bg, roughness: .95, envMapIntensity: .55, side: T.DoubleSide })); cyc.receiveShadow = true; D.scene.add(cyc);
-    // 拉进来的那根线
-    const feed = new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ color: PAL.yarn, roughness: .9, bumpMap: farM.material.bumpMap })); feed.castShadow = feed.receiveShadow = true; D.scene.add(feed);
-    return { D, T, V, acc, shoe, far, farM, loM, hiM, lining, sole, laces, feed, S, Nrm, cnt, ROWS, s0, PAL };
+    shoe.traverse(m => { if (m.isMesh && m !== loM && m !== hiM) { if (!m.material.__b) { m.material.__b = 1; bendy(m.material); } m.customDepthMaterial = depthM; m.frustumCulled = false; } });
+    // 那根线：给一串点，套成一根圆管；每次重算顶点，点数上限写死
+    const FN = 1700, FS = 8, fg = new T.BufferGeometry(), fp = new Float32Array(FN * (FS + 1) * 3), fn = new Float32Array(fp.length), fu = new Float32Array(FN * (FS + 1) * 2), fi = [];
+    for (let j = 0; j < FN - 1; j++) for (let d = 0; d < FS; d++) { const a = j * (FS + 1) + d, b = a + FS + 1; fi.push(a, a + 1, b, b, a + 1, b + 1); }
+    fg.setAttribute('position', new T.BufferAttribute(fp, 3)); fg.setAttribute('normal', new T.BufferAttribute(fn, 3)); fg.setAttribute('uv', new T.BufferAttribute(fu, 2)); fg.setIndex(fi);
+    const feed = new T.Mesh(fg, new T.MeshStandardMaterial({ color: PAL.yarn, roughness: .9, bumpMap: farM.material.bumpMap, side: T.DoubleSide })); feed.castShadow = feed.receiveShadow = true; feed.frustumCulled = false; D.scene.add(feed);
+    const tube = (P, rad, tip) => { const n = Math.min(P.length, FN); let b = null, along = 0; const t = V(), m = V(), o = V(); for (let j = 0; j < n; j++) { const p = P[j]; t.copy(P[Math.min(n - 1, j + 1)]).sub(P[Math.max(0, j - 1)]).normalize(); if (!b) b = V(0, 1, .3).cross(t).normalize(); b.addScaledVector(t, -b.dot(t)).normalize(); m.copy(t).cross(b); if (j) along += p.distanceTo(P[j - 1]); const R = rad * (tip ? Math.sqrt(clamp(along / (rad * 3))) : 1);
+        for (let d = 0; d <= FS; d++) { const a = d / FS * TAU, k = (j * (FS + 1) + d); o.copy(b).multiplyScalar(Math.cos(a)).addScaledVector(m, Math.sin(a)); fp[k * 3] = p.x + o.x * R; fp[k * 3 + 1] = p.y + o.y * R; fp[k * 3 + 2] = p.z + o.z * R; fn[k * 3] = o.x; fn[k * 3 + 1] = o.y; fn[k * 3 + 2] = o.z; fu[k * 2] = along; fu[k * 2 + 1] = d / FS; } }
+      fg.setDrawRange(0, Math.max(0, n - 1) * FS * 6); for (const a of ['position', 'normal', 'uv']) fg.attributes[a].needsUpdate = true; };
+    const cum = [0]; for (let q = 0; q < ROWS; q++) cum.push(cum[q] + cnt(q));
+    return { D, T, V, acc, shoe, far, farM, lite, shade, shM, lo, loM, hi, hiM, lining, sole, laces, feed, tube, S, Nrm, rel, cnt, cum, ROWS, s0, PAL, def };
   },
   draw(ctx, t, s, f) {
-    const { D, T, V, acc, shoe, far, farM, loM, hiM, lining, sole, laces, feed, S, ROWS, PAL } = s, F = "'Noto Sans SC'", cam = D.camera, mode = t < 5 ? 0 : t < 12 ? 1 : 2;
-    farM.visible = mode > 0; loM.visible = hiM.visible = mode === 0; sole.visible = laces.visible = mode !== 1; feed.visible = mode === 1;
-    const total = far.ends.length, R0 = 72, C0 = .3, ni = mode === 1 ? (() => { let a = 0; for (let q = 0; q < R0; q++) a += s.cnt(q); return a + Math.floor(s.cnt(R0) * C0); })() : total; farM.geometry.setDrawRange(0, far.ends[ni - 1]);
-    lining.geometry.setDrawRange(0, Math.floor((mode === 1 ? (R0 - 1) / ROWS : 1) * 160) * 128 * 6);
-    shoe.position.set(0, mode === 1 ? 1.1 : 0, 0); shoe.rotation.set(0, 0, mode === 1 ? .08 : 0);
-    // 还没织到的部分：同一根线松松地绕出鞋的样子，再飞出画面
-    if (mode === 1 && !s.fed) { s.fed = 1; shoe.updateMatrixWorld(); const P = [], turns = 9.45, o = [], n = []; for (let j = 0; j <= 420; j++) { const u = j / 420, ss = lerp((R0 + C0) / ROWS, .985, u ** .9), c = .5 + C0 + u * turns; S(ss, c, o); s.Nrm(Math.min(ss, .99), c, n); const lift = .03 + .10 * u * (1 + Math.sin(u * 40)) * .5; P.push(V(...o).addScaledVector(V(...n), s.s0 * lift).applyMatrix4(shoe.matrixWorld)); }
-      const e = P[P.length - 1], d = e.clone().sub(P[P.length - 6]).normalize(); P.push(...[e.clone().addScaledVector(d, 1.2).add(V(0, .25, 0)), ...(LAND ? [V(-2.6, 7.2, 1.2), V(-5.5, 6.2, 1), V(-9, 8.2, 0), V(-14, 9.5, -1)] : [V(-.4, 8.2, 1.2), V(2.6, 9.8, .6), V(.5, 12.4, 0), V(3, 18, -1)])]);
-      feed.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(P, false, 'centripetal'), 3000, .034, 8); }
-    const p = S(.34, .24, []).slice(), q = s.Nrm(.34, .24, []).map(v => v * s.s0);
-    const img = acc.frame(t, () => {
-      if (mode === 0) { const d = LAND ? 1.5 : 1.8; cam.fov = 26; cam.position.set(p[0] + q[0] * d + .75, p[1] + q[1] * d - .1, p[2] + q[2] * d); cam.up.set(.25, 1, 0); cam.lookAt(...p); return { focus: cam.position.distanceTo(V(...p)) - .02, aperture: .035 }; }
+    const { D, T, V, acc, shoe, far, farM, lite, shade, shM, lo, loM, hi, hiM, lining, sole, laces, feed, tube, S, Nrm, rel, cnt, cum, ROWS, s0, PAL, def } = s, F = "'Noto Sans SC'", cam = D.camera;
+    const shot = t < 3.4 ? 'draw' : t < 6 ? 'macro' : t < 13.3 ? 'knit' : t < 16.1 ? 'step' : 'end', macro = shot === 'macro';
+    farM.visible = shM.visible = !macro; loM.visible = hiM.visible = macro;
+    const io = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * u * (u * (u * 6 - 15) + 10); }, frac = x => x - Math.floor(x), cl = q => .5 + 10 * q + 8 * q * q, o = [], n = [];
+    const at = (ss, c, lift) => { S(ss, c, o); Nrm(clamp(ss, .012, .99), c, n); return V(...o).addScaledVector(V(...n), s0 * lift); };
+    const knit = q => { const fr = frac(cl(q / ROWS) - .5), r = clamp(Math.round(q - fr), 0, ROWS - 1); return q >= ROWS ? cum[ROWS] : cum[r] + Math.floor(cnt(r) * fr); };
+    feed.material.color.set(PAL.yarn).multiplyScalar(macro ? .86 : 1);
+    const img = acc.frame(t, (x) => {
+      const T0 = Math.max(0, x); let q = 0, P = [], tip = false;                          // q：织到第几排
+      if (shot === 'knit') { q = lerp(50, ROWS, io(5.0, 11.0, T0)); if (T0 > 10.75) q = ROWS; }
+      if (shot === 'step' || shot === 'end') q = ROWS;
+      // ---- 姿势 ----
+      const up = io(10.7, 11.5, T0), dn = io(12.05, 12.62, T0), hang = shot === 'draw' || shot === 'knit';
+      let rot = 0, cx = 5, cy = 2; if (hang) { const a = LAND ? .08 + .03 * Math.sin(T0 * 1.1) : -.92 + .04 * Math.sin(T0 * 1.1), y = LAND ? 3.49 + .08 * Math.sin(T0 * 1.6) : 8.2 + .12 * Math.sin(T0 * 1.6); rot = lerp(a, 0, up); cy = lerp(lerp(y, LAND ? 4.2 : 5.6, up), 2, dn); cx = lerp(LAND ? 4.82 : 5, 5, up); }
+      const cr = Math.cos(rot), sr = Math.sin(rot); shoe.rotation.set(0, 0, rot); shoe.position.set(cx - 5 * cr + 2 * sr, cy - 5 * sr - 2 * cr, 0); shoe.updateMatrixWorld();
+      // ---- 鞋底滑进来；鞋带一段段穿上 ----
+      const sl = shot === 'knit' ? 1 - Math.pow(1 - clamp((T0 - 10.95) / 1.15), 4) : 1; sole.visible = !macro && (shot !== 'knit' ? shot !== 'draw' : T0 > 10.95); sole.position.set(-shoe.position.x + (1 - sl) * 17, -shoe.position.y, 0); sole.rotation.z = 0; if (rot) { sole.position.applyAxisAngle(V(0, 0, 1), -rot); sole.rotation.z = -rot; }
+      laces.visible = q >= ROWS; laces.children.forEach((m, i) => { const u = shot === 'knit' ? clamp((T0 - 11.55 - i * .1) / .22) : 1; m.visible = u > 0; m.geometry.setDrawRange(0, Math.floor(u * 48) * 14 * 6); });
+      // ---- 踩一脚：抬跟 → 后跟着地 → 前掌压实 → 松开，带一点余震弹回 ----
+      let A = 0, a = 0, b = 0; if (shot === 'knit') { const k = T0 - 12.6; if (k > 0) a = b = .13 * Math.exp(-6 * k) * Math.sin(17 * k); }
+      if (shot === 'step') { A = .54 * io(13.45, 14.05, T0) * (1 - Math.pow(clamp((T0 - 14.12) / .26), 2.2)); const g = T0 - 15.06, sp = g > 0 ? Math.exp(-5.2 * g) * Math.cos(17 * g) : 1; a = .46 * smooth(14.34, 14.5, T0) * sp; b = .4 * smooth(14.44, 14.7, T0) * sp; }
+      def.press.value.set(a, b); def.flex.value = A; def.swell.value = .16 * Math.max(0, Math.max(a, b));
+      // ---- 线 ----
+      if (macro) { const u = clamp((t - 3.4) / 2.6), pr = 43 + 9.5 * (.4 * u + .6 * u ** 2), r = Math.floor(pr), cn = cnt(r), fi = cn * (LAND ? .685 + .095 * (pr - r) : .64 + .2 * (pr - r)), i = Math.floor(fi), k = cum[r] + i, w = fi - i;
+        hiM.geometry.setDrawRange(0, hi.ends[k - 1] + (hi.ends[k] > hi.ends[k - 1] ? Math.floor(w * 40) * 24 * 6 : 0)); loM.geometry.setDrawRange(0, lo.ends[k - 1] + (lo.ends[k] > lo.ends[k - 1] ? Math.floor(w * 12) * 36 : 0)); lining.geometry.setDrawRange(0, Math.floor((r - .5) / ROWS * 160) * 128 * 6); hiM.children[0].visible = false;
+        const CWID = .1, on = w => { const th = w * TAU, ss = (r + .5 - .8 * Math.cos(th) + (i + w) / cn) / ROWS, cc = .5 + (i + w + .235 * Math.sin(2 * th)) / cn, W0 = Math.min(.108 * 1.2, CWID); return [ss, cc, at(ss, cc, -.13 * Math.cos(2 * th) * W0 + rel(clamp(ss), cc))]; }, [ss, cc, p0] = on(w), nn = V(...n).multiplyScalar(s0), sd = at(ss + .03, cc, 0).sub(p0).normalize(), cd = at(ss, cc + .01, 0).sub(p0).normalize(), L = [on(w - .12)[2], on(w - .06)[2], p0, p0.clone().addScaledVector(cd, .05).addScaledVector(nn, .035).addScaledVector(sd, .03), p0.clone().addScaledVector(cd, .1).addScaledVector(nn, .16).addScaledVector(sd, .22 + .02 * Math.sin(t * 19)), p0.clone().addScaledVector(cd, .1).addScaledVector(nn, .34).addScaledVector(sd, .7), p0.clone().addScaledVector(nn, .5).addScaledVector(sd, 1.6)];
+        P = new T.CatmullRomCurve3(L, false, 'centripetal').getPoints(160); tube(P, .0168, false); feed.visible = true; }
+      else {
+        const nq = knit(q); farM.geometry.setDrawRange(0, nq > 0 ? far.ends[nq - 1] : 0); shade.g.setDrawRange(0, nq > 0 ? shade.ends[nq - 1] : 0); farM.geometry = q >= ROWS ? lite : far.g; farM.visible = shM.visible = q > 0; lining.visible = q > 1; lining.geometry.setDrawRange(0, Math.floor(clamp((q - 1.5) / ROWS) * 160 + (q >= ROWS ? 2 : 0)) * 128 * 6);
+        feed.visible = hang && T0 < 11.25; if (feed.visible) {
+          const E = .985, w1 = Math.pow(io(-.4, 3.3, T0) * 1, 1), fl = clamp((T0 + 1.0) / 1.9), sT = shot === 'draw' ? lerp(E, .03, clamp((T0 - .9) / 2.4) ** 1.25) : Math.min(E, q / ROWS), wind = shot === 'draw' ? T0 > .9 : q / ROWS < E - .002;
+          const lift = z => { const u = clamp((z - .5) / .485); return (.05 + .07 * u * (1 + Math.sin(u * 40)) * .5 + .02 * Math.sin(T0 * 3 + z * 30)) * (shot === 'knit' ? smooth(-.004, .05, z - sT) : 1) + (shot === 'draw' ? .5 * Math.exp(-(z - sT) / .02) * smooth(3.3, 2.7, T0) : 0); };
+          if (wind) { const c0 = cl(sT), c1 = cl(E), N = Math.max(2, Math.ceil((c1 - c0) * 72)); for (let j = 0; j < N; j++) { const c = lerp(c0, c1, j / N), z = (-10 + Math.sqrt(100 + 32 * (c - .5))) / 16; P.push(at(z, c, lift(z)).applyMatrix4(shoe.matrixWorld)); } }
+          for (let k = 0; k < 5; k++) { let a = P[0]; for (let j = 1; j < P.length - 1; j++) { const b = P[j].clone(); P[j].multiplyScalar(2).add(a).add(P[j + 1]).multiplyScalar(.25); a = b; } }          // 拐弯处抹圆
+          const e = at(E, cl(E), .1).applyMatrix4(shoe.matrixWorld), e0 = at(E - .004, cl(E - .004), .1).applyMatrix4(shoe.matrixWorld), d = e.clone().sub(e0).normalize(), sw = Math.sin(T0 * 2.3) * .25, G = [e, e.clone().addScaledVector(d, .7).add(V(0, .25, 0)), ...(LAND ? [V(-2.6, 7.2 + sw, 1.2), V(-5.5, 6.2 - sw, 1), V(-9, 8.2 + sw, 0), V(-14, 9.5, -1)] : [V(-.2 + sw, 15.4, 1.2), V(2.6 - sw, 18.2, .6), V(1.5, 22, 0), V(3, 28, -1)])];
+          const cv = new T.CatmullRomCurve3(G, false, 'centripetal').getPoints(150), a0 = shot === 'draw' && !wind ? Math.floor((1 - (fl * fl * (3 - 2 * fl))) * 150) : 0, a1 = q >= ROWS ? Math.floor(150 * (1 - clamp((T0 - 10.75) / .5) ** 1.5)) : 150;
+          for (let j = a0; j <= a1; j++) P.push(cv[j]); tip = shot === 'draw'; if (P.length > 2) tube(P, LAND ? .042 : .056, tip); else feed.visible = false; } }
+      // ---- 镜头 ----
       cam.up.set(0, 1, 0); cam.fov = LAND ? 17 : 22;
-      if (mode === 1) { cam.position.set(LAND ? -2 : -2, 8.5, LAND ? 27 : 39); cam.lookAt(LAND ? 4.2 : 4.9, LAND ? 3.5 : 4.4, 0); return { focus: LAND ? 27.5 : 39, aperture: .14 }; }
-      cam.position.set(LAND ? 14.5 : 15, LAND ? 8 : 11, LAND ? 28 : 40); cam.lookAt(LAND ? 3.6 : 5, LAND ? 2.5 : 4.6, 0); return { focus: LAND ? 30 : 41, aperture: .14 };
+      if (macro) { const ps = .318 + .034 * io(3.4, 6, T0), p = S(ps, .235, []).slice(), m = Nrm(ps, .235, []).map(v => v * s0), d = (LAND ? 1.62 : 1.9) - .1 * (T0 - 3.4) / 2.6; cam.fov = 26; cam.position.set(p[0] + m[0] * d + .75 - .12 * (T0 - 3.4), p[1] + m[1] * d - .1, p[2] + m[2] * d); cam.up.set(.25, 1, 0); cam.lookAt(...p); return { focus: cam.position.distanceTo(V(...p)) - .02, aperture: .03 }; }
+      let C, L; if (shot === 'draw') { const u = T0 / 3.4; [C, L] = LAND ? [[-4 + 2 * u, 7.5, 26.5 - 1.5 * u], [2.9 + 1.2 * u, 4.1 - .3 * u, 0]] : [[-1 + u, 11, 43 - 1.5 * u], [4.4, 9.3, 0]]; }
+      else if (shot === 'knit') { const u = io(6, 11, T0), v = LAND ? io(10.8, 12.6, T0) : io(10.3, 11.5, T0); [C, L] = LAND ? [[lerp(-3 + 3 * u, 10, v), lerp(8.5, 8, v), lerp(26.5, 28, v)], [lerp(4.2, 4.8, v), lerp(3.4, 2.6, v) + .7 * up * (1 - dn), 0]] : [[lerp(-1 + 2 * u, 24, v), lerp(11.5, 12, v), lerp(41, 48, v)], [lerp(4.8, 5, v), lerp(8.8, 4.2, v), 0]]; }
+      else if (shot === 'step') { const u = (T0 - 13.3) / 2.8; [C, L] = LAND ? [[1.5 + 1.6 * u, 3.8, 27.5], [4.7, 2.75, 0]] : [[17 + 3 * u, 6.5, 50], [5, 3, 0]]; }
+      else { const u = 1 - Math.pow(1 - clamp((T0 - 16.1) / 3.9), 2.5); [C, L] = LAND ? [[14.5 + 1.2 * (1 - u), 8, 28 - 1.2 * (1 - u)], [3.6, 2.5, 0]] : [[33 - 2.5 * (1 - u), 15, 38], [5, 3.7, 0]]; }
+      cam.position.set(...C); cam.lookAt(...L); return { focus: V(...C).distanceTo(V(...L)), aperture: .14 };
     });
     ctx.drawImage(img, 0, 0, W, H);
-    if (mode === 2) { ctx.fillStyle = PAL.ink; ctx.textBaseline = 'middle'; ctx.textAlign = LAND ? 'left' : 'center'; const x = LAND ? 140 : W / 2; ctx.font = `900 ${LAND ? 132 : 190}px ${F}`; ctx.fillText('绕一', x, LAND ? 250 : 330); ctx.font = `700 ${LAND ? 42 : 60}px ${F}`; ctx.fillText('从一根线开始。', LAND ? x + 6 : x, LAND ? 365 : 480); }
+    if (shot === 'end') { const p = smooth(16.75, 17.35, t), l = smooth(17.0, 17.5, t), q = smooth(17.4, 18, t), z = LAND ? 132 : 200, y = LAND ? 250 : 400, x = LAND ? 140 : W / 2 - z; ctx.fillStyle = PAL.ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `900 ${z}px ${F}`;
+      ctx.save(); ctx.globalAlpha = p; ctx.fillText('绕', x, y + (1 - p) * 26); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(x + z, y - z, z * l, z * 2); ctx.clip(); ctx.fillText('一', x + z, y); ctx.restore();       // 「一」像一根线从左拉到右
+      ctx.globalAlpha = q; ctx.textAlign = LAND ? 'left' : 'center'; ctx.font = `700 ${LAND ? 42 : 60}px ${F}`; ctx.fillText('从一根线开始。', LAND ? x + 6 : W / 2, y + (LAND ? 115 : 165)); ctx.globalAlpha = 1; }
   }
 });
