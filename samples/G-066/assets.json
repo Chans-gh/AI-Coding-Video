@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "file": "assets/ref-bike.jpg",
+   "kind": "生图",
+   "model": "Doubao-Seedream-4.5",
+   "params": {
+    "aspectRatio": "4:3"
+   },
+   "prompt": "Photorealistic studio reference photograph. An old-style Chinese 28-inch roadster bicycle from the late 1970s, brand new: glossy black steel frame with a high horizontal top tube (diamond men's frame), full black enclosed chain case with one thin gold line, a wide tan-brown leather saddle with two big chrome coil springs, a big round shiny brass bell on the right of the straight chrome handlebar, a front basket is NOT present, a chrome headlamp bracket, a sturdy flat black steel rear rack, chrome mudguards with a short white tail on the rear mudguard, black rubber block pedals, a centre stand. One unique mark: a strip of bright red cotton cloth wrapped tightly around the middle of the top tube. No brand, no text, no letters. Exact side view facing right, the whole bicycle visible, standing on its centre stand on plain light grey seamless background, even soft light, extremely sharp.",
+   "license": "AI 生成，随本仓库按 MIT 发布"
+  },
+  {
+   "file": "assets/photos.jpg",
+   "kind": "生图",
+   "model": "Doubao-Seedream-4.5",
+   "params": {
+    "aspectRatio": "4:3",
+    "imageSize": "4K"
+   },
+   "prompt": "One picture divided into a clean 2x2 grid of four separate photographs with thin plain white gaps between them, each photograph 4:3 landscape. Realistic amateur family photos of one fictional ordinary Chinese family across three generations. THE SAME BICYCLE appears in all four, seen fully from the side facing right, whole bike inside the frame: old-style Chinese 28-inch black steel roadster with high horizontal top tube, black full chain case, brown leather spring saddle, big round copper-coloured bell, flat black rear rack, white tail on the rear mudguard, and the bright red cloth strip wrapped around the top tube. THE SAME PLACE in all four: a small courtyard with a grey brick wall and an old dark-red wooden double gate at the left, and a persimmon tree that is small in photo 1 and grows bigger in each photo.\nTOP LEFT, 1979: GRANDFATHER, a slim man of 32, square jaw, thick straight eyebrows, short black hair, a small mole on his left cheek, navy blue work jacket, proudly pushes the brand-new shiny bicycle, both hands on the handlebar, smiling. Young small persimmon tree.\nTOP RIGHT, 1985: the same GRANDFATHER, now 38, same square jaw, eyebrows and mole, white shirt, rides the bicycle slowly; behind him on the rear rack sits his son, FATHER as a 6-year-old boy with round face and slightly protruding ears, striped sweater, holding his waist, laughing.\nBOTTOM LEFT, 2006: FATHER grown up, 27, the same round face and slightly protruding ears, short hair, grey-green polo shirt, rides the same bicycle, now a bit worn; in front of him on the red cloth of the top tube sits his 5-year-old daughter with two short pigtails and a yellow T-shirt, holding the handlebar, delighted.\nBOTTOM RIGHT, today: the DAUGHTER grown up, 25, the same two short braids, a yellow knitted cardigan, stands beside the same bicycle parked on its stand, one hand resting on the saddle, the bicycle is old: faded paint, light rust, faded red cloth, autumn afternoon sun, big persimmon tree full of orange fruit.\nNatural full colour in all four photos, sharp faces, correct hands, correct bicycle anatomy with two wheels, soft daylight, 50mm lens at waist height. All persons are invented and resemble no known person. No text, no dates, no captions, no letters, no logos.",
+   "license": "AI 生成，随本仓库按 MIT 发布"
+  }
+ ]
+}
