@@ -1,0 +1,279 @@
+{
+ "items": [
+  {
+   "file": "assets/cup-body.png",
+   "kind": "照片",
+   "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews/inputs",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "edit": "抠出杯身部分，去掉背景（连同背景右下角的标记）",
+   "title": "拾温随行杯产品图（虚构品牌，AI 生成）",
+   "model": "Doubao-Seedream-4.5",
+   "prompt": "电商产品摄影，一只原创设计的 450 毫升随行保温杯，正面平视，立在浅灰白无缝背景前。直筒杯身，哑光雾蓝色喷涂，杯口一圈细的拉丝不锈钢，圆形按压式翻盖，盖子正面有一个小小的奶白色圆形按钮，侧面有一条短的奶白色织带提环。杯身完全干净，没有任何文字、标志、图案。柔和的左侧大面积柔光，右侧自然阴影，边缘清楚，杯子完整居中，占画面高度约七成，四周留白。写实，高清晰度。",
+   "params": {
+    "aspectRatio": "3:4"
+   }
+  },
+  {
+   "file": "assets/cup-lid.png",
+   "kind": "照片",
+   "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews/inputs",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "edit": "抠出盖顶部分单独成层，用来做开盖动作",
+   "title": "拾温随行杯产品图（虚构品牌，AI 生成）",
+   "model": "Doubao-Seedream-4.5",
+   "prompt": "电商产品摄影，一只原创设计的 450 毫升随行保温杯，正面平视，立在浅灰白无缝背景前。直筒杯身，哑光雾蓝色喷涂，杯口一圈细的拉丝不锈钢，圆形按压式翻盖，盖子正面有一个小小的奶白色圆形按钮，侧面有一条短的奶白色织带提环。杯身完全干净，没有任何文字、标志、图案。柔和的左侧大面积柔光，右侧自然阴影，边缘清楚，杯子完整居中，占画面高度约七成，四周留白。写实，高清晰度。",
+   "params": {
+    "aspectRatio": "3:4"
+   }
+  },
+  {
+   "file": "scene.js",
+   "kind": "数据",
+   "title": "顾客好评原话（虚构）",
+   "source": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews/inputs",
+   "license": "MIT（本仓库编写的虚构数据）",
+   "note": "三句话照截图逐字写，第三条是 4 星；头像、昵称、订单号不收。记者的提问是本样片写的，会场和记者背影由代码搭成"
+  },
+  {
+   "file": "assets/q0.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "拾温随行杯，新品发布会。下面，开始提问。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 4.937,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.789,
+     "text": "拾温随行杯，新品发布会"
+    },
+    {
+     "t0": 3.289,
+     "t1": 4.898,
+     "text": "下面，开始提问"
+    }
+   ]
+  },
+  {
+   "file": "assets/q1.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zm_010",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "请问，它保温吗？",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 1.567,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 1.52,
+     "text": "请问，它保温吗？"
+    }
+   ]
+  },
+  {
+   "file": "assets/a1.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_083",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "早上六点半灌的开水，晚上十点到家喝，还烫嘴。我还以为自己记错了时间。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 8.594,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 5.702,
+     "text": "早上六点半灌的开水，晚上十点到家喝，还烫嘴"
+    },
+    {
+     "t0": 6.202,
+     "t1": 8.551,
+     "text": "我还以为自己记错了时间"
+    }
+   ]
+  },
+  {
+   "file": "assets/q2.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_017",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "倒着放包里，漏不漏？",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.429,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.38,
+     "text": "倒着放包里，漏不漏？"
+    }
+   ]
+  },
+  {
+   "file": "assets/a2.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zm_030",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "杯子倒着放包里跑了一趟高铁，书和电脑都是干的，一滴没漏。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 6.295,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 6.267,
+     "text": "杯子倒着放包里跑了一趟高铁，书和电脑都是干的，一滴没漏"
+    }
+   ]
+  },
+  {
+   "file": "assets/q3.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zm_064",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "那，有没有缺点？",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 1.907,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 1.866,
+     "text": "那，有没有缺点？"
+    }
+   ]
+  },
+  {
+   "file": "assets/a3.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_048",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "保温没话说，颜色也好看。就是比我想的重一点，走路背久了能感觉到。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 10.083,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 3.838,
+     "text": "保温没话说，颜色也好看"
+    },
+    {
+     "t0": 4.338,
+     "t1": 10.051,
+     "text": "就是比我想的重一点，走路背久了能感觉到"
+    }
+   ]
+  },
+  {
+   "file": "assets/end.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.05
+   },
+   "text": "好不好，让用过的人回答。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.22,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.168,
+     "text": "好不好，让用过的人回答"
+    }
+   ]
+  },
+  {
+   "file": "assets/music.mp3",
+   "kind": "配乐",
+   "title": "Ragtime! Jazz",
+   "source": "https://opengameart.org/content/ragtime-jazz",
+   "download": "https://opengameart.org/sites/default/files/ragtime.mp3",
+   "license": "CC0 1.0",
+   "author": "Tarush Singhal",
+   "credit": "配乐 Tarush Singhal（CC0）",
+   "prep": {
+    "ss": 0.033,
+    "t": 16
+   },
+   "use": "sound.py",
+   "note": "收到台之前只留中频，像隔着小喇叭听；拉开镜头时放开"
+  },
+  {
+   "file": "assets/switch.mp3",
+   "kind": "音效",
+   "title": "Interface Sounds：switch_003.ogg",
+   "source": "https://opengameart.org/content/interface-sounds",
+   "download": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0 1.0",
+   "author": "Kenney (www.kenney.nl)",
+   "credit": "音效 Kenney（CC0）"
+  },
+  {
+   "file": "assets/tick.mp3",
+   "kind": "音效",
+   "title": "Interface Sounds：tick_002.ogg",
+   "source": "https://opengameart.org/content/interface-sounds",
+   "download": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0 1.0",
+   "author": "Kenney (www.kenney.nl)",
+   "credit": "音效 Kenney（CC0）"
+  },
+  {
+   "file": "assets/swish-b.mp3",
+   "kind": "音效",
+   "title": "Swishes Sound Pack：swish-5.wav",
+   "source": "https://opengameart.org/content/swishes-sound-pack",
+   "download": "https://opengameart.org/sites/default/files/swishes.zip",
+   "license": "CC0 1.0",
+   "author": "artisticdude",
+   "credit": "转场扫风 artisticdude（CC0）"
+  },
+  {
+   "file": "assets/drop.mp3",
+   "kind": "音效",
+   "title": "Interface Sounds：drop_004.ogg",
+   "source": "https://opengameart.org/content/interface-sounds",
+   "download": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0 1.0",
+   "author": "Kenney (www.kenney.nl)",
+   "credit": "重音音效 Kenney（CC0）"
+  },
+  {
+   "file": "assets/bell.mp3",
+   "kind": "音效",
+   "title": "Bell dings/chimes：bell_ding3.wav",
+   "source": "https://opengameart.org/content/bell-dingschimes",
+   "download": "https://opengameart.org/sites/default/files/bell_ding3.wav",
+   "license": "CC0 1.0",
+   "author": "PWL",
+   "credit": "铃音 PWL（CC0）"
+  }
+ ]
+}

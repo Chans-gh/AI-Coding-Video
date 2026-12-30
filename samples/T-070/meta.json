@@ -1,0 +1,6 @@
+{
+  "en_name": "The product press conference",
+  "en_how": "A product holds its own press conference: reporters seen from behind ask the questions, the bottle on the table stays silent, and the big screen answers with buyers' reviews word for word as each one is read aloud. The last one gives four stars and names a flaw.",
+  "tech": ["Three.js", "WebGL", "Canvas 2D", "Playwright", "ffmpeg"],
+  "extended": true
+}

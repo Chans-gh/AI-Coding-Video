@@ -1,0 +1,208 @@
+{
+ "items": [
+  {
+   "file": "assets/layout.json",
+   "kind": "数据",
+   "title": "03 户型的墙体、开口、阳台与功能分区",
+   "source": "https://github.com/Chans-gh/AI-Coding-Video",
+   "author": "AI Coding Video",
+   "license": "MIT（本仓库原创部分）",
+   "credit": "按委托人提供的户型图量读并重绘，保留画面左右关系。原图未收录，原图权利归其权利人，层高与软装为方案假设。",
+   "note": "墙、门、窗、阳台的位置和尺寸沿用 T-044；家具、一家人和每个房间的用法是示意。图上没有朝向，光线方向也只是示意（画面里写明了）"
+  },
+  {
+   "file": "assets/v0.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "这套房子的一天。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 1.802,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 1.774,
+     "text": "这套房子的一天"
+    }
+   ]
+  },
+  {
+   "file": "assets/v1.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "早上七点，厨房先醒。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.142,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.103,
+     "text": "早上七点，厨房先醒"
+    }
+   ]
+  },
+  {
+   "file": "assets/v2.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "上午十点，孩子在小屋搭积木。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 3.03,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.991,
+     "text": "上午十点，孩子在小屋搭积木"
+    }
+   ]
+  },
+  {
+   "file": "assets/v3.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "下午三点，太阳转到书房。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.534,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.492,
+     "text": "下午三点，太阳转到书房"
+    }
+   ]
+  },
+  {
+   "file": "assets/v4.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "傍晚六点，去阳台收衣服。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.429,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.394,
+     "text": "傍晚六点，去阳台收衣服"
+    }
+   ]
+  },
+  {
+   "file": "assets/v5.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "晚上八点，灯都亮了。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.09,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.038,
+     "text": "晚上八点，灯都亮了"
+    }
+   ]
+  },
+  {
+   "file": "assets/v6.mp3",
+   "kind": "旁白",
+   "model": "kokoro-multi-lang-v1_1",
+   "voice": "zf_001",
+   "params": {
+    "speed": 1.0
+   },
+   "text": "一套房子，住得下一整天。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "source": "本地语音合成 Kokoro v1.1-zh（Apache 2.0，公开音色）",
+   "dur": 2.455,
+   "lines": [
+    {
+     "t0": 0.0,
+     "t1": 2.425,
+     "text": "一套房子，住得下一整天"
+    }
+   ]
+  },
+  {
+   "file": "assets/music.mp3",
+   "kind": "配乐",
+   "title": "Lost in the meadows",
+   "source": "https://opengameart.org/content/lost-in-the-meadows",
+   "download": "https://opengameart.org/sites/default/files/lost%20in%20the%20meadows_0.flac_.ogg",
+   "license": "CC0 1.0",
+   "author": "HaelDB",
+   "credit": "配乐 HaelDB（CC0）",
+   "prep": {
+    "t": 15
+   },
+   "at": 0
+  },
+  {
+   "file": "assets/drop.mp3",
+   "kind": "音效",
+   "title": "Interface Sounds：drop_004.ogg",
+   "source": "https://opengameart.org/content/interface-sounds",
+   "download": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0 1.0",
+   "author": "Kenney (www.kenney.nl)",
+   "credit": "重音音效 Kenney（CC0）"
+  },
+  {
+   "file": "assets/swish.mp3",
+   "kind": "音效",
+   "title": "Swishes Sound Pack：swish-5.wav",
+   "source": "https://opengameart.org/content/swishes-sound-pack",
+   "download": "https://opengameart.org/sites/default/files/swishes.zip",
+   "license": "CC0 1.0",
+   "author": "artisticdude",
+   "credit": "转场扫风 artisticdude（CC0）"
+  },
+  {
+   "file": "assets/paper.mp3",
+   "kind": "音效",
+   "title": "Various paper sound effects：Paper Sound - 3.wav",
+   "source": "https://opengameart.org/content/various-paper-sound-effects",
+   "download": "https://opengameart.org/sites/default/files/sounds_6.zip",
+   "license": "CC0 1.0",
+   "author": "Luckius",
+   "credit": "纸声 Luckius（CC0）"
+  },
+  {
+   "file": "assets/switch.mp3",
+   "kind": "音效",
+   "title": "Interface Sounds：switch_003.ogg",
+   "source": "https://opengameart.org/content/interface-sounds",
+   "download": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0 1.0",
+   "author": "Kenney (www.kenney.nl)",
+   "credit": "音效 Kenney（CC0）"
+  }
+ ]
+}
