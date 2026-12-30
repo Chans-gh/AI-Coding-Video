@@ -100,7 +100,7 @@ scene({
     st.old = P.map((p, i) => [0, 1].map(() => { const m = mk(1440, 1080); return m; }));
     for (let i = 0; i < 4; i++) {
       const g0 = st.old[i][0].getContext('2d'); g0.filter = P[i].f; drawCover(g0, Q[i], 0, 0, 1440, 1080);
-      const e = await videoAt(V[i], 4.6), g1 = st.old[i][1].getContext('2d'); g1.filter = P[i].f; drawCover(g1, e, 0, 0, 1440, 1080);
+      const e = await videoAt(V[i], 3), g1 = st.old[i][1].getContext('2d'); g1.filter = P[i].f; drawCover(g1, e, 0, 0, 1440, 1080);
       if (i < 2) for (const cv of st.old[i]) {                // 折痕和小划痕
         const z = cv.getContext('2d'); z.filter = 'none'; const S = mulberry32(i + 5);
         for (let n = 0; n < 26; n++) { z.strokeStyle = `rgba(255,248,232,${.12 + S() * .3})`; z.lineWidth = .6 + S() * 1.2; const x = S() * 1440, y = S() * 1080; z.beginPath(); z.moveTo(x, y); z.lineTo(x + (S() - .5) * 26, y + S() * 60); z.stroke(); }
@@ -112,7 +112,7 @@ scene({
 
   async draw(ctx, t, s, f) {
     const { PW, PH, box, P, k } = s;
-    const T0 = [2.6, 9.6, 16.6, 23.6], END = 30.2, D = 7;       // 每张照片翻到面前的时刻
+    const T0 = [2.6, 9.6, 16.6, 23.6], END = 30.2, RATE = [1, .8, .8, 1];   // T0 是每张照片翻到面前的时刻；RATE 是录像快慢，骑车两段略放慢，定格时脸还朝着镜头
     const FL = .95;                                              // 一次翻页的时长
     const flips = [1.5, T0[1] - FL, T0[2] - FL, T0[3] - FL, END - FL];
     const flipP = i => eInOutCubic(inv(flips[i], flips[i] + FL, t));
@@ -123,7 +123,7 @@ scene({
       const lt = t - T0[i];
       if (lt < 1.2 || lt > 6.1) continue;
       const g = s.now.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-      const v0 = 1.75, el = await videoAt(s.V[i], clamp(lt - v0, 0, 3.75));
+      const v0 = 1.75, el = await videoAt(s.V[i], clamp(lt - v0, 0, 3.75) * RATE[i]);
       const bloom = i === 3 ? 1 : eInOutCubic(inv(1.25, 2.45, lt)), out = i === 3 ? 0 : smooth(5.45, 6.0, lt);
       g.drawImage(s.old[i][0], 0, 0);
       if (bloom > 0) {
@@ -144,7 +144,7 @@ scene({
     const pic = i => { const lt = t - T0[i]; if (i === live) return s.now; if (i === 3) return s.Q[3]; if (lt < 2) return s.old[i][0]; s.fz = s.fz || {}; return s.fz[i] || s.old[i][1]; };
     // 定格那一帧（3.75 秒处）做成旧照片，之后都用它
     for (let i = 0; i < 4; i++) if (t - T0[i] > 5.9 && !(s.fz && s.fz[i])) {
-      s.fz = s.fz || {}; const c = mk(1440, 1080), g = c.getContext('2d'); g.filter = P[i].f; drawCover(g, await videoAt(s.V[i], 3.75), 0, 0, 1440, 1080); s.fz[i] = c;
+      s.fz = s.fz || {}; const c = mk(1440, 1080), g = c.getContext('2d'); g.filter = P[i].f; drawCover(g, await videoAt(s.V[i], 3.75 * RATE[i]), 0, 0, 1440, 1080); s.fz[i] = c;
     }
 
     // ---- 页面内容：右页 i、左页 i ----
