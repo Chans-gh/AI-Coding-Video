@@ -7,10 +7,11 @@ const CAP = [[.6, 3.6, '你家，是不是缺了点什么？'], [3.95, 7.3, '沙
 const INK = '#4A2E1B', OR = '#E8792B', CR = '#FFF7E8';
 // 场景单位：房间图宽 1600；o 是整张照片左上角放在哪，k 是照片一个像素合几个单位
 const CAT = {
-  back: { o: [90 - 1400 * .12, 778 - 1800 * .12], k: .12, W: 2400, H: 1800, foot: [92, 772, 62, 9] },
-  sofa: { o: [744, 587], k: .066, W: 1800, H: 2400, foot: [806, 690, 56, 7] },
+  back: { o: [92 - 1435 * .12, 786 - 1800 * .12], k: .12, W: 2400, H: 1800, foot: [92, 778, 50, 9] },
+  sofa: { o: [727, 590], k: .066, W: 1800, H: 2400, foot: [789, 693, 56, 7] },
   sit: { o: [1235 - 840 * .055, 742 - 2400 * .055], k: .055, W: 1800, H: 2400, foot: [1240, 740, 32, 6] },
 };
+const BED = [92, 764];                                       // 窗台上浅口藤窝的圆心，猫坐在前后两层中间，照片没拍到的底边藏在里面
 const FR = [871, 246, 152, 238];                             // 墙上画框的里面
 const tidy = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
 
@@ -28,15 +29,17 @@ function dashed(ctx, t, px, a, build, glow = .5, fill = 1) {           // px：�
 const soft = (ctx, x, y, rx, ry, a) => { ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(30,16,6,${a})`); g.addColorStop(.6, `rgba(30,16,6,${a * .55})`); g.addColorStop(1, 'rgba(30,16,6,0)'); ctx.fillStyle = g; ctx.fillRect(-rx, -rx, rx * 2, rx * 2); ctx.restore(); };
 
 function drawCat(ctx, t, s, n, tin, px) {                    // 一只猫的位置：虚线 → 照片飞入 → 背景化掉只剩猫
+  if (n === 'back') { soft(ctx, BED[0] + 4, BED[1] + 36, 74, 13, .55); ctx.drawImage(s.bedBack, BED[0] - 78, BED[1] - 26, 156, 72); }
   const C = CAT[n], O = s.O[n], w = C.W * C.k, h = C.H * C.k, land = tin + .5, melt = clamp((t - land - .22) / .45);
   if (t < land + .3) dashed(ctx, t, px, 1 - clamp((t - land) / .3), () => trace(ctx, O, C.o, C.k));
   if (t >= land) {
     soft(ctx, ...C.foot, .5 * melt);
     const br = 1 + .006 * Math.sin((t - land) * 2.4), base = C.o[1] + h * (n === 'sofa' ? .62 : 1);
-    ctx.save(); ctx.translate(0, base); ctx.scale(1, br); ctx.translate(0, -base); if (n === 'sit') ctx.filter = 'brightness(1.12)';
+    ctx.save(); ctx.translate(0, base); ctx.scale(1, br); ctx.translate(0, -base);
     if (n === 'sofa') { ctx.beginPath(); ctx.rect(C.o[0] + 5, C.o[1], w, h); ctx.clip(); }
     ctx.drawImage(s[n + 'Cut'], C.o[0], C.o[1], w, h); ctx.restore();
   }
+  if (n === 'back') ctx.drawImage(s.bedFront, BED[0] - 78, BED[1] - 26, 156, 72);
   if (n === 'sofa') ctx.drawImage(s.throw, 603, 541, 215 * 1.13, 210 * 1.13);
   if (t >= tin && melt < 1) {                                // 原照片（白边相纸）对准虚线落下
     const p = eOutCubic(clamp((t - tin) / .5)), cx = C.o[0] + w / 2, cy = C.o[1] + h / 2, b = w * .035;
@@ -62,7 +65,7 @@ const shade = (ctx, y0, a) => { const g = ctx.createLinearGradient(0, y0, 0, H);
 function say2(ctx, t, band) {
   const c = CAP.find(c => t >= c[0] && t < c[1]); if (!c) return;
   const a = Math.min(clamp((t - c[0]) / .15), clamp((c[1] - t) / .12)); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  const sz = LAND ? 58 : 64, y = LAND ? H - 74 * U : band ? 752 * U : H - 300 * U; ctx.font = F(900, sz); ctx.strokeStyle = 'rgba(50,26,10,.85)'; ctx.lineWidth = 13 * U; ctx.strokeText(c[2], W / 2, y); ctx.fillStyle = CR; ctx.fillText(c[2], W / 2, y); ctx.restore();
+  const sz = LAND ? 58 : 64, y = LAND ? H - 74 * U : band ? 752 * U : H - 300 * U; ctx.font = F(900, sz); ctx.strokeStyle = 'rgba(50,26,10,.85)'; ctx.lineWidth = 13 * U; const x = LAND && c[0] === 7.66 ? W * .62 : W / 2; ctx.strokeText(c[2], x, y); ctx.fillStyle = CR; ctx.fillText(c[2], x, y); ctx.restore();
 }
 function chip(ctx, txt, x, y, p, o = {}) {                   // 领养卡上的一条；(x, y) 是左边中点
   if (p <= 0) return 0; const sz = o.size || 54; ctx.save(); ctx.font = F(900, sz); const w = ctx.measureText(txt).width + sz * 1.1 * U, h = sz * 1.62 * U;
@@ -85,9 +88,9 @@ function home(ctx, t, s) {                                   // 最后一圈：�
   }
   if (q < .35) { ctx.fillStyle = `rgba(20,10,4,${1 - q / .35})`; ctx.fillRect(0, 0, W, H); }
 }
-const L = { wide: [0, 60, 1600], wide2: [60, 92, 1490], sofa: [630, 528, 370], win: [0, 532, 470], door: [1062, 562, 362], frame: [640, 212, 520] };
-const P = { sofa: [708, 470, 196], win: [0, 458, 226], door: [1140, 508, 194], frame: [842, 214, 210] };
-const B = { win: [0, 515, 470], sofa: [600, 500, 430], door: [1010, 500, 430] };   // 竖版开头、结尾的三条
+const L = { wide: [0, 60, 1600], wide2: [60, 92, 1490], sofa: [630, 528, 370], win: [0, 548, 470], door: [1062, 574, 362], frame: [640, 212, 520] };
+const P = { sofa: [708, 470, 196], win: [0, 484, 226], door: [1140, 508, 194], frame: [842, 214, 210] };
+const B = { win: [0, 536, 470], sofa: [600, 500, 430], door: [1010, 500, 430] };   // 竖版开头、结尾的三条
 const bandR = i => { const g = 14 * U, h = (H - 2 * g) / 3; return [0, i * (h + g), W, h]; };
 
 scene({
@@ -95,7 +98,7 @@ scene({
   fonts: ["900 40px 'Noto Sans SC'", "700 40px 'Noto Sans SC'"],
   text: CAP.map(c => c[2]).join('') + '年糕2 岁亲人会用猫砂就差你家了等你来接，',
   async init() {
-    const N = { room: 'room.jpg', home: 'home.jpg', sit: 'sit.jpg', side: 'side.jpg', sofa: 'sofa.jpg', back: 'back.jpg', sitCut: 'sit-cut.png', sofaCut: 'sofa-cut.png', backCut: 'back-cut.png', throw: 'throw.png' };
+    const N = { room: 'room.jpg', home: 'home.jpg', sit: 'sit.jpg', side: 'side.jpg', sofa: 'sofa.jpg', back: 'back.jpg', sitCut: 'sit-cut.png', sofaCut: 'sofa-cut.png', backCut: 'back-cut.png', throw: 'throw.png', bedBack: 'bed-back.png', bedFront: 'bed-front.png' };
     const s = { O: JSON.parse(await loadText('outlines.json')) }; for (const k in N) s[k] = await loadImage(N[k]); return s;
   },
   draw(ctx, t, s) {

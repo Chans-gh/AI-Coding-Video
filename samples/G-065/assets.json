@@ -44,7 +44,7 @@
    "author": "fabianuq",
    "credit": "照片 fabianuq（CC0）",
    "title": "从 sit.jpg 抠出的猫",
-   "edit": "只去掉背景，猫身上的像素不改（见 prep_cats.py）"
+   "edit": "去掉背景，清掉轮廓上的灰线，按房间光线调了色温和明暗；尾巴在原照片里被裁断，沿大腿边缘去掉（见 prep_cats.py）；没有补画"
   },
   {
    "file": "assets/sofa-cut.png",
@@ -54,7 +54,7 @@
    "author": "fabianuq",
    "credit": "照片 fabianuq（CC0）",
    "title": "从 sofa.jpg 抠出的猫",
-   "edit": "只去掉背景，猫身上的像素不改（见 prep_cats.py）"
+   "edit": "去掉背景，清掉轮廓上的灰线，按房间光线调了色温和明暗；右耳尖在原照片里被裁平，收成圆的（见 prep_cats.py）；没有补画"
   },
   {
    "file": "assets/back-cut.png",
@@ -64,7 +64,7 @@
    "author": "fabianuq",
    "credit": "照片 fabianuq（CC0）",
    "title": "从 back.jpg 抠出的猫",
-   "edit": "只去掉背景，猫身上的像素不改（见 prep_cats.py）；原照片把猫的底边裁平了，底下两个角收圆"
+   "edit": "去掉背景，清掉轮廓上的灰线和绿边，按房间光线调了色温和明暗；原照片没拍到底边，藏在窗台的藤窝里（见 prep_cats.py）；没有补画"
   },
   {
    "file": "assets/room.jpg",
@@ -100,6 +100,26 @@
    "license": "AI 生成，随本仓库按 MIT 发布",
    "title": "毯子",
    "edit": "叠在沙发上，盖住照片左边被裁断的猫身子（见 prep_cats.py）"
+  },
+  {
+   "file": "assets/bed-back.png",
+   "kind": "生图",
+   "model": "Doubao-Seedream-4.5",
+   "ref": "assets/room.jpg",
+   "prompt": "（藤编纹理取自 assets/room.jpg 里的藤窝，形状由代码画，没有另外生成）",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "title": "窗台上的浅口藤窝：后半圈和垫子",
+   "edit": "盖住背影照片没拍到的底边（见 prep_cats.py）"
+  },
+  {
+   "file": "assets/bed-front.png",
+   "kind": "生图",
+   "model": "Doubao-Seedream-4.5",
+   "ref": "assets/room.jpg",
+   "prompt": "（藤编纹理取自 assets/room.jpg 里的藤窝，形状由代码画，没有另外生成）",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "title": "窗台上的浅口藤窝：前半圈",
+   "edit": "盖住背影照片没拍到的底边（见 prep_cats.py）"
   },
   {
    "file": "assets/outlines.json",

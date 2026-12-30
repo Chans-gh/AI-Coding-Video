@@ -51,9 +51,11 @@ scene({
       g.fillStyle = '#2F6B4F'; g.fillRect(0, 0, w, h); g.fillStyle = '#F3E3BE'; rr(g, 34, 34, w - 68, h - 68, 60); g.fill(); g.strokeStyle = '#2F6B4F'; g.lineWidth = 6; rr(g, 58, 58, w - 116, h - 116, 44); g.stroke();
       const P = POS.map(([x, z]) => [(x + BW / 2) * R, (z + BH / 2) * R]); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#D9BF86'; g.lineWidth = 96; g.beginPath(); P.forEach(p => g.lineTo(...p)); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 12; g.setLineDash([4, 34]); g.beginPath(); P.forEach(p => g.lineTo(...p)); g.stroke(); g.setLineDash([]);
       const [x, y, ww, hh] = LAND ? [w / 2 - 930, h / 2 - 262, 1560, 524] : [w / 2 - 372, h / 2 - 660, 744, 1260]; g.fillStyle = '#A9CF8B'; rr(g, x, y, ww, hh, 60); g.fill(); g.strokeStyle = '#5E9E5B'; g.lineWidth = 14; g.stroke();
-      g.fillStyle = '#2F6B4F'; g.textAlign = 'center'; g.font = `900 ${LAND ? 74 : 84}px ${F}`; if (LAND) g.fillText('终点：12 家店', x + 330, y + hh - 30); else g.fillText('终点：12 家店', x + ww / 2, y + hh - 34);
+      g.fillStyle = '#2F6B4F'; g.textAlign = 'center'; g.font = `900 ${LAND ? 74 : 84}px ${F}`; if (LAND) g.fillText('终点：12 家店', x + 330, y + hh - 30);
     }); bt.wrapS = bt.wrapT = T.ClampToEdgeWrapping;
     mesh(rboxGeo(BW, .5, BH, .12), lam('#2F6B4F'), S, 0, -.3, 0); const top = mesh(new T.PlaneGeometry(BW - .1, BH - .1), lam('#fff', bt), S, 0, -.045, 0); top.rotation.x = -Math.PI / 2; top.castShadow = false;
+    // 竖版的「终点」字单独一层，铺满 12 家店之前淡出，不和字幕叠在一起
+    const goalM = LAND ? null : new T.MeshLambertMaterial({ transparent: true, map: texFrom(720, 120, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#2F6B4F'; g.textAlign = 'center'; g.font = `900 84px ${F}`; g.fillText('终点：12 家店', w / 2, 90); }) }); if (goalM) { const o = mesh(new T.PlaneGeometry(7.2, 1.2), goalM, S, 0, -.03, 5.36); o.rotation.x = -Math.PI / 2; o.castShadow = false; }
     // 格子
     const tex = (k, fx) => texFrom(512, 512, (g, w, h) => face(g, w, h, k, fx)), tg = rboxGeo(3.15, .24, 3.15, .08), pg = new T.PlaneGeometry(3.02, 3.02);
     const tiles = TILE.map((k, i) => { const g = grp(POS[i][0], .1, POS[i][1]); mesh(tg, lam(k.c), g); const f = mesh(pg, lam('#fff', tex(k)), g, 0, .125, 0); f.rotation.x = -Math.PI / 2; f.castShadow = false; return { g, f, m0: f.material }; });
@@ -85,7 +87,7 @@ scene({
     const CW = LAND ? 3.5 : 5.4, CH = LAND ? 4.4 : 2.75, N = [['1', '导入前', '先拿 1 家店', '试一遍'], ['2', '上传前', '2 个人', '各核对一遍'], ['3', '万一导错', '当天', '就能退回']];
     const bk = (g, w, h) => { g.fillStyle = C.green; g.fillRect(0, 0, w, h); g.strokeStyle = '#A9CF8B'; g.lineWidth = 12; rr(g, 28, 28, w - 56, h - 56, 30); g.stroke(); g.fillStyle = C.cream; g.textAlign = 'center'; g.font = `900 92px ${F}`; g.fillText('下次', w / 2, h / 2 - 16); g.fillText('先做什么', w / 2, h / 2 + 92); };
     const cards = N.map(([n, a, b, c]) => card(CW, CH, bk, (g, w, h) => { g.fillStyle = C.cream; g.fillRect(0, 0, w, h); g.fillStyle = C.amber; if (LAND) { g.fillRect(0, 0, w, 190); g.fillStyle = C.ink; g.textAlign = 'center'; g.font = `900 104px ${F}`; g.fillText(a, w / 2, 134); g.font = `900 96px ${F}`; g.fillText(b, w / 2, 400); g.fillText(c, w / 2, 528); } else { g.fillRect(0, 0, 230, h); g.fillStyle = C.ink; g.textAlign = 'center'; g.font = `900 190px ${F}`; g.fillText(n, 115, h / 2 + 68); g.textAlign = 'left'; g.fillStyle = '#9A6410'; g.font = `900 72px ${F}`; g.fillText(a, 272, 108); g.fillStyle = C.ink; g.font = `900 104px ${F}`; g.fillText(b, 272, 234); g.fillText(c, 272, 360); } }));
-    return { A, D, acc, T, tiles, fixA, fixB, pawn, die, up, hs, fr, back1, back2, board, legs, fsign, cards, CW, CH };
+    return { goalM, A, D, acc, T, tiles, fixA, fixB, pawn, die, up, hs, fr, back1, back2, board, legs, fsign, cards, CW, CH };
   },
   draw(ctx, t0, s) {
     const { D, T, acc } = s, V = (x, y, z) => new T.Vector3(x, y, z), PH = .3;
@@ -94,7 +96,7 @@ scene({
       : [[0, [0, -.2, 50, 1.06, -.06]], [2.9, [0, -.2, 47, 1.04, .03]], [4.0, [-3.4, 7.4, 20, .82, -.08]], [6.2, [-1.4, 7.4, 19, .8, -.03]], [8.4, [1.2, 7.2, 19, .8, .02]], [10.1, [4.2, 4.3, 18, .78, .05]], [11.7, [4.2, 3.9, 16.4, .76, .06]], [12.9, [3.4, 6.4, 20, .82, .02]], [14.3, [2.8, 5.0, 23, .9, .02]], [15.9, [3.4, -2.4, 26, .98, .04]], [16.7, [2.2, -3.4, 27, 1.0, .02]], [17.9, [-1.2, -1.6, 27, .96, -.03]], [18.8, [0, -2.2, 24, .62, -.04]], [27.5, [0, -2.1, 23, .6, .04]], [28.4, [0, 0, 22, 1.0, 0]], [37.7, [0, 0, 21.2, 1.0, 0]], [38.8, [-1.6, 7.2, 21, .82, -.08]], [40.4, [3.4, 5.2, 21, .84, .04]], [42, [3.4, 4.6, 23, .88, .06]]];
     const cam = D.camera, place = t => {
       const [x, z, d, p, y] = keyAt(c, t), sh = t > HOP[3][0] + PH && t < HOP[3][0] + PH + .45 ? Math.sin(t * 90) * .16 * (1 - (t - HOP[3][0] - PH) / .45) : 0, dy = LAND ? -.35 : -.2;
-      cam.position.set(x + Math.sin(y) * Math.cos(p) * d + sh, Math.sin(p) * d + dy, z + Math.cos(y) * Math.cos(p) * d); cam.lookAt(x + sh, dy, z); return d;
+      cam.position.set(x + Math.sin(y) * Math.cos(p) * d + sh, Math.sin(p) * d + dy, z + Math.cos(y) * Math.cos(p) * d); cam.lookAt(x + sh, dy, z); if (!LAND) cam.rotateX(-.036 * smooth(2.9, 4, t)); return d;
     };
     acc.frame(t0, t => {
       const d = place(t);
@@ -102,6 +104,7 @@ scene({
       let at = 0, y = 0, sq = 1, px, pz; 
       let off = 1; [px, pz] = POS[0];
       for (const [h, a, b] of HOP) if (t >= h) { const p = clamp((t - h) / PH), e = smooth(0, 1, p); at = b; off = lerp(a === 11 ? 0 : 1, b === 11 ? 0 : 1, e); px = lerp(POS[a][0], POS[b][0], e); pz = lerp(POS[a][1], POS[b][1], e); y = Math.sin(Math.PI * p) * 1.25; sq = 1 - .2 * Math.exp(-Math.max(0, t - h - PH) * 14) * (t > h + PH ? 1 : 0); }
+      if (s.goalM) s.goalM.opacity = 1 - smooth(16.2, 17, t);
       const base = .22 * off; s.pawn.position.set(px + 1.02 * off, base + y, pz + .1 * off); s.pawn.scale.set((2 - sq) * .82, sq * .82, (2 - sq) * .82);
       const oops = inv(HOP[3][0] + PH, HOP[3][0] + PH + .1, t) * (1 - inv(11.9, 12.1, t)); s.pawn.rotation.z = oops * .2 * Math.sin((t - 10.4) * 22) * Math.exp(-Math.max(0, t - 10.45) * 2.4);
       // 格子：踩下去沉一点；导错的格子补录后换成绿色，最后换成「先试 1 家」
@@ -132,7 +135,8 @@ scene({
     });
     ctx.drawImage(D.canvas, 0, 0);
     // 字
-    const u = SHORT / 1080, g1 = ctx.createLinearGradient(0, H * (LAND ? .78 : .72), 0, H); g1.addColorStop(0, 'rgba(24,14,8,0)'); g1.addColorStop(1, 'rgba(24,14,8,.72)'); ctx.fillStyle = g1; ctx.fillRect(0, H * .7, W, H * .3);
+    const u = SHORT / 1080, y0 = H * (LAND ? .8 : .715), g1 = ctx.createLinearGradient(0, y0, 0, H), fk = lerp(.6, 1, smooth(2.9, 4, t0)); // 字幕后面压成深色底，棋盘上的字不和字幕叠在一起
+    [[0, 0], [.25, .5], [LAND ? .4 : .36, .93], [1, .97]].forEach(([a, b]) => g1.addColorStop(a, `rgba(30,17,9,${b * fk})`)); ctx.fillStyle = g1; ctx.fillRect(0, y0, W, H - y0);
     const ta = clamp(t0 / .3) * (1 - inv(2.9, 3.2, t0)); if (ta > 0) {
       const g2 = ctx.createLinearGradient(0, 0, 0, H * .34); g2.addColorStop(0, `rgba(24,14,8,${.85 * ta})`); g2.addColorStop(1, 'rgba(24,14,8,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H * .34); ctx.globalAlpha = ta; ctx.textAlign = 'center'; ctx.fillStyle = '#FFF6E2';
       ctx.font = `900 ${(LAND ? 84 : 140) * u}px ${F}`; ctx.fillText('复盘棋盘', W / 2, (LAND ? 104 : 270) * u); ctx.font = `700 ${(LAND ? 36 : 48) * u}px ${F}`; ctx.fillText('禾里生鲜项目 · 内部复盘', W / 2, (LAND ? 156 : 350) * u); ctx.globalAlpha = 1;
