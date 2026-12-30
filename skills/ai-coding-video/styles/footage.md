@@ -1,4 +1,4 @@
-# T 类：公共领域素材（65 种）
+# T 类：公共领域素材（69 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1241,3 +1241,79 @@
 - 样片代码：[samples/T-065/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-065)
 - 技术（建议）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
 - 参考：[图书馆搭建](https://x.com/shio_vinyl/status/2137257589532725608)
+
+<a id="T-066"></a>
+
+## T-066 身体小知识
+
+![身体小知识](../images/T-066.jpg)
+
+```text
+用「身体小知识」讲清一个身体上的小疑问，约 36 秒，带旁白。先演一件人人碰到过的事，这里是胳膊肘磕到桌角、连小指都麻；皮肤随即变透明，只亮出和答案有关的那一条神经，亮点从手肘一路跑到小指。再切开两处横截面，用同一个桌角各压一下：上臂有肌肉垫着，手肘那里神经贴着骨头，外面只隔一层皮，一比就懂。骨头和神经的位置照两处以上可靠的医学资料画，写明是简化示意，片尾列出处；只讲原理，不给诊断和治疗建议。
+```
+
+- 内容类型：知识科普讲解
+- 素材：数据
+- 技术类型：数据可视化 · 文稿转片
+- 适合：诊所和体检机构的科普、健康账号、生物课和急救培训
+- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-066/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-066)
+- 技术（建议）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 参考：[手肘的神经](https://x.com/0xEronn/status/2135433007712354560)
+
+<a id="T-067"></a>
+
+## T-067 三个角色演新品
+
+![三个角色演新品](../images/T-067.jpg)
+
+```text
+用「三个角色演新品」把产品说明和常见问题演成一段小剧情，约 46 秒。三个原创卡通角色各管一件事：一个不懂就问，一个负责回答，一个专挑毛病；各用一个公开音色，嘴形跟着声音开合，眼睛看着说话的人。旁边立一块画板，说到哪里就画到哪里，先画怎么用，再画为什么管用。产品的缺点和不适合谁，由挑毛病的角色当面说出来，不藏着。角色和画板全部用代码画，换一件新品主要改台词和画板这几页。
+```
+
+- 内容类型：产品广告和带货
+- 素材：数据
+- 技术类型：文稿转片
+- 适合：新品介绍、门店和内部培训、品牌账号的常见问题
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/T-067/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-067)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 参考：[角色短剧](https://x.com/8co28/status/2137176343494459450)
+
+<a id="T-068"></a>
+
+## T-068 产品自己长出来
+
+![产品自己长出来](../images/T-068.jpg)
+
+```text
+用「产品自己长出来」把制作过程拍成 20 秒产品广告，不要旁白：一根线从画面外飞进来，先松松地绕出鞋的样子，镜头贴近看它一针针织紧，拉远时整只鞋面已经织好；鞋底滑进来合上，踩一脚，压扁又弹回原样，最后落品牌名和一句话。针脚要做成真实的线圈，经得起特写；特写时镜头斜着看，让人看得出从头到尾是同一根线。踩下去时鞋底、鞋面、鞋带一起变形，不能穿模。背景干净，横竖版分别取景。换成别的产品，就换成它自己的工序。
+```
+
+- 内容类型：产品广告和带货
+- 素材：数据
+- 技术类型：数据可视化
+- 适合：鞋服和针织品牌、手工和家居产品、讲工艺的新品预告
+- 技术（已验证）：Three.js · WebGL · Playwright · ffmpeg
+- 样片代码：[samples/T-068/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-068)
+- 技术（建议）：Three.js · WebGL · Playwright · ffmpeg
+- 参考：[织鞋广告](https://x.com/chetaslua/status/2135152253741011212)
+
+<a id="T-069"></a>
+
+## T-069 复盘棋盘
+
+![复盘棋盘](../images/T-069.jpg)
+
+```text
+用「复盘棋盘」把一份项目复盘做成 42 秒的桌游，给自己团队看，带旁白：整个项目是一张棋盘，一格是一周，棋子从起点的 2 家试点店出发，掷骰子往前走；踩中出错的那一格就退两格，写清错在哪、补了多久。走到终点再立出结果牌，数字写明统计口径，别的原因也照实说，不把功劳全算给自己。最后翻开三张「下次先做什么」的卡片，每张只写一件能照做的事。讲事不点名，合同和报价不放。骰子点数、走的格数和旁白要对得上，字幕不压棋盘上的字。
+```
+
+- 内容类型：企业培训和课件
+- 素材：数据
+- 技术类型：文稿转片 · 数据可视化
+- 适合：团队内部复盘会、新人培训、项目经验分享
+- 技术（已验证）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/T-069/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-069)
+- 技术（建议）：Three.js · WebGL · Canvas 2D · Playwright · ffmpeg
+- 参考：[同一份复盘做给客户看的版本](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-063)、[材料](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O4-case)

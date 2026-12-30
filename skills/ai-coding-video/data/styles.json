@@ -1,5 +1,5 @@
 {
- "count": 348,
+ "count": 356,
  "styles": [
   {
    "id": "C-001",
@@ -10754,6 +10754,195 @@
    ]
   },
   {
+   "id": "G-065",
+   "class": "G",
+   "name": "宠物领养短片",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-065.jpg",
+   "prompt": "用「宠物领养短片」把几张宠物照片做成 25 秒的领养短片：空荡荡的家里，沙发、窗台、门口各有一圈宠物形状的虚线。它用第一人称介绍自己，每说一句，一张真照片飞过来，去掉背景，正好填进那圈虚线；最后一圈留在你家门口，一直空着。宠物只用真照片抠图，不让 AI 重画，花色才不会走样；空房间可以生成。照片没拍全的地方用毯子、藤窝自然挡住，边缘清干净，颜色和房间统一。性格和经历照实写，结尾留领养联系方式。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "生图",
+    "语音合成",
+    "照片",
+    "数据"
+   ],
+   "techniques": [
+    "生图加代码动画",
+    "抠像合成",
+    "语音合成驱动"
+   ],
+   "fit": "救助站和领养平台、帮宠物找新家的人、宠物到家纪念",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/G-065/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-065"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "同一组猫照片做的搞笑片",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-064"
+    }
+   ]
+  },
+  {
+   "id": "G-066",
+   "class": "G",
+   "name": "老相册里的三代人",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-066.jpg",
+   "prompt": "用「老相册里的三代人」做一条 34 秒的家庭纪念片，不要旁白：翻开一本旧相册，每一页一张照片，都有同一件老物件，这里是一辆自行车。镜头推进照片，颜色从车上的红布条慢慢漫开，照片里的人动几秒，再定格、褪回旧照片。先定一张老物件的参考图，每张照片都照着它生成，车、院子、树要一年年对得上；静态照片满意了，再拿去生视频。相册、翻页、年份和手写字用代码画。最后四张照片排在一起，落一句话。用自家老照片时，先问清年代和人物，要不要上色、动起来由家里人定。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "图生视频与首尾帧",
+    "角色一致性"
+   ],
+   "fit": "家庭聚会、长辈生日和纪念日、讲老物件的品牌故事",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "render_code": {
+    "path": "samples/G-066/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-066"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "用真实老照片做的纪录片",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-008"
+    }
+   ]
+  },
+  {
+   "id": "G-067",
+   "class": "G",
+   "name": "看房小短剧",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-067.jpg",
+   "prompt": "用「看房小短剧」拍一条 42 秒的家庭短剧：女儿带妈妈看新买的房子，妈妈一路挑毛病，走到最后一扇门前问「这间给谁住」，门一开，答案不用多说。先生成一张两人的定妆照，每个镜头的首帧都照着它生成，长相和衣服才能前后一致。每个镜头只说一句短台词，用生视频自带的原声，字幕按说话时间对齐。角落放一张小户型图，走到哪间亮哪间，最后一间先写问号，女儿回答后才写上名字。情绪靠动作和停顿，不靠旁白解释。竖版单独取景，跟着说话的人移。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "短剧 / 动漫剧 / 故事",
+   "materials": [
+    "生图",
+    "生视频",
+    "数据"
+   ],
+   "techniques": [
+    "角色一致性",
+    "图生视频与首尾帧",
+    "音画同生视频"
+   ],
+   "fit": "楼盘和家居品牌的剧情广告、家庭题材短剧、节日情感短片",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "render_code": {
+    "path": "samples/G-067/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-067"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "同类做法：反转小短剧",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-049"
+    }
+   ]
+  },
+  {
+   "id": "G-068",
+   "class": "G",
+   "name": "真人发布会",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-068.jpg",
+   "prompt": "用「真人发布会」把几条顾客评价做成 52 秒的线下发布会：商场中庭，主讲人说「今天我不介绍」，记者只问三件事：好不好用、会不会出问题、有没有缺点。台下的人站起来，一字不改地念出评价原话，画面下方的评价卡跟着说话逐字亮起，星级照原评价给，说缺点的 4 星也照放；中间插入评价里说的使用画面。人物用 AI 生成，先定产品和人物的参考图，每个镜头照着做，台词用镜头原声，大屏幕上的字由代码写。用在真实产品上，评价要是真的、经本人同意，AI 演的人不能当成真顾客，要向观众说明是演绎。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "生图",
+    "生视频",
+    "数据"
+   ],
+   "techniques": [
+    "音画同生视频",
+    "角色一致性",
+    "图生视频与首尾帧"
+   ],
+   "fit": "新品发布和预热、商品页和直播间、把顾客评价演出来的广告",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "render_code": {
+    "path": "samples/G-068/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-068"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "同一组评价做的情景短片",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-061"
+    },
+    {
+     "label": "材料",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews"
+    }
+   ]
+  },
+  {
    "id": "T-001",
    "class": "T",
    "name": "数据实体化",
@@ -13600,6 +13789,188 @@
     {
      "label": "图书馆搭建",
      "url": "https://x.com/shio_vinyl/status/2137257589532725608"
+    }
+   ]
+  },
+  {
+   "id": "T-066",
+   "class": "T",
+   "name": "身体小知识",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-066.jpg",
+   "prompt": "用「身体小知识」讲清一个身体上的小疑问，约 36 秒，带旁白。先演一件人人碰到过的事，这里是胳膊肘磕到桌角、连小指都麻；皮肤随即变透明，只亮出和答案有关的那一条神经，亮点从手肘一路跑到小指。再切开两处横截面，用同一个桌角各压一下：上臂有肌肉垫着，手肘那里神经贴着骨头，外面只隔一层皮，一比就懂。骨头和神经的位置照两处以上可靠的医学资料画，写明是简化示意，片尾列出处；只讲原理，不给诊断和治疗建议。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "知识科普讲解",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化",
+    "文稿转片"
+   ],
+   "fit": "诊所和体检机构的科普、健康账号、生物课和急救培训",
+   "verified": [
+    "Three.js",
+    "WebGL",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "WebGL",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-066/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-066"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "手肘的神经",
+     "url": "https://x.com/0xEronn/status/2135433007712354560"
+    }
+   ]
+  },
+  {
+   "id": "T-067",
+   "class": "T",
+   "name": "三个角色演新品",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-067.jpg",
+   "prompt": "用「三个角色演新品」把产品说明和常见问题演成一段小剧情，约 46 秒。三个原创卡通角色各管一件事：一个不懂就问，一个负责回答，一个专挑毛病；各用一个公开音色，嘴形跟着声音开合，眼睛看着说话的人。旁边立一块画板，说到哪里就画到哪里，先画怎么用，再画为什么管用。产品的缺点和不适合谁，由挑毛病的角色当面说出来，不藏着。角色和画板全部用代码画，换一件新品主要改台词和画板这几页。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "文稿转片"
+   ],
+   "fit": "新品介绍、门店和内部培训、品牌账号的常见问题",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "render_code": {
+    "path": "samples/T-067/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-067"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "角色短剧",
+     "url": "https://x.com/8co28/status/2137176343494459450"
+    }
+   ]
+  },
+  {
+   "id": "T-068",
+   "class": "T",
+   "name": "产品自己长出来",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-068.jpg",
+   "prompt": "用「产品自己长出来」把制作过程拍成 20 秒产品广告，不要旁白：一根线从画面外飞进来，先松松地绕出鞋的样子，镜头贴近看它一针针织紧，拉远时整只鞋面已经织好；鞋底滑进来合上，踩一脚，压扁又弹回原样，最后落品牌名和一句话。针脚要做成真实的线圈，经得起特写；特写时镜头斜着看，让人看得出从头到尾是同一根线。踩下去时鞋底、鞋面、鞋带一起变形，不能穿模。背景干净，横竖版分别取景。换成别的产品，就换成它自己的工序。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "产品广告和带货",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "数据可视化"
+   ],
+   "fit": "鞋服和针织品牌、手工和家居产品、讲工艺的新品预告",
+   "verified": [
+    "Three.js",
+    "WebGL",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "WebGL",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-068/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-068"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "织鞋广告",
+     "url": "https://x.com/chetaslua/status/2135152253741011212"
+    }
+   ]
+  },
+  {
+   "id": "T-069",
+   "class": "T",
+   "name": "复盘棋盘",
+   "file": "styles/footage.md",
+   "layer": "footage",
+   "image": "images/T-069.jpg",
+   "prompt": "用「复盘棋盘」把一份项目复盘做成 42 秒的桌游，给自己团队看，带旁白：整个项目是一张棋盘，一格是一周，棋子从起点的 2 家试点店出发，掷骰子往前走；踩中出错的那一格就退两格，写清错在哪、补了多久。走到终点再立出结果牌，数字写明统计口径，别的原因也照实说，不把功劳全算给自己。最后翻开三张「下次先做什么」的卡片，每张只写一件能照做的事。讲事不点名，合同和报价不放。骰子点数、走的格数和旁白要对得上，字幕不压棋盘上的字。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "企业培训和课件",
+   "materials": [
+    "数据"
+   ],
+   "techniques": [
+    "文稿转片",
+    "数据可视化"
+   ],
+   "fit": "团队内部复盘会、新人培训、项目经验分享",
+   "verified": [
+    "Three.js",
+    "WebGL",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "suggested": [
+    "Three.js",
+    "WebGL",
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg"
+   ],
+   "render_code": {
+    "path": "samples/T-069/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-069"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "同一份复盘做给客户看的版本",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-063"
+    },
+    {
+     "label": "材料",
+     "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O4-case"
     }
    ]
   }

@@ -104,6 +104,10 @@ def visual(job, out):
     got = files(out, jid)
     if not got:
         sys.exit("青水没有返回文件")
+    with open(got[0], "rb") as f:
+        head = f.read(8192)
+    if head.startswith(b"http"):        # 有时存下来的是图片链接而不是图片：照链接再下一次，链接本身不留
+        fetch(head.decode("utf-8").strip(), got[0])
     return {"file": str(got[0])}
 
 

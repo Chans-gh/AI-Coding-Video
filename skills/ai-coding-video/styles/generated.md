@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（64 种）
+# G 类：AI 生成素材（68 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1222,3 +1222,79 @@
 - 样片代码：[samples/G-064/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-064)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg
 - 参考：[指令与成片的实跑记录](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/O3-cat)
+
+<a id="G-065"></a>
+
+## G-065 宠物领养短片
+
+![宠物领养短片](../images/G-065.jpg)
+
+```text
+用「宠物领养短片」把几张宠物照片做成 25 秒的领养短片：空荡荡的家里，沙发、窗台、门口各有一圈宠物形状的虚线。它用第一人称介绍自己，每说一句，一张真照片飞过来，去掉背景，正好填进那圈虚线；最后一圈留在你家门口，一直空着。宠物只用真照片抠图，不让 AI 重画，花色才不会走样；空房间可以生成。照片没拍全的地方用毯子、藤窝自然挡住，边缘清干净，颜色和房间统一。性格和经历照实写，结尾留领养联系方式。
+```
+
+- 内容类型：产品广告和带货
+- 素材：生图 · 语音合成 · 照片 · 数据
+- 技术类型：生图加代码动画 · 抠像合成 · 语音合成驱动
+- 适合：救助站和领养平台、帮宠物找新家的人、宠物到家纪念
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg
+- 样片代码：[samples/G-065/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-065)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg
+- 参考：[同一组猫照片做的搞笑片](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-064)
+
+<a id="G-066"></a>
+
+## G-066 老相册里的三代人
+
+![老相册里的三代人](../images/G-066.jpg)
+
+```text
+用「老相册里的三代人」做一条 34 秒的家庭纪念片，不要旁白：翻开一本旧相册，每一页一张照片，都有同一件老物件，这里是一辆自行车。镜头推进照片，颜色从车上的红布条慢慢漫开，照片里的人动几秒，再定格、褪回旧照片。先定一张老物件的参考图，每张照片都照着它生成，车、院子、树要一年年对得上；静态照片满意了，再拿去生视频。相册、翻页、年份和手写字用代码画。最后四张照片排在一起，落一句话。用自家老照片时，先问清年代和人物，要不要上色、动起来由家里人定。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频
+- 技术类型：图生视频与首尾帧 · 角色一致性
+- 适合：家庭聚会、长辈生日和纪念日、讲老物件的品牌故事
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-066/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-066)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 参考：[用真实老照片做的纪录片](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-008)
+
+<a id="G-067"></a>
+
+## G-067 看房小短剧
+
+![看房小短剧](../images/G-067.jpg)
+
+```text
+用「看房小短剧」拍一条 42 秒的家庭短剧：女儿带妈妈看新买的房子，妈妈一路挑毛病，走到最后一扇门前问「这间给谁住」，门一开，答案不用多说。先生成一张两人的定妆照，每个镜头的首帧都照着它生成，长相和衣服才能前后一致。每个镜头只说一句短台词，用生视频自带的原声，字幕按说话时间对齐。角落放一张小户型图，走到哪间亮哪间，最后一间先写问号，女儿回答后才写上名字。情绪靠动作和停顿，不靠旁白解释。竖版单独取景，跟着说话的人移。
+```
+
+- 内容类型：短剧 / 动漫剧 / 故事
+- 素材：生图 · 生视频 · 数据
+- 技术类型：角色一致性 · 图生视频与首尾帧 · 音画同生视频
+- 适合：楼盘和家居品牌的剧情广告、家庭题材短剧、节日情感短片
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-067/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-067)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 参考：[同类做法：反转小短剧](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-049)
+
+<a id="G-068"></a>
+
+## G-068 真人发布会
+
+![真人发布会](../images/G-068.jpg)
+
+```text
+用「真人发布会」把几条顾客评价做成 52 秒的线下发布会：商场中庭，主讲人说「今天我不介绍」，记者只问三件事：好不好用、会不会出问题、有没有缺点。台下的人站起来，一字不改地念出评价原话，画面下方的评价卡跟着说话逐字亮起，星级照原评价给，说缺点的 4 星也照放；中间插入评价里说的使用画面。人物用 AI 生成，先定产品和人物的参考图，每个镜头照着做，台词用镜头原声，大屏幕上的字由代码写。用在真实产品上，评价要是真的、经本人同意，AI 演的人不能当成真顾客，要向观众说明是演绎。
+```
+
+- 内容类型：产品广告和带货
+- 素材：生图 · 生视频 · 数据
+- 技术类型：音画同生视频 · 角色一致性 · 图生视频与首尾帧
+- 适合：新品发布和预热、商品页和直播间、把顾客评价演出来的广告
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-068/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-068)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 参考：[同一组评价做的情景短片](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-061)、[材料](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews)
