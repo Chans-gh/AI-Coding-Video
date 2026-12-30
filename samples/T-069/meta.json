@@ -1,6 +1,0 @@
-{
-  "en_name": "A day in this home",
-  "en_how": "A floor plan rises off the paper into a roofless model built to scale in Three.js. The sun moves from morning to dusk and shines through the real window openings, a small family changes rooms with it, and after dark the lights come on one by one.",
-  "tech": ["Three.js", "WebGL", "Canvas 2D", "Playwright", "ffmpeg"],
-  "extended": true
-}
