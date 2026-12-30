@@ -33,7 +33,7 @@ function face(g, w, h, k, fixed) {                            // 一格的图案
 }
 
 scene({
-  id: 'T-071', name: '复盘棋盘', dur: T0.end, still: 11.3, libs: ['three'],
+  id: 'T-069', name: '复盘棋盘', dur: T0.end, still: 11.3, libs: ['three'],
   fonts: [`900 60px ${F}`, `700 40px ${F}`],
   text: TILE.map(k => k.top + k.sub).join('') + '禾里生鲜项目内部复盘棋盘终点家已补录先试店每周盘点小时分钟报损率上线前后换了新冷柜下次先做什么导入前拿试传个人各核对遍万一当天就能退回第天↓→0123456789.%，。！？这不讲功劳先踩坑从出发扫码种一路顺稳住把走完再用铺到那翻牌局格也降过有的全是我们',
   async init() {
