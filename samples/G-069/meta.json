@@ -1,0 +1,6 @@
+{
+  "en_name": "One arc through a city",
+  "en_how": "Twenty-nine shots of Guangzhou are cut hard on the beat, and every one of them is built on the same arch: a wok-ear gable, a steamer lid, a stone bridge, a plate rim, a lion's brow, a red umbrella, the rising moon. Each picture is generated around that arch and then shifted so its peak lands on the same spot, so the eye never has to search. Half the shots are stills that push in around the peak; the others are generated clips with a locked camera where only the bird, the steam or the paddles move. The music stops while the lion blinks and returns when its eyes open.",
+  "extended": true,
+  "tech": ["Canvas 2D", "Playwright", "ffmpeg", "Python 合成音频"]
+}

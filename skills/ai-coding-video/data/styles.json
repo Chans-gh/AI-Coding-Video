@@ -1,5 +1,5 @@
 {
- "count": 356,
+ "count": 357,
  "styles": [
   {
    "id": "C-001",
@@ -10939,6 +10939,52 @@
     {
      "label": "材料",
      "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews"
+    }
+   ]
+  },
+  {
+   "id": "G-069",
+   "class": "G",
+   "name": "一道弧线看一座城",
+   "file": "styles/generated.md",
+   "layer": "generated",
+   "image": "images/G-069.jpg",
+   "prompt": "用「一道弧线看一座城」做一支 33 秒的城市宣传片：先列出这座城叫得出名字的地标、吃食、手艺和天气，每样只拍一张，构图都是一道拱形，屋脊、桥、笼盖、盘沿、伞面、月亮都算，弧顶全部对到画面同一个高度，每张绕着弧顶极慢地推近。按配乐一拍一格硬切，要看动作的留两到四拍，镜头不动，只让鸟、蒸汽、船桨动。从清晨排到入夜，中间让音乐停一次，留给一个表情，再随一声重鼓回来。左下角只写名字，片尾回到开场那道弧线，再出城市名。画面用 AI 生成，真做城市宣传时地标要换成实拍，或逐处和照片核对。",
+   "theme": "",
+   "media_fit": null,
+   "media_family": null,
+   "content_type": "旅行和城市",
+   "materials": [
+    "生图",
+    "生视频"
+   ],
+   "techniques": [
+    "节拍对齐剪辑",
+    "图生视频与首尾帧",
+    "照片运镜"
+   ],
+   "fit": "城市和景区宣传、文旅账号开场片、老街和地方美食的合集",
+   "verified": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "suggested": [
+    "Canvas 2D",
+    "Playwright",
+    "ffmpeg",
+    "Python 合成音频"
+   ],
+   "render_code": {
+    "path": "samples/G-069/",
+    "url": "https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-069"
+   },
+   "pack": null,
+   "refs": [
+    {
+     "label": "形状匹配剪辑（Match cut）",
+     "url": "https://en.wikipedia.org/wiki/Match_cut"
     }
    ]
   },

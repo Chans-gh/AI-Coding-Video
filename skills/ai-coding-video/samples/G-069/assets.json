@@ -1,0 +1,1319 @@
+{
+ "items": [
+  {
+   "file": "assets/k01-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Photorealistic cinematic film still, 35mm, sunrise in the old Xiguan district of Guangzhou, Lingnan China. Foreground, seen straight on and close: the top of a traditional Cantonese \"wok-ear\" gable wall (镬耳墙), one single huge smooth semicircular-arched parapet of old grey brick, capped with a dark-grey glazed tile coping, faint moss and weathered grey plaster scroll relief below. The arch rises from the lower left edge, peaks exactly at the horizontal centre of the picture, slightly above the middle of the height, and falls to the lower right edge, filling the whole lower half of the frame like a hill. On top of the arch, a little left of the peak, perches one small red-whiskered bulbul (black pointed crest, white cheek with red spot, brown back, white belly) in profile facing right. Behind: big pale-orange rising sun low behind the arch, warm pink morning haze, distant soft rows of other wok-ear gables and one kapok tree with red flowers at the right, out of focus. The upper half is calm open sky. No people, no text, no watermark, no logo.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/01-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k01-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "清晨，墙头的红耳鹎先压低身子，马上张开翅膀向右上方起飞，扇动两三下飞出画面右上角，动作快而真实。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k01-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k01-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The bird sits a little left of the peak, clearly visible, about 9 percent of the picture width tall. The kapok tree with red flowers rises at the right edge behind. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/01-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k01-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "清晨，墙头的红耳鹎先压低身子，马上张开翅膀向右上方起飞，扇动两三下飞出画面右上角，动作快而真实。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/02-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Extreme macro of one fallen-open red kapok flower (Bombax ceiba, Guangzhou's city flower) seen from the side, thick waxy scarlet-orange petals with dew, a crown of dark-tipped stamens just peeking over, soft pale morning sky and blurred bare branches behind. COMPOSITION, most important: the curved upper edge of the big fleshy red petals forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/02-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/02-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k03-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Close-up in an old Cantonese dim sum teahouse at early morning. A large round bamboo steamer with its woven domed bamboo lid still on, thick white steam leaking all around the rim, warm window light from the left through the steam, dark wooden interior with blurred stacked steamers behind. COMPOSITION, most important: the top of the woven domed bamboo steamer lid, very large in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/03-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k03-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "一开始就有一只手从上方快速揭起竹编笼盖，笼盖向上离开画面，大团白色蒸汽一下子涌上来。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k03-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k03-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/03-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k03-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "一开始就有一只手从上方快速揭起竹编笼盖，笼盖向上离开画面，大团白色蒸汽一下子涌上来。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/04-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Extreme macro of one Cantonese har gow shrimp dumpling, glistening translucent crystal wrapper with fine hand-made pleats, pink shrimp showing through, a wisp of steam, on bamboo and lotus leaf, dark warm background. COMPOSITION, most important: the plump pleated back of the single dumpling, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/04-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/04-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k05-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Lychee Bay canal in old Xiguan, Guangzhou, Lingnan South China, early morning: a single-span old granite arch footbridge with a simple stone balustrade crossing the calm green canal; a small open flat wooden sampan WITHOUT any canopy, a boat woman in a wide conical bamboo hat standing at the stern and rowing with one long oar, approaching the arch opening from the left; big banyan trees with hanging aerial roots; behind the bridge low Xiguan houses of smooth blue-grey brick with granite door frames, wooden sliding log doors and red-green-blue stained glass Manchurian windows; light mist on the water. COMPOSITION, most important: the deck and balustrade of the stone arch bridge forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/05-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k05-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "船娘摇着长橹，小木船从左向右平稳前行，船头划开水面的波纹，薄雾缓缓飘动，桥不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k05-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k05-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The whole bridge arch is visible across the width, the sampan with the boat woman in the lower left on the canal, long reflections on the water filling the bottom; banyan branches with aerial roots hang from the top. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/05-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k05-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "船娘摇着长橹，小木船从左向右平稳前行，船头划开水面的波纹，薄雾缓缓飘动，桥不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k06-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Straight-on view of an old Guangzhou qilou arcade street at morning, seen from under the shade of the covered walkway: one wide weathered cream-plaster arch of the arcade frames the sunlit street; the big arch curve is above, and through the opening an elderly man rides an old bicycle to the right past pastel qilou shophouses with shuttered windows, sun rays and long shadows. COMPOSITION, most important: the wide shallow plaster arch forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border. / 第二次，以第一次的图为参考：Same place, same light, same old man on the same bicycle riding to the right, same pastel qilou shophouses across the street as picture 1. Recompose: the plaster arch of the arcade in the foreground is lower and wider: the upper 42 percent of the picture is the plain weathered cream plaster above the arch, the arch curve peaks exactly at the horizontal centre at 42 percent of the picture height and falls gently to both side edges; through the opening below it, the camera is farther back so the shophouses, the street and the complete man with the complete bicycle are all visible and smaller, the bicycle wheels at 80 percent of the picture height. Photorealistic cinematic film still. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/06-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k06-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "老人骑着自行车向右平稳前行，车轮转动，光线里有细小的灰尘飘动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k06-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k06-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The upper 42 percent is the plain plaster above the arch curve; below it the shophouses, the street and the complete man on the complete bicycle. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/06-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k06-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "老人骑着自行车向右平稳前行，车轮转动，光线里有细小的灰尘飘动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/07-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "The roof ridge of the Chen Clan Ancestral Hall in Guangzhou, close telephoto: extravagant Shiwan glazed ceramic ridge crowded with tiny opera figures, pavilions, flowers and a pair of ceramic lions and aofish ornaments, in ochre, green and cobalt glaze, clear pale blue sky behind. COMPOSITION, most important: the crowded top line of the ornate ceramic roof ridge, bulging gently upward at the centre, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/07-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/07-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. Tall clear sky above, below the ridge long grey-green tile rows run down to the bottom. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/09-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Baiyun Mountain in Guangzhou after rain at morning: a lush subtropical dark-green forested ridge with drifting white cloud, one small red cable-car gondola hanging on its cable in the open sky at the left just above the ridge, faint hazy city skyline far behind. COMPOSITION, most important: the forested mountain ridge forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/09-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/09-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/10-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Zhenhai Tower (Five-Storey Building) in Yuexiu Park, Guangzhou, telephoto: a massive WIDE rectangular block-like ancient building, much wider than tall, NOT a pagoda, five storeys with the same width stepping in only a little, long horizontal bands: lower two storeys of rough red sandstone and grey brick with small windows, upper three storeys of dark-red plastered walls, each storey with a long straight eave of green-glazed tiles, a single wide hip-and-gable green-tiled roof with ornamental ridge on top. It stands behind the top of a rounded wooded hill with old city wall stones and blooming pink bougainvillea. Clear pale sky, warm light. COMPOSITION, most important: the rounded crown of the wooded flowering hill in front (the wide tower rises from behind it) forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/10-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/10-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The wide tower keeps its wide proportions and fits completely inside the width, standing on the top of the hill whose slope fills the lower half. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/11-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Guangzhou Spring Festival flower market: a huge heaped mound of small glossy bright-orange kumquat fruits with green leaves, extreme close-up, behind it out of focus rows of pink peach blossom branches and red lanterns, happy soft daylight. COMPOSITION, most important: the rounded top of the heaped mound of kumquats forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/11-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/11-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k12-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "The Haizhu tram in Guangzhou: a modern sleek low-floor tram, white with red accents, seen exactly from the side, gliding to the right on a grass-covered track along the top of a gently curved green riverside embankment full of blooming pink flowers, the wide Pearl River and hazy skyscrapers of the new town behind, bright morning. COMPOSITION, most important: the grassy track on the crest of the gently humped embankment, with the tram running on it, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border. / 第二次，以第一次的图为参考：Keep picture 1 the same: same white-and-red tram on the same gently humped flower-covered embankment, same river, same light. Change only the skyline: all skyscrapers and the slender lattice Canton Tower are farther away and much smaller, the tip of the Canton Tower (with its complete antenna) reaches only up to 22 percent of the picture height from the top; clear empty sky above. The embankment crest stays at the same height. Photorealistic. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/12-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k12-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "有轨电车向右平稳行驶，花丛被风轻轻吹动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k12-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k12-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The complete tram is visible, spanning most of the width; the flower slope fills the lower half; the skyline and the complete Canton Tower are small and far behind. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/12-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k12-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "有轨电车向右平稳行驶，花丛被风轻轻吹动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/13-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Sacred Heart Cathedral of Guangzhou, the all-granite Gothic Stone House, seen from INSIDE the dim nave: close straight-on view of the upper half of the great round rose window glowing with deep blue, ruby red and gold stained glass between dark granite tracery petals, set in a dark rough grey granite wall that continues all the way up to the top of the picture, faint beams of coloured light in the dusty air. COMPOSITION, most important: the upper rim of the enormous round glowing rose window, very large in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/13-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/13-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k14-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Dragon boat racing in a Guangzhou village creek: a long traditional Cantonese dragon boat with a carved painted dragon head at the right and twenty paddlers in red vests seen from the side, paddles lifted in unison, water splashing, passing in front of a wide low old granite arch bridge packed with small distant spectators and coloured flags, bright humid daylight. COMPOSITION, most important: the crowded deck of the wide low stone arch bridge behind the boat forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/14-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k14-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "龙舟飞快向右冲，桨手整齐划一地快速划桨，水花飞溅，桥上的人群挥手，小旗飘扬。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k14-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k14-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The bridge spans the full width, the dragon boat with the carved dragon head at the right crosses below it in the middle of the lower half, splashing water fills the bottom. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/14-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k14-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "龙舟飞快向右冲，桨手整齐划一地快速划桨，水花飞溅，桥上的人群挥手，小旗飘扬。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k15-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Macro in a dark studio: the rim and curved surface of a big white Guangcai (Canton overglaze porcelain) round plate standing almost edge-on, so far decorated only with fine black outline drawing of a large peony, birds and scroll borders on bare white porcelain; the tip of a very fine brush with gold paint touches the rim near the centre from the upper right. Black background, one soft side light. COMPOSITION, most important: the upper rim of the big round porcelain plate, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/15-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k15-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "手握细毛笔，沿着瓷盘边沿向左慢慢描出一道金线，笔尖贴着盘边移动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k15-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k15-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The hand and the fine brush come in from the upper right, brush tip on the rim near the centre. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/15-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k15-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "手握细毛笔，沿着瓷盘边沿向左慢慢描出一道金线，笔尖贴着盘边移动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/16-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "references": [
+    "assets/k15-L.jpg"
+   ],
+   "prompt": "Keep picture 1 exactly the same: same camera, same plate position and size, same rim, same peony, birds and scroll border drawing, same black background and light. Two changes only: remove the hand and the brush, and the drawing is now fully painted and fired as finished Guangcai Canton porcelain: the peony in rich rose-pink and crimson enamel, leaves emerald green, birds in turquoise, yellow and purple, border scrolls and all outlines in shining raised gold, dense brilliant colours on white glazed porcelain with gloss highlights. Photorealistic macro. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/16-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k15-P.jpg"
+   ],
+   "prompt": "Keep picture 1 exactly the same: same camera, same plate position and size, same rim, same peony, birds and scroll border drawing, same black background and light. Two changes only: remove the hand and the brush, and the drawing is now fully painted and fired as finished Guangcai Canton porcelain: the peony in rich rose-pink and crimson enamel, leaves emerald green, birds in turquoise, yellow and purple, border scrolls and all outlines in shining raised gold, dense brilliant colours on white glazed porcelain with gloss highlights. Photorealistic macro. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k17-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Macro in a dark studio: a round wooden embroidery hoop holding taut ivory silk, on it a half-finished Cantonese embroidery (Guangxiu) of a crimson kapok branch and a peacock in shimmering split silk threads; a slim hand enters from the upper right pulling a needle with one long bright red silk thread. Dark background, warm side light. COMPOSITION, most important: the upper rim of the big round wooden embroidery hoop, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/17-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k17-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "手捏着绣针向右上方抽出，红色丝线被拉得笔直，丝线闪着光。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k17-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k17-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. Camera much closer to the hoop: the hoop is far wider than the picture, its upper rim is a broad shallow arch crossing the full width, peak at 42 percent of the height, and the whole upper 40 percent of the picture is empty dark background, where only the hand with the needle and red thread comes in from the upper right. Kapok branch and peacock fill the hoop below. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/17-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k17-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "手捏着绣针向右上方抽出，红色丝线被拉得笔直，丝线闪着光。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k18-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Extreme close-up, straight-on, of a Cantonese southern lion-dance lion head (Foshan style): two huge round shining eyes with long white fur lashes and eyelids wide open looking at the camera, red and gold painted face with white rabbit-fur trim, silver mirrors and coloured pompoms on the forehead, dark temple hall behind with floating dust. COMPOSITION, most important: the upper edge of the lion's big rounded forehead trimmed with white fur forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border. / 第二次，以第一次的图为参考：Same lion-dance lion head, same dark temple hall, same light and straight-on camera as picture 1, but the camera is moved back a little: the head is about 20 percent smaller in the frame and lower, both huge round eyes are completely visible in the middle third of the picture height, and there is much more empty dark hall above the head. The arched white-fur upper edge of the forehead peaks exactly at the horizontal centre at 42 percent of the picture height from the top, and falls gently and symmetrically; fur trim and coloured pompoms at both sides continue out of the left and right edges of the frame. Eyelids wide open. The wooden boards behind carry no writing. Photorealistic cinematic film still. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/18-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k18-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "狮头开始是静止的，随后两只大眼睛的眼皮一起快速合上，停一下，再猛地睁开，眼毛和绒球跟着抖动，狮头整体不移动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k18-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k18-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The complete big lion face fills the lower half and spans the full width: both huge round eyes, nose, open mouth and white beard; dark hall above. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/18-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k18-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "狮头开始是静止的，随后两只大眼睛的眼皮一起快速合上，停一下，再猛地睁开，眼毛和绒球跟着抖动，狮头整体不移动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k19-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Macro in a Cantonese street breakfast shop: a plump glossy silky-white rice noodle roll (cheung fun) with shrimp and green scallion showing through its translucent skin, on a white oval plate, steam rising; a thin stream of dark soy sauce just begins to pour from above onto its centre. Dark warm background, side light. COMPOSITION, most important: the smooth white glossy back of the rice noodle roll, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/19-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k19-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "深色豉油细流不断淋在肠粉中央，顺着光滑的白色表面向两边流下，热气升腾。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k19-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k19-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/19-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k19-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "深色豉油细流不断淋在肠粉中央，顺着光滑的白色表面向两边流下，热气升腾。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/20-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Macro food photograph of Cantonese white-cut chicken (baak chit gai): a plump chicken chopped through the bone into neat even strips about two centimetres wide and reassembled side by side in a rounded row, clean knife cuts clearly visible between the strips showing white moist meat and a thin line of jelly under silky glistening pale-yellow skin; finely chopped ginger-and-scallion oil sauce spooned on top, on an oval blue-and-white dish, dark warm background, side light. COMPOSITION, most important: the row of glossy golden-skinned chicken strips, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/20-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/20-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k21-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Macro of a sizzling Cantonese claypot rice in a dark-brown clay pot over a small charcoal flame at night: mounded rice with golden crispy crust at the edge, shiny dark-red lap cheong sausage slices, cured meat, green choy sum, bubbling at the rim, steam rising, dark street-stall background with warm bokeh. COMPOSITION, most important: the mounded top of rice and sausages above the clay pot rim, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/21-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k21-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "煲仔饭滋滋作响，锅边不断冒出小油泡，热气翻滚，腊肠表面油光闪动，炭火跳动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k21-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k21-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/21-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k21-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "煲仔饭滋滋作响，锅边不断冒出小油泡，热气翻滚，腊肠表面油光闪动，炭火跳动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/22-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Macro of Shunde double-skin milk pudding in a small blue-and-white rice bowl: the ivory milk custard domes slightly with a finely wrinkled tender skin, a single red bean on top, a porcelain spoon behind, dark teak table, soft window light. COMPOSITION, most important: the gently domed wrinkled ivory skin of the milk pudding, enormous in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/22-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/22-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k23-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Rainy night in an old Guangzhou qilou street: a person seen from behind holds a large oil-paper style red umbrella very close to the camera, raindrops bouncing off it and running down, beyond it wet pavement mirrors warm golden and teal shop lights along the arcade columns, out of focus. COMPOSITION, most important: the top of the large glowing red umbrella, very large in frame, forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/23-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k23-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "大雨打在红伞上，雨珠不断弹起、沿伞骨流下，地面积水里的灯光倒影晃动，撑伞的人站着不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k23-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k23-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The person is seen from behind down to the waist under the umbrella, wet reflecting street at the bottom. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/23-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k23-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "大雨打在红伞上，雨珠不断弹起、沿伞骨流下，地面积水里的灯光倒影晃动，撑伞的人站着不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/24-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Sun Yat-sen Memorial Hall in Guangzhou at blue hour: the huge octagonal hall with deep sapphire-blue glazed tile roofs in tiers, golden finial on top, red columns and warm lit eaves, symmetrical straight-on, dark trees in front, deep blue evening sky. COMPOSITION, most important: the sweeping lower blue-tiled roof of the hall together with the tree tops at both sides forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/24-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/24-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/25-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "The Guangzhou Circle building at blue hour by the Pearl River: an enormous disc-shaped golden-copper building, a gigantic upright ring of overlapping polygonal metal plates with a big round hole in the middle, glowing, seen straight on from close so only its upper part is in frame, deep blue sky. COMPOSITION, most important: the upper rim of the gigantic circular golden building forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/25-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/25-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k26-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Haixin Bridge in Guangzhou at blue hour: a wide elegant white pedestrian bridge with one slanted low arch curving over the Pearl River, lines of warm light along the deck, tiny people strolling on it; far behind at the right the slender twisted lattice Canton Tower lit in changing colours, reflections on dark water, deep blue sky. COMPOSITION, most important: the low white illuminated arch of the pedestrian bridge forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border. / 第二次，以第一次的图为参考：Same bridge, same river, same blue hour and same city as picture 1. Recompose: the bridge arch is a little lower and larger, spanning the full width, its peak exactly at the horizontal centre at 45 percent of the picture height; the Canton Tower at the right is farther away and smaller, complete with its antenna, its tip at 18 percent of the picture height from the top, lots of empty deep blue sky above. Tiny people stroll along the bridge deck. Photorealistic. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/26-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k26-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "桥上的行人慢慢走动，江面波光闪动，远处的广州塔灯光颜色缓缓流转。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k26-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k26-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The bridge arch spans the full width; the complete Canton Tower stands small behind at the right; long light reflections on dark water fill the lower half. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/26-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k26-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 2,
+    "resolution": "720p"
+   },
+   "prompt": "桥上的行人慢慢走动，江面波光闪动，远处的广州塔灯光颜色缓缓流转。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/27-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Guangzhou Opera House at night: a smooth boulder-like building like a river pebble, faceted grey granite and triangular glass panels with golden light glowing from inside, wet plaza reflecting it, dark blue night sky. COMPOSITION, most important: the rounded pebble-like silhouette of the opera house forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/27-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/27-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge.  Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/28-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Liede Bridge in Guangzhou at night: the shell-shaped single white bridge tower with curved profile and fan of suspension cables lit in gold, seen from the water at the bridge axis, the illuminated bridge deck arching in front with red and white streaks of car lights, city towers of Zhujiang New Town glittering behind, deep blue night. COMPOSITION, most important: the illuminated bridge deck with light trails forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/28-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/28-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The bridge tower stands at the centre, complete; long coloured reflections fill the lower half. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/k30-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "prompt": "Night over the Pearl River in Guangzhou: an enormous warm golden full moon, its surface softly visible, rising from behind the dark river horizon so that only its upper half shows, filling the lower half of the picture; a tiny traditional Chinese junk boat with ribbed sail in black silhouette glides in front of it, deep indigo sky with thin cloud, shimmering water at the very bottom. COMPOSITION, most important: the upper rim of the enormous rising moon forms ONE single wide, smooth, convex arch line across the whole picture, like a low hill: its highest point is exactly at the horizontal centre and at the middle of the picture height, and it falls gently and symmetrically to both the left and right edges, about one fifth of the picture height lower there. Below this line the picture is filled by the subject, above it is calm uncluttered background. Photorealistic cinematic film still, 35mm colour film look, natural light, rich real texture, fine detail, shallow haze, restrained true-to-life colour, high-end city tourism film. No text, no letters, no signs with writing, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/30-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k30-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "帆船剪影从左向右缓缓滑过月亮前面，江面波光闪动，薄云慢慢飘过，月亮不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k30-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k30-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The moon spans nearly the full width, only its upper half above the river horizon, the small junk in front of it, glittering moonlight path on the water at the bottom. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/30-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k30-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 3,
+    "resolution": "720p"
+   },
+   "prompt": "帆船剪影从左向右缓缓滑过月亮前面，江面波光闪动，薄云慢慢飘过，月亮不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k31-L.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "16:9"
+   },
+   "references": [
+    "assets/k01-L.jpg"
+   ],
+   "prompt": "Keep picture 1's composition exactly the same: same camera, same single huge wok-ear gable arch at the same position and size with the same tile coping and brick, the same red-whiskered bulbul perched on the same spot facing right. Change the time to blue hour after sunset: no sun, sky a smooth gradient from deep blue at the top to warm orange-pink at the horizon, one warm lit window and small lights among the old Xiguan houses behind, the bricks in cool dark blue light with a faint warm rim. Far in the distance at the right, the slender lattice Canton Tower lit in warm colours, small, in place of the big tree; a few kapok branches with red flowers remain at the far right edge. The upper half is calm open sky. Photorealistic cinematic film still. No text, no watermark.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 41% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/31-L.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k31-L.jpg",
+   "params": {
+    "aspectRatio": "16:9",
+    "duration": 5,
+    "resolution": "720p"
+   },
+   "prompt": "开始时墙头的鸟刚落稳，翅膀还张着、扇动一下后收拢，抖抖羽毛，转头看向远处的灯火，然后安静站着；远处人家的灯和广州塔的灯轻轻闪动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/k31-P.jpg",
+   "kind": "生图",
+   "model": "gpt-image-2.5-flare",
+   "params": {
+    "aspectRatio": "9:16"
+   },
+   "references": [
+    "assets/k31-L.jpg"
+   ],
+   "prompt": "Recompose picture 1 as a tall vertical 9:16 picture: the very same subject, materials, colours, light, time of day and background, photographed again with a vertical frame. Natural proportions, nothing stretched, squeezed or duplicated. COMPOSITION, most important: the same wide smooth convex arch line runs across the whole width; its highest point is exactly at the horizontal centre and at 42 percent of the picture height from the top; it falls gently and symmetrically to the left and right edges. Calm uncluttered background above it, the subject continues below it down to the bottom edge. The bird sits at the same place as in the morning picture, a little left of the peak; the slender lit Canton Tower stands small in the far distance at the right, complete, under a big empty evening sky. Photorealistic cinematic film still, fine detail. No text, no letters, no logo, no watermark, no border.",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "画面 AI 生成",
+   "edit": "把弧顶移到画面高 45% 处（各镜头一致）：裁切、平移，上方不够时把弧线以上的空背景竖向拉长一点；重存去元数据"
+  },
+  {
+   "file": "assets/31-P.mp4",
+   "kind": "生视频",
+   "model": "grok-imagine-video-1.5",
+   "ref": "assets/k31-P.jpg",
+   "params": {
+    "aspectRatio": "9:16",
+    "duration": 5,
+    "resolution": "720p"
+   },
+   "prompt": "开始时墙头的鸟刚落稳，翅膀还张着、扇动一下后收拢，抖抖羽毛，转头看向远处的灯火，然后安静站着；远处人家的灯和广州塔的灯轻轻闪动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "镜头 AI 生成",
+   "edit": "只留镜头用到的一截，转成 30 帧/秒、无声"
+  },
+  {
+   "file": "assets/a01.mp3",
+   "kind": "原声",
+   "model": "grok-imagine-video-1.5",
+   "of": "assets/01-L.mp4",
+   "prompt": "清晨，墙头的红耳鹎先压低身子，马上张开翅膀向右上方起飞，扇动两三下飞出画面右上角，动作快而真实。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "现场声 AI 生成"
+  },
+  {
+   "file": "assets/a03.mp3",
+   "kind": "原声",
+   "model": "grok-imagine-video-1.5",
+   "of": "assets/03-L.mp4",
+   "prompt": "一开始就有一只手从上方快速揭起竹编笼盖，笼盖向上离开画面，大团白色蒸汽一下子涌上来。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "现场声 AI 生成"
+  },
+  {
+   "file": "assets/a14.mp3",
+   "kind": "原声",
+   "model": "grok-imagine-video-1.5",
+   "of": "assets/14-L.mp4",
+   "prompt": "龙舟飞快向右冲，桨手整齐划一地快速划桨，水花飞溅，桥上的人群挥手，小旗飘扬。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "现场声 AI 生成"
+  },
+  {
+   "file": "assets/a21.mp3",
+   "kind": "原声",
+   "model": "grok-imagine-video-1.5",
+   "of": "assets/21-L.mp4",
+   "prompt": "煲仔饭滋滋作响，锅边不断冒出小油泡，热气翻滚，腊肠表面油光闪动，炭火跳动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "现场声 AI 生成"
+  },
+  {
+   "file": "assets/a23.mp3",
+   "kind": "原声",
+   "model": "grok-imagine-video-1.5",
+   "of": "assets/23-L.mp4",
+   "prompt": "大雨打在红伞上，雨珠不断弹起、沿伞骨流下，地面积水里的灯光倒影晃动，撑伞的人站着不动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "现场声 AI 生成"
+  },
+  {
+   "file": "assets/a31.mp3",
+   "kind": "原声",
+   "model": "grok-imagine-video-1.5",
+   "of": "assets/31-L.mp4",
+   "prompt": "开始时墙头的鸟刚落稳，翅膀还张着、扇动一下后收拢，抖抖羽毛，转头看向远处的灯火，然后安静站着；远处人家的灯和广州塔的灯轻轻闪动。镜头完全固定不动，机位、构图、景别、建筑和物体的位置形状与首帧完全一致，只有上面说的东西在动。真实实拍质感，动作自然连贯，无切镜、无变焦、无文字、无水印、无音乐。",
+   "license": "AI 生成，随本仓库按 MIT 发布",
+   "credit": "现场声 AI 生成"
+  },
+  {
+   "file": "assets/music-a.mp3",
+   "kind": "配乐",
+   "title": "Sunrise in the Dynasty",
+   "author": "Yottabyte1024",
+   "source": "https://opengameart.org/content/sunrise-in-the-dynasty",
+   "download": "https://opengameart.org/sites/default/files/Sunrise_in_the_Dynasty_0.mp3",
+   "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
+   "credit": "配乐：Sunrise in the Dynasty · Yottabyte1024 · CC BY 3.0",
+   "edit": "取 2.76–18.66 秒：开头两小节铺垫和鼓点进来的一段"
+  },
+  {
+   "file": "assets/music-b.mp3",
+   "kind": "配乐",
+   "title": "Sunrise in the Dynasty",
+   "author": "Yottabyte1024",
+   "source": "https://opengameart.org/content/sunrise-in-the-dynasty",
+   "download": "https://opengameart.org/sites/default/files/Sunrise_in_the_Dynasty_0.mp3",
+   "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
+   "credit": "配乐：Sunrise in the Dynasty · Yottabyte1024 · CC BY 3.0",
+   "edit": "取 109.12–123.12 秒：全曲收尾的一段"
+  }
+ ]
+}
