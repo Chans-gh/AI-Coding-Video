@@ -400,6 +400,7 @@
      "mats": ["photos", "clips", "route", "pet", "recipe", "moments", "oldphotos"]},
     "samples": [
     {"id": "G-028", "en_fit": "stylized shorts, cities in miniature, soothing social videos and before-and-after clips"},
+    {"id": "G-069", "en_show_name": "A city along one arc", "en_fit": "promoting cities and sights, opening films for tourism channels, collections of old streets and local food"},
     {"id": "T-056", "en_show_name": "Walking into a landmark photo", "en_fit": "promoting sights and cities, shop and guesthouse photos, travel photo collections"},
     {"id": "C-098", "en_fit": "travel guides, event posters, series on sights and routes"},
     {"id": "G-065", "en_show_name": "Pet adoption short", "en_fit": "shelters and adoption platforms, finding a pet a new home, celebrating the day a pet came home"},

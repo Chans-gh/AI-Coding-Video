@@ -649,7 +649,10 @@
       "say_en": "Put this route on 3D terrain and fly along it, showing how high the mountains are and where it gets hard."},
      {"id": "T-007", "want": "新闻里的动态地图", "want_en": "A news-style map",
       "say": "照这份时间和位置记录做一条新闻地图，路径一段段画出来，关键时刻标上数字。",
-      "say_en": "Make a news map from these times and positions, drawing the path bit by bit with figures at key moments."}
+      "say_en": "Make a news map from these times and positions, drawing the path bit by bit with figures at key moments."},
+     {"id": "G-069", "want": "一道弧线串起一座城", "want_en": "A city along one arc",
+      "say": "把这些地点和吃食排成从早到晚的一支城市短片，每个画面都落在同一道弧线上，跟着鼓点切，左下角写名字。",
+      "say_en": "Turn these places and dishes into a city short from morning to night. Line every picture up on the same arc, cut on the drums, and put each name in the lower left."}
     ]},
    {"key": "timeline", "name": "大事记、发展历程", "en": "Milestones or a history",
     "check": "年份和先后逐条核对，有争议的写清出处；还没公布的事不放。",

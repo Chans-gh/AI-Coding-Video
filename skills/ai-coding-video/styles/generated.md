@@ -1,4 +1,4 @@
-# G 类：AI 生成素材（68 种）
+# G 类：AI 生成素材（69 种）
 
 [← 选风格索引](../index.md) · [提示词方法](../prompting.md) · [用素材做视频](../materials.md) · [技术标签](../tags.md)
 
@@ -1298,3 +1298,22 @@
 - 样片代码：[samples/G-068/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-068)
 - 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
 - 参考：[同一组评价做的情景短片](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/T-061)、[材料](https://github.com/Chans-gh/AI-Coding-Video/tree/main/cases/before-after/N4-reviews)
+
+<a id="G-069"></a>
+
+## G-069 一道弧线看一座城
+
+![一道弧线看一座城](../images/G-069.jpg)
+
+```text
+用「一道弧线看一座城」做一支 33 秒的城市宣传片：先列出这座城叫得出名字的地标、吃食、手艺和天气，每样只拍一张，构图都是一道拱形，屋脊、桥、笼盖、盘沿、伞面、月亮都算，弧顶全部对到画面同一个高度，每张绕着弧顶极慢地推近。按配乐一拍一格硬切，要看动作的留两到四拍，镜头不动，只让鸟、蒸汽、船桨动。从清晨排到入夜，中间让音乐停一次，留给一个表情，再随一声重鼓回来。左下角只写名字，片尾回到开场那道弧线，再出城市名。画面用 AI 生成，真做城市宣传时地标要换成实拍，或逐处和照片核对。
+```
+
+- 内容类型：旅行和城市
+- 素材：生图 · 生视频
+- 技术类型：节拍对齐剪辑 · 图生视频与首尾帧 · 照片运镜
+- 适合：城市和景区宣传、文旅账号开场片、老街和地方美食的合集
+- 技术（已验证）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 样片代码：[samples/G-069/](https://github.com/Chans-gh/AI-Coding-Video/tree/main/samples/G-069)
+- 技术（建议）：Canvas 2D · Playwright · ffmpeg · Python 合成音频
+- 参考：[形状匹配剪辑（Match cut）](https://en.wikipedia.org/wiki/Match_cut)

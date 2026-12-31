@@ -69,7 +69,7 @@
 | 一段纯音乐 | 跟着音乐跳的图形：[C-077 生成式抽象 / 音乐可视化](styles/canvas-2d.md#C-077)<br>安静流动的丝线：[C-171 流动的丝线](styles/canvas-2d.md#C-171)<br>暗色里的霓虹流体：[C-082 霓虹流体](styles/webgl.md#C-082) | 给这段音乐配一个会跟着节奏动的画面，鼓点一响图形就跳一下，不要文字。 | 确认这段音乐能公开使用；要闪烁的画面控制频率，别晃眼。 |
 | 销量表、周报 | 店员一眼看懂的周报：[T-046 奶茶杯销量周报](styles/footage.md#T-046)<br>跟上周比的周报：[T-047 周报换数与环比](styles/footage.md#T-047)<br>给管理层的经营汇报：[T-029 企业经营汇报](styles/footage.md#T-029)<br>谁超过了谁的排行榜：[C-203 动态数据排行竞速](styles/framework.md#C-203)<br>想全用代码画：[C-040 数据叙事](styles/svg-html.md#C-040) · [C-039 等距信息图](styles/svg-html.md#C-039) · [C-065 科幻 HUD 界面](styles/svg-html.md#C-065) · [C-118 电视天气预报](styles/svg-html.md#C-118) · [C-120 体育直播包装](styles/svg-html.md#C-120) · [C-107 地铁线路图生长](styles/webgl.md#C-107) · [C-126 虹彩玻璃泡](styles/webgl.md#C-126) | 把这周的销量表做成 20 秒的视频，让店员一眼看懂卖得怎么样。 | 给 Excel 或 CSV，别给截图；先对一遍合计和单位，内部数据能不能外发要问。 |
 | 一年的记录 | 个人年度手记：[T-042 插画式个人年度手记](styles/footage.md#T-042)<br>小店的年终感谢片：[T-045 手绘小店年度小结](styles/footage.md#T-045)<br>十二个月，一月一格：[G-019 十二月插画回顾](styles/generated.md#G-019)<br>给每个人各出一份：[T-036 个性化年度报告批量生成](styles/footage.md#T-036) | 这是我今年的跑步记录，做一条年度回顾，把最值得说的几个数字挑出来。 | 统计从哪天到哪天先说清，缺的月份别补；位置、作息这类隐私先问能不能放。 |
-| 一条路线、几个地点 | 路线画在地图上：[C-085 地图路线动画](styles/svg-html.md#C-085)<br>立体地形上飞一遍：[T-027 立体地图解说](styles/footage.md#T-027)<br>新闻里的动态地图：[T-007 卫星地图简报](styles/footage.md#T-007) | 照这份行程把路线画在地图上，走到哪一站停一下，写上地名和里程。 | 地点和里程对着地图查；画国界和边界要用国家公布的标准地图。 |
+| 一条路线、几个地点 | 路线画在地图上：[C-085 地图路线动画](styles/svg-html.md#C-085)<br>立体地形上飞一遍：[T-027 立体地图解说](styles/footage.md#T-027)<br>新闻里的动态地图：[T-007 卫星地图简报](styles/footage.md#T-007)<br>一道弧线串起一座城：[G-069 一道弧线看一座城](styles/generated.md#G-069) | 照这份行程把路线画在地图上，走到哪一站停一下，写上地名和里程。 | 地点和里程对着地图查；画国界和边界要用国家公布的标准地图。 |
 | 大事记、发展历程 | 一条线讲完的时间轴：[C-042 极简图解 / 时间轴](styles/svg-html.md#C-042)<br>博物馆一样的成果展：[C-116 夜间博物馆特展](styles/webgl.md#C-116)<br>一件事的来龙去脉：[T-038 新闻更正与持续事件追踪](styles/footage.md#T-038) | 把这份大事记做成一条时间轴，一年一年往前走，最重要的那件用红色。 | 年份和先后逐条核对，有争议的写清出处；还没公布的事不放。 |
 | 行情走势、经营指标 | 一根根长出来的 K 线：[C-204 金融 K 线行情复盘](styles/framework.md#C-204)<br>从收入拆到利润：[C-210 财报与经营 KPI 拆解盘](styles/framework.md#C-210)<br>像天气预报一样播报：[C-118 电视天气预报](styles/svg-html.md#C-118) | 照这份行情数据做一条复盘，K 线一根根走出来，涨跌最大的那天停下来标一下。 | 写清数据来源和截止日期；行情只讲发生了什么，不预测，不给买卖建议。 |
 | 一个搞笑点子、一段剧情 | 两个人的误会反转：[G-049 反转小短剧](styles/generated.md#G-049)<br>让水果来演：[G-023 水果拟人小剧场](styles/generated.md#G-023)<br>「监控拍到的」怪事：[G-021 伪监控录像](styles/generated.md#G-021)<br>一本正经的假纪录片：[G-008 伪纪录片](styles/generated.md#G-008) | 我有个点子：两个人互相误会，开门那一刻才发现搞错了。做成 25 秒的小短剧，写实一点。 | 角色长相用原创的，不照真人和现成的动画角色；要生成视频，先说大概花多少。 |
@@ -107,7 +107,7 @@
 ## 风格目录
 
 <!-- catalog:start -->
-共 356 种（纯代码 219 种，公共领域素材 69 种，AI 生成素材 68 种），其中 356 种已有样片。点名字跳到条目。
+共 357 种（纯代码 219 种，公共领域素材 69 种，AI 生成素材 69 种），其中 357 种已有样片。点名字跳到条目。
 
 | 题材 | 风格 |
 |---|---|
@@ -135,7 +135,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 新闻资讯解说 | [T-007 卫星地图简报](styles/footage.md#T-007)（照片、数据） · [T-024 文献与财报 3D 荧光笔扫读](styles/footage.md#T-024)（照片） · [T-027 立体地图解说](styles/footage.md#T-027)（照片、数据） · [T-028 字幕新闻](styles/footage.md#T-028)（录像、照片、数据） · [T-038 新闻更正与持续事件追踪](styles/footage.md#T-038)（数据） | [G-007 插画新闻解说](styles/generated.md#G-007)（生图、语音合成） · [G-052 插画新闻快讯](styles/generated.md#G-052)（生图、语音合成） |
 | 纪录片和纪实 | [T-008 档案灯箱](styles/footage.md#T-008)（照片） · [T-013 发射多机位同步](styles/footage.md#T-013)（录像、数据） · [T-026 视觉调查](styles/footage.md#T-026)（录像、照片、数据） | [G-008 伪纪录片](styles/generated.md#G-008)（生图、生视频、语音合成） |
 | 教程和录屏演示 | [T-009 活体录屏](styles/footage.md#T-009)（录屏） · [T-030 代码运行与调试讲解](styles/footage.md#T-030)（数据） · [T-031 软件功能发布录屏](styles/footage.md#T-031)（录屏、数据） · [T-055 真人动手教程](styles/footage.md#T-055)（录像） | [G-009 俯拍步骤教程](styles/generated.md#G-009)（生图） · [G-047 正误对比与纠错教学](styles/generated.md#G-047)（生视频、数据） · [G-054 App 新功能演示](styles/generated.md#G-054)（语音合成、数据） |
-| 旅行和城市 | [T-010 延时城市交响](styles/footage.md#T-010)（录像、照片、数据） · [T-021 环绕实景重建](styles/footage.md#T-021)（录像、数据） · [T-025 曲线变速卡点混剪](styles/footage.md#T-025)（录像） · [T-054 手机随手拍剪成片](styles/footage.md#T-054)（录像） · [T-056 景点照片走近式短片](styles/footage.md#T-056)（照片） | [G-010 旅行手账 vlog](styles/generated.md#G-010)（生视频、语音合成） · [G-026 历史人物第一视角自拍 Vlog](styles/generated.md#G-026)（生图、生视频、语音合成） |
+| 旅行和城市 | [T-010 延时城市交响](styles/footage.md#T-010)（录像、照片、数据） · [T-021 环绕实景重建](styles/footage.md#T-021)（录像、数据） · [T-025 曲线变速卡点混剪](styles/footage.md#T-025)（录像） · [T-054 手机随手拍剪成片](styles/footage.md#T-054)（录像） · [T-056 景点照片走近式短片](styles/footage.md#T-056)（照片） | [G-010 旅行手账 vlog](styles/generated.md#G-010)（生视频、语音合成） · [G-026 历史人物第一视角自拍 Vlog](styles/generated.md#G-026)（生图、生视频、语音合成） · [G-069 一道弧线看一座城](styles/generated.md#G-069)（生图、生视频） |
 | 体育赛事 | [T-011 体育战术板](styles/footage.md#T-011)（照片） | [G-011 高光慢放集锦](styles/generated.md#G-011)（生视频） |
 | 儿童绘本动画 | [T-012 绘本翻页](styles/footage.md#T-012)（照片） | [G-012 水彩绘本朗读](styles/generated.md#G-012)（生图、语音合成） |
 | 企业培训和课件 | [T-014 讲义转片](styles/footage.md#T-014)（照片、数据） · [T-037 研究报告与制度文档转视频](styles/footage.md#T-037)（照片、数据） · [T-039 企业岗位 SOP 操作与纠错培训](styles/footage.md#T-039)（录屏、数据） · [T-041 PPT/PDF 课程转视频](styles/footage.md#T-041)（照片） · [T-051 原页长出图表的一镜讲解](styles/footage.md#T-051)（照片） · [T-064 现场复原](styles/footage.md#T-064)（数据） · [T-069 复盘棋盘](styles/footage.md#T-069)（数据） | [G-017 情景安全演练](styles/generated.md#G-017)（生图、语音合成） · [G-046 实拍岗位操作培训](styles/generated.md#G-046)（生视频、数据） · [G-056 卡通安全操作培训](styles/generated.md#G-056)（语音合成） · [G-060 剪纸立体书通知](styles/generated.md#G-060)（生图、语音合成） |
@@ -146,7 +146,7 @@ T 类（公共领域素材）、G 类（AI 生成素材）按内容类型分，�
 | 建筑与室内设计 | [T-044 户型图转室内漫游](styles/footage.md#T-044)（数据、三维模型、录像） · [T-065 建筑分步搭起来](styles/footage.md#T-065)（数据） | — |
 | 健康和运动指导 | [T-017 体操骨骼示范](styles/footage.md#T-017)（录像、数据） · [T-022 文字穿插主体景深](styles/footage.md#T-022)（录像、数据） | [G-020 拉伸跟练](styles/generated.md#G-020)（生图、生视频、语音合成） |
 
-按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（69） · [G 类：AI 生成素材](styles/generated.md)（68）
+按技术分的文件：[Canvas 2D](styles/canvas-2d.md)（91） · [WebGL / 着色器 / Three.js](styles/webgl.md)（53） · [SVG 与 HTML/CSS](styles/svg-html.md)（58） · [终端字符](styles/terminal.md)（1） · [代码驱动的外部程序](styles/external.md)（1） · [整套视频框架](styles/framework.md)（15） · [T 类：公共领域素材](styles/footage.md)（69） · [G 类：AI 生成素材](styles/generated.md)（69）
 <!-- catalog:end -->
 
 ## 按题材选风格

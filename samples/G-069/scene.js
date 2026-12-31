@@ -21,7 +21,7 @@ scene({
   id: 'G-069',
   name: '一道弧线看一座城',
   dur: +(k0 * B).toFixed(3),
-  still: 18.0,
+  still: 31.8,
   fonts: ["700 48px 'Noto Serif SC'", "500 24px 'Noto Serif SC'", '200px "Ma Shan Zheng"'],
   text: '广州从一笼早茶，到一江月色配乐' + CUT.map(c => c[1]).join(''),
 
